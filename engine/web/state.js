@@ -39,22 +39,6 @@ export function emptyState() {
   };
 }
 
-/** First visit: an example to start from (Xerath and Jinx with their burst combos). */
-export function demoState(runesFromIds) {
-  const s = emptyState();
-  s.cols[0] = {
-    ...s.cols[0], champion: 'Xerath', level: 11, role: 'mid', items: [3020, 6655, 3089, 0, 0, 0, 0], summoners: [4, 14],
-    ...runesFromIds([8229, 8226, 8210, 8237, 8345, 8347, 5008, 5008, 5001]),
-    rotation: [{ do: 'E' }, { do: 'W', center: true }, { do: 'Q' }, { do: 'R' }, { do: 'active', summoner: 14, concurrent: true }],
-  };
-  s.cols[1] = {
-    ...s.cols[1], champion: 'Jinx', level: 13, role: 'bot', items: [3006, 3031, 3094, 3036, 0, 0, 0], summoners: [4, 7],
-    ...runesFromIds([8008, 9111, 9104, 8017, 8139, 8135, 5005, 5008, 5001]),
-    rotation: [{ do: 'W' }, { do: 'E' }, { do: 'Q' }, { do: 'AA' }, { do: 'AA' }, { do: 'AA' }, { do: 'R' }],
-  };
-  return s;
-}
-
 /** Fills missing fields after loading an older or partial state. */
 export function upgrade(s, linked = false) {
   const base = emptyState();
@@ -100,7 +84,8 @@ function fromHash() {
   }
 }
 
-export function loadState(runesFromIds) {
+/** A link wins over the saved state; a first visit starts with both columns empty. */
+export function loadState() {
   const linked = fromHash();
   if (linked) {
     history.replaceState(null, '', location.pathname); // the link is read once; from now on localStorage
@@ -110,7 +95,7 @@ export function loadState(runesFromIds) {
     const saved = localStorage.getItem(KEY);
     if (saved) return upgrade(JSON.parse(saved));
   } catch { /* broken storage: start over */ }
-  return demoState(runesFromIds);
+  return emptyState();
 }
 
 export function saveState(S) {
