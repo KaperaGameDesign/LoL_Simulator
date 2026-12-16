@@ -1,0 +1,56 @@
+{
+  "source": "rune:8143",
+  "procs": [
+    {
+      "name": "Sudden Impact (ready)",
+      "on": "dash",
+      "when": [
+        {
+          "cooldownReady": "suddenImpact"
+        }
+      ],
+      "do": [
+        {
+          "arm": "suddenImpact",
+          "window": {
+            "data": "ArmedDuration"
+          }
+        }
+      ],
+      "basis": "tooltip; wiki Notes: dashes, blinks, teleports, leaving stealth (Flash, Hextech Rocketbelt, Katarina's E); lunges do not count",
+      "note": "kits announce their dashes and blinks (sim.moved); not again while on cooldown"
+    },
+    {
+      "name": "Sudden Impact",
+      "on": "damage",
+      "when": [
+        {
+          "armed": "suddenImpact"
+        }
+      ],
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "cooldownKey": "suddenImpact",
+      "do": [
+        {
+          "consume": "suddenImpact"
+        },
+        {
+          "damage": {
+            "byLevel": [
+              {
+                "data": "MinDamageTooltip"
+              },
+              {
+                "data": "MaxDamageTooltip"
+              }
+            ]
+          },
+          "damageType": "true"
+        }
+      ],
+      "basis": "tooltip; wiki Notes: the first damage to an enemy champion (any damage), proc damage; the cooldown starts when it is used"
+    }
+  ]
+}

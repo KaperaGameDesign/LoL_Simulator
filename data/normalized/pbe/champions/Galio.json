@@ -1,0 +1,895 @@
+{
+ "alias": "Galio",
+ "name": "Galio",
+ "stats": {
+  "hp": {
+   "base": 600,
+   "perLevel": 126
+  },
+  "hpRegen": {
+   "base": 1.6,
+   "perLevel": 0.16
+  },
+  "ad": {
+   "base": 59,
+   "perLevel": 3.5
+  },
+  "armor": {
+   "base": 24,
+   "perLevel": 4.7
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 410,
+   "perLevel": 40,
+   "regen": 1.9,
+   "regenPerLevel": 0.14
+  },
+  "moveSpeed": 340,
+  "attackRange": 150,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 1.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.33,
+   "mAttackTotalTime": 1.6,
+   "mAttackProbability": 1
+  },
+  "extra": [
+   {}
+  ],
+  "crit": [
+   {
+    "mAttackCastTime": 0.33,
+    "mAttackTotalTime": 1.6,
+    "mAttackName": "GalioCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "GalioCritAttack": {
+   "script": "GalioCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.33,
+   "spellTotalTime": 1.6,
+   "castFrame": 10,
+   "missileSpeed": 1000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 512,
+   "mAnimationName": "Crit"
+  },
+  "GalioBasicAttack": {
+   "script": "GalioBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.33,
+   "spellTotalTime": 1.6,
+   "castFrame": 10,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 512
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "GalioQ",
+   "ability": "GalioQAbility",
+   "spells": {
+    "GalioQ": {
+     "script": "GalioQ",
+     "name": "Winds of War",
+     "cooldown": [11, 11, 10, 9, 8, 7, 7],
+     "cost": [0, 60, 65, 70, 75, 80, 80],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [35, 70, 105, 140, 175, 210, 245],
+      "SuperQDuration": [2, 2, 2, 2, 2, 2, 2],
+      "SuperQMonsterMaxDamage": [50, 50, 50, 50, 50, 50, 50],
+      "SuperQBasePercentage": [2, 2, 2, 2, 2, 2, 2],
+      "TornadoTicks": [4, 4, 4, 4, 4, 4, 4]
+     },
+     "calculations": {
+      "QMissileDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.7,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{85f4c0e9}": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "SuperQBasePercentage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.01,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "PercentSuperQDamageTT": {
+       "mMultiplier": {
+        "mDataValue": "TornadoTicks",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "{85f4c0e9}",
+       "__type": "GameCalculationModified"
+      },
+      "SuperQMonsterMaxDamageTotal": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mDataValue": "SuperQMonsterMaxDamage",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mDataValue": "TornadoTicks",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GalioQ_Tooltip",
+      "nameKey": "Spell_GalioQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1300,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_DoT", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "GalioQMissile": {
+     "script": "GalioQMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.33,
+     "spellTotalTime": 1,
+     "castFrame": 10,
+     "missileSpeed": 1400,
+     "mCastType": 8,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedSplineMovement",
+      "speed": 1400,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "GalioQMissileR": {
+     "script": "GalioQMissileR",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.33,
+     "spellTotalTime": 1,
+     "castFrame": 10,
+     "missileSpeed": 1400,
+     "mCastType": 8,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedSplineMovement",
+      "speed": 1400,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "GalioQSuper": {
+     "script": "GalioQSuper",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [120, 120, 120, 120, 120, 120, 120],
+     "castRadius": [225, 225, 225, 225, 225, 225, 225],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 10,
+     "missileSpeed": 60,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 10,
+     "castConeDistance": 0,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 2.1,
+      "width": 10
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "GalioW",
+   "ability": "GalioWAbility",
+   "spells": {
+    "GalioW": {
+     "script": "GalioW",
+     "name": "Shield of Durand",
+     "cooldown": [18, 18, 17, 16, 15, 14, 14],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [275, 275, 275, 275, 275, 275, 275],
+     "castRadius": [],
+     "dataValues": {
+      "MinimumWBaseDamage": [10, 20, 30, 40, 50, 60, 70],
+      "MaximumWBaseDamage": [30, 60, 90, 120, 150, 180, 210],
+      "PassiveShieldHealthRatio": [0.05, 0.08, 0.11, 0.14, 0.17, 0.2, 0.23],
+      "MRRatio": [0.0008, 0.0008, 0.0008, 0.0008, 0.0008, 0.0008, 0.0008],
+      "PhysicalDRPercent": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "DamageReductionBase": [0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5],
+      "MaxChargeDuration": [2, 2, 2, 2, 2, 2, 2],
+      "SelfSlowPercent": [15, 15, 15, 15, 15, 15, 15],
+      "CCDurationMin": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "HpRatio": [0.0001, 0.0001, 0.0001, 0.0001, 0.0001, 0.0001, 0.0001],
+      "CCDurationMax": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "DRLingerDuration": [2, 2, 2, 2, 2, 2, 2],
+      "ApRatio": [0.0004, 0.0004, 0.0004, 0.0004, 0.0004, 0.0004, 0.0004]
+     },
+     "calculations": {
+      "TotalPassiveShield": {
+       "mFormulaParts": [
+        {
+         "mStat": 12,
+         "mDataValue": "PassiveShieldHealthRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MagicDamageReduction": {
+       "mMultiplier": {
+        "mNumber": 1,
+        "__type": "NumberCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "DamageReductionBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 6,
+         "mStatFormula": 2,
+         "mDataValue": "MRRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mDataValue": "HPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "PhysicalDamageReduction": {
+       "mMultiplier": {
+        "mDataValue": "PhysicalDRPercent",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "MagicDamageReduction",
+       "__type": "GameCalculationModified"
+      },
+      "MinTotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MinimumWBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.3,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxTotalDamage": {
+       "mMultiplier": {
+        "mNumber": 3,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "MinTotalDamage",
+       "__type": "GameCalculationModified"
+      },
+      "PassiveShieldOOCTimer": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 12,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": -1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": -3,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{7a7521c1}": {
+       "mMultiplier": {
+        "mNumber": 100,
+        "__type": "NumberCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "MagicDamageReduction",
+       "__type": "GameCalculationModified"
+      },
+      "{c9a870dd}": {
+       "mMultiplier": {
+        "mNumber": 50,
+        "__type": "NumberCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "MagicDamageReduction",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GalioW_Tooltip",
+      "nameKey": "Spell_GalioW_Name",
+      "costKey": null,
+      "levelUp": ["PassiveShieldHealthRatio", "DamageReductionBase", "DamageReductionBase", "MaximumWBaseDamage", "Cooldown"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mChannelDuration": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6666,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_PassiveShield", "Trait_Parry", "Trait_SignatureSpell", "Trait_Low_Damage", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": ""
+    },
+    "GalioWBuff": {
+     "script": "GalioWBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "GalioWPassive": {
+     "script": "GalioWPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "GalioWPassiveCD": {
+     "script": "GalioWPassiveCD",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "GalioWPassiveDefense": {
+     "script": "GalioWPassiveDefense",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "GalioW2": {
+     "script": "GalioW2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [400, 400, 400, 400, 400, 400, 400],
+     "dataValues": {
+      "BaseDamage": [20, 40, 60, 80, 100, 120, 140],
+      "BaseApRatio": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6]
+     },
+     "calculations": {},
+     "effectAmount": [
+      [],
+      [],
+      [40, 40, 60, 80, 100, 120, 120],
+      [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6666,
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "E": {
+   "root": "GalioE",
+   "ability": "GalioEAbility",
+   "spells": {
+    "GalioE": {
+     "script": "GalioE",
+     "name": "Justice Punch",
+     "cooldown": [11, 11, 10, 9, 8, 7, 7],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [200, 200, 200, 200, 200, 200, 200],
+     "dataValues": {
+      "BaseDamage": [65, 100, 135, 170, 205, 240, 275],
+      "KnockupDuration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "MinRange": [250, 250, 250, 250, 250, 250, 250]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "PVEDamage": {
+       "mMultiplier": {
+        "mNumber": 0.8,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GalioE_Tooltip",
+      "nameKey": "Spell_GalioE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.4,
+     "spellTotalTime": 0.5,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 160,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_ImmobilizingCCSpell", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "R": {
+   "root": "GalioR",
+   "ability": "GalioRAbility",
+   "spells": {
+    "GalioR": {
+     "script": "GalioR",
+     "name": "Hero's Entrance",
+     "cooldown": [180, 180, 160, 140, 140, 140, 140],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [4000, 4000, 4750, 5500, 0, 0, 0],
+     "castRadius": [325, 325, 325, 325, 325, 325, 325],
+     "dataValues": {
+      "BaseDamage": [50, 150, 250, 350, 450, 550, 650],
+      "StunDurationOuter": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "TemporaryWShieldDuration": [5, 5, 5, 5, 5, 5, 5]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.7,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mStat": 6,
+         "mStatFormula": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GalioR_Tooltip",
+      "nameKey": "Spell_GalioR_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "CastRange", "Cooldown"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mChannelDuration": [2.75, 2.75, 2.75, 2.75, 2.75, 2.75, 2.75],
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 16385,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_Ultimate", "Trait_ChannelSpell", "PositiveEffect_Boon", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Shield", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     },
+     "mAnimationName": ""
+    },
+    "GalioRShield": {
+     "script": "GalioRShield",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "GalioRSpellPassive": {
+     "script": "GalioRSpellPassive",
+     "name": null,
+     "cooldown": [200, 200, 180, 160, 140, 120, 120],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [4000, 4000, 4750, 5500, 0, 0, 0],
+     "castRadius": [325, 325, 325, 325, 325, 325, 325],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [0, 150, 250, 350, 0, 0, 0],
+      [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+      [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      [20, 20, 25, 30, 30, 30, 30],
+      [],
+      [],
+      [4000, 4000, 4750, 5500, 0, 0, 0],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mChannelDuration": [3, 3, 3, 3, 3, 3, 3],
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 17413,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_Ultimate", "Trait_ChannelSpell", "PositiveEffect_Boon"],
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "P": {
+   "root": "GalioPassive",
+   "ability": "GalioPassiveAbility",
+   "spells": {
+    "GalioPassive": {
+     "script": "GalioPassive",
+     "name": "Colossal Smash",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "ChargeRatePerHit": [3, 3, 3, 3, 3, 3, 3],
+      "PassiveCooldown": [5, 5, 5, 5, 5, 5, 5]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 15,
+         "mEndValue": 115,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 0.4,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mStat": 6,
+         "mStatFormula": 2,
+         "mCoefficient": 0.6,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "PassiveCooldownModified": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "__type": "CooldownMultiplierCalculationPart"
+         },
+         "mPart2": {
+          "mDataValue": "PassiveCooldown",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "mPrecision": -1,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GalioPassive_Tooltip",
+      "nameKey": "Spell_GalioPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "castConeDistance": 0,
+     "mAnimationName": ""
+    },
+    "GalioPassiveAttack": {
+     "script": "GalioPassiveAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.33,
+     "spellTotalTime": 1.6,
+     "castFrame": 10,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23178,
+     "mAnimationName": "Attack_Passive"
+    },
+    "GalioPassiveBuff": {
+     "script": "GalioPassiveBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "GalioPassiveCD": {
+     "script": "GalioPassiveCD",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 3,
+ "roles": ["tank", "mage"]
+}

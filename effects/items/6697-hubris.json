@@ -1,0 +1,17 @@
+{
+  "source": "item:6697",
+  "controls": [
+    {"id": "active", "type": "toggle", "label": "After a takedown (90 s)", "default": false, "uiDefault": true},
+    {"id": "statues", "type": "number", "label": "Statues (champion takedowns)", "default": 0}
+  ],
+  "effects": [
+    {
+      "name": "Eminence: AD",
+      "mode": "flat",
+      "stat": "ad",
+      "value": {"add": [{"calc": "BaseADBonus"}, {"mul": [{"calc": "ADPerStatue"}, {"var": "statues"}]}]},
+      "when": "active",
+      "basis": "tooltip"
+    }
+  ]
+}

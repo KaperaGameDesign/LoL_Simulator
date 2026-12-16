@@ -1,0 +1,127 @@
+{
+  "source": "item:3094",
+  "controls": [
+    {
+      "id": "charged",
+      "combat": true,
+      "type": "toggle",
+      "label": "Energized when the fight starts",
+      "default": true
+    }
+  ],
+  "procs": [
+    {
+      "name": "Energize (fight start)",
+      "on": "start",
+      "when": [
+        {
+          "atLeast": [
+            {
+              "var": "charged"
+            },
+            1
+          ]
+        }
+      ],
+      "do": [
+        {
+          "script": "energize"
+        }
+      ],
+      "basis": "wiki (Energized); the fight starts charged (✔ Practice Tool)"
+    },
+    {
+      "name": "Energize",
+      "on": "attack",
+      "do": [
+        {
+          "script": "energize"
+        }
+      ],
+      "basis": "wiki (Energized) (✔ Practice Tool)"
+    },
+    {
+      "name": "Energize (hit)",
+      "on": "hit",
+      "do": [
+        {
+          "script": "energize"
+        }
+      ],
+      "note": "announces the Energized attack to all Energized items",
+      "basis": "engine"
+    },
+    {
+      "name": "Sharpshooter",
+      "on": "energized",
+      "do": [
+        {
+          "damage": {
+            "data": "BonusDamage"
+          },
+          "damageType": "magic"
+        }
+      ],
+      "basis": "tooltip",
+      "note": "once per Energized attack (not repeated by Rageblade), or per ability hit with Voltaic's Galvanize (✔)"
+    }
+  ],
+  "effects": [
+    {
+      "name": "Sharpshooter: Energized attack range",
+      "mode": "convert",
+      "stat": "energizedRange",
+      "value": {
+        "min": [
+          {
+            "data": "MaxRangeIncrease"
+          },
+          {
+            "mul": [
+              {
+                "data": "RangePercentIncrease"
+              },
+              {
+                "stat": "attackRange"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "the Energized attack's range: +35% of attack range, at most 150 (📖 wiki); approach stops when the attack can start",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Sharpshooter",
+      "value": {
+        "data": "BonusDamage"
+      },
+      "unit": "magic",
+      "note": "once per Energized attack"
+    },
+    {
+      "label": "Energized attack range",
+      "value": {
+        "min": [
+          {
+            "data": "MaxRangeIncrease"
+          },
+          {
+            "mul": [
+              {
+                "data": "RangePercentIncrease"
+              },
+              {
+                "stat": "attackRange"
+              }
+            ]
+          }
+        ]
+      },
+      "unit": "range",
+      "note": "+35% of attack range, at most 150"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "source": "item:2501",
+  "controls": [
+    {
+      "id": "missing",
+      "type": "number",
+      "label": "Retribution: missing HP (%)",
+      "default": 0,
+      "max": 100,
+      "step": 1,
+      "uiDefault": 0
+    }
+  ],
+  "effects": [
+    {
+      "name": "AD from bonus HP",
+      "mode": "convert",
+      "stat": "ad",
+      "value": {
+        "mul": [
+          {
+            "data": "HPToADPercentage"
+          },
+          {
+            "stat": "hp",
+            "part": "bonus"
+          }
+        ]
+      },
+      "basis": "tooltip"
+    },
+    {
+      "name": "Retribution",
+      "mode": "amplify",
+      "stat": "ad",
+      "value": {
+        "mul": [
+          {
+            "data": "MissingHealthAD"
+          },
+          {
+            "min": [
+              1,
+              {
+                "div": [
+                  {
+                    "max": [
+                      {
+                        "var": "hpMissing"
+                      },
+                      {
+                        "div": [
+                          {
+                            "var": "missing"
+                          },
+                          100
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "data": "MissingHealthThreshold"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "basis": "tooltip",
+      "note": "up to +10% AD, full at 70% missing HP (in 1% steps of missing HP); the control sets missing HP by hand, the fight takes the higher of it and the real one"
+    }
+  ]
+}

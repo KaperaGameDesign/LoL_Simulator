@@ -1,0 +1,24 @@
+{
+  "source": "rune:8451",
+  "controls": [{"id": "units", "type": "number", "label": "Units absorbed", "default": 0, "uiDefault": 120}],
+  "effects": [
+    {
+      "name": "Overgrowth: HP per 8 units",
+      "mode": "flat",
+      "stat": "hp",
+      "value": {
+        "mul": [{"data": "FlatHealthPerTier"}, {"floor": {"div": [{"var": "units"}, {"data": "UnitsPerTier"}]}}]
+      },
+      "basis": "tooltip"
+    },
+    {
+      "name": "Overgrowth: % max HP",
+      "mode": "amplify",
+      "stat": "hp",
+      "value": {"data": "ThresholdMaxHealthRatio"},
+      "when": {"atLeast": [{"var": "units"}, {"data": "ThresholdUnits"}]},
+      "note": "❓ whether the % applies to total HP",
+      "basis": "tooltip"
+    }
+  ]
+}

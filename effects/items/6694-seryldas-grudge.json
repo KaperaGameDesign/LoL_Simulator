@@ -1,0 +1,34 @@
+{
+  "source": "item:6694",
+  "procs": [
+    {
+      "name": "Bitter Cold",
+      "on": "damage",
+      "when": [
+        {
+          "damageClass": "ability"
+        },
+        {
+          "atLeast": [
+            {
+              "data": "SlowThreshold"
+            },
+            {
+              "var": "targetHpAfterPercent"
+            }
+          ]
+        }
+      ],
+      "do": [
+        {
+          "cc": "slow",
+          "duration": {
+            "data": "SlowDuration"
+          }
+        }
+      ],
+      "basis": "tooltip",
+      "note": "ability damage that leaves the target at 50% HP or less slows it by 30% for 1 s; damage over time ticks reapply it (📖 wiki); the slow triggers effects on slows (Approach Velocity)"
+    }
+  ]
+}

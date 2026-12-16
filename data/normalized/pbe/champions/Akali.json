@@ -1,0 +1,1801 @@
+{
+ "alias": "Akali",
+ "name": "Akali",
+ "stats": {
+  "hp": {
+   "base": 600,
+   "perLevel": 119
+  },
+  "hpRegen": {
+   "base": 1.8,
+   "perLevel": 0.18
+  },
+  "ad": {
+   "base": 62,
+   "perLevel": 3.3
+  },
+  "armor": {
+   "base": 23,
+   "perLevel": 4.7
+  },
+  "mr": {
+   "base": 37,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 1,
+   "base": 200,
+   "perLevel": 0,
+   "regen": 10,
+   "regenPerLevel": 0
+  },
+  "moveSpeed": 345,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 3.2
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.161,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "AkaliBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.080702,
+    "mAttackName": "AkaliCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "AkaliBasicAttackPassiveMelee": {
+   "script": "AkaliBasicAttackPassiveMelee",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.324,
+   "castFrame": 9.6,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Passive_Melee_Attack"
+  },
+  "AkaliBasicAttack": {
+   "script": "AkaliBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [125, 125, 125, 125, 125, 125, 125],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.325,
+   "spellTotalTime": 0,
+   "castFrame": 9.6,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234
+  },
+  "AkaliBasicAttackPassiveMeleeMinion": {
+   "script": "AkaliBasicAttackPassiveMeleeMinion",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.324,
+   "castFrame": 9.6,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Passive_Melee_Attack"
+  },
+  "AkaliCritAttack": {
+   "script": "AkaliCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 10,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Crit"
+  },
+  "AkaliBasicAttackPassiveMinion": {
+   "script": "AkaliBasicAttackPassiveMinion",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.324,
+   "castFrame": 9.6,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Passive_Attack"
+  },
+  "AkaliBasicAttackPassive": {
+   "script": "AkaliBasicAttackPassive",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.324,
+   "castFrame": 9.6,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Passive_Attack"
+  },
+  "AkaliBasicAttack3": {
+   "script": "AkaliBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.325,
+   "spellTotalTime": 0,
+   "castFrame": 9.6,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "spell3_Jump_Attack"
+  },
+  "AkaliBasicAttack2": {
+   "script": "AkaliBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [125, 125, 125, 125, 125, 125, 125],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.325,
+   "castFrame": 9.6,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Attack2"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "AkaliQ",
+   "ability": "AkaliQAbility",
+   "spells": {
+    "AkaliQ": {
+     "script": "AkaliQ",
+     "name": "Five Point Strike",
+     "cooldown": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+     "cost": [0, 110, 100, 90, 80, 70, 60],
+     "castRange": [550, 550, 550, 550, 550, 550, 550],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamageNamed": [20, 45, 70, 95, 120, 145, 170],
+      "tADRatio": [0.65, 0.65, 0.65, 0.65, 0.65, 0.65, 0.65],
+      "SlowDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "SlowPercentage": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "BonusDamageToMinions": [1, 1, 1, 1, 1, 1, 1],
+      "APRatio": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6]
+     },
+     "calculations": {
+      "Damage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamageNamed",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "tADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MinionDamage": {
+       "mMultiplier": {
+        "mDataValue": "BonusDamageToMinions",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mOverrideSpellLevel": 5,
+       "mModifiedGameCalculation": "Damage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AkaliQAlt_Tooltip",
+      "nameKey": "Spell_AkaliQ_Name",
+      "costKey": null,
+      "levelUp": ["Cost", "BaseDamageNamed"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 1.98,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mLineWidth": 70,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "AkaliQMis": {
+     "script": "AkaliQMis",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.53,
+     "missileSpeed": 6200,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 10,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 99999,
+      "travelTime": null,
+      "width": 10
+     }
+    },
+    "AkaliQMis0": {
+     "script": "AkaliQMis0",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.53,
+     "missileSpeed": 3200,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 3200,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "AkaliQMis1": {
+     "script": "AkaliQMis1",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.53,
+     "missileSpeed": 3200,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 3200,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "AkaliQMis2": {
+     "script": "AkaliQMis2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.53,
+     "missileSpeed": 3200,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 3200,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "AkaliQMis3": {
+     "script": "AkaliQMis3",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.53,
+     "missileSpeed": 3200,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 3200,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "AkaliQMis4": {
+     "script": "AkaliQMis4",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.53,
+     "missileSpeed": 3200,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 3200,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "AkaliQMis5": {
+     "script": "AkaliQMis5",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.53,
+     "missileSpeed": 3200,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 3200,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "AkaliQSpellPassive": {
+     "script": "AkaliQSpellPassive",
+     "name": "Assassin's Mark",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {
+      "EnergyRestore": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 10,
+         "mBreakpoints": [
+          {
+           "mLevel": 8,
+           "mAdditionalBonusAtThisLevel": 5,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mAdditionalBonusAtThisLevel": 5,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 39,
+         "mInitialBonusPerLevel": 3,
+         "mBreakpoints": [
+          {
+           "mLevel": 9,
+           "mBonusPerLevelAtAndAfter": 9,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 14,
+           "mBonusPerLevelAtAndAfter": 15,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.6,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "PassiveSpeedBonus": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.4,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": 0.1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": 0.1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": 0.1,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9],
+      [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      [36, 36, 36, 36, 36, 36, 36],
+      [3, 3, 3, 3, 3, 3, 3],
+      [],
+      [8, 8, 13, 8, 8, 8, 8],
+      [10, 10, 10, 10, 10, 10, 10],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_AkaliP_Tooltip",
+      "nameKey": "Passive_AkaliP_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "AkaliW",
+   "ability": "AkaliWAbility",
+   "spells": {
+    "AkaliW": {
+     "script": "AkaliW",
+     "name": "Twilight Shroud",
+     "cooldown": [20, 20, 19, 18, 17, 16, 16],
+     "cost": [],
+     "castRange": [350, 350, 350, 350, 350, 350, 350],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "MovementSpeed": [25, 30, 35, 40, 45, 50, 55],
+      "EnergyRestore": [100, 100, 100, 100, 100, 100, 100],
+      "BaseDuration": [4.5, 5, 5.5, 6, 6.5, 7, 7.5],
+      "MaxDuration": [6.5, 7, 7.5, 8, 8.5, 9, 9.5],
+      "CloudRadius": [140, 140, 140, 140, 140, 140, 140],
+      "MovementSpeedDuration": [2, 2, 2, 2, 2, 2, 2],
+      "CherryBonusHaste": [30, 30, 30, 30, 30, 30, 30]
+     },
+     "calculations": {
+      "{955fbaa3}": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 1,
+         "mBreakpoints": [
+          {
+           "mLevel": 7,
+           "mAdditionalBonusAtThisLevel": -0.1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 10,
+           "mAdditionalBonusAtThisLevel": -0.075,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mAdditionalBonusAtThisLevel": -0.1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": -0.1,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [140, 140, 140, 140, 140, 140, 140],
+      [4, 4, 4, 4, 4, 4, 4],
+      [],
+      [250, 250, 250, 250, 250, 250, 250],
+      [60, 60, 65, 70, 75, 80, 80],
+      [0.2, 0.3, 0.35, 0.4, 0.45, 0.5, 0.45],
+      [1, 1, 1, 1, 1, 1, 1],
+      [],
+      [5, 5, 5.5, 6, 6.5, 7, 7.5],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_AkaliW_Tooltip",
+      "nameKey": "Spell_AkaliW_Name",
+      "costKey": "Spell_AkaliW_Cost",
+      "levelUp": ["MovementSpeed", "BaseDuration", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 1.98,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mLineWidth": 70,
+     "castConeDistance": 100,
+     "mSpellTags": ["Trait_Untargetable", "Trait_Invisibility"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "None"
+    },
+    "AkaliWHaste": {
+     "script": "AkaliWHaste",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "AkaliWSmokeMissile": {
+     "script": "AkaliWSmokeMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.53,
+     "missileSpeed": 1000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "PhysicsMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": 205
+     }
+    },
+    "AkaliWSmokeMissileRiver": {
+     "script": "AkaliWSmokeMissileRiver",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.53,
+     "missileSpeed": 1000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "PhysicsMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": 205
+     }
+    },
+    "AkaliWSmokeParent": {
+     "script": "AkaliWSmokeParent",
+     "name": null,
+     "cooldown": [16, 16, 15, 14, 13, 12, 11],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [140, 140, 140, 140, 140, 140, 140],
+      [4, 4, 4, 4, 4, 4, 4],
+      [],
+      [250, 250, 250, 250, 250, 250, 250],
+      [],
+      [0.2, 0.2, 0.25, 0.3, 0.35, 0.4, 0.4],
+      [1, 1, 1, 1, 1, 1, 1],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [2, 2, 2, 2, 2, 2, 2],
+      [3, 3, 3, 3, 3, 3, 3]
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.53,
+     "missileSpeed": 2000,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "None",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 10,
+      "width": 10
+     }
+    },
+    "AkaliWSmokeParentRiver": {
+     "script": "AkaliWSmokeParentRiver",
+     "name": null,
+     "cooldown": [16, 16, 15, 14, 13, 12, 11],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [140, 140, 140, 140, 140, 140, 140],
+      [4, 4, 4, 4, 4, 4, 4],
+      [],
+      [250, 250, 250, 250, 250, 250, 250],
+      [],
+      [0.2, 0.2, 0.25, 0.3, 0.35, 0.4, 0.4],
+      [1, 1, 1, 1, 1, 1, 1],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [2, 2, 2, 2, 2, 2, 2],
+      [3, 3, 3, 3, 3, 3, 3]
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.53,
+     "missileSpeed": 2000,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "None",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 10,
+      "width": 10
+     }
+    },
+    "AkaliWStealthTracker": {
+     "script": "AkaliWStealthTracker",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9],
+      [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      [36, 36, 36, 36, 36, 36, 36],
+      [3, 3, 3, 3, 3, 3, 3],
+      [],
+      [8, 8, 13, 8, 8, 8, 8],
+      [10, 10, 10, 10, 10, 10, 10],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "AkaliE",
+   "ability": "AkaliEAbility",
+   "spells": {
+    "AkaliE": {
+     "script": "AkaliE",
+     "name": "Shuriken Flip",
+     "cooldown": [16, 16, 14.5, 13, 11.5, 10, 8.5],
+     "cost": [0, 30, 30, 30, 30, 30, 30],
+     "castRange": [825, 825, 825, 825, 825, 825, 825],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [0, 70, 140, 210, 280, 350, 420],
+      "SelfKnockbackRange": [400, 400, 400, 400, 400, 400, 400],
+      "E1PercentageOfTotal": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "TotalADRatio": [1, 1, 1, 1, 1, 1, 1],
+      "TotalAPRatio": [1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1],
+      "E2PercentageOfTotal": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7]
+     },
+     "calculations": {
+      "E1Damage": {
+       "mMultiplier": {
+        "mDataValue": "E1PercentageOfTotal",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "TotalADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "TotalAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "E2DamageCalc": {
+       "mMultiplier": {
+        "mDataValue": "E2PercentageOfTotal",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "TotalADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "TotalAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AkaliE_TooltipSimple",
+      "nameKey": "Spell_AkaliE_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "BaseDamage"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 1.98,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mLineWidth": 70,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9219,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_Ranged_StopsFirstHit"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "None"
+    },
+    "AkaliEb": {
+     "script": "AkaliEb",
+     "name": null,
+     "cooldown": [1, 1, 1, 1, 1, 1, 1],
+     "cost": [],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.125,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 1.98,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mLineWidth": 70,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mSpellTags": ["PositiveEffect_MoveBlock"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "AkaliEMis": {
+     "script": "AkaliEMis",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [30, 90, 150, 245, 315, 440, 565],
+      [2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.53,
+     "missileSpeed": 1800,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1900,
+      "travelTime": null,
+      "width": 60
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "AkaliR",
+   "ability": "AkaliRAbility",
+   "spells": {
+    "AkaliR": {
+     "script": "AkaliR",
+     "name": "Perfect Execution",
+     "cooldown": [120, 120, 90, 60, 60, 60, 60],
+     "cost": [],
+     "castRange": [675, 675, 675, 675, 675, 675, 675],
+     "castRadius": [400, 400, 400, 400, 400, 400, 400],
+     "dataValues": {
+      "BaseDamage": [0, 110, 220, 330, 440, 550, 660],
+      "R2BaseDamage": [0, 70, 140, 210, 280, 350, 420],
+      "R1ADRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "R1APRatio": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "R2APRatio": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "MaxExecuteThreshold": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "CooldownBetweenCasts": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "DashDistance": [715, 715, 715, 715, 715, 715, 715]
+     },
+     "calculations": {
+      "Cast1Damage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "R1ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "R1APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Cast2DamageMin": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "R2BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "R2APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Cast2DamageMax": {
+       "mMultiplier": {
+        "mNumber": 3,
+        "__type": "NumberCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mModifiedGameCalculation": "Cast2DamageMin",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [
+      [],
+      [],
+      [1, 1, 1, 1, 1, 1, 1],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_AkaliR_Tooltip",
+      "nameKey": "Spell_AkaliR_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["Cooldown", "BaseDamage", "R2BaseDamage", "R2BaseDamage"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 10,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 2,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_MoveBlock", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_Ranged_Piercing", "Trait_AoE"],
+     "mAnimationName": "None"
+    },
+    "AkaliRb": {
+     "script": "AkaliRb",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [400, 400, 400, 400, 400, 400, 400],
+     "dataValues": {
+      "R2BaseDamage": [0, 70, 140, 210, 280, 350, 420],
+      "R2APRatio": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+     },
+     "calculations": {
+      "Cast2DamageMin": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "R2BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "R2APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.125,
+     "spellTotalTime": 0,
+     "castFrame": 10,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_MoveBlock", "Trait_PlayerSelectedDashDirection"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "None"
+    }
+   }
+  },
+  "P": {
+   "root": "AkaliP",
+   "ability": "AkaliPAbility",
+   "spells": {
+    "AkaliP": {
+     "script": "AkaliP",
+     "name": "Assassin's Mark",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "PassiveAPRatio": [0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55],
+      "PassiveBADRatio": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "Level1MS": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "MSBonusPerLevelAtAndAfter": [],
+      "MSAdditionalBonusAtThreshold": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+     },
+     "calculations": {
+      "EnergyRestore": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mBreakpoints": [
+          {
+           "mLevel": 8,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Damage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 35,
+         "mInitialBonusPerLevel": 3,
+         "mBreakpoints": [
+          {
+           "mLevel": 8,
+           "mBonusPerLevelAtAndAfter": 9,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 14,
+           "mBonusPerLevelAtAndAfter": 15,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "PassiveBADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "PassiveAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "PassiveSpeedBonus": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "{91d404a5}": "Level1MS",
+         "{bbd778a2}": "MSBonusPerLevelAtAndAfter",
+         "{9823b29a}": [
+          {
+           "level": 6,
+           "{ae9b464d}": "MSAdditionalBonusAtThreshold",
+           "{b0d8b2ac}": "MSBonusPerLevelAtAndAfter",
+           "__type": "{0333530c}"
+          },
+          {
+           "level": 11,
+           "{ae9b464d}": "MSAdditionalBonusAtThreshold",
+           "{b0d8b2ac}": "MSBonusPerLevelAtAndAfter",
+           "__type": "{0333530c}"
+          },
+          {
+           "level": 16,
+           "{ae9b464d}": "MSAdditionalBonusAtThreshold",
+           "{b0d8b2ac}": "MSBonusPerLevelAtAndAfter",
+           "__type": "{0333530c}"
+          }
+         ],
+         "__type": "{4ce08984}"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9],
+      [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      [36, 36, 36, 36, 36, 36, 36],
+      [3, 3, 3, 3, 3, 3, 3],
+      [],
+      [8, 8, 13, 8, 8, 8, 8],
+      [10, 10, 10, 10, 10, 10, 10],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_AkaliP_Tooltip",
+      "nameKey": "Passive_AkaliP_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "AkaliPVFXMis": {
+     "script": "AkaliPVFXMis",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 1800],
+     "castRadius": [225, 225, 225, 225, 225, 225, 225],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [0, 80, 110, 140, 170, 200, 0],
+      [0, 12, 11, 10, 9, 8, 0],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.975,
+     "missileSpeed": 600,
+     "mCastType": 3,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.4,
+      "width": 120
+     }
+    },
+    "AkaliPVFXMis1": {
+     "script": "AkaliPVFXMis1",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 4000,
+     "mCastType": 8,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mAnimationName": "None",
+     "missile": {
+      "type": "FixedSpeedSplineMovement",
+      "speed": 4000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "AkaliPVFXMis2": {
+     "script": "AkaliPVFXMis2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 6000,
+     "mCastType": 8,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mAnimationName": "None",
+     "missile": {
+      "type": "FixedSpeedSplineMovement",
+      "speed": 5000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "AkaliPVFXMisEnemy1": {
+     "script": "AkaliPVFXMisEnemy1",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 4000,
+     "mCastType": 8,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mAnimationName": "None",
+     "missile": {
+      "type": "FixedSpeedSplineMovement",
+      "speed": 4000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "AkaliPWeapon": {
+     "script": "AkaliPWeapon",
+     "name": "Assassin's Mark",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {
+      "EnergyRestore": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 10,
+         "mBreakpoints": [
+          {
+           "mLevel": 8,
+           "mAdditionalBonusAtThisLevel": 5,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mAdditionalBonusAtThisLevel": 5,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 39,
+         "mInitialBonusPerLevel": 3,
+         "mBreakpoints": [
+          {
+           "mLevel": 9,
+           "mBonusPerLevelAtAndAfter": 9,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 14,
+           "mBonusPerLevelAtAndAfter": 15,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.6,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "PassiveSpeedBonus": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.4,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": 0.1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": 0.1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": 0.1,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9],
+      [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      [36, 36, 36, 36, 36, 36, 36],
+      [3, 3, 3, 3, 3, 3, 3],
+      [],
+      [8, 8, 13, 8, 8, 8, 8],
+      [10, 10, 10, 10, 10, 10, 10],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_AkaliP_Tooltip",
+      "nameKey": "Passive_AkaliP_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "AkaliPZoneGround": {
+     "script": "AkaliPZoneGround",
+     "name": "Assassin's Mark",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {
+      "EnergyRestore": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 10,
+         "mBreakpoints": [
+          {
+           "mLevel": 8,
+           "mAdditionalBonusAtThisLevel": 5,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mAdditionalBonusAtThisLevel": 5,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 39,
+         "mInitialBonusPerLevel": 3,
+         "mBreakpoints": [
+          {
+           "mLevel": 9,
+           "mBonusPerLevelAtAndAfter": 9,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 14,
+           "mBonusPerLevelAtAndAfter": 15,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.6,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "PassiveSpeedBonus": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.4,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": 0.1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": 0.1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": 0.1,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9],
+      [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      [36, 36, 36, 36, 36, 36, 36],
+      [3, 3, 3, 3, 3, 3, 3],
+      [],
+      [8, 8, 13, 8, 8, 8, 8],
+      [10, 10, 10, 10, 10, 10, 10],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_AkaliP_Tooltip",
+      "nameKey": "Passive_AkaliP_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 84,
+ "roles": ["assassin"]
+}

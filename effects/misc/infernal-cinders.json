@@ -1,0 +1,9 @@
+{
+  "source": "misc:cinders",
+  "name": "Infernal Cinders",
+  "data": {"HastePerCinder": 1},
+  "controls": [{"id": "cinders", "type": "number", "label": "Cinders collected", "default": 0}],
+  "effects": [
+    {"name": "Ability haste", "stat": "abilityHaste", "value": {"mul": [{"data": "HastePerCinder"}, {"var": "cinders"}]}, "note": "Infernal Rift only", "basis": "wiki"}
+  ]
+}

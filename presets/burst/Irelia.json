@@ -1,0 +1,7 @@
+[
+  {
+    "name":"E E Q AA R Q AA W",
+    "description":"Stun with both blades, Bladesurge onto each Unsteady mark for the reset, then a fully charged Defiant Dance.",
+    "timeline":[{"do":"E"},{"do":"E"},{"wait":0.5},{"do":"Q"},{"do":"AA"},{"do":"R"},{"do":"Q"},{"do":"AA"},{"do":"W"}]
+  }
+]

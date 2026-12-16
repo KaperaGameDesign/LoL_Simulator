@@ -1,0 +1,18 @@
+{
+  "source": "item:2139",
+  "effects": [
+    {"name": "AP", "stat": "ap", "value": {"data": "Effect2Amount"}, "basis": "tooltip"},
+    {"name": "Mana regen", "stat": "manaRegen", "value": {"data": "Effect6Amount"}, "note": "Effect6Amount is per second (tooltip: × 5 per 5 s)", "basis": "tooltip"}
+  ],
+  "procs": [
+    {
+      "name": "Bonus true damage",
+      "on": "damage",
+      "cooldown": {"data": "Effect5Amount"},
+      "cooldownPerTarget": true,
+      "do": [{"damage": {"data": "Effect3Amount"}, "damageType": "true"}],
+      "note": "any damage to a champion; cooldown per champion (none against turrets)",
+      "basis": "tooltip"
+    }
+  ]
+}

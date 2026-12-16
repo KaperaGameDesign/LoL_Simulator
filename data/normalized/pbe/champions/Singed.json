@@ -1,0 +1,422 @@
+{
+ "alias": "Singed",
+ "name": "Singed",
+ "stats": {
+  "hp": {
+   "base": 650,
+   "perLevel": 96
+  },
+  "hpRegen": {
+   "base": 1.9,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 63,
+   "perLevel": 3.4
+  },
+  "armor": {
+   "base": 34,
+   "perLevel": 4.2
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 330,
+   "perLevel": 45,
+   "regen": 1.5,
+   "regenPerLevel": 0.11
+  },
+  "moveSpeed": 345,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.7,
+   "ratio": 0.625,
+   "perLevelPercent": 1.9
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.1,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "SingedBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.1,
+    "mAttackName": "SingedCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "SingedBasicAttack": {
+   "script": "SingedBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.38635,
+   "castFrame": 14.645,
+   "missileSpeed": 700,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234
+  },
+  "SingedCritAttack": {
+   "script": "SingedCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.38635,
+   "castFrame": 14.5,
+   "missileSpeed": 700,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Crit"
+  },
+  "SingedBasicAttack2": {
+   "script": "SingedBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.38635,
+   "castFrame": 14.5,
+   "missileSpeed": 700,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Attack2"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "PoisonTrail",
+   "ability": "PoisonTrailAbility",
+   "spells": {
+    "PoisonTrail": {
+     "script": "PoisonTrail",
+     "name": "Poison Trail",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [0, 13, 13, 13, 13, 13, 13],
+     "castRange": [20, 20, 20, 20, 20, 20, 20],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamagePerSecond": [10, 20, 30, 40, 50, 60, 70],
+      "APRatioPerSecond": [0.425, 0.425, 0.425, 0.425, 0.425, 0.425, 0.425],
+      "ToggleCooldown": [1, 1, 1, 1, 1, 1, 1],
+      "CloudDuration": [3.25, 3.25, 3.25, 3.25, 3.25, 3.25, 3.25],
+      "PoisonDuration": [2, 2, 2, 2, 2, 2, 2],
+      "TicksPerSecond": [4, 4, 4, 4, 4, 4, 4],
+      "MaxLingerTicks": [8, 8, 8, 8, 8, 8, 8],
+      "DamagePerTick": []
+     },
+     "calculations": {
+      "DamagePerSecond": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamagePerSecond",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatioPerSecond",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ApproximateTotalDamageTooltip": {
+       "mMultiplier": {
+        "mNumber": 4.75,
+        "__type": "NumberCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "DamagePerSecond",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_PoisonTrail_Tooltip",
+      "nameKey": "Spell_PoisonTrail_Name",
+      "costKey": "Spell_Cost_Mana_per_Second",
+      "levelUp": ["BaseDamagePerSecond"]
+     },
+     "spellCastTime": 0.38125,
+     "spellTotalTime": 1.54,
+     "castFrame": 20.209999,
+     "missileSpeed": 347.799988,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_DoT", "Trait_Toggle", "Trait_SignatureSpell", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "MegaAdhesive",
+   "ability": "MegaAdhesiveAbility",
+   "spells": {
+    "MegaAdhesive": {
+     "script": "MegaAdhesive",
+     "name": "Mega Adhesive",
+     "cooldown": [17, 17, 16, 15, 14, 13, 13],
+     "cost": [0, 60, 70, 80, 90, 100, 100],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [265, 265, 265, 265, 265, 265, 265],
+     "dataValues": {
+      "SlowPercent": [45, 50, 55, 60, 65, 70, 75],
+      "WDuration": [3, 3, 3, 3, 3, 3, 3],
+      "WRadius": [265, 265, 265, 265, 265, 265, 265],
+      "DelayExecute": [0.375, 0.375, 0.375, 0.375, 0.375, 0.375, 0.375],
+      "Radius": []
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_MegaAdhesive_Tooltip",
+      "nameKey": "Spell_MegaAdhesive_Name",
+      "costKey": null,
+      "levelUp": ["SlowPercent", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 20.4,
+     "missileSpeed": 700,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Target_Area", "Trait_Ranged_Zone", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "SingedWParticleMissile": {
+     "script": "SingedWParticleMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7,
+     "missileSpeed": 100,
+     "mCastType": 3,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23567,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "none",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.4,
+      "width": null
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "Fling",
+   "ability": "FlingAbility",
+   "spells": {
+    "Fling": {
+     "script": "Fling",
+     "name": "Fling",
+     "cooldown": [10, 10, 9.5, 9, 8.5, 8, 8],
+     "cost": [0, 60, 70, 80, 90, 100, 110],
+     "castRange": [125, 125, 125, 125, 125, 125, 125],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "BaseDamageValue": [50, 50, 60, 70, 80, 90, 100],
+      "RootDuration": [0.75, 1, 1.25, 1.5, 1.75, 2, 2.25],
+      "MaxHPDamage": [6, 6, 6.5, 7, 7.5, 8, 8.5],
+      "FlingDistance": [420, 420, 420, 420, 420, 420, 420],
+      "NonChampionDamageCap": [300, 300, 300, 300, 300, 300, 300]
+     },
+     "calculations": {
+      "BaseDamage": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamageValue",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.55,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [50, 50, 60, 70, 80, 90, 100],
+      [0.75, 1, 1.25, 1.5, 1.75, 2, 2.25],
+      [6, 6, 6.5, 7, 7.5, 8, 8.5],
+      [420, 420, 420, 420, 420, 420, 420],
+      [300, 300, 300, 300, 300, 300, 300],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_Fling_Tooltip",
+      "nameKey": "Spell_Fling_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamageValue", "MaxHPDamage", "RootDuration", "Cooldown", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_KnockBack", "Trait_Low_Damage"],
+     "mAnimationName": "Spell5"
+    }
+   }
+  },
+  "R": {
+   "root": "InsanityPotion",
+   "ability": "InsanityPotionAbility",
+   "spells": {
+    "InsanityPotion": {
+     "script": "InsanityPotion",
+     "name": "Insanity Potion",
+     "cooldown": [100, 100, 100, 100, 100, 100, 100],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [20, 20, 20, 20, 20, 20, 20],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "StatAmount": [-5, 25, 55, 85, 115, 145, 175],
+      "Duration": [25, 25, 25, 25, 25, 25, 25],
+      "GrievousAmount": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "GrievousDuration": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_InsanityPotion_Tooltip",
+      "nameKey": "Spell_InsanityPotion_Name",
+      "costKey": null,
+      "levelUp": ["StatAmount"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 18.200001,
+     "missileSpeed": 1450,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ActiveHeal"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "P": {
+   "root": "SingedP",
+   "ability": "SingedPAbility",
+   "spells": {
+    "SingedP": {
+     "script": "SingedP",
+     "name": "Noxious Slipstream",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [225, 225, 225, 225, 225, 225, 225],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "MSPercent": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "MSDuration": [2, 2, 2, 2, 2, 2, 2],
+      "PerTargetCD": [8, 8, 8, 8, 8, 8, 8],
+      "TriggerArea": [225, 225, 225, 225, 225, 225, 225]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SingedP_Tooltip",
+      "nameKey": "Spell_SingedP_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.38125,
+     "spellTotalTime": 1.54,
+     "castFrame": 20.209999,
+     "missileSpeed": 347.799988,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 27,
+ "roles": ["tank", "mage"]
+}

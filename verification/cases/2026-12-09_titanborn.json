@@ -1,0 +1,14 @@
+{
+  "source": "sources/screenshots/2026-12-09_titanborn_tooltip_pbe.webp",
+  "date": "2026-12-09",
+  "patch": "PBE 27.1",
+  "notes": "Titanborn tooltip: shockwave 3% max HP (ranged 1.5%). We check the ratio on a champion with 1000 max HP (base).",
+  "historicalRunes": [
+    { "id": 8466, "calc": "TotalDamage", "ranged": false, "baseStats": { "hp": 1000 }, "expected": 30, "tolerance": 0.01 }
+  ],
+  "update": "PBE 17.1.8483856 data: melee ratio raised to 4%, ranged unchanged. Original melee tooltip above.",
+  "runes": [
+    { "id": 8466, "calc": "TotalDamage", "ranged": false, "baseStats": { "hp": 1000 }, "expected": 40, "tolerance": 0.01 },
+    { "id": 8466, "calc": "TotalDamage", "ranged": true, "baseStats": { "hp": 1000 }, "expected": 15, "tolerance": 0.01 }
+  ]
+}

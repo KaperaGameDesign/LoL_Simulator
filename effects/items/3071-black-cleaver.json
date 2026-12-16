@@ -1,0 +1,109 @@
+{
+  "source": "item:3071",
+  "controls": [
+    {
+      "id": "fervor",
+      "combat": true,
+      "type": "toggle",
+      "label": "Fervor: move speed",
+      "default": false
+    }
+  ],
+  "effects": [
+    {
+      "name": "Fervor",
+      "mode": "flat",
+      "stat": "moveSpeedFlat",
+      "value": {
+        "calc": "MSBonusSplit"
+      },
+      "when": "fervor",
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Carve",
+      "cooldownPerTarget": true,
+      "on": "damage",
+      "when": [
+        {
+          "damageType": "physical"
+        }
+      ],
+      "cooldown": {
+        "data": "InternalCD"
+      },
+      "static": true,
+      "do": [
+        {
+          "stacks": "carve",
+          "add": 1,
+          "max": {
+            "data": "MaxStacks"
+          },
+          "duration": {
+            "data": "DebuffDuration"
+          },
+          "onTarget": true,
+          "reduce": {
+            "armorPercent": {
+              "data": "ShredPerStack"
+            }
+          }
+        }
+      ],
+      "note": "full Carve for ranged champions too: RangedMod (0.5) is only for the move speed (📖 wiki); the stack applied by a hit does not reduce that hit",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Fervor",
+      "on": "damage",
+      "when": [
+        {
+          "damageType": "physical"
+        }
+      ],
+      "do": [
+        {
+          "stacks": "fervor",
+          "add": 1,
+          "max": 1,
+          "duration": {
+            "data": "MoveSpeedDuration"
+          },
+          "control": "fervor",
+          "timeline": "buff",
+          "label": "Fervor: move speed"
+        }
+      ],
+      "basis": "tooltip",
+      "note": "20 MS (ranged 10) for 2 s after physical damage, each hit restarts it"
+    }
+  ],
+  "values": [
+    {
+      "label": "move speed",
+      "value": {
+        "calc": "MSBonusSplit"
+      },
+      "unit": "MS",
+      "note": "for 2 s after physical damage"
+    },
+    {
+      "label": "armor reduction",
+      "value": {
+        "mul": [
+          {
+            "data": "ShredPerStack"
+          },
+          {
+            "data": "MaxStacks"
+          }
+        ]
+      },
+      "unit": "%",
+      "note": "6% a stack, 5 stacks for 6 s"
+    }
+  ]
+}

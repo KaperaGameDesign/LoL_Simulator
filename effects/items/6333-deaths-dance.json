@@ -1,0 +1,59 @@
+{
+  "source": "item:6333",
+  "effects": [
+    {
+      "name": "Ignore Pain",
+      "mode": "flat",
+      "stat": "damageDelayed",
+      "value": {
+        "ranged": [
+          {
+            "calc": "MeleeItemCalcValue"
+          },
+          {
+            "calc": "RangedItemCalcValue"
+          }
+        ]
+      },
+      "basis": "tooltip; 📖 wiki",
+      "note": "30% (melee) or 10% (ranged) of physical and magic damage taken after resistances comes as true damage over 3 s, a third each second (📖 wiki); the fight takes all damage at once, survivability shows what is still stored"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Defy",
+      "on": "takedown",
+      "do": [
+        {
+          "heal": {
+            "div": [
+              {
+                "calc": "HealTotal"
+              },
+              8
+            ]
+          },
+          "hits": 8,
+          "interval": 0.25,
+          "delay": 0.25
+        }
+      ],
+      "basis": "tooltip; 📖 wiki",
+      "note": "75% bonus AD over 2 s in 0.25 s ticks (📖 wiki) when a champion you damaged within 3 s dies; also cleanses Ignore Pain's stored damage"
+    }
+  ],
+  "values": [
+    {
+      "label": "Defy heal",
+      "value": {
+        "calc": "HealTotal"
+      },
+      "unit": "HP",
+      "note": "over 2 s on a takedown"
+    }
+  ],
+  "notModeled": [
+    "Ignore Pain in the fight itself (the damage comes at once; survivability shows the stored damage)",
+    "Defy's cleanse of the stored damage"
+  ]
+}

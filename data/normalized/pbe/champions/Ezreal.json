@@ -1,0 +1,561 @@
+{
+ "alias": "Ezreal",
+ "name": "Ezreal",
+ "stats": {
+  "hp": {
+   "base": 600,
+   "perLevel": 102
+  },
+  "hpRegen": {
+   "base": 0.8,
+   "perLevel": 0.13
+  },
+  "ad": {
+   "base": 60,
+   "perLevel": 3.75
+  },
+  "armor": {
+   "base": 24,
+   "perLevel": 4.2
+  },
+  "mr": {
+   "base": 33,
+   "perLevel": 1.1
+  },
+  "resource": {
+   "type": 0,
+   "base": 375,
+   "perLevel": 70,
+   "regen": 1.7,
+   "regenPerLevel": 0.2
+  },
+  "moveSpeed": 325,
+  "attackRange": 550,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 2.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.111613,
+   "mAttackProbability": 0.75,
+   "mAttackName": "EzrealBasicAttack"
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.25,
+    "mAttackName": "EzrealBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.111613,
+    "mAttackName": "EzrealCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "EzrealBasicAttack": {
+   "script": "EzrealBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.485,
+   "castFrame": 9.5,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "EzrealBasicAttack2": {
+   "script": "EzrealBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.485,
+   "castFrame": 9.5,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "EzrealCritAttack": {
+   "script": "EzrealCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.485,
+   "castFrame": 9.5,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "EzrealQ",
+   "ability": "EzrealQAbility",
+   "spells": {
+    "EzrealQ": {
+     "script": "EzrealQ",
+     "name": "Mystic Shot",
+     "cooldown": [5.75, 5.5, 5.25, 5, 4.75, 4.5, 3.5],
+     "cost": [0, 28, 31, 34, 37, 40, 43],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [-5, 20, 45, 70, 95, 120, 145],
+      "CDRefund": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "BaseDamageADRatio": [1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3],
+      "BaseDamageAPRatio": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4]
+     },
+     "calculations": {
+      "Damage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "BaseDamageADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "BaseDamageAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_EzrealMysticShot_Tooltip",
+      "nameKey": "Spell_EzrealMysticShot_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "Cost", "BaseDamage"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 1.98,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mApplyAttackEffect": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Ranged_StopsFirstHit"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": 60
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "EzrealW",
+   "ability": "EzrealWAbility",
+   "spells": {
+    "EzrealW": {
+     "script": "EzrealW",
+     "name": "Essence Flux",
+     "cooldown": [8, 8, 8, 8, 8, 8, 8],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [25, 80, 135, 190, 245, 300, 355],
+      "ManaReturn": [60, 60, 60, 60, 60, 60, 60],
+      "DetonationTimeout": [4, 4, 4, 4, 4, 4, 4],
+      "APRatio": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "Damage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1.15,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_EzrealW_Tooltip",
+      "nameKey": "Spell_EzrealW_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 1.98,
+     "missileSpeed": 1200,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 2690,
+     "mSpellTags": ["Trait_Ranged_StopsFirstHit"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1700,
+      "travelTime": null,
+      "width": 80
+     }
+    },
+    "EzrealWAttach": {
+     "script": "EzrealWAttach",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "EzrealE",
+   "ability": "EzrealEAbility",
+   "spells": {
+    "EzrealE": {
+     "script": "EzrealE",
+     "name": "Arcane Shift",
+     "cooldown": [26, 26, 23, 20, 17, 14, 10],
+     "cost": [0, 70, 70, 70, 70, 70, 70],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [270, 270, 270, 270, 270, 270, 270],
+     "dataValues": {
+      "BaseDamage": [30, 80, 130, 180, 230, 280, 330],
+      "MissileRange": [750, 750, 750, 750, 750, 750, 750],
+      "CherryBonusHaste": [15, 15, 15, 15, 15, 15, 15],
+      "EAPRatio": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75]
+     },
+     "calculations": {
+      "Damage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.6,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mDataValue": "EAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [30, 80, 130, 180, 230, 280, 330],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_EzrealArcaneShift_Tooltip",
+      "nameKey": "Spell_EzrealArcaneShift_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "Effect%dAmount"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 6,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_Teleport", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_Low_Damage"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "EzrealEMissile": {
+     "script": "EzrealEMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1400, 1400, 1400, 1400, 1400, 1400, 1400],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [30, 90, 150, 245, 315, 440, 565],
+      [2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 4.05,
+     "missileSpeed": 2000,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": 80
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "EzrealR",
+   "ability": "EzrealRAbility",
+   "spells": {
+    "EzrealR": {
+     "script": "EzrealR",
+     "name": "Trueshot Barrage",
+     "cooldown": [120, 120, 105, 90, 10, 10, 10],
+     "cost": [0, 100, 100, 100, 0, 0, 0],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {
+      "BaseDamage": [100, 350, 600, 850, 1100, 1350, 1600],
+      "DamageReductionPerHit": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "MinimumDamagePercent": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "RAPRatio": [1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2],
+      "BaseDamageMinionMonster": [75, 150, 225, 300, 375, 450, 525]
+     },
+     "calculations": {
+      "Damage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1.1,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mDataValue": "RAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "DamageMinionMonster": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamageMinionMonster",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 1.1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_EzrealTrueshotBarrage_Tooltip",
+      "nameKey": "Spell_EzrealTrueshotBarrage_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "BaseDamageMinionMonster", "Cooldown"]
+     },
+     "spellCastTime": 1,
+     "spellTotalTime": 1,
+     "castFrame": 53,
+     "missileSpeed": 2000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 160,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": 160
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "EzrealPassive",
+   "ability": "EzrealPassiveAbility",
+   "spells": {
+    "EzrealPassive": {
+     "script": "EzrealPassive",
+     "name": "Rising Spell Force",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "AttackSpeedPerStack": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "StackDuration": [6, 6, 6, 6, 6, 6, 6],
+      "MaxStacks": [5, 5, 5, 5, 5, 5, 5]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_EzrealPassive_Tooltip",
+      "nameKey": "Spell_EzrealPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "EzrealPassiveStacks": {
+     "script": "EzrealPassiveStacks",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": 9446656,
+ "id": 81,
+ "roles": ["marksman", "mage"]
+}

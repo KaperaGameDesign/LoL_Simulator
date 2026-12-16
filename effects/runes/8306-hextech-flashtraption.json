@@ -1,0 +1,30 @@
+{
+  "source": "rune:8306",
+  "values": [
+    {
+      "label": "Hexflash cooldown",
+      "value": {
+        "data": "CooldownTime"
+      },
+      "unit": "s",
+      "note": "while Flash is on cooldown"
+    },
+    {
+      "label": "cooldown after champion combat",
+      "value": {
+        "data": "ChampionCombatCooldown"
+      },
+      "unit": "s"
+    },
+    {
+      "label": "channel",
+      "value": {
+        "data": "ChannelDuration"
+      },
+      "unit": "s"
+    }
+  ],
+  "notModeled": [
+    "Hexflash (channeled blink)"
+  ]
+}

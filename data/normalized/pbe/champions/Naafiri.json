@@ -1,0 +1,828 @@
+{
+ "alias": "Naafiri",
+ "name": "Naafiri",
+ "stats": {
+  "hp": {
+   "base": 610,
+   "perLevel": 105
+  },
+  "hpRegen": {
+   "base": 1.25,
+   "perLevel": 0.12
+  },
+  "ad": {
+   "base": 55,
+   "perLevel": 2
+  },
+  "armor": {
+   "base": 28,
+   "perLevel": 4.2
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 400,
+   "perLevel": 55,
+   "regen": 1.5,
+   "regenPerLevel": 0.2
+  },
+  "moveSpeed": 340,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.663,
+   "ratio": 0.625,
+   "perLevelPercent": 2.1
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.25,
+   "mAttackTotalTime": 1.45,
+   "mAttackProbability": 0.5,
+   "mAttackName": "NaafiriBasicAttack"
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "NaafiriBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackName": "NaafiriCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "NaafiriBasicAttackWHit": {
+   "script": "NaafiriBasicAttackWHit",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4778,
+   "mAnimationName": "Spell2Hit"
+  },
+  "NaafiriBasicAttack2": {
+   "script": "NaafiriBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4778,
+   "mAnimationName": "Attack2"
+  },
+  "NaafiriCritAttack": {
+   "script": "NaafiriCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 21711,
+   "mAnimationName": "Crit"
+  },
+  "NaafiriBasicAttackWMiss": {
+   "script": "NaafiriBasicAttackWMiss",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4778,
+   "mAnimationName": "Spell2Miss"
+  },
+  "NaafiriBasicAttack": {
+   "script": "NaafiriBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4778
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "NaafiriQ",
+   "ability": "NaafiriQAbility",
+   "spells": {
+    "NaafiriQ": {
+     "script": "NaafiriQ",
+     "name": "Darkin Daggers",
+     "cooldown": [9, 9, 8.5, 8, 7.5, 7, 7],
+     "cost": [0, 50, 60, 70, 80, 90, 90],
+     "castRange": [900, 900, 900, 900, 900, 900, 900],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamageFirstCast": [30, 35, 40, 45, 50, 55, 60],
+      "BaseDamageSecondCast": [17.5, 30, 42.5, 55, 67.5, 80, 92.5],
+      "BleedBaseDamage": [10, 35, 60, 85, 110, 135, 160],
+      "BleedInterval": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "RecastWindow": [4, 4, 4, 4, 4, 4, 4],
+      "RecastLockout": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "BaseHealSecondCast": [40, 55, 70, 85, 100, 115, 130],
+      "BleedDuration": [5, 5, 5, 5, 5, 5, 5],
+      "ExecuteMultiplier": [2, 2, 2, 2, 2, 2, 2],
+      "MinionMod": [1, 1, 1, 1, 1, 1, 1],
+      "FirstCastBonusADRatio": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "SecondCastBonusADRatio": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "BleedBonusADRatio": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      "HealBonusADRatio": [0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45],
+      "SecondCastMaxADRatio": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7]
+     },
+     "calculations": {
+      "TotalDamageFirstCast": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamageFirstCast",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "FirstCastBonusADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalMinDamageSecondCast": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamageSecondCast",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "SecondCastBonusADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalHealSecondCast": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseHealSecondCast",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "HealBonusADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalBleedDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BleedBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "BleedBonusADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MinionExecuteThreshold": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 30,
+         "mInitialBonusPerLevel": 4,
+         "mBreakpoints": [
+          {
+           "mLevel": 12,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalMaxDamageSecondCast": {
+       "mMultiplier": {
+        "mDataValue": "ExecuteMultiplier",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamageSecondCast",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "SecondCastMaxADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_NaafiriQ_Tooltip",
+      "nameKey": "Spell_NaafiriQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamageFirstCast", "BaseDamageSecondCast", "BleedBaseDamage", "BaseHealSecondCast", "Cost", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "castFrame": 7.5,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_DoT", "Trait_SignatureSpell", "Trait_Ranged_Piercing", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1700,
+      "travelTime": null,
+      "width": 150
+     }
+    },
+    "NaafiriQRecast": {
+     "script": "NaafiriQRecast",
+     "name": "Darkin Daggers",
+     "cooldown": [11, 11, 10, 9, 8, 7, 7],
+     "cost": [],
+     "castRange": [900, 900, 900, 900, 900, 900, 900],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_NaafiriQ_Tooltip",
+      "nameKey": "Spell_NaafiriQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseCost"]
+     },
+     "mCastTime": 0.25,
+     "castFrame": 7.5,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 22538,
+     "mSpellTags": ["Trait_FreeRecast"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1700,
+      "travelTime": null,
+      "width": 150
+     }
+    },
+    "NaafiriQBleed": {
+     "script": "NaafiriQBleed",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mAffectsTypeFlags": 6154
+    }
+   }
+  },
+  "W": {
+   "root": "NaafiriR",
+   "ability": "NaafiriRAbility",
+   "spells": {
+    "NaafiriR": {
+     "script": "NaafiriR",
+     "name": "The Call of the Pack",
+     "cooldown": [26, 26, 24, 22, 20, 18, 18],
+     "cost": [0, 60, 60, 60, 60, 60, 60],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {
+      "PackmatesToAdd": [2, 2, 2, 2, 2, 2, 2],
+      "Duration": [5, 5, 5, 5, 5, 5, 5],
+      "MoveSpeedAmount": [0.175, 0.2, 0.225, 0.25, 0.275, 0.3, 0.325],
+      "MoveSpeedDuration": [5, 5, 5, 5, 5, 5, 5],
+      "PackmateSpawnRateIncrease": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "NaafiriADPercentBoost": [0.22, 0.22, 0.22, 0.22, 0.22, 0.22, 0.22],
+      "NaafiriADFlatBoost": [],
+      "UntargetableDuration": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "BonusAD": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mDataValue": "NaafiriADPercentBoost",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_NaafiriR_Tooltip",
+      "nameKey": "Spell_NaafiriR_Name",
+      "costKey": null,
+      "levelUp": ["MoveSpeedAmount", "Cooldown"]
+     },
+     "mCastTime": 0.75,
+     "spellCastTime": 0.75,
+     "spellTotalTime": 0.75,
+     "castFrame": 1,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_Untargetable"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4Dash"
+    },
+    "NaafiriRPassive": {
+     "script": "NaafiriRPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mAffectsTypeFlags": 8192
+    }
+   }
+  },
+  "E": {
+   "root": "NaafiriE",
+   "ability": "NaafiriEAbility",
+   "spells": {
+    "NaafiriE": {
+     "script": "NaafiriE",
+     "name": "Eviscerate",
+     "cooldown": [11, 11, 10, 9, 8, 7, 7],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [450, 450, 450, 450, 450, 450, 450],
+     "castRadius": [230, 230, 230, 230, 230, 230, 230],
+     "dataValues": {
+      "BaseDamageFirstSlash": [5, 15, 25, 35, 45, 55, 65],
+      "ADRatioFirstSlash": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "BaseDamageSecondHit": [35, 60, 85, 110, 135, 160, 185],
+      "ADRatioSecondHit": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      "RadiusSecondSlash": [230, 230, 230, 230, 230, 230, 230],
+      "DashDistance": [450, 450, 450, 450, 450, 450, 450],
+      "DashSpeed": [900, 900, 900, 900, 900, 900, 900],
+      "MaxDashCheatDistance": [650, 650, 650, 650, 650, 650, 650],
+      "MinDashDistance": [250, 250, 250, 250, 250, 250, 250]
+     },
+     "calculations": {
+      "TotalDamageFirstSlash": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamageFirstSlash",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatioFirstSlash",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalDamageSecondSlash": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamageSecondHit",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatioSecondHit",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_NaafiriE_Tooltip",
+      "nameKey": "Spell_NaafiriE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamageFirstSlash", "BaseDamageSecondHit", "Cooldown"]
+     },
+     "castFrame": 7.5,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 22538,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3"
+    }
+   }
+  },
+  "R": {
+   "root": "NaafiriW",
+   "ability": "NaafiriWAbility",
+   "spells": {
+    "NaafiriW": {
+     "script": "NaafiriW",
+     "name": "Hounds' Pursuit",
+     "cooldown": [110, 110, 95, 80, 80, 80, 80],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [900, 900, 900, 900, 900, 900, 900],
+     "castRadius": [400, 400, 400, 400, 400, 400, 400],
+     "dataValues": {
+      "BaseDamage": [50, 125, 200, 275, 350, 425, 500],
+      "DashSpeed": [1800, 1800, 1800, 1800, 1800, 1800, 1800],
+      "SlowDuration": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "SlowPercent": [-0.99, -0.99, -0.99, -0.99, -0.99, -0.99, -0.99],
+      "PackmateModifier": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "FailCastCDRefund": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "ShredDuration": [3, 3, 3, 3, 3, 3, 3],
+      "TakedownWindow": [7, 7, 7, 7, 7, 7, 7],
+      "RecastWindow": [12, 12, 12, 12, 12, 12, 12],
+      "ShieldDuration": [3, 3, 3, 3, 3, 3, 3],
+      "ShieldSize": [50, 100, 150, 200, 250, 300, 350],
+      "VisionDuration": [4, 4, 4, 4, 4, 4, 4],
+      "VisionPulseDuration": [1, 1, 1, 1, 1, 1, 1],
+      "VisionRadius": [2100, 2100, 2100, 2100, 2100, 2100, 2100],
+      "WRefreshOnCast": [1.75, 1.75, 1.75, 1.75, 1.75, 1.75, 1.75]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "PackmateDamage": {
+       "mMultiplier": {
+        "mDataValue": "PackmateModifier",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      },
+      "ArmorShred": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 6,
+         "mInitialBonusPerLevel": 2,
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ShieldTotal": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "ShieldSize",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_NaafiriW_Tooltip",
+      "nameKey": "Spell_NaafiriW_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "ShieldSize", "Cooldown"]
+     },
+     "spellCastTime": 0,
+     "mChannelDuration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mAffectsTypeFlags": 2,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_Ultimate", "Trait_DamageAbility", "Trait_AttackBuff_Duration", "Trait_Shield"],
+     "mAnimationName": "Spell2Cast"
+    }
+   }
+  },
+  "P": {
+   "root": "NaafiriP",
+   "ability": "NaafiriPAbility",
+   "spells": {
+    "NaafiriP": {
+     "script": "NaafiriP",
+     "name": "We Are More",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "CooldownReduceOnKill": [1, 1, 1, 1, 1, 1, 1],
+      "CooldownReduceOnAbilityHit": [4, 4, 4, 4, 4, 4, 4],
+      "PackmateBaseAS": [0.688, 0.688, 0.688, 0.688, 0.688, 0.688, 0.688],
+      "PackmateBaseMS": [340, 340, 340, 340, 340, 340, 340],
+      "PackmateModifierTooltipOnly": [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08],
+      "LeapSpeed": [1250, 1250, 1250, 1250, 1250, 1250, 1250],
+      "LeapMin": [75, 75, 75, 75, 75, 75, 75],
+      "LeapMax": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+      "PackmateTowerModifier": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "PackmateMonsterMod": [1.55, 1.55, 1.55, 1.55, 1.55, 1.55, 1.55],
+      "PackmateTauntDuration": [2, 2, 2, 2, 2, 2, 2],
+      "PackmateLastHitHelpCD": [10, 10, 10, 10, 10, 10, 10],
+      "PackmateCSHelpRadiusMax": [800, 800, 800, 800, 800, 800, 800],
+      "PackmateCSHelpRadiusMin": [300, 300, 300, 300, 300, 300, 300],
+      "PackmateFrenzyDuration": [3, 3, 3, 3, 3, 3, 3],
+      "PackmateFrenzyMaxCounters": [3, 3, 3, 3, 3, 3, 3],
+      "PackmateFrenzyDamageMult": [1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3],
+      "ProcDamageModifier": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "HealthRegenDelay": [5, 5, 5, 5, 5, 5, 5],
+      "HealthRegenPercent": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "NonChampDamageModifier": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "MeleeAttackDamageModifier": [2, 2, 2, 2, 2, 2, 2],
+      "PackmateBonusADRatio": [0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04]
+     },
+     "calculations": {
+      "PackmateSpawnCooldown": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 30,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": -5,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 9,
+           "mAdditionalBonusAtThisLevel": -5,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 12,
+           "mAdditionalBonusAtThisLevel": -5,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 15,
+           "mAdditionalBonusAtThisLevel": -5,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "PackmateCap": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 2,
+         "mBreakpoints": [
+          {
+           "mLevel": 9,
+           "mAdditionalBonusAtThisLevel": 1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 12,
+           "mAdditionalBonusAtThisLevel": 1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 15,
+           "mAdditionalBonusAtThisLevel": 1,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "PackmateTotalDamage": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 10,
+         "mEndValue": 20,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "PackmateBonusADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MinionExecuteThreshold": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 25,
+         "mInitialBonusPerLevel": 3,
+         "mBreakpoints": [
+          {
+           "mLevel": 12,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "FrenzyDamageTooltipOnly": {
+       "mMultiplier": {
+        "mDataValue": "PackmateFrenzyDamageMult",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "PackmateTotalDamage",
+       "__type": "GameCalculationModified"
+      },
+      "AOEDamageModifier": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.76,
+         "mInitialBonusPerLevel": -0.015,
+         "mBreakpoints": [
+          {
+           "mLevel": 16,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_NaafiriP_Tooltip",
+      "nameKey": "Spell_NaafiriP_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "NaafiriPackmateTaunt": {
+     "script": "NaafiriPackmateTaunt",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mAffectsTypeFlags": 5253,
+     "mAnimationName": ""
+    },
+    "NaafiriPackmateRecalling": {
+     "script": "NaafiriPackmateRecalling",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mAffectsTypeFlags": 7173,
+     "mAnimationName": ""
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 950,
+ "roles": ["assassin", "fighter"]
+}

@@ -1,0 +1,60 @@
+{
+  "source": "item:3044",
+  "controls": [
+    {
+      "id": "rage",
+      "combat": true,
+      "type": "toggle",
+      "label": "Rage",
+      "default": false
+    }
+  ],
+  "effects": [
+    {
+      "name": "Rage",
+      "mode": "flat",
+      "stat": "moveSpeedFlat",
+      "value": {
+        "calc": "MSBonusSplit"
+      },
+      "when": "rage",
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Rage",
+      "on": "hit",
+      "when": [
+        {
+          "tag": "BasicAttack"
+        }
+      ],
+      "do": [
+        {
+          "stacks": "rageTime",
+          "add": 1,
+          "max": 1,
+          "duration": {
+            "data": "MoveSpeedDuration"
+          },
+          "control": "rage",
+          "timeline": "buff",
+          "label": "Rage"
+        }
+      ],
+      "note": "basic attacks on-hit: 20 (melee) / 10 (ranged) move speed for 2 s (📖 wiki)",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Rage",
+      "value": {
+        "calc": "MSBonusSplit"
+      },
+      "unit": "MS",
+      "note": "2 s after an attack"
+    }
+  ]
+}

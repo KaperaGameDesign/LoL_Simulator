@@ -1,0 +1,16 @@
+{
+  "source": "misc:quest-mid",
+  "name": "Mid quest",
+  "data": {"BonusADAPPercent": 0.08},
+  "effects": [
+    {
+      "name": "Bonus AD and AP",
+      "mode": "amplifyBonus",
+      "stat": ["ad", "ap"],
+      "value": {"data": "BonusADAPPercent"},
+      "note": "+8% bonus AD and AP (26.11); added by BuildInput.quest = \"mid\"",
+      "basis": "wiki"
+    }
+  ],
+  "notModeled": ["Tier-3 boots: the boots are picked as items"]
+}

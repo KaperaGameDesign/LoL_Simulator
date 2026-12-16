@@ -1,0 +1,880 @@
+{
+ "alias": "Malzahar",
+ "name": "Malzahar",
+ "stats": {
+  "hp": {
+   "base": 580,
+   "perLevel": 101
+  },
+  "hpRegen": {
+   "base": 1.2,
+   "perLevel": 0.12
+  },
+  "ad": {
+   "base": 55,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 18,
+   "perLevel": 4.7
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 375,
+   "perLevel": 28,
+   "regen": 1.6,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 335,
+  "attackRange": 500,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 1.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.11,
+   "mAttackProbability": 0.75
+  },
+  "extra": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.11,
+    "mAttackProbability": 0.25,
+    "mAttackName": "MalzaharBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.11,
+    "mAttackName": "MalzaharCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "MalzaharBasicAttack": {
+   "script": "MalzaharBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [625, 625, 625, 625, 625, 625, 625],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4327,
+   "castFrame": 18,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "MalzaharBasicAttack2": {
+   "script": "MalzaharBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [625, 625, 625, 625, 625, 625, 625],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4327,
+   "castFrame": 16,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "MalzaharCritAttack": {
+   "script": "MalzaharCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [625, 625, 625, 625, 625, 625, 625],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4327,
+   "castFrame": 16,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "MalzaharQ",
+   "ability": "MalzaharQAbility",
+   "spells": {
+    "MalzaharQ": {
+     "script": "MalzaharQ",
+     "name": "Call of the Void",
+     "cooldown": [6, 6, 6, 6, 6, 6, 6],
+     "cost": [0, 60, 65, 70, 75, 80, 80],
+     "castRange": [900, 900, 900, 900, 900, 900, 900],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "BaseDamage": [70, 70, 105, 140, 175, 210, 245],
+      "SilenceDuration": [1, 1, 1.25, 1.5, 1.75, 2, 2.25],
+      "DelayPostCast": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4]
+     },
+     "calculations": {
+      "TotalDamageTooltip": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.55,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [70, 70, 105, 140, 175, 210, 245],
+      [1, 1, 1.25, 1.5, 1.75, 2, 2.25],
+      [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_MalzaharQ_Tooltip",
+      "nameKey": "Spell_MalzaharQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "SilenceDuration", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "castFrame": 7.5,
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "None"
+    },
+    "MalzaharQMissile": {
+     "script": "MalzaharQMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [750, 750, 750, 750, 750, 750, 750],
+     "castRadius": [120, 120, 120, 120, 120, 120, 120],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [75, 250, 425, 600, 0, 0, 175],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.6,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 18,
+     "missileSpeed": 1600,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 85,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Idle1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": 85
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "MalzaharW",
+   "ability": "MalzaharWAbility",
+   "spells": {
+    "MalzaharW": {
+     "script": "MalzaharW",
+     "name": "Void Swarm",
+     "cooldown": [8, 8, 8, 8, 8, 8, 8],
+     "cost": [0, 40, 45, 50, 55, 60, 60],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [60, 60, 60, 60, 60, 60, 60],
+     "dataValues": {
+      "VoidlingDuration": [8, 8, 8, 9, 9, 10, 8],
+      "VoidlingBaseDamage": [10, 12, 14, 16, 18, 20, 22],
+      "LaneMinionMod": [3, 3, 3, 3, 3, 3, 3],
+      "EpicMonsterMod": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "StackCap": [2, 2, 2, 2, 2, 2, 2],
+      "ADRatio": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "SummonDelay": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "APRatio": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "StackDuration": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+      "MaxStacks": [2, 2, 2, 2, 2, 2, 2]
+     },
+     "calculations": {
+      "{c2505620}": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 5,
+         "mEndValue": 64.5,
+         "mScaleByStatProgressionMultiplier": true,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "VoidlingBonusDamageTooltip": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "VoidlingBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStartValue": 5,
+         "mEndValue": 64.5,
+         "mScaleByStatProgressionMultiplier": true,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [],
+      [],
+      [],
+      [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+      [2, 2, 2, 2, 2, 2, 2],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_MalzaharW_Tooltip",
+      "nameKey": "Spell_MalzaharW_Name",
+      "costKey": null,
+      "levelUp": ["VoidlingBaseDamage", "VoidlingDuration", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "mMaxAmmo": [0, 0, 0, 0, 0, 0, 0],
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "castConeDistance": 100,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Pet", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "AreaClamped"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "MalzaharWCancel": {
+     "script": "MalzaharWCancel",
+     "name": "Void Swarm",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [60, 60, 60, 60, 60, 60, 60],
+     "dataValues": {
+      "VoidlingDuration": [8, 8, 8, 9, 9, 10, 8],
+      "VoidlingBaseDamage": [10, 12, 14, 16, 18, 20, 22],
+      "LaneMinionMod": [3, 3, 3, 3, 3, 3, 3],
+      "EpicMonsterMod": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "StackCap": [2, 2, 2, 2, 2, 2, 2],
+      "ADRatio": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "SummonDelay": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "APRatio": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "StackDuration": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+      "MaxStacks": [2, 2, 2, 2, 2, 2, 2]
+     },
+     "calculations": {
+      "{c2505620}": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 5,
+         "mEndValue": 64.5,
+         "mScaleByStatProgressionMultiplier": true,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "VoidlingBonusDamageTooltip": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "VoidlingBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStartValue": 5,
+         "mEndValue": 64.5,
+         "mScaleByStatProgressionMultiplier": true,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [7, 8, 8, 9, 9, 10, 10],
+      [],
+      [],
+      [],
+      [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+      [2, 2, 2, 2, 2, 2, 2],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_MalzaharW_Tooltip",
+      "nameKey": "Spell_MalzaharW_Name",
+      "costKey": null,
+      "levelUp": ["VoidlingBaseDamage", "VoidlingDuration", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "mMaxAmmo": [0, 0, 0, 0, 0, 0, 0],
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "castConeDistance": 100,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Pet", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "MalzaharWEnemyCounter": {
+     "script": "MalzaharWEnemyCounter",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "MalzaharWFrenzy": {
+     "script": "MalzaharWFrenzy",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "MalzaharWPassive": {
+     "script": "MalzaharWPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "MalzaharWStacks": {
+     "script": "MalzaharWStacks",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "MalzaharVoidling": {
+     "script": "MalzaharVoidling",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "MalzaharE",
+   "ability": "MalzaharEAbility",
+   "spells": {
+    "MalzaharE": {
+     "script": "MalzaharE",
+     "name": "Malefic Visions",
+     "cooldown": [11, 11, 10, 9, 8, 7, 7],
+     "cost": [0, 60, 70, 80, 90, 100, 110],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [500, 500, 500, 500, 500, 500, 500],
+     "dataValues": {
+      "BaseDamage": [45, 80, 115, 150, 185, 220, 255],
+      "SecondsPerTick": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "Duration": [4, 4, 4, 4, 4, 4, 4],
+      "UnnamedEffectAmount2": []
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.8,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ManaRestore": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mCoefficient": 0.02,
+         "__type": "AbilityResourceByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MinionExecuteThreshold": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 10,
+         "mInitialBonusPerLevel": 2,
+         "mBreakpoints": [
+          {
+           "mLevel": 12,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [],
+      [],
+      [8, 8, 8, 8, 8, 8, 8],
+      [2, 2, 2, 2, 2, 2, 2],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_MalzaharE_Tooltip",
+      "nameKey": "Spell_MalzaharE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1400,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_DoT", "Trait_SignatureSpell"],
+     "mTargetingTypeData": {
+      "mCanCompleteCastWithoutTarget": true,
+      "__type": "Target"
+     },
+     "mAnimationName": "Spell3"
+    }
+   }
+  },
+  "R": {
+   "root": "MalzaharR",
+   "ability": "MalzaharRAbility",
+   "spells": {
+    "MalzaharR": {
+     "script": "MalzaharR",
+     "name": "Nether Grasp",
+     "cooldown": [140, 140, 110, 80, 80, 80, 80],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [280, 280, 280, 280, 280, 280, 280],
+     "dataValues": {
+      "BeamDamage": [50, 125, 200, 275, 350, 425, 500],
+      "BeamAPRatio": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      "BeamDamageTicks": [10, 10, 10, 10, 10, 10, 10],
+      "SuppressDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "NeutralMonsterDamageCap": [120, 120, 120, 120, 120, 120, 120],
+      "ZoneDuration": [5, 5, 5, 5, 5, 5, 5],
+      "MaxHealthDamage": [1, 2, 3, 4, 5, 6, 7],
+      "MaxHealthRatio": [0.005, 0.005, 0.005, 0.005, 0.005, 0.005, 0.005],
+      "BeamTetherRange": [1250, 1250, 1250, 1250, 1250, 1250, 1250],
+      "PoolDuration": [5, 5, 5, 5, 5, 5, 5],
+      "CCDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5]
+     },
+     "calculations": {
+      "ZoneDamageTooltip": {
+       "mMultiplier": {
+        "mNumber": 0.05,
+        "__type": "NumberCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "MaxHealthDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "MaxHealthRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "TotalDamageTooltip": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BeamDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "BeamAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [],
+      [5, 5, 5, 5, 5, 5, 5],
+      [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_MalzaharR_Tooltip",
+      "nameKey": "Spell_MalzaharR_Name",
+      "costKey": null,
+      "levelUp": ["BeamDamage", "MaxHealthDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.005,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4106,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ChannelSpell", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_DoT", "Trait_AoE"],
+     "mAnimationName": "None"
+    },
+    "MalzaharRSound": {
+     "script": "MalzaharRSound",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "MalzaharPassive",
+   "ability": "MalzaharPassiveAbility",
+   "spells": {
+    "MalzaharPassive": {
+     "script": "MalzaharPassive",
+     "name": "Void Shift",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "DRPercent": [90, 90, 90, 90, 90, 90, 90],
+      "LingerDuration": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25]
+     },
+     "calculations": {
+      "ShieldCooldown": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 30,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": -6,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": -6,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": -6,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_MalzaharPassive_Tooltip",
+      "nameKey": "Spell_MalzaharPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mSpellTags": ["Trait_CCImmune", "Trait_Immune"]
+    },
+    "MalzaharPassiveShield": {
+     "script": "MalzaharPassiveShield",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "MalzaharPassiveShieldCooldown": {
+     "script": "MalzaharPassiveShieldCooldown",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "MalzaharPassiveShieldCooldownIndicator": {
+     "script": "MalzaharPassiveShieldCooldownIndicator",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "MalzaharPassiveShieldWinddown": {
+     "script": "MalzaharPassiveShieldWinddown",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "MalzaharPassiveShieldWindup": {
+     "script": "MalzaharPassiveShieldWindup",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 90,
+ "roles": ["mage"]
+}

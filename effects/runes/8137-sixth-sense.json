@@ -1,0 +1,13 @@
+{
+  "source": "rune:8137",
+  "values": [
+    {
+      "label": "cooldown",
+      "value": {
+        "data": "MeleeItemCalcValue"
+      },
+      "unit": "s",
+      "note": "senses a nearby untracked ward; from level 11 also reveals it for 10 s; vision is not in the simulation"
+    }
+  ]
+}

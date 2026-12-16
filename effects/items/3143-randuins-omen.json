@@ -1,0 +1,93 @@
+{
+  "source": "item:3143",
+  "activeRange": {"data":"Radius"},
+  "procs": [
+    {
+      "name": "Humility",
+      "on": "active",
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "do": [
+        {
+          "cc": "slow",
+          "duration": {
+            "data": "SlowDuration"
+          }
+        }
+      ],
+      "note": "no cast time; slows enemies within 500 by 70% for 2 s (📖 wiki); the slow triggers effects on slows",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Humility slow",
+      "value": {
+        "data": "SlowAmount"
+      },
+      "unit": "%",
+      "note": "2 s, within 500"
+    },
+    {
+      "label": "Humility cooldown",
+      "value": {
+        "data": "Cooldown"
+      },
+      "unit": "s"
+    },
+    {
+      "label": "Resilience",
+      "value": {
+        "data": "PercentCritDamageReduction"
+      },
+      "unit": "%",
+      "note": "less damage from critical strikes (the whole hit)"
+    },
+    {
+      "label": "eHP against critical strikes",
+      "value": {
+        "add": [
+          {
+            "div": [
+              1,
+              {
+                "add": [
+                  1,
+                  {
+                    "mul": [
+                      -1,
+                      {
+                        "data": "PercentCritDamageReduction"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          -1
+        ]
+      },
+      "unit": "%",
+      "note": "more than against other hits"
+    }
+  ],
+  "effects": [
+    {
+      "name": "Resilience",
+      "mode": "flat",
+      "stat": "critDamageTaken",
+      "value": {
+        "mul": [
+          -1,
+          {
+            "data": "PercentCritDamageReduction"
+          }
+        ]
+      },
+      "note": "30% less damage from critical strikes, the whole hit (📖 wiki); survivability's target attacks with its crit chance",
+      "basis": "tooltip"
+    }
+  ]
+}

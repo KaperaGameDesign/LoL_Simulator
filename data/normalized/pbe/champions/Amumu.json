@@ -1,0 +1,544 @@
+{
+ "alias": "Amumu",
+ "name": "Amumu",
+ "stats": {
+  "hp": {
+   "base": 685,
+   "perLevel": 94
+  },
+  "hpRegen": {
+   "base": 1.8,
+   "perLevel": 0.17
+  },
+  "ad": {
+   "base": 57,
+   "perLevel": 3.8
+  },
+  "armor": {
+   "base": 33,
+   "perLevel": 4
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 285,
+   "perLevel": 40,
+   "regen": 1.48,
+   "regenPerLevel": 0.11
+  },
+  "moveSpeed": 335,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.736,
+   "ratio": 0.638,
+   "perLevelPercent": 2.18
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.066156,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "AmumuBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.066156,
+    "mAttackName": "AmumuCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "AmumuCritAttack": {
+   "script": "AmumuCritAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35415,
+   "castFrame": 11,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6095,
+   "mAnimationName": "Crit"
+  },
+  "AmumuBasicAttack2": {
+   "script": "AmumuBasicAttack2",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35415,
+   "castFrame": 11,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6095,
+   "mAnimationName": "Attack2"
+  },
+  "AmumuBasicAttack": {
+   "script": "AmumuBasicAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35415,
+   "castFrame": 11,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6095
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "BandageToss",
+   "ability": "BandageTossAbility",
+   "spells": {
+    "BandageToss": {
+     "script": "BandageToss",
+     "name": "Bandage Toss",
+     "cooldown": [3, 3, 3, 3, 3, 3, 3],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [45, 70, 95, 120, 145, 170, 195],
+      "StunDuration": [1, 1, 1, 1, 1, 1, 1],
+      "DashSpeed": [1800, 1800, 1800, 1800, 1800, 1800, 1800]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.85,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [45, 70, 95, 120, 145, 170, 195],
+      [1, 1, 1, 1, 1, 1, 1],
+      [1800, 1800, 1800, 1800, 1800, 1800, 1800],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_BandageToss_Tooltip",
+      "nameKey": "Spell_BandageToss_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "AmmoRechargeTime"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 13,
+     "missileSpeed": 2000,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoRechargeTime": [16, 16, 15, 14, 13, 12, 12],
+     "mMaxAmmo": [2, 2, 2, 2, 2, 2, 2],
+     "mLineWidth": 80,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 14346,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Ammo", "Trait_Ranged_StopsFirstHit"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "SadMummyBandageToss": {
+     "script": "SadMummyBandageToss",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [20, 80, 140, 200, 260, 320, 380],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 13,
+     "missileSpeed": 2000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": 80
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "AuraofDespair",
+   "ability": "AuraofDespairAbility",
+   "spells": {
+    "AuraofDespair": {
+     "script": "AuraofDespair",
+     "name": "Despair",
+     "cooldown": [1, 1, 1, 1, 1, 1, 1],
+     "cost": [0, 8, 8, 8, 8, 8, 8],
+     "castRange": [300, 300, 300, 300, 300, 300, 300],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {
+      "BaseDamage": [10, 10, 10, 10, 10, 10, 10],
+      "HealthDamage": [0.75, 1, 1.25, 1.5, 1.75, 2, 2.25],
+      "APRatio": [0.005, 0.005, 0.005, 0.005, 0.005, 0.005, 0.005]
+     },
+     "calculations": {
+      "{c8e45bc3}": {
+       "mMultiplier": {
+        "mNumber": 0.5,
+        "__type": "NumberCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalHealthDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "HealthDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mPrecision": 2,
+       "__type": "GameCalculation"
+      },
+      "{8a96509c}": {
+       "mMultiplier": {
+        "mNumber": 0.005,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalHealthDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AuraofDespair_Tooltip",
+      "nameKey": "Spell_AuraofDespair_Name",
+      "costKey": "Spell_Cost_PerSecond",
+      "levelUp": ["HealthDamage"]
+     },
+     "spellCastTime": 0.3068,
+     "spellTotalTime": 2.9334,
+     "castFrame": 5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_DoT", "Trait_Low_Damage", "Trait_AoE", "Trait_Toggle"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Crit"
+    },
+    "AuraOfDespairCleanup": {
+     "script": "AuraOfDespairCleanup",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "Tantrum",
+   "ability": "TantrumAbility",
+   "spells": {
+    "Tantrum": {
+     "script": "Tantrum",
+     "name": "Tantrum",
+     "cooldown": [10, 9, 8, 7, 6, 5, 4],
+     "cost": [0, 35, 35, 35, 35, 35, 35],
+     "castRange": [350, 350, 350, 350, 350, 350, 350],
+     "castRadius": [350, 350, 350, 350, 350, 350, 350],
+     "dataValues": {
+      "FlatDamageReductionMax": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "BaseDamage": [35, 65, 95, 125, 155, 185, 215],
+      "BaseDamageReduction": [0, 5, 7, 9, 11, 13, 15],
+      "CDROnHit": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "PassiveScaling": [0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03]
+     },
+     "calculations": {
+      "DamageReduction": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamageReduction",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 1,
+         "mStatFormula": 2,
+         "mCoefficient": 0.03,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mStat": 6,
+         "mStatFormula": 2,
+         "mCoefficient": 0.03,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TantrumDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [0, 5, 7, 9, 11, 13, 15],
+      [65, 65, 95, 125, 155, 185, 185],
+      [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      [],
+      [],
+      [],
+      [0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_Tantrum_Tooltip",
+      "nameKey": "Spell_Tantrum_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamageReduction", "Cooldown", "BaseDamage"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 13.32,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Crit"
+    }
+   }
+  },
+  "R": {
+   "root": "CurseoftheSadMummy",
+   "ability": "CurseoftheSadMummyAbility",
+   "spells": {
+    "CurseoftheSadMummy": {
+     "script": "CurseoftheSadMummy",
+     "name": "Curse of the Sad Mummy",
+     "cooldown": [150, 150, 125, 100, 100, 100, 100],
+     "cost": [0, 100, 150, 200, 80, 80, 0],
+     "castRange": [550, 550, 550, 550, 550, 550, 550],
+     "castRadius": [550, 550, 550, 550, 550, 550, 550],
+     "dataValues": {
+      "RDamage": [100, 200, 300, 400, 500, 600, 700],
+      "RDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "RCoefficient": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8]
+     },
+     "calculations": {
+      "RCalculatedDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "RDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "RCoefficient",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_CurseoftheSadMummy_Tooltip",
+      "nameKey": "Spell_CurseoftheSadMummy_Name",
+      "costKey": null,
+      "levelUp": ["Cost", "Cooldown", "RDamage"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0.25,
+     "castFrame": 17.85,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "CurseoftheSadMummyCastEffects": {
+     "script": "CurseoftheSadMummyCastEffects",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "AmumuP",
+   "ability": "AmumuPAbility",
+   "spells": {
+    "AmumuP": {
+     "script": "AmumuP",
+     "name": "Cursed Touch",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "DebuffDuration": [3, 3, 3, 3, 3, 3, 3],
+      "DamageAmp": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AmumuP_Tooltip",
+      "nameKey": "Spell_AmumuP_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mAnimationName": ""
+    },
+    "AmumuPDebuff": {
+     "script": "AmumuPDebuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 32,
+ "roles": ["tank", "support"]
+}

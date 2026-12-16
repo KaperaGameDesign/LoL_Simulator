@@ -1,0 +1,32 @@
+{
+  "source": "item:1083",
+  "procs": [
+    {
+      "name": "Reap",
+      "on": "hit",
+      "do": [
+        {
+          "heal": {
+            "data": "OnHitHeal"
+          },
+          "label": "on-hit heal"
+        }
+      ],
+      "note": "3 HP on-hit (📖 wiki: a stat, health on-hit)",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Reap heal",
+      "value": {
+        "data": "OnHitHeal"
+      },
+      "unit": "heal",
+      "note": "on-hit"
+    }
+  ],
+  "notModeled": [
+    "gold from minions"
+  ]
+}

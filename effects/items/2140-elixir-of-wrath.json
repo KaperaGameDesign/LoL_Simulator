@@ -1,0 +1,7 @@
+{
+  "source": "item:2140",
+  "effects": [
+    {"name": "AD", "stat": "ad", "value": {"data": "Effect2Amount"}, "basis": "tooltip"}
+  ],
+  "notModeled": ["physical vamp against champions (Effect3Amount)"]
+}

@@ -1,0 +1,113 @@
+{
+  "source": "rune:8224",
+  "amps": [
+    {
+      "name": "Axiom Arcanist",
+      "value": {
+        "data": "DamageAmp"
+      },
+      "when": [
+        {
+          "slot": "R"
+        },
+        {
+          "notTag": "AOE"
+        }
+      ],
+      "basis": "tooltip",
+      "note": "ultimate damage, its damaging passive effects and pets from it (📖 wiki)"
+    },
+    {
+      "name": "Axiom Arcanist (area)",
+      "value": {
+        "data": "AOEAmp"
+      },
+      "when": [
+        {
+          "slot": "R"
+        },
+        {
+          "tag": "AOE"
+        }
+      ],
+      "basis": "tooltip",
+      "note": "area damage: the kit's AOE tag (Jinx R, Katarina R, Xerath R are area damage in the wiki's damage type)"
+    },
+    {
+      "name": "Axiom Arcanist (healing and shielding)",
+      "value": {
+        "data": "DamageAmp"
+      },
+      "to": [
+        "heal",
+        "shield"
+      ],
+      "when": [
+        {
+          "slot": "R"
+        }
+      ],
+      "basis": "tooltip; wiki",
+      "note": "the ultimate's heals on allies and its shields (📖 wiki: not self-healing; life steal from the ultimate is, Mundo's R regen too: not modeled); additive with heal and shield power in the model (Shen A73)"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Axiom Arcanist: refund",
+      "on": "takedown",
+      "do": [
+        {
+          "abilityCooldownReduce": {
+            "div": [
+              {
+                "data": "UltimateRefundBase"
+              },
+              100
+            ]
+          },
+          "slot": "R"
+        }
+      ],
+      "mark": "dot",
+      "basis": "tooltip",
+      "note": "7% of the ultimate's remaining cooldown on a champion takedown"
+    }
+  ],
+  "values": [
+    {
+      "label": "ultimate damage",
+      "value": {
+        "data": "DamageAmp"
+      },
+      "unit": "%"
+    },
+    {
+      "label": "area ultimate damage",
+      "value": {
+        "data": "AOEAmp"
+      },
+      "unit": "%"
+    },
+    {
+      "label": "ultimate healing and shielding",
+      "value": {
+        "data": "DamageAmp"
+      },
+      "unit": "%",
+      "note": "heals on allies, shields"
+    },
+    {
+      "label": "ultimate cooldown refund",
+      "value": {
+        "div": [
+          {
+            "data": "UltimateRefundBase"
+          },
+          100
+        ]
+      },
+      "unit": "%",
+      "note": "of the remaining cooldown, on takedown"
+    }
+  ]
+}

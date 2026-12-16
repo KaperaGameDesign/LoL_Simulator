@@ -1,0 +1,40 @@
+{
+  "source": "item:2502",
+  "procs": [
+    {
+      "name": "Anguish",
+      "on": "damage",
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "do": [
+        {
+          "damage": {
+            "calc": "DrainCalc"
+          },
+          "damageType": "magic",
+          "tags": [
+            "ActiveSpell"
+          ],
+          "drain": {
+            "data": "HealMultiplier"
+          }
+        }
+      ],
+      "note": "every 4 s of combat, the first after 4 s (📖 wiki); approximated: on damage dealt, then a 4 s cooldown (✔ Practice Tool: first pulse after 4 s); counts as ability damage: triggers Liandry's and Blackfire and Electrocute (✔ Practice Tool)",
+      "basis": "tooltip",
+      "when": [
+        {
+          "atLeast": [
+            {
+              "var": "combatTime"
+            },
+            {
+              "data": "Cooldown"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

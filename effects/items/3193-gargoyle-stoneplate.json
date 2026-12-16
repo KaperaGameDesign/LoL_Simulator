@@ -1,0 +1,77 @@
+{
+  "source": "item:3193",
+  "controls": [
+    {
+      "id": "fortify",
+      "combat": true,
+      "type": "number",
+      "label": "Fortify stacks",
+      "default": 0,
+      "max": 5
+    }
+  ],
+  "effects": [
+    {
+      "name": "Fortify",
+      "mode": "amplifyBonus",
+      "stat": [
+        "armor",
+        "mr"
+      ],
+      "value": {
+        "mul": [
+          {
+            "data": "BonusResist"
+          },
+          {
+            "var": "fortify"
+          }
+        ]
+      },
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Fortify",
+      "on": "hurt",
+      "do": [
+        {
+          "stacks": "fortify",
+          "add": 1,
+          "max": 1,
+          "duration": {
+            "data": "BuffDuration"
+          },
+          "control": "fortify",
+          "timeline": "buff",
+          "label": "Fortify"
+        }
+      ],
+      "basis": "tooltip",
+      "note": "one stack per champion: the target dummy gives 1 of 5"
+    },
+    {
+      "name": "Unbreakable",
+      "on": "active",
+      "cooldown": {
+        "data": "ActiveCooldown"
+      },
+      "do": [
+        {
+          "shield": {
+            "calc": "TotalShield"
+          },
+          "duration": {
+            "data": "ShieldDuration"
+          },
+          "decay": true
+        }
+      ],
+      "basis": "tooltip"
+    }
+  ],
+  "notModeled": [
+    "Unbreakable: the champion grows 25% in size"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "source": "PBE observations from player and three Gangplank screenshots",
+  "Azir": {
+    "level": 6,
+    "assumptions": "W3, two adaptive shards, zero MR. Values indexed by number of active soldiers starting at 1.",
+    "soldiers": [
+      { "items": [], "damage": [89, 111, 133, 155] },
+      { "items": [3115], "damage": [148, 181, 213, 245] },
+      { "items": [3100], "damage": [209, 244, 279] }
+    ],
+    "normalAD": [69,70], "nashor": 29, "lich": 105
+  },
+  "Gangplank": { "level": 8, "Q": 4, "E": 2, "AD": 99, "linked": 3, "damage": 294, "hits": 1 },
+  "Bard": { "swiftmarch": "Recent chimes increase the first damaging Q or Meep only." }
+}

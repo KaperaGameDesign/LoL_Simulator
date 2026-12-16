@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-12",
+  "source": "Czasy odczytane przez gracza z dwóch nagrań PBE przy 144 fps. Zapisane jako numery klatek po zaokrągleniu czasu × fps.",
+  "champion": "Katarina",
+  "level": 1,
+  "fps": 144,
+  "observations": {
+    "attackSpeed": 0.658,
+    "ravenous": {
+      "item": 3074,
+      "first": { "start": 745, "hit": 775 },
+      "second": { "start": 961, "hit": 996 },
+      "castStart": 1039,
+      "castEndAndDamage": 1073,
+      "next": { "start": 1183, "hit": 1217 }
+    },
+    "titanic": {
+      "item": 3748,
+      "first": { "start": 634, "hit": 667 },
+      "second": { "start": 856, "hit": 884 },
+      "click": 922,
+      "animation": true,
+      "castBar": false,
+      "damageAndCooldown": 967,
+      "next": { "start": 1154, "hit": 1187 }
+    }
+  },
+  "reconstruction": {
+    "notes": "Cel w zasięgu, ciągłe AA. Po drugim trafieniu czekamy do aktywacji według nagrania. Dla Titanica traktujemy obrażenia i start CD jako wzmocnione trafienie. Nie znamy klatki rozpoczęcia tego AA. Czas od kliknięcia do trafienia nie jest pomiarem samego windupu."
+  }
+}

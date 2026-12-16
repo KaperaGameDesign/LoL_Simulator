@@ -1,0 +1,266 @@
+{
+  "source": "champion:Aphelios",
+  "spell": "P",
+  "controls": [
+    {
+      "id": "w1",
+      "label": "Main weapon",
+      "type": "number",
+      "default": 1,
+      "uiDefault": 1,
+      "max": 5,
+      "options": [
+        "Calibrum",
+        "Severum",
+        "Gravitum",
+        "Infernum",
+        "Crescendum"
+      ]
+    },
+    {
+      "id": "w2",
+      "label": "Off-hand weapon",
+      "type": "number",
+      "default": 2,
+      "uiDefault": 2,
+      "max": 5,
+      "options": [
+        "Calibrum",
+        "Severum",
+        "Gravitum",
+        "Infernum",
+        "Crescendum"
+      ]
+    },
+    {
+      "id": "w3",
+      "label": "Next weapon",
+      "type": "number",
+      "default": 3,
+      "uiDefault": 3,
+      "max": 5,
+      "options": [
+        "Calibrum",
+        "Severum",
+        "Gravitum",
+        "Infernum",
+        "Crescendum"
+      ]
+    },
+    {
+      "id": "w4",
+      "label": "Fourth weapon",
+      "type": "number",
+      "default": 4,
+      "uiDefault": 4,
+      "max": 5,
+      "options": [
+        "Calibrum",
+        "Severum",
+        "Gravitum",
+        "Infernum",
+        "Crescendum"
+      ]
+    },
+    {
+      "id": "w5",
+      "label": "Fifth weapon",
+      "type": "number",
+      "default": 5,
+      "uiDefault": 5,
+      "max": 5,
+      "options": [
+        "Calibrum",
+        "Severum",
+        "Gravitum",
+        "Infernum",
+        "Crescendum"
+      ]
+    },
+    {
+      "id": "ad",
+      "label": "Attack damage points",
+      "type": "number",
+      "default": 6,
+      "uiDefault": 6,
+      "max": 6
+    },
+    {
+      "id": "as",
+      "label": "Attack speed points",
+      "type": "number",
+      "default": 6,
+      "uiDefault": 6,
+      "max": 6
+    },
+    {
+      "id": "leth",
+      "label": "Lethality points",
+      "type": "number",
+      "default": 6,
+      "uiDefault": 6,
+      "max": 6
+    }
+  ],
+  "effects": [
+    {
+      "name": "The Hitman and the Seer: attack damage",
+      "mode": "flat",
+      "stat": "ad",
+      "value": {
+        "mul": [
+          {
+            "data": "ADPerRank"
+          },
+          {
+            "min": [
+              {
+                "var": "ad"
+              },
+              {
+                "var": "level"
+              }
+            ]
+          }
+        ]
+      },
+      "basis": "PBE Aphelios P, wiki"
+    },
+    {
+      "name": "The Hitman and the Seer: attack speed",
+      "mode": "flat",
+      "stat": "attackSpeed",
+      "value": {
+        "mul": [
+          {
+            "data": "ASPerRank"
+          },
+          {
+            "min": [
+              {
+                "var": "as"
+              },
+              {
+                "max": [
+                  0,
+                  {
+                    "add": [
+                      {
+                        "var": "level"
+                      },
+                      {
+                        "mul": [
+                          -1,
+                          {
+                            "min": [
+                              {
+                                "var": "ad"
+                              },
+                              {
+                                "var": "level"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "basis": "PBE Aphelios P, wiki"
+    },
+    {
+      "name": "The Hitman and the Seer: lethality",
+      "mode": "flat",
+      "stat": "lethality",
+      "value": {
+        "mul": [
+          {
+            "data": "APPerRank"
+          },
+          {
+            "min": [
+              {
+                "var": "leth"
+              },
+              {
+                "max": [
+                  0,
+                  {
+                    "add": [
+                      {
+                        "var": "level"
+                      },
+                      {
+                        "mul": [
+                          -1,
+                          {
+                            "min": [
+                              {
+                                "var": "ad"
+                              },
+                              {
+                                "var": "level"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "mul": [
+                          -1,
+                          {
+                            "min": [
+                              {
+                                "var": "as"
+                              },
+                              {
+                                "max": [
+                                  0,
+                                  {
+                                    "add": [
+                                      {
+                                        "var": "level"
+                                      },
+                                      {
+                                        "mul": [
+                                          -1,
+                                          {
+                                            "min": [
+                                              {
+                                                "var": "ad"
+                                              },
+                                              {
+                                                "var": "level"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "basis": "PBE Aphelios P, wiki"
+    }
+  ],
+  "notModeled": [
+    "One skill point per level: attack damage first, then attack speed, then lethality, each up to the number set"
+  ]
+}

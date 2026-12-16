@@ -1,0 +1,604 @@
+{
+ "alias": "Sylas",
+ "name": "Sylas",
+ "stats": {
+  "hp": {
+   "base": 600,
+   "perLevel": 122
+  },
+  "hpRegen": {
+   "base": 1.8,
+   "perLevel": 0.18
+  },
+  "ad": {
+   "base": 61,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 29,
+   "perLevel": 5.2
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.55
+  },
+  "resource": {
+   "type": 0,
+   "base": 400,
+   "perLevel": 70,
+   "regen": 1.6,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 340,
+  "attackRange": 175,
+  "attackSpeed": {
+   "base": 0.645,
+   "ratio": 0.645,
+   "perLevelPercent": 3.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.26,
+   "mAttackTotalTime": 1.55,
+   "mAttackProbability": 1
+  },
+  "extra": [
+   {
+    "mAttackName": "SylasBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.099465,
+    "mAttackName": "SylasCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "SylasBasicAttack": {
+   "script": "SylasBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3821,
+   "castFrame": 9,
+   "missileSpeed": 1750,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1750,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "SylasBasicAttack2": {
+   "script": "SylasBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3821,
+   "castFrame": 9,
+   "missileSpeed": 1750,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1750,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "SylasCritAttack": {
+   "script": "SylasCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3821,
+   "castFrame": 10,
+   "missileSpeed": 1750,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1750,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "SylasQ",
+   "ability": "SylasQAbility",
+   "spells": {
+    "SylasQ": {
+     "script": "SylasQ",
+     "name": "Chain Lash",
+     "cooldown": [10, 10, 9, 8, 7, 6, 6],
+     "cost": [0, 55, 55, 55, 55, 55, 55],
+     "castRange": [850, 850, 850, 850, 850, 850, 850],
+     "castRadius": [775, 775, 775, 775, 775, 775, 775],
+     "dataValues": {
+      "BaseDamage": [20, 40, 60, 80, 100, 120, 140],
+      "APRatio1": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "ExplosionBaseDamage": [5, 60, 115, 170, 225, 280, 335],
+      "APRatio2": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      "SlowAmount": [0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4],
+      "MinionMod": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "Q2AoE": [180, 180, 180, 180, 180, 180, 180],
+      "DetonationDelay": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "SlowDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "MonsterMod": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio1",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "SlowAmountCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "SlowAmount",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "ExplosionDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "ExplosionBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio2",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SylasQ_Tooltip",
+      "nameKey": "Spell_SylasQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "ExplosionBaseDamage", "SlowAmount", "Cooldown"]
+     },
+     "mCastTime": 0.4,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 6.4,
+     "missileSpeed": 1800,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 70,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1800,
+      "travelTime": null,
+      "width": 70
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "SylasW",
+   "ability": "SylasWAbility",
+   "spells": {
+    "SylasW": {
+     "script": "SylasW",
+     "name": "Kingslayer",
+     "cooldown": [12, 12, 10.5, 9, 7.5, 6, 5.25],
+     "cost": [0, 50, 60, 70, 80, 90, 100],
+     "castRange": [],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "Damage": [40, 75, 110, 145, 180, 215, 250],
+      "Healing": [0, 20, 40, 60, 80, 100, 120],
+      "MaxHealingPercentAmp": [2, 2, 2, 2, 2, 2, 2],
+      "MaxExecuteThreshold": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "DamageAPRatio": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "HealMinAPRatio": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "HealMinHPRatio": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05]
+     },
+     "calculations": {
+      "MinDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "DamageAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MinHealing": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Healing",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "HealMinAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mDataValue": "HealMinHPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxHealing": {
+       "mMultiplier": {
+        "mDataValue": "MaxHealingPercentAmp",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "MinHealing",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SylasW_Tooltip",
+      "nameKey": "Spell_SylasW_Name",
+      "costKey": null,
+      "levelUp": ["Damage", "Healing", "Cooldown", "Cost"]
+     },
+     "mCastTime": 0.15,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_AttackReset", "Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Strike"],
+     "mAnimationName": ""
+    },
+    "SylasWDamageAndHeal": {
+     "script": "SylasWDamageAndHeal",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "SylasE",
+   "ability": "SylasEAbility",
+   "spells": {
+    "SylasE": {
+     "script": "SylasE",
+     "name": "Abscond / Abduct",
+     "cooldown": [13, 13, 12, 11, 10, 9, 9],
+     "cost": [0, 65, 65, 65, 65, 65, 65],
+     "castRange": [],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "PullDamage": [30, 80, 130, 180, 230, 280, 330],
+      "KnockUpDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "APRatio": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "PullDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SylasE_Tooltip",
+      "nameKey": "Spell_SylasE_Name",
+      "costKey": null,
+      "levelUp": ["PullDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1800,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_ImmobilizingCCAbility", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_Ranged_StopsFirstHit", "Trait_Low_Damage"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "SylasE2": {
+     "script": "SylasE2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [850, 850, 850, 850, 850, 850, 850],
+     "castRadius": [275, 275, 275, 275, 275, 275, 275],
+     "dataValues": {
+      "BaseDamage": [20, 50, 80, 110, 140, 170, 200]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1600,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_AttackReset", "Trait_ImmobilizingCCSpell"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3_B",
+     "missile": {
+      "type": "AcceleratingMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "SylasEShield": {
+     "script": "SylasEShield",
+     "name": null,
+     "cooldown": [16, 16, 15, 14, 13, 12, 11],
+     "cost": [],
+     "castRange": [300, 300, 300, 300, 300, 300, 300],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.1,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 10,
+     "missileSpeed": 2200,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell_Passive"
+    }
+   }
+  },
+  "R": {
+   "root": "SylasR",
+   "ability": "SylasRAbility",
+   "spells": {
+    "SylasR": {
+     "script": "SylasR",
+     "name": "Hijack",
+     "cooldown": [80, 80, 55, 30, 10, 10, 10],
+     "cost": [0, 75, 75, 75, 75, 75, 75],
+     "castRange": [950, 950, 950, 950, 950, 950, 950],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {
+      "EnemyCooldownPercent": [2, 2, 2, 2, 2, 2, 2],
+      "EnemyCooldownTooltip": [200, 200, 200, 200, 200, 200, 200],
+      "MinimumEnemyCooldown": [40, 40, 40, 40, 40, 40, 40],
+      "UltHoldDuration": [90, 90, 90, 90, 90, 90, 90]
+     },
+     "calculations": {
+      "PerTargetCooldown": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "__type": "CooldownMultiplierCalculationPart"
+         },
+         "mPart2": {
+          "mNumber": 200,
+          "__type": "NumberCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SylasR_Tooltip",
+      "nameKey": "Spell_SylasR_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "castFrame": 5,
+     "missileSpeed": 2200,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 16387,
+     "mSpellTags": ["Trait_Ultimate", "Trait_AttackReset"],
+     "mAnimationName": "Spell4_Cast",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2200,
+      "travelTime": null,
+      "width": 100
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "SylasPassive",
+   "ability": "SylasPassiveAbility",
+   "spells": {
+    "SylasPassive": {
+     "script": "SylasPassive",
+     "name": "Petricite Burst",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "AoE": [300, 300, 300, 300, 300, 300, 300],
+      "PassiveCharges": [2, 3, 3, 3, 3, 3, 3],
+      "PassiveDuration": [4, 4, 4, 4, 4, 4, 4],
+      "CheatingThreshold": [25, 25, 25, 25, 25, 25, 25],
+      "PassiveAttackSpeed": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+      "MonsterDamageMulti": [1.15, 1.15, 1.15, 1.15, 1.15, 1.15, 1.15]
+     },
+     "calculations": {
+      "PassiveDamage": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mCoefficient": 1.3,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 0.3,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "PassiveAoEDamage": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mCoefficient": 0.4,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 0.2,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SylasPassive_Tooltip",
+      "nameKey": "Spell_SylasPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "castConeDistance": 300,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 517,
+ "roles": ["mage", "assassin"]
+}

@@ -1,0 +1,24 @@
+{
+  "source": "rune:8128",
+  "controls": [
+    {"id": "souls", "type": "number", "label": "Souls collected", "default": 0, "uiDefault": 10}
+  ],
+  "procs": [
+    {
+      "name": "Dark Harvest",
+      "on": "damage",
+      "when": [{"damageClass": "nonProc"}, {"targetHpBelow": {"data": "HarvestThreshold"}}],
+      "cooldown": {"data": "Cooldown"},
+      "do": [
+        {
+          "damage": {
+            "add": [{"calc": "TotalDamage"}, {"mul": [{"data": "DamagePerSoulEssence"}, {"var": "souls"}]}]
+          },
+          "damageType": "adaptive"
+        }
+      ],
+      "note": "only non-proc damage (📖 wiki), so item actives count (✔ Gunblade) and item procs do not (✔ The Collector); target HP before the damage: the hit that takes it below 50% does not harvest, the next one does (✔ Practice Tool); the soul from this harvest is not added in the fight",
+      "basis": "tooltip"
+    }
+  ]
+}

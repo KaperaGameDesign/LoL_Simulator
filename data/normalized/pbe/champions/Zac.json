@@ -1,0 +1,772 @@
+{
+ "alias": "Zac",
+ "name": "Zac",
+ "stats": {
+  "hp": {
+   "base": 685,
+   "perLevel": 109
+  },
+  "hpRegen": {
+   "base": 0,
+   "perLevel": 0.1
+  },
+  "ad": {
+   "base": 60,
+   "perLevel": 3.4
+  },
+  "armor": {
+   "base": 33,
+   "perLevel": 5.2
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": null,
+   "base": 0,
+   "perLevel": 0,
+   "regen": 0,
+   "regenPerLevel": 0
+  },
+  "moveSpeed": 340,
+  "attackRange": 175,
+  "attackSpeed": {
+   "base": 0.736,
+   "ratio": 0.638,
+   "perLevelPercent": 1.6
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.363,
+   "mAttackTotalTime": 1.568,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "ZacBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackCastTime": 0.363,
+    "mAttackTotalTime": 1.568,
+    "mAttackName": "ZacCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "ZacCritAttack": {
+   "script": "ZacCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.363,
+   "spellTotalTime": 1.568,
+   "castFrame": 12.15,
+   "missileSpeed": 1000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 512,
+   "mAnimationName": "Crit"
+  },
+  "ZacBasicAttack2": {
+   "script": "ZacBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.363,
+   "spellTotalTime": 1.568,
+   "castFrame": 11.57,
+   "missileSpeed": 1000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 512,
+   "mAnimationName": "Attack2"
+  },
+  "ZacBasicAttack": {
+   "script": "ZacBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.363,
+   "spellTotalTime": 1.568,
+   "castFrame": 11.745,
+   "missileSpeed": 1000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 512
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "ZacQ",
+   "ability": "ZacQAbility",
+   "spells": {
+    "ZacQ": {
+     "script": "ZacQ",
+     "name": "Stretching Strikes",
+     "cooldown": [14, 14, 12.5, 11, 9.5, 8, 8],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [30, 60, 90, 120, 150, 180, 210],
+      "APRatio": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "HealthRatio": [0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03],
+      "HPCost": [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08],
+      "MissileRange": [800, 800, 800, 800, 800, 800, 800],
+      "SlowAmount": [-0.4, -0.4, -0.4, -0.4, -0.4, -0.4, -0.4],
+      "SlowDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "TetherDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "TetherFalloffDistance": [900, 900, 900, 900, 900, 900, 900],
+      "MaxSlamDistance": [700, 700, 700, 700, 700, 700, 700],
+      "YankDistance": [300, 300, 300, 300, 300, 300, 300],
+      "CollisionAoE": [300, 300, 300, 300, 300, 300, 300]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mDataValue": "HealthRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxDamageTooltip": {
+       "mExpandedTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mSpellCalculationKey": "TotalDamage",
+          "__type": "CalculationReferencePart"
+         },
+         "mPart2": {
+          "mNumber": 2,
+          "__type": "NumberCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "HealthCostTooltip": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mDataValue": "HPCost",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mPart1": {
+           "mStat": 12,
+           "mCoefficient": 1,
+           "__type": "StatByCoefficientCalculationPart"
+          },
+          "mPart2": {
+           "mStat": 14,
+           "mCoefficient": 1,
+           "__type": "StatByCoefficientCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08],
+      [800, 800, 800, 800, 800, 800, 800],
+      [-0.4, -0.4, -0.4, -0.4, -0.4, -0.4, -0.4],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      [900, 900, 900, 900, 900, 900, 900],
+      [700, 700, 700, 700, 700, 700, 700],
+      [300, 300, 300, 300, 300, 300, 300],
+      [300, 300, 300, 300, 300, 300, 300]
+     ],
+     "tooltip": {
+      "key": "Spell_ZacQ_Tooltip",
+      "nameKey": "Spell_ZacQ_Name",
+      "costKey": "Spell_ZacQ_Cost",
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "mCastTime": 0.33,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 10,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 120,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_AttackReset", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_Strike", "Trait_Ranged_StopsFirstHit", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "ZacQMissile": {
+     "script": "ZacQMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [951, 951, 951, 951, 951, 951, 951],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "missileSpeed": 2800,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2800,
+      "travelTime": null,
+      "width": 80
+     }
+    },
+    "ZacQAttack": {
+     "script": "ZacQAttack",
+     "name": "Slam Together",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": "game_spell_displayname_ZacQAttack",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.33,
+     "spellCastTime": 0.33,
+     "spellTotalTime": 1.6,
+     "castFrame": 11.745,
+     "missileSpeed": 1000,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6831,
+     "mSpellTags": ["PositiveEffect_EmpowerAttack", "Trait_AttackReset"],
+     "mAnimationName": ""
+    }
+   }
+  },
+  "W": {
+   "root": "ZacW",
+   "ability": "ZacWAbility",
+   "spells": {
+    "ZacW": {
+     "script": "ZacW",
+     "name": "Unstable Matter",
+     "cooldown": [5, 5, 5, 5, 5, 5, 5],
+     "cost": [],
+     "castRange": [350, 350, 350, 350, 350, 350, 350],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [30, 40, 50, 60, 70, 80, 90],
+      "APRatioToPercentDamage": [0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03],
+      "BaseMaxHealthDamage": [0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09],
+      "HealthPercentTooltip": [3, 4, 5, 6, 7, 8, 9],
+      "HPCost": [0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04],
+      "PercentHealthDamage": [0.04, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09],
+      "RefundOnBlobPickup": [1, 1, 1, 1, 1, 1, 1],
+      "MaxMinionDamage": [200, 200, 200, 200, 200, 200, 200]
+     },
+     "calculations": {
+      "DisplayPercentDamage": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "HealthPercentTooltip",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatioToPercentDamage",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "TooltipHealthCost": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mDataValue": "HPCost",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mPart1": {
+           "mStat": 12,
+           "mCoefficient": 1,
+           "__type": "StatByCoefficientCalculationPart"
+          },
+          "mPart2": {
+           "mStat": 14,
+           "mCoefficient": 1,
+           "__type": "StatByCoefficientCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [40, 40, 50, 60, 70, 80, 80],
+      [0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04],
+      [0.04, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09],
+      [1, 1, 1, 1, 1, 1, 1],
+      [200, 200, 200, 200, 200, 200, 200],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_ZacW_Tooltip",
+      "nameKey": "Spell_ZacW_Name",
+      "costKey": "Spell_ZacW_Cost",
+      "levelUp": ["BaseDamage", "BaseMaxHealthDamage"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "E": {
+   "root": "ZacE",
+   "ability": "ZacEAbility",
+   "spells": {
+    "ZacE": {
+     "script": "ZacE",
+     "name": "Elastic Slingshot",
+     "cooldown": [24, 21, 18, 15, 12, 9, 9],
+     "cost": [],
+     "castRange": [300, 300, 300, 300, 300, 300, 300],
+     "castRadius": [250, 250, 250, 250, 250, 250, 250],
+     "dataValues": {
+      "BaseDamage": [60, 60, 105, 150, 195, 240, 240],
+      "HPCost": [0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04],
+      "MaxRange": [1050, 1200, 1350, 1500, 1650, 1800, 1950],
+      "ChannelTime": [0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4],
+      "MinimumStun": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "MinimumSpeed": [500, 500, 500, 500, 500, 500, 500],
+      "MaximumSpeed": [1350, 1350, 1350, 1350, 1350, 1350, 1350],
+      "DistanceToSpeedRatio": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "KnockupRadius": [265, 265, 265, 265, 265, 265, 265],
+      "VFXWarningTime": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "MaxStun": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mDataValue": "MinimumStun",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mNumber": 2,
+          "__type": "NumberCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.8,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "HealthCostTooltip": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mDataValue": "HPCost",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mPart1": {
+           "mStat": 12,
+           "mCoefficient": 1,
+           "__type": "StatByCoefficientCalculationPart"
+          },
+          "mPart2": {
+           "mStat": 14,
+           "mCoefficient": 1,
+           "__type": "StatByCoefficientCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [60, 60, 105, 150, 195, 240, 240],
+      [0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04],
+      [1050, 1200, 1350, 1500, 1650, 1800, 1950],
+      [0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [500, 500, 500, 500, 500, 500, 500],
+      [1350, 1350, 1350, 1350, 1350, 1350, 1350],
+      [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      [265, 265, 265, 265, 265, 265, 265],
+      [1, 1, 1, 1, 1, 1, 1]
+     ],
+     "tooltip": {
+      "key": "Spell_ZacE_Tooltip",
+      "nameKey": "Spell_ZacE_Name",
+      "costKey": "Spell_ZacE_Cost",
+      "levelUp": ["BaseDamage", "MaxRange", "Cooldown"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.5,
+     "mChannelDuration": [0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4],
+     "missileSpeed": 1500,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Target_Area", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell3_windup"
+    }
+   }
+  },
+  "R": {
+   "root": "ZacR",
+   "ability": "ZacRAbility",
+   "spells": {
+    "ZacR": {
+     "script": "ZacR",
+     "name": "Let's Bounce!",
+     "cooldown": [120, 120, 105, 90, 90, 90, 90],
+     "cost": [],
+     "castRange": [300, 300, 300, 300, 300, 300, 300],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {
+      "Bounces": [4, 4, 4, 4, 4, 4, 4],
+      "TimeBetweenBounces": [1, 1, 1, 1, 1, 1, 1],
+      "KnockupDuration": [1, 1, 1, 1, 1, 1, 1],
+      "BaseDamageBounce": [50, 120, 190, 260, 330, 400, 470],
+      "DamageReductionBounce": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "KnockbackDistance": [250, 250, 250, 250, 250, 250, 250],
+      "KnockbackRange": [300, 300, 300, 300, 300, 300, 300],
+      "BeginningMS": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "EndingMS": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "SlowAmount": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "SlowDuration": [1, 1, 1, 1, 1, 1, 1],
+      "BounceAPRatioTooltip": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4]
+     },
+     "calculations": {
+      "DamagePerBounce": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamageBounce",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "BounceAPRatioTooltip",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "DamagePerSubsequentBounce": {
+       "mMultiplier": {
+        "mDataValue": "DamageReductionBounce",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "DamagePerBounce",
+       "__type": "GameCalculationModified"
+      },
+      "DurationTooltip": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mDataValue": "TimeBetweenBounces",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mSubparts": [
+           {
+            "mDataValue": "Bounces",
+            "__type": "NamedDataValueCalculationPart"
+           },
+           {
+            "mNumber": -1,
+            "__type": "NumberCalculationPart"
+           }
+          ],
+          "__type": "SumOfSubPartsCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxDamageTooltip": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BounceAPRatioTooltip",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "BaseDamageBounce",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mPart1": {
+          "mPart1": {
+           "mSubparts": [
+            {
+             "mDataValue": "BaseDamageBounce",
+             "__type": "NamedDataValueCalculationPart"
+            },
+            {
+             "mDataValue": "BounceAPRatioTooltip",
+             "__type": "StatByNamedDataValueCalculationPart"
+            }
+           ],
+           "__type": "SumOfSubPartsCalculationPart"
+          },
+          "mPart2": {
+           "mDataValue": "DamageReductionBounce",
+           "__type": "NamedDataValueCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         },
+         "mPart2": {
+          "mSubparts": [
+           {
+            "mDataValue": "Bounces",
+            "__type": "NamedDataValueCalculationPart"
+           },
+           {
+            "mNumber": -1,
+            "__type": "NumberCalculationPart"
+           }
+          ],
+          "__type": "SumOfSubPartsCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ZacR_Tooltip",
+      "nameKey": "Spell_ZacR_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["BaseDamageBounce", "Cooldown"]
+     },
+     "mCastTime": 0.3,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.5,
+     "mChannelDuration": [1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1],
+     "missileSpeed": 1800,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ChannelSpell", "Trait_ImmobilizingCCSpell", "Trait_KnockBack", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "P": {
+   "root": "ZacPassiveChunkDrop",
+   "ability": "ZacPassiveChunkDropAbility",
+   "spells": {
+    "ZacPassiveChunkDrop": {
+     "script": "ZacPassiveChunkDrop",
+     "name": "Cell Division",
+     "cooldown": [300, 300, 300, 300, 300, 300, 300],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {
+      "ReviveCooldown": [300, 300, 300, 300, 300, 300, 300]
+     },
+     "calculations": {
+      "HealPercent": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 0.04,
+         "mEndValue": 0.08,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "ReviveBlobletDuration": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 8,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": -1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 10,
+           "mAdditionalBonusAtThisLevel": -1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mAdditionalBonusAtThisLevel": -1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 17,
+           "mAdditionalBonusAtThisLevel": -1,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalHeal": {
+       "mMultiplier": {
+        "mStat": 12,
+        "mCoefficient": 1,
+        "__type": "StatByCoefficientCalculationPart"
+       },
+       "mModifiedGameCalculation": "HealPercent",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ZacPassiveChunkDrop_Tooltip",
+      "nameKey": "Spell_ZacPassiveChunkDrop_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 154,
+ "roles": ["tank", "fighter"]
+}

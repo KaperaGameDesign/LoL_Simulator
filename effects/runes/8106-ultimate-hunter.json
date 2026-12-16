@@ -1,0 +1,13 @@
+{
+  "source": "rune:8106",
+  "controls": [{"id": "bounty", "type": "number", "label": "Bounty Hunter stacks", "default": 0, "max": 5}],
+  "effects": [
+    {
+      "name": "Ultimate Hunter",
+      "mode": "flat",
+      "stat": "ultimateHaste",
+      "value": {"add": [{"data": "StartingUltAH"}, {"mul": [{"data": "AdditionalUltAH"}, {"var": "bounty"}]}]},
+      "basis": "tooltip"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "source": "item:6653",
+  "procs": [
+    {
+      "name": "Torment",
+      "on": "damage",
+      "when": [
+        {
+          "damageClass": "ability"
+        }
+      ],
+      "takesProcScale": true,
+      "do": [
+        {
+          "dot": "torment",
+          "perSecond": {
+            "mul": [
+              {
+                "data": "BurnPercentHealthDamage"
+              },
+              {
+                "var": "targetMaxHp"
+              }
+            ]
+          },
+          "duration": {
+            "data": "BurnDuration"
+          },
+          "tick": {
+            "data": "TickFrequency"
+          },
+          "damageType": "magic"
+        }
+      ],
+      "note": "ability damage includes item actives and Unending Despair, also Aftershock and Zaz'Zak (both checked on Liandry's); Sunfire/Hollow Radiance burns, Titanborn and Titanic's empowered attack do not (✔ Practice Tool); Katarina R's knife triggers it at 25% (📖 wiki: a bug; ✔ K7): takesProcScale",
+      "basis": "tooltip"
+    }
+  ],
+  "amps": [
+    {
+      "name": "Suffering",
+      "value": {
+        "min": [
+          {
+            "data": "DamageIncreaseMax"
+          },
+          {
+            "mul": [
+              {
+                "data": "DamageIncreasePerSecond"
+              },
+              {
+                "floor": {
+                  "var": "combatTime"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "note": "+2% per whole second of champion combat (✔ Practice Tool: 2% steps, max 6%); not on true damage (📖 wiki). the wiki says it multiplies with other amplifiers, but the Practice Tool shows it adds (with Coup de Grace: 558 and 568, not 559 and 570)",
+      "basis": "tooltip",
+      "when": [
+        {
+          "damageType": [
+            "magic",
+            "physical"
+          ]
+        }
+      ],
+      "timeline": "buff"
+    }
+  ],
+  "notModeled": [
+    "MaxDamageHPThreshold (1250): meaning unknown"
+  ],
+  "values": [
+    {
+      "label": "Torment",
+      "value": {
+        "mul": [
+          {
+            "data": "BurnPercentHealthDamage"
+          },
+          {
+            "data": "BurnDuration"
+          },
+          {
+            "var": "targetMaxHp"
+          }
+        ]
+      },
+      "unit": "magic",
+      "note": "over 3 s, from the target's max HP"
+    },
+    {
+      "label": "Torment: of the target's max HP",
+      "value": {
+        "mul": [
+          {
+            "data": "BurnPercentHealthDamage"
+          },
+          {
+            "data": "BurnDuration"
+          }
+        ]
+      },
+      "unit": "%",
+      "note": "1% every 0.5 s"
+    },
+    {
+      "label": "Suffering",
+      "value": {
+        "data": "DamageIncreaseMax"
+      },
+      "unit": "%",
+      "note": "+2% per whole second in combat, Torment included"
+    }
+  ]
+}

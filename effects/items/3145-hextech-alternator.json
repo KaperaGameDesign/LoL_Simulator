@@ -1,0 +1,14 @@
+{
+  "source": "item:3145",
+  "procs": [
+    {
+      "name": "Revved",
+      "on": "damage",
+      "cooldown": {"data": "Cooldown"},
+      "takesProcScale": true,
+      "do": [{"damage": {"calc": "DamageAmount"}, "damageType": "magic"}],
+      "note": "item damage counts: Gunblade's active triggers it (✔ Practice Tool); DoT ticks too (✔ Practice Tool); Katarina R's knife triggers it at 25% (📖 wiki: a bug): takesProcScale",
+      "basis": "tooltip"
+    }
+  ]
+}

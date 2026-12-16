@@ -1,0 +1,41 @@
+{
+  "source": "item:3107",
+  "activeRange": {"data":"CastRange"},
+  "procs": [
+    {
+      "name": "Intervention",
+      "on": "active",
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "do": [
+        {
+          "damage": {
+            "mul": [
+              {
+                "data": "DamageToChampions"
+              },
+              {
+                "var": "targetMaxHp"
+              }
+            ]
+          },
+          "damageType": "true",
+          "delay": 2.5
+        },
+        {
+          "heal": {
+            "calc": "HealAmount"
+          },
+          "delay": 2.5,
+          "target": "both"
+        }
+      ],
+      "basis": "tooltip",
+      "note": "lands after 2.5 s (tooltip)"
+    }
+  ],
+  "notModeled": [
+    "weaker heal on allies healed by another Redemption in the last 8 s"
+  ]
+}

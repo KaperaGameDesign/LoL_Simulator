@@ -1,0 +1,817 @@
+{
+ "alias": "Ryze",
+ "name": "Ryze",
+ "stats": {
+  "hp": {
+   "base": 620,
+   "perLevel": 124
+  },
+  "hpRegen": {
+   "base": 1.6,
+   "perLevel": 0.16
+  },
+  "ad": {
+   "base": 55,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 22,
+   "perLevel": 4.7
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 300,
+   "perLevel": 70,
+   "regen": 1.6,
+   "regenPerLevel": 0.2
+  },
+  "moveSpeed": 340,
+  "attackRange": 550,
+  "attackSpeed": {
+   "base": 0.658,
+   "ratio": 0.625,
+   "perLevelPercent": 2.11
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.1,
+   "mAttackProbability": 1
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0,
+    "mAttackName": "RyzeBasicAttack2"
+   },
+   {
+    "mAttackProbability": 0,
+    "mAttackName": "RyzeBasicAttack3"
+   },
+   {
+    "mAttackProbability": 0,
+    "mAttackName": "RyzeBasicAttack4"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.1,
+    "mAttackName": "RyzeCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "RyzeBasicAttack4": {
+   "script": "RyzeBasicAttack4",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [402, 402, 402, 402, 402, 402, 402],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 9,
+   "missileSpeed": 2400,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Attack4",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2400,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "RyzeBasicAttack3": {
+   "script": "RyzeBasicAttack3",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [402, 402, 402, 402, 402, 402, 402],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 9,
+   "missileSpeed": 2400,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Attack3",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2400,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "RyzeBasicAttack2": {
+   "script": "RyzeBasicAttack2",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [402, 402, 402, 402, 402, 402, 402],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 9,
+   "missileSpeed": 2400,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2400,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "RyzeBasicAttack": {
+   "script": "RyzeBasicAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [402, 402, 402, 402, 402, 402, 402],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 9,
+   "missileSpeed": 2400,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2400,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "RyzeCritAttack": {
+   "script": "RyzeCritAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [402, 402, 402, 402, 402, 402, 402],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 9,
+   "missileSpeed": 2400,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2400,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "RyzeQWrapper",
+   "ability": "RyzeQWrapperAbility",
+   "spells": {
+    "RyzeQWrapper": {
+     "script": "RyzeQWrapper",
+     "name": "Overload",
+     "cooldown": [5, 5, 5, 5, 5, 5, 5],
+     "cost": [0, 40, 38, 36, 34, 32, 32],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [55, 75, 95, 115, 135, 155, 175],
+      "APRatio": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "DamageAmp": [30, 40, 50, 60, 70, 80, 90],
+      "MovementSpeedAmount": [25, 30, 35, 40, 45, 50, 55],
+      "MovementSpeedDuration": [2, 2, 2, 2, 2, 2, 2],
+      "MaximumRunes": [2, 2, 2, 2, 2, 2, 2],
+      "RuneDuration": [4, 4, 4, 4, 4, 4, 4]
+     },
+     "calculations": {
+      "QDamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.02,
+         "mStatFormula": 2,
+         "__type": "AbilityResourceByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_RyzeQWrapper_Tooltip",
+      "nameKey": "Spell_RyzeQWrapper_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "MovementSpeedAmount", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.5,
+     "missileSpeed": 1700,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 55,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Ranged_StopsFirstHit"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "RyzeQ": {
+     "script": "RyzeQ",
+     "name": null,
+     "cooldown": [6, 6, 6, 6, 6, 6, 6],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [35, 60, 85, 110, 135, 160, 185],
+      [4, 4, 4, 4, 4, 4, 4],
+      [55, 55, 55, 55, 55, 55, 55],
+      [22, 25, 28, 31, 34, 37, 40],
+      [2, 2, 2, 2, 2, 2, 2],
+      [2, 2, 2, 2, 2, 2, 2],
+      [3, 3, 3, 3, 3, 3, 3],
+      [3, 3, 3, 3, 3, 3, 3],
+      [2, 2, 2, 2, 2, 2, 2],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.5,
+     "missileSpeed": 1700,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 55,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1700,
+      "travelTime": null,
+      "width": 55
+     }
+    },
+    "RyzeQMissile": {
+     "script": "RyzeQMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [25, 50, 75, 100, 125, 150, 175],
+      [3, 3, 3, 3, 3, 3, 3],
+      [40, 40, 40, 40, 40, 40, 40],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.5,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 55,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1500,
+      "travelTime": null,
+      "width": 55
+     }
+    },
+    "RyzeQMS": {
+     "script": "RyzeQMS",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [625, 625, 625, 625, 625, 625, 625],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [0, 10, 20, 30, 40, 50, 60],
+      [30, 60, 90, 120, 150, 180, 210],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 5.365,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "W": {
+   "root": "RyzeW",
+   "ability": "RyzeWAbility",
+   "spells": {
+    "RyzeW": {
+     "script": "RyzeW",
+     "name": "Rune Prison",
+     "cooldown": [11, 11, 10.5, 10, 9.5, 9, 8.5],
+     "cost": [0, 50, 60, 70, 80, 90, 100],
+     "castRange": [550, 550, 550, 550, 550, 550, 550],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {
+      "SlowAmount": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "BaseDamage": [30, 60, 90, 120, 150, 180, 210],
+      "CCDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5]
+     },
+     "calculations": {
+      "WDamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.7,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 0.03,
+         "mStatFormula": 2,
+         "__type": "AbilityResourceByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_RyzeW_Tooltip",
+      "nameKey": "Spell_RyzeW_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Low_Damage"],
+     "mAnimationName": "Spell2"
+    },
+    "RyzeWRoot": {
+     "script": "RyzeWRoot",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "RyzeWShield": {
+     "script": "RyzeWShield",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "RyzeE",
+   "ability": "RyzeEAbility",
+   "spells": {
+    "RyzeE": {
+     "script": "RyzeE",
+     "name": "Spell Flux",
+     "cooldown": [3.75, 3.5, 3.25, 3, 2.75, 2.5, 2.5],
+     "cost": [0, 40, 50, 60, 70, 80, 90],
+     "castRange": [550, 550, 550, 550, 550, 550, 550],
+     "castRadius": [350, 350, 350, 350, 350, 350, 350],
+     "dataValues": {
+      "BaseDamage": [30, 60, 90, 120, 150, 180, 210],
+      "APRatio": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "DebuffDuration": [4, 4, 4, 4, 4, 4, 4],
+      "BounceRadius": [350, 350, 350, 350, 350, 350, 350],
+      "DamageAmp": [0, 10, 20, 30, 40, 50, 60],
+      "BounceRadiusLargeUnit": [400, 400, 400, 400, 400, 400, 400],
+      "BounceRadiusQSmallUnit": [350, 350, 350, 350, 350, 350, 350],
+      "BounceRadiusQLargeUnit": [500, 500, 500, 500, 500, 500, 500]
+     },
+     "calculations": {
+      "EDamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.02,
+         "mStatFormula": 2,
+         "__type": "AbilityResourceByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_RyzeE_Tooltip",
+      "nameKey": "Spell_RyzeE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 3500,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Low_Damage", "Trait_AoE"],
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 4000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "RyzeEMissile": {
+     "script": "RyzeEMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 7.5,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 14346,
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1500,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "RyzeR",
+   "ability": "RyzeRAbility",
+   "spells": {
+    "RyzeR": {
+     "script": "RyzeR",
+     "name": "Realm Warp",
+     "cooldown": [180, 180, 160, 140, 140, 140, 140],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [3000, 3000, 3000, 3000, 3000, 3000, 3000],
+     "castRadius": [365, 365, 365, 365, 365, 365, 365],
+     "dataValues": {
+      "ChargeTime": [2.1, 2.1, 2.1, 2.1, 2.1, 2.1, 2.1],
+      "TeleportTime": [0.65, 0.65, 0.65, 0.65, 0.65, 0.65, 0.65],
+      "AllyIndicatorBuffDuration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "ChargeTimeTooltip": [2, 2, 2, 2, 2, 2, 2],
+      "OverloadDamageBonus": [10, 40, 70, 100, 130, 160, 190],
+      "OverloadHealPercent": [0, 20, 25, 30, 40, 50, 60],
+      "HealPercentMinionMod": [0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33],
+      "MinimumCastRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000]
+     },
+     "calculations": {},
+     "effectAmount": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [6, 6, 6, 6, 6, 6, 6],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_RyzeR_Tooltip",
+      "nameKey": "Spell_RyzeR_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "OverloadDamageBonus"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 1,
+     "castFrame": 5.365,
+     "missileSpeed": 1700,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_Teleport"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "RyzeR2": {
+     "script": "RyzeR2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [2500, 2500, 2500, 2500, 2500, 2500, 2500],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [12, 12, 12, 12, 12, 12, 12],
+      [100, 100, 100, 100, 100, 100, 100],
+      [50, 50, 75, 100, 100, 100, 100],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [150, 150, 250, 350, 350, 350, 350],
+      [6, 6, 6, 6, 6, 6, 6],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.75,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 5.365,
+     "missileSpeed": 4000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoUsed": [3, 3, 3, 3, 3, 3, 3],
+     "mLineWidth": 55,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_Ultimate"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 4000,
+      "travelTime": null,
+      "width": 55
+     }
+    },
+    "RyzeRChannel": {
+     "script": "RyzeRChannel",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [2000, 2000, 2000, 2000, 2000, 2000, 2000],
+     "castRadius": [450, 450, 450, 450, 450, 450, 450],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [4, 4, 4, 4, 4, 4, 4],
+      [100, 100, 100, 100, 100, 100, 100],
+      [25, 25, 40, 55, 55, 55, 55],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [150, 150, 250, 350, 350, 350, 350],
+      [6, 6, 6, 6, 6, 6, 6],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 1,
+     "castFrame": 5.365,
+     "missileSpeed": 1700,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_Ultimate"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell1"
+    }
+   }
+  },
+  "P": {
+   "root": "RyzePassive",
+   "ability": "RyzePassiveAbility",
+   "spells": {
+    "RyzePassive": {
+     "script": "RyzePassive",
+     "name": "Arcane Mastery",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [625, 625, 625, 625, 625, 625, 625],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {
+      "PercentManaIncrease": [10, 10, 10, 10, 10, 10, 10],
+      "APAmount": [100, 100, 100, 100, 100, 100, 100]
+     },
+     "calculations": {
+      "{92bc0080}": {
+       "mFormulaParts": [
+        {
+         "mCoefficient": 0.05,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "PassiveManaCalcTooltip": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "PercentManaIncrease",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mPrecision": -1,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [0, 10, 20, 30, 40, 50, 60],
+      [30, 60, 90, 120, 150, 180, 210],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_RyzePassive_Tooltip",
+      "nameKey": "Spell_RyzePassive_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 5.365,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 13,
+ "roles": ["mage"]
+}

@@ -1,0 +1,30 @@
+{
+  "source": "champion:Ryze",
+  "spell": "P",
+  "effects": [
+    {
+      "name": "Arcane Mastery: maximum mana from AP",
+      "mode": "feedback",
+      "stat": "mana",
+      "value": {
+        "mul": [
+          {
+            "data": "PercentManaIncrease"
+          },
+          0.01,
+          {
+            "div": [
+              {
+                "stat": "ap"
+              },
+              {
+                "data": "APAmount"
+              }
+            ]
+          }
+        ]
+      },
+      "basis": "PBE Ryze P, measured in game (RY1): mana and AP settle at the fixed point of the loop"
+    }
+  ]
+}

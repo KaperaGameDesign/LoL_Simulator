@@ -1,0 +1,23 @@
+[
+  {
+    "name": "E Q AA R AA",
+    "description": "Hextech Ray, Siphon Power with its Discharge attack, Arcane Storm.",
+    "timeline": [
+      {
+        "do": "E"
+      },
+      {
+        "do": "Q"
+      },
+      {
+        "do": "AA"
+      },
+      {
+        "do": "R"
+      },
+      {
+        "do": "AA"
+      }
+    ]
+  }
+]

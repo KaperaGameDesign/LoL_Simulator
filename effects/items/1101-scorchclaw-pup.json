@@ -1,0 +1,220 @@
+{
+  "source": "item:1101",
+  "controls": [
+    {
+      "id": "emptyStart",
+      "combat": true,
+      "assume": true,
+      "type": "toggle",
+      "label": "Ember stacks empty at the start",
+      "default": false
+    }
+  ],
+  "procs": [
+    {
+      "name": "Ember stacks (start)",
+      "on": "start",
+      "when": [
+        {
+          "atLeast": [
+            {
+              "var": "questJungle"
+            },
+            1
+          ]
+        },
+        {
+          "atLeast": [
+            {
+              "var": "emptyStart"
+            },
+            1
+          ]
+        }
+      ],
+      "do": [
+        {
+          "claimCooldown": "Scorchclaw's Slash",
+          "for": {
+            "div": [
+              {
+                "data": "AvatarMaxStacks"
+              },
+              {
+                "mul": [
+                  2,
+                  {
+                    "data": "StacksPerHalfSec"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "mark": "none",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Scorchclaw's Slash",
+      "on": "damage",
+      "when": [
+        {
+          "atLeast": [
+            {
+              "var": "questJungle"
+            },
+            1
+          ]
+        },
+        {
+          "or": [
+            [
+              {
+                "tag": "BasicAttack"
+              }
+            ],
+            [
+              {
+                "damageClass": "ability"
+              }
+            ]
+          ]
+        }
+      ],
+      "cooldown": {
+        "div": [
+          {
+            "data": "AvatarMaxStacks"
+          },
+          {
+            "mul": [
+              2,
+              {
+                "data": "StacksPerHalfSec"
+              }
+            ]
+          }
+        ]
+      },
+      "static": true,
+      "do": [
+        {
+          "dot": "ember",
+          "perSecond": {
+            "div": [
+              {
+                "mul": [
+                  {
+                    "data": "AvatarMaxHPBurnTotal"
+                  },
+                  {
+                    "var": "targetMaxHp"
+                  }
+                ]
+              },
+              {
+                "data": "AvatarBurnDuration"
+              }
+            ]
+          },
+          "duration": {
+            "data": "AvatarBurnDuration"
+          },
+          "tick": {
+            "data": "AvatarTickRatePerXSeconds"
+          },
+          "damageType": "true"
+        },
+        {
+          "cc": "slow",
+          "duration": {
+            "data": "AvatarSlowDuration"
+          }
+        }
+      ],
+      "note": "fully grown (the Jungle quest): at 100 Ember stacks (3 every 0.5 s: full again 16.7 s after use) the next attack or ability damage on a champion burns 7% of its max HP as true damage over 4 s and slows 30%, decaying over 3 s (PBE data; 📖 wiki: 5% over 4 s, slow over 2 s); the fight starts with full stacks",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Companion attack",
+      "value": {
+        "add": [
+          {
+            "byLevel": [
+              20,
+              150
+            ]
+          },
+          {
+            "mul": [
+              0.1,
+              {
+                "stat": "ad",
+                "part": "bonus"
+              }
+            ]
+          },
+          {
+            "mul": [
+              0.16,
+              {
+                "stat": "ap"
+              }
+            ]
+          },
+          {
+            "mul": [
+              0.04,
+              {
+                "stat": "hp",
+                "part": "bonus"
+              }
+            ]
+          },
+          {
+            "mul": [
+              0.25,
+              {
+                "stat": "armor",
+                "part": "bonus"
+              }
+            ]
+          },
+          {
+            "mul": [
+              0.25,
+              {
+                "stat": "mr",
+                "part": "bonus"
+              }
+            ]
+          }
+        ]
+      },
+      "unit": "true",
+      "note": "once a second, only monsters attacking you: companions never attack champions (📖 wiki)"
+    },
+    {
+      "label": "Scorchclaw's Slash",
+      "value": {
+        "mul": [
+          {
+            "data": "AvatarMaxHPBurnTotal"
+          },
+          {
+            "var": "targetMaxHp"
+          }
+        ]
+      },
+      "unit": "true",
+      "note": "7% of the target's max HP over 4 s, with the Jungle quest"
+    }
+  ],
+  "notModeled": [
+    "the companion's attacks on monsters (it never attacks champions)",
+    "treats, healing and mana from monsters (jungling is not modeled)"
+  ]
+}

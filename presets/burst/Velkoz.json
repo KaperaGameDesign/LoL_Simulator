@@ -1,0 +1,23 @@
+[
+  {
+    "name": "E W Q R AA",
+    "description": "Tectonic Disruption, Void Rift and Plasma Fission for the Research, then the ray as true damage.",
+    "timeline": [
+      {
+        "do": "E"
+      },
+      {
+        "do": "W"
+      },
+      {
+        "do": "Q"
+      },
+      {
+        "do": "R"
+      },
+      {
+        "do": "AA"
+      }
+    ]
+  }
+]

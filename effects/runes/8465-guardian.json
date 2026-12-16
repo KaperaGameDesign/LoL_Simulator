@@ -1,0 +1,90 @@
+{
+  "source": "rune:8465",
+  "values": [
+    {
+      "label": "shield",
+      "value": {
+        "mul": [
+          {
+            "calc": "ShieldCalc"
+          },
+          {
+            "add": [
+              1,
+              {
+                "stat": "healShieldPower"
+              }
+            ]
+          }
+        ]
+      },
+      "unit": "shield",
+      "note": "40–150 + 20% AP + 6% bonus HP (✔ PBE client), for 1.5 s, after heal and shield power (A65, modeled full shield, not damage blocked)"
+    },
+    {
+      "label": "triggers at",
+      "value": {
+        "byLevel": [
+          {
+            "data": "ThresholdMin"
+          },
+          {
+            "data": "ThresholdMax"
+          }
+        ]
+      },
+      "unit": "damage taken in 2.5 s",
+      "note": "post-mitigation, in 2.5 s; ThresholdCalc in the data gives the shield's 40–150, the in-game tooltip 50–165 (✔ PBE client)"
+    },
+    {
+      "label": "cooldown",
+      "value": {
+        "calc": "CooldownCalc"
+      },
+      "unit": "s"
+    }
+  ],
+  "notModeled": [
+    "the shield on the guarded ally"
+  ],
+  "procs": [
+    {
+      "name": "Guardian",
+      "on": "hurt",
+      "when": [
+        {
+          "takenWithin": [
+            {
+              "data": "GuardDuration"
+            },
+            {
+              "byLevel": [
+                {
+                  "data": "ThresholdMin"
+                },
+                {
+                  "data": "ThresholdMax"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cooldown": {
+        "calc": "CooldownCalc"
+      },
+      "do": [
+        {
+          "shield": {
+            "calc": "ShieldCalc"
+          },
+          "duration": {
+            "data": "ShieldDuration"
+          }
+        }
+      ],
+      "basis": "tooltip; PBE client",
+      "note": "shields you when you take 50–165 damage within 2.5 s; the guarded ally is not modeled"
+    }
+  ]
+}

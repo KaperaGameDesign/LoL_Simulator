@@ -1,0 +1,788 @@
+{
+ "alias": "DrMundo",
+ "name": "Dr. Mundo",
+ "stats": {
+  "hp": {
+   "base": 640,
+   "perLevel": 108
+  },
+  "hpRegen": {
+   "base": 1.4,
+   "perLevel": 0.1
+  },
+  "ad": {
+   "base": 61,
+   "perLevel": 2.6
+  },
+  "armor": {
+   "base": 32,
+   "perLevel": 4.5
+  },
+  "mr": {
+   "base": 29,
+   "perLevel": 2.3
+  },
+  "resource": {
+   "type": null,
+   "base": 0,
+   "perLevel": 0,
+   "regen": 0,
+   "regenPerLevel": 0
+  },
+  "moveSpeed": 345,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.67,
+   "ratio": 0.625,
+   "perLevelPercent": 3.3
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.139687,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.33,
+    "mAttackName": "DrMundoBasicAttack2"
+   },
+   {
+    "mAttackProbability": 0.34,
+    "mAttackName": "DrMundoBasicAttack3"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.139687,
+    "mAttackName": "DrMundoCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "DrMundoBasicAttack": {
+   "script": "DrMundoBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3439,
+   "castFrame": 9.695,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 21711,
+   "mTargetingTypeData": {
+    "__type": "Area"
+   }
+  },
+  "DrMundoBasicAttack3": {
+   "script": "DrMundoBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3439,
+   "castFrame": 7.83,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 21711,
+   "mTargetingTypeData": {
+    "__type": "Area"
+   },
+   "mAnimationName": "Attack2"
+  },
+  "DrMundoBasicAttack2": {
+   "script": "DrMundoBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3439,
+   "castFrame": 9.83,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 21711,
+   "mTargetingTypeData": {
+    "__type": "Area"
+   },
+   "mAnimationName": "Attack2"
+  },
+  "DrMundoCritAttack": {
+   "script": "DrMundoCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3439,
+   "castFrame": 7.965,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 21711,
+   "mTargetingTypeData": {
+    "__type": "Area"
+   },
+   "mAnimationName": "Crit"
+  },
+  "DrMundoBasicAttackTower": {
+   "script": "DrMundoBasicAttackTower",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3439,
+   "castFrame": 7.83,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 21711,
+   "mTargetingTypeData": {
+    "__type": "Area"
+   },
+   "mAnimationName": "AttackTower"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "DrMundoQ",
+   "ability": "DrMundoQAbility",
+   "spells": {
+    "DrMundoQ": {
+     "script": "DrMundoQ",
+     "name": "Infected Bonesaw",
+     "cooldown": [4, 4, 4, 4, 4, 4, 4],
+     "cost": [],
+     "castRange": [1050, 1050, 1050, 1050, 1050, 1050, 1050],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {
+      "SlowDuration": [2, 2, 2, 2, 2, 2, 2],
+      "SlowAmount": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "CurrentHealthDamage": [0.175, 0.2, 0.225, 0.25, 0.275, 0.3, 0.325],
+      "MinimumDamage": [30, 80, 130, 180, 230, 280, 330],
+      "MaximumMonsterDamage": [175, 250, 325, 400, 475, 550, 625],
+      "HealthCost": [40, 50, 60, 70, 80, 90, 100],
+      "HealthRefundOnHitChampionMonsterPercent": [1, 1, 1, 1, 1, 1, 1],
+      "HealthRefundOnHitMinionPercent": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "HealthRestoreOnHitChampionMonster": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mDataValue": "HealthRefundOnHitChampionMonsterPercent",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mDataValue": "HealthCost",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "HealthRestoreOnHitMinion": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mDataValue": "HealthRefundOnHitMinionPercent",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mDataValue": "HealthCost",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_DrMundoQ_Tooltip",
+      "nameKey": "Spell_DrMundoQ_Name",
+      "costKey": "Spell_DrMundoQ_Cost",
+      "levelUp": ["CurrentHealthDamage", "MinimumDamage", "MaximumMonsterDamage", "HealthCost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 10.92,
+     "missileSpeed": 1500,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_ActiveHeal", "Trait_SignatureSpell", "Trait_Ranged_StopsFirstHit"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": 60
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "DrMundoW",
+   "ability": "DrMundoWAbility",
+   "spells": {
+    "DrMundoW": {
+     "script": "DrMundoW",
+     "name": "Heart Zapper",
+     "cooldown": [17, 17, 16.5, 16, 15.5, 15, 15],
+     "cost": [],
+     "castRange": [325, 325, 325, 325, 325, 325, 325],
+     "castRadius": [],
+     "dataValues": {
+      "Duration": [3, 3, 3, 3, 3, 3, 3],
+      "CurrentHealthCost": [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08],
+      "GrayHealthStorage": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "GrayHealthInitialDuration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "GrayHealthBigMod": [1, 1, 1, 1, 1, 1, 1],
+      "GrayHealthSmallMod": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "SecondCastRange": [325, 325, 325, 325, 325, 325, 325],
+      "SecondCastLockout": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "DamagePerTick": [1.25, 5, 8.75, 12.5, 16.25, 20, 23.75],
+      "RecastBaseDamage": [5, 20, 35, 50, 65, 80, 95]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "RecastBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mCoefficient": 0.07,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "GrayHealthStorageInitial": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 0.8,
+         "mEndValue": 0.95,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_DrMundoW_Tooltip",
+      "nameKey": "Spell_DrMundoW_Name",
+      "costKey": "Spell_DrMundoW_Cost",
+      "levelUp": ["DamagePerTick", "RecastBaseDamage", "Cooldown"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_ActiveHeal", "Trait_RecastOrReplaceSpell", "Trait_DoT", "Trait_AttackBuff_Duration", "Trait_Low_Damage", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "DrMundoWRecast": {
+     "script": "DrMundoWRecast",
+     "name": null,
+     "cooldown": [6, 6, 5.5, 5, 4.5, 4, 4],
+     "cost": [],
+     "castRange": [325, 325, 325, 325, 325, 325, 325],
+     "castRadius": [],
+     "dataValues": {
+      "FlatHeal": [50, 60, 70, 80, 90, 100, 110],
+      "BaseDamage": [10, 15, 20, 25, 30, 35, 40],
+      "CastRange": [200, 200, 200, 200, 200, 200, 200],
+      "Duration": [5, 5, 5, 5, 5, 5, 5],
+      "MaxStacks": [5, 5, 5, 5, 5, 5, 5],
+      "HealOverTime": [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01],
+      "MinimumCooldown": [],
+      "HealAmpPerStack": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mCoefficient": 0.05,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 6154,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell3Activate"
+    }
+   }
+  },
+  "E": {
+   "root": "DrMundoE",
+   "ability": "DrMundoEAbility",
+   "spells": {
+    "DrMundoE": {
+     "script": "DrMundoE",
+     "name": "Blunt Force Trauma",
+     "cooldown": [9, 9, 8.25, 7.5, 6.75, 6, 6],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "AttackOverrideDuration": [4, 4, 4, 4, 4, 4, 4],
+      "FlatHealthCost": [-5, 10, 25, 40, 55, 70, 85],
+      "BaseDamage": [-5, 5, 15, 25, 35, 45, 55],
+      "BonusHealthRatio": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05],
+      "MaxMissingHealthThreshold": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      "MaxDamageAmp": [1.4, 1.4, 1.4, 1.4, 1.4, 1.4, 1.4],
+      "MinionMod": [1.4, 1.4, 1.4, 1.4, 1.4, 1.4, 1.4],
+      "MissileDistance": [800, 800, 800, 800, 800, 800, 800],
+      "MonsterMod": [1.4, 1.4, 1.4, 1.4, 1.4, 1.4, 1.4],
+      "HealthToADRatio": [1.7, 2, 2.3, 2.6, 2.9, 3.2, 3.5]
+     },
+     "calculations": {
+      "AdditionalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mDataValue": "BonusHealthRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxDamageAmpTooltip": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "MaxDamageAmp",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mNumber": -1,
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "PassiveBonusAD": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mStat": 12,
+         "mDataValue": "HealthToADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_DrMundoE_Tooltip",
+      "nameKey": "Spell_DrMundoE_Name",
+      "costKey": "spell_DrMundoE_Cost",
+      "levelUp": ["Cooldown", "BaseDamage", "FlatHealthCost", "HealthToADRatio"]
+     },
+     "mCastTime": 1,
+     "spellCastTime": 1,
+     "spellTotalTime": 2.9334,
+     "castFrame": 1.225,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_AttackReset", "PositiveEffect_EmpowerAttack", "Trait_DamageAbility", "Trait_Strike", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "DrMundoEAttack": {
+     "script": "DrMundoEAttack",
+     "name": null,
+     "cooldown": [6, 6, 5.5, 5, 4.5, 4, 4],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 4,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 15567,
+     "mCanMoveWhileChanneling": true,
+     "mAnimationName": "Spell3"
+    },
+    "DrMundoEPassive": {
+     "script": "DrMundoEPassive",
+     "name": null,
+     "cooldown": [30, 30, 28, 26, 24, 22, 22],
+     "cost": [],
+     "castRange": [300, 300, 300, 300, 300, 300, 300],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.75,
+     "castFrame": 1,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567
+    }
+   }
+  },
+  "R": {
+   "root": "DrMundoR",
+   "ability": "DrMundoRAbility",
+   "spells": {
+    "DrMundoR": {
+     "script": "DrMundoR",
+     "name": "Maximum Dosage",
+     "cooldown": [120, 120, 120, 120, 120, 120, 120],
+     "cost": [],
+     "castRange": [20, 20, 20, 20, 20, 20, 20],
+     "castRadius": [600, 600, 600, 600, 600, 600, 600],
+     "dataValues": {
+      "Duration": [10, 10, 10, 10, 10, 10, 10],
+      "SpeedBoostAmount": [0.05, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65],
+      "MissingHealthHeal": [0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4],
+      "MaxHealthHoT": [0, 0.2, 0.4, 0.6, 0.8, 1, 1.2],
+      "TakedownDurationExtension": [2, 2, 2, 2, 2, 2, 2],
+      "BonusPerNearbyChampion": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_DrMundoR_Tooltip",
+      "nameKey": "Spell_DrMundoR_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["MissingHealthHeal", "SpeedBoostAmount", "MaxHealthHoT"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 15,
+     "missileSpeed": 828.5,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ActiveHeal", "Trait_AttackBuff_Duration"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "DrMundoRHeal": {
+     "script": "DrMundoRHeal",
+     "name": null,
+     "cooldown": [30, 30, 28, 26, 24, 22, 22],
+     "cost": [],
+     "castRange": [300, 300, 300, 300, 300, 300, 300],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.75,
+     "castFrame": 1,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567
+    }
+   }
+  },
+  "P": {
+   "root": "DrMundoP",
+   "ability": "DrMundoPassiveAbility",
+   "spells": {
+    "DrMundoP": {
+     "script": "DrMundoP",
+     "name": "Goes Where He Pleases",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "CannisterGroundDuration": [7, 7, 7, 7, 7, 7, 7],
+      "CannisterPickupRadius": [115, 115, 115, 115, 115, 115, 115],
+      "CannisterDistanceAway": [525, 525, 525, 525, 525, 525, 525],
+      "CannisterMaxAngle": [70, 70, 70, 70, 70, 70, 70],
+      "VFXLineIndicatorRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+      "PassiveCooldownRefund": [15, 15, 15, 15, 15, 15, 15],
+      "CurrentHealthLoss": [0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04],
+      "MaxHealthGain": [0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04]
+     },
+     "calculations": {
+      "PassiveCooldown": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 60,
+         "mBreakpoints": [
+          {
+           "mLevel": 3,
+           "mAdditionalBonusAtThisLevel": -9,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": -9,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 9,
+           "mAdditionalBonusAtThisLevel": -9,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 12,
+           "mAdditionalBonusAtThisLevel": -9,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 15,
+           "mAdditionalBonusAtThisLevel": -9,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 21,
+           "mAdditionalBonusAtThisLevel": -9,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxHealthRegen": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.004,
+         "mInitialBonusPerLevel": 0.0005,
+         "mBreakpoints": [
+          {
+           "mLevel": 7,
+           "mBonusPerLevelAtAndAfter": 0.001,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mBonusPerLevelAtAndAfter": 0.0015,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mBonusPerLevelAtAndAfter": 0.002,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 2,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_DrMundoPassive_Tooltip",
+      "nameKey": "Spell_DrMundoPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mAffectsTypeFlags": 6154
+    },
+    "DrMundoPCooldown": {
+     "script": "DrMundoPCooldown",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "DrMundoPImmunity": {
+     "script": "DrMundoPImmunity",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "DrMundoPObjectMissile": {
+     "script": "DrMundoPObjectMissile",
+     "name": null,
+     "cooldown": [6, 6, 5.5, 5, 4.5, 4, 4],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 10,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "Crit",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 400,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 36,
+ "roles": ["tank", "fighter"]
+}

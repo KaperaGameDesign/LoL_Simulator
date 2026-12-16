@@ -1,0 +1,814 @@
+{
+ "alias": "Chogath",
+ "name": "Cho'Gath",
+ "stats": {
+  "hp": {
+   "base": 644,
+   "perLevel": 99
+  },
+  "hpRegen": {
+   "base": 1.8,
+   "perLevel": 0.17
+  },
+  "ad": {
+   "base": 69,
+   "perLevel": 4.3
+  },
+  "armor": {
+   "base": 38,
+   "perLevel": 4.5
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 270,
+   "perLevel": 60,
+   "regen": 1.44,
+   "regenPerLevel": 0.09
+  },
+  "moveSpeed": 345,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.658,
+   "ratio": 0.625,
+   "perLevelPercent": 1.44
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.081,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.081,
+    "mAttackProbability": 0.5,
+    "mAttackName": "ChogathBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.081,
+    "mAttackName": "ChogathCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "ChogathBasicAttack2": {
+   "script": "ChogathBasicAttack2",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 14.25,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  },
+  "ChogathCritAttack": {
+   "script": "ChogathCritAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 14.125,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  },
+  "ChogathBasicAttack": {
+   "script": "ChogathBasicAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 14,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "Rupture",
+   "ability": "RuptureAbility",
+   "spells": {
+    "Rupture": {
+     "script": "Rupture",
+     "name": "Rupture",
+     "cooldown": [6, 6, 6, 6, 6, 6, 6],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [950, 950, 950, 950, 950, 950, 950],
+     "castRadius": [230, 230, 230, 230, 230, 230, 230],
+     "dataValues": {
+      "BaseDamage": [25, 80, 135, 190, 245, 300, 355],
+      "SlowAmountPercentage": [60, 60, 60, 60, 60, 60, 60]
+     },
+     "calculations": {
+      "TotalDamageTooltip": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [60, 60, 60, 60, 60, 60, 60],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [0.625, 0.625, 0.625, 0.625, 0.625, 0.625, 0.625],
+      [1, 1, 1, 1, 1, 1, 1],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_Rupture_Tooltip",
+      "nameKey": "Spell_Rupture_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage"]
+     },
+     "castFrame": 20.16,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Target_Area", "Trait_Ranged_Zone", "Trait_AoE", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "W": {
+   "root": "FeralScream",
+   "ability": "FeralScreamAbility",
+   "spells": {
+    "FeralScream": {
+     "script": "FeralScream",
+     "name": "Feral Scream",
+     "cooldown": [11, 11, 10.5, 10, 9.5, 9, 9],
+     "cost": [0, 70, 75, 80, 85, 90, 95],
+     "castRange": [300, 300, 300, 300, 300, 300, 300],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {
+      "TotalDamageTooltip": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mEffectIndex": 1,
+         "__type": "EffectValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.7,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [80, 80, 130, 180, 230, 280, 280],
+      [1.6, 1.6, 1.7, 1.8, 1.9, 2, 2],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_FeralScream_Tooltip",
+      "nameKey": "Spell_FeralScream_Name",
+      "costKey": null,
+      "levelUp": ["Effect%dAmount", "Cooldown", "Effect%dAmount", "Cost"]
+     },
+     "castFrame": 19.25,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 585,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Target_Directional", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Cone"
+     },
+     "mAnimationName": "Spell1"
+    }
+   }
+  },
+  "E": {
+   "root": "VorpalSpikes",
+   "ability": "VorpalSpikesAbility",
+   "spells": {
+    "VorpalSpikes": {
+     "script": "VorpalSpikes",
+     "name": "Vorpal Spikes",
+     "cooldown": [8, 8, 7, 6, 5, 4, 4],
+     "cost": [0, 30, 30, 30, 30, 30, 30],
+     "castRange": [40, 40, 40, 40, 40, 40, 40],
+     "castRadius": [270, 270, 270, 270, 270, 270, 270],
+     "dataValues": {
+      "BaseDamage": [10, 30, 50, 70, 90, 110, 130],
+      "APRatio": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "PercentHealthDamage": [2.15, 2.5, 2.85, 3.2, 3.55, 3.9, 4.25],
+      "FeastStackMultiplier": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "MonsterDamageCap": [200, 200, 200, 200, 200, 200, 200],
+      "SlowAmountPercentage": [25, 30, 35, 40, 45, 50, 55],
+      "SlowDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "AttackRangeIncrease": [50, 50, 50, 50, 50, 50, 50],
+      "MaximumAttacks": [3, 3, 3, 3, 3, 3, 3],
+      "BuffDuration": [6, 6, 6, 6, 6, 6, 6],
+      "ModifiedMonsterCap": [50, 80, 110, 140, 170, 200, 230]
+     },
+     "calculations": {
+      "FlatDamageCalc": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxHealthPercentCalc": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "PercentHealthDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mBuffName": "{8682fc00}",
+         "mDataValue": "FeastStackMultiplier",
+         "__type": "BuffCounterByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_VorpalSpikes_Tooltip",
+      "nameKey": "Spell_VorpalSpikes_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "PercentHealthDamage", "ModifiedMonsterCap", "SlowAmountPercentage", "Cooldown"]
+     },
+     "spellCastTime": 0.38125,
+     "spellTotalTime": 1.54,
+     "castFrame": 20.209999,
+     "missileSpeed": 347.799988,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoRechargeTime": [6, 6, 6, 6, 6, 6, 6],
+     "mLineWidth": 170,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_AttackReset", "Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "VorpalSpikesMissle": {
+     "script": "VorpalSpikesMissle",
+     "name": null,
+     "cooldown": [14, 14, 14, 14, 14, 14, 14],
+     "cost": [],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [175, 175, 175, 175, 175, 175, 175],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.3889,
+     "spellTotalTime": 1.3334,
+     "castFrame": 10,
+     "missileSpeed": 1475,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 170,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1475,
+      "travelTime": null,
+      "width": 170
+     }
+    },
+    "VorpalSpikesMissle2": {
+     "script": "VorpalSpikesMissle2",
+     "name": null,
+     "cooldown": [14, 14, 14, 14, 14, 14, 14],
+     "cost": [],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [175, 175, 175, 175, 175, 175, 175],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.3889,
+     "spellTotalTime": 1.3334,
+     "castFrame": 10,
+     "missileSpeed": 1475,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 185,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1475,
+      "travelTime": null,
+      "width": 185
+     }
+    },
+    "VorpalSpikesMissle3": {
+     "script": "VorpalSpikesMissle3",
+     "name": null,
+     "cooldown": [14, 14, 14, 14, 14, 14, 14],
+     "cost": [],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [175, 175, 175, 175, 175, 175, 175],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.3889,
+     "spellTotalTime": 1.3334,
+     "castFrame": 10,
+     "missileSpeed": 1475,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 190,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1475,
+      "travelTime": null,
+      "width": 190
+     }
+    },
+    "VorpalSpikesMissle4": {
+     "script": "VorpalSpikesMissle4",
+     "name": null,
+     "cooldown": [14, 14, 14, 14, 14, 14, 14],
+     "cost": [],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [175, 175, 175, 175, 175, 175, 175],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.3889,
+     "spellTotalTime": 1.3334,
+     "castFrame": 10,
+     "missileSpeed": 1475,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 205,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1475,
+      "travelTime": null,
+      "width": 205
+     }
+    },
+    "VorpalSpikesMissle5": {
+     "script": "VorpalSpikesMissle5",
+     "name": null,
+     "cooldown": [14, 14, 14, 14, 14, 14, 14],
+     "cost": [],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [175, 175, 175, 175, 175, 175, 175],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.3889,
+     "spellTotalTime": 1.3334,
+     "castFrame": 10,
+     "missileSpeed": 1475,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 220,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1475,
+      "travelTime": null,
+      "width": 220
+     }
+    },
+    "VorpalSpikesMissle6": {
+     "script": "VorpalSpikesMissle6",
+     "name": null,
+     "cooldown": [14, 14, 14, 14, 14, 14, 14],
+     "cost": [],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [175, 175, 175, 175, 175, 175, 175],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.3889,
+     "spellTotalTime": 1.3334,
+     "castFrame": 10,
+     "missileSpeed": 1475,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 235,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1475,
+      "travelTime": null,
+      "width": 235
+     }
+    },
+    "VorpalSpikesMissle7": {
+     "script": "VorpalSpikesMissle7",
+     "name": null,
+     "cooldown": [14, 14, 14, 14, 14, 14, 14],
+     "cost": [],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [175, 175, 175, 175, 175, 175, 175],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.3889,
+     "spellTotalTime": 1.3334,
+     "castFrame": 10,
+     "missileSpeed": 1475,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 250,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1475,
+      "travelTime": null,
+      "width": 250
+     }
+    },
+    "VorpalSpikesDebuff": {
+     "script": "VorpalSpikesDebuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "Feast",
+   "ability": "FeastAbility",
+   "spells": {
+    "Feast": {
+     "script": "Feast",
+     "name": "Feast",
+     "cooldown": [70, 80, 70, 60, 10, 10, 70],
+     "cost": [0, 100, 100, 100, 60, 60, 0],
+     "castRange": [175, 175, 175, 175, 175, 175, 175],
+     "castRadius": [],
+     "dataValues": {
+      "RBaseMonsterDamage": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+      "RBaseDamage": [125, 300, 475, 650, 825, 1000, 1175],
+      "RHealthPerStack": [40, 80, 120, 160, 200, 240, 280],
+      "RMinionMaxStacks": [6, 6, 6, 6, 6, 6, 6],
+      "RStoneplateRatio": [1, 1, 1, 1, 1, 1, 1],
+      "CastRangePerStack": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "MaxBonusCastRange": [25, 25, 25, 25, 25, 25, 25],
+      "AttackRangePerStack": [3.2, 4.7, 6.2, 7.7, 9.2, 10.7, 12.2],
+      "MaxBonusAttackRange": [75, 75, 75, 75, 75, 75, 75]
+     },
+     "calculations": {
+      "RMonsterDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "RBaseMonsterDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mCoefficient": 0.1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "RDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "RBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mCoefficient": 0.1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BonusAttackRange": {
+       "mFormulaParts": [
+        {
+         "mBuffName": "{8682fc00}",
+         "mDataValue": "AttackRangePerStack",
+         "__type": "BuffCounterByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{9f798bd0}": {
+       "mFormulaParts": [
+        {
+         "mBuffName": "{8682fc00}",
+         "mDataValue": "CastRangePerStack",
+         "__type": "BuffCounterByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_Feast_Tooltip",
+      "nameKey": "Spell_Feast_Name",
+      "costKey": null,
+      "levelUp": ["RBaseDamage", "RHealthPerStack", "AttackRangePerStack", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "castFrame": 5.8,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility"],
+     "mAnimationName": "Spell2"
+    },
+    "ChogathFeastVFXMissile": {
+     "script": "ChogathFeastVFXMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 1250,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 25,
+     "mAffectsTypeFlags": 8192,
+     "mAnimationName": "none",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.5,
+      "width": 25
+     }
+    },
+    "Feast_Internal": {
+     "script": "Feast_Internal",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "Carnivore",
+   "ability": "CarnivoreAbility",
+   "spells": {
+    "Carnivore": {
+     "script": "Carnivore",
+     "name": "Carnivore",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {
+      "ChogathCarnivoreHeal": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 18,
+         "mInitialBonusPerLevel": 2,
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ChogathCarnivoreMana": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 4.72,
+         "mInitialBonusPerLevel": 0.28,
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [16, 16, 16, 16, 16, 16, 16],
+      [2, 2, 2, 2, 2, 2, 2],
+      [4.72, 4.72, 4.72, 4.72, 4.72, 4.72, 4.72],
+      [0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "game_character_passiveTooltip_Chogath",
+      "nameKey": "game_character_passiveName_Chogath",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion | Special_Void",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 31,
+ "roles": ["tank", "mage"]
+}

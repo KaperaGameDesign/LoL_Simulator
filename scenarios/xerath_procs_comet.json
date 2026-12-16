@@ -1,0 +1,34 @@
+{
+  "name": "Xerath lvl 13, Arcane Comet + Luden's/Shadowflame/Rabadon: E, W (center), Q, R (all shots)",
+  "champion": "Xerath",
+  "level": 13,
+  "ranks": {
+    "Q": 5,
+    "W": 4,
+    "E": 2,
+    "R": 2
+  },
+  "items": [
+    3020,
+    6655,
+    4645,
+    3089
+  ],
+  "runes": [
+    8229,
+    8226,
+    8210,
+    8237,
+    5008,
+    5008,
+    5001
+  ],
+  "target": {
+    "hp": 4500,
+    "armor": 90,
+    "mr": 65
+  },
+  "distance": 1000,
+  "burst": "E W Q R",
+  "marginal": true
+}

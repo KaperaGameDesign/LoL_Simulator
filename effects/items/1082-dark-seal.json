@@ -1,0 +1,21 @@
+{
+  "source": "item:1082",
+  "controls": [
+    {
+      "id": "glory",
+      "type": "number",
+      "label": "Glory stacks",
+      "default": 0,
+      "max": {"data": "MaxGloryStacks"}
+    }
+  ],
+  "effects": [
+    {
+      "name": "Glory: AP",
+      "mode": "flat",
+      "stat": "ap",
+      "value": {"mul": [{"data": "APPerGlory"}, {"var": "glory"}]},
+      "basis": "tooltip"
+    }
+  ]
+}

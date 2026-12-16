@@ -1,0 +1,31 @@
+{
+  "source": "champion:Viego",
+  "spell": "P",
+  "controls": [
+    {
+      "id": "as",
+      "label": "Harrowed Path",
+      "type": "number",
+      "internal": true,
+      "combat": true,
+      "combatMax": false,
+      "default": 0,
+      "max": 10
+    }
+  ],
+  "effects": [
+    {
+      "name": "Harrowed Path: attack speed in the Mist",
+      "mode": "flat",
+      "stat": "attackSpeed",
+      "value": {
+        "var": "as"
+      },
+      "basis": "PBE Viego E, wiki"
+    }
+  ],
+  "notModeled": [
+    "Possession",
+    "Harrowed Path movement speed and camouflage"
+  ]
+}

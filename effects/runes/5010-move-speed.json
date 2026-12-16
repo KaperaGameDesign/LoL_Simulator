@@ -1,0 +1,12 @@
+{
+  "source": "rune:5010",
+  "effects": [
+    {
+      "name": "Move Speed",
+      "mode": "flat",
+      "stat": "moveSpeedPercent",
+      "value": {"mul": [{"data": "StatGain1"}, 0.01]},
+      "basis": "tooltip"
+    }
+  ]
+}

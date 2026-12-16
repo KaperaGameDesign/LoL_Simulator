@@ -1,0 +1,30 @@
+{
+  "source": "item:3110",
+  "effects": [
+    {
+      "name": "Winter's Caress",
+      "mode": "flat",
+      "stat": "enemyAttackSpeed",
+      "value": {
+        "data": "ASPDSlow"
+      },
+      "note": "enemy champions within 700 attack 20% slower (📖 wiki); survivability's target attacks less often (with its attacks on)",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Winter's Caress",
+      "value": {
+        "mul": [
+          -1,
+          {
+            "data": "ASPDSlow"
+          }
+        ]
+      },
+      "unit": "%",
+      "note": "less attack speed for enemy champions within 700"
+    }
+  ]
+}

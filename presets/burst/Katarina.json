@@ -1,0 +1,22 @@
+[
+  {
+    "name": "E W AA Q R E AA",
+    "description": "Attack before Q. Catch W during Death Lotus, then hit with both Shunpo and the Q dagger.",
+    "timeline": [{"do":"E"}, {"do":"W"}, {"do":"AA"}, {"do":"Q"}, {"do":"R"}, {"do":"E"}, {"do":"AA"}]
+  },
+  {
+    "name": "E W Q R E AA",
+    "description": "Catch W during Death Lotus, then blink to the landed Q dagger and attack.",
+    "timeline": [{"do":"E","to":"target"}, {"do":"W"}, {"do":"Q"}, {"do":"R"}, {"do":"E","to":"dagger"}, {"do":"AA"}]
+  },
+  {
+    "name": "E W AA Q R E AA (dagger only)",
+    "description": "Attack before Q. The second E lands close enough for the dagger to hit, but Shunpo itself misses.",
+    "timeline": [{"do":"E","to":"target"}, {"do":"W"}, {"do":"AA"}, {"do":"Q"}, {"do":"R"}, {"do":"E","to":"dagger","hit":false}, {"do":"AA"}]
+  },
+  {
+    "name": "E W AA Q pickup E R",
+    "description": "E to the target, W, AA, Q, pick up the W dagger, E to the Q dagger, R (2 targets)",
+    "timeline": [{"do": "E", "to": "target"}, {"do": "W"}, {"do": "AA"}, {"do": "Q", "targets": 2}, {"do": "pickup", "targets": 2}, {"do": "E", "targets": 2}, {"do": "R", "targets": 2}]
+  }
+]

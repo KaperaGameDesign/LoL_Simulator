@@ -1,0 +1,22 @@
+[
+  {
+    "name": "R E W Q AA",
+    "description": "Open with Trueshot Barrage, blink in, detonate W with Q and finish with an attack.",
+    "timeline": [{"do":"R"}, {"do":"E"}, {"do":"W"}, {"do":"Q"}, {"do":"AA"}]
+  },
+  {
+    "name": "W Q AA",
+    "description": "Pop Essence Flux with Mystic Shot, then auto attack.",
+    "timeline": [{"do":"W"}, {"do":"Q"}, {"do":"AA"}]
+  },
+  {
+    "name": "W E AA Q R",
+    "description": "Blink in immediately after W to detonate the mark, then finish with Trueshot Barrage.",
+    "timeline": [{"do":"W"}, {"do":"E"}, {"do":"AA"}, {"do":"Q"}, {"do":"R"}]
+  },
+  {
+    "name": "W R Q",
+    "description": "Detonate the mark with Trueshot Barrage and refund cooldowns with Q.",
+    "timeline": [{"do":"W"}, {"do":"R"}, {"do":"Q"}]
+  }
+]

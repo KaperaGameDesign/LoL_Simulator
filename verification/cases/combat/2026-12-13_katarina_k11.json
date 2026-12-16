@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-13",
+  "source": "PBE video 2026-12-13 09-35-57.mp4, 144 fps",
+  "champion": "Katarina",
+  "level": 6,
+  "ranks": {"Q":3,"W":1,"E":1,"R":1},
+  "items": [],
+  "observations": {
+    "K11": {
+      "totals": [
+        {"at":4.85,"after":"first E","damage":53},
+        {"at":5.35,"after":"first AA","damage":123},
+        {"at":8.25,"after":"R including W dagger","damage":817},
+        {"at":8.75,"after":"second blink and Q dagger","damage":927},
+        {"at":9.25,"after":"last AA","damage":998}
+      ],
+      "wPickupDuringChannel": true,
+      "secondBlinkDamageDelta": 110,
+      "notes": "Video times are sample frames of the cumulative dummy counter, not input timestamps. At 6.55 s the 110 hit is visible while channeling. The Q dagger remains until the second blink."
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "source": "item:8020",
+  "amps": [
+    {
+      "name": "Unmake",
+      "value": {
+        "data": "DamageAmp"
+      },
+      "when": [
+        {
+          "damageType": "magic"
+        },
+        {
+          "atLeast": [
+            {
+              "data": "Radius"
+            },
+            {
+              "var": "distance"
+            }
+          ]
+        }
+      ],
+      "bucket": "multiplicative",
+      "note": "the target takes 12% more magic damage while within 700 of you (the fight's distance); a debuff on the target, so it multiplies with your own damage amplifiers, which add up together (📖 combat_formulas §3.4: damage received modifiers multiply)",
+      "basis": "tooltip"
+    }
+  ]
+}

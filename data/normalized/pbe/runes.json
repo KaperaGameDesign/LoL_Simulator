@@ -1,0 +1,3413 @@
+{
+ "styles": [
+  {
+   "id": 8400,
+   "name": "Resolve",
+   "slots": [
+    {
+     "type": "kKeyStone",
+     "label": "",
+     "perks": [8437, 8439, 8465, 8466]
+    },
+    {
+     "type": "kMixedRegularSplashable",
+     "label": "Strength",
+     "perks": [8446, 8463, 8401]
+    },
+    {
+     "type": "kMixedRegularSplashable",
+     "label": "Resistance",
+     "perks": [8429, 8444, 8473]
+    },
+    {
+     "type": "kMixedRegularSplashable",
+     "label": "Vitality",
+     "perks": [8451, 8453, 8242]
+    },
+    {
+     "type": "kStatMod",
+     "label": "Offense",
+     "perks": [5008, 5005, 5007]
+    },
+    {
+     "type": "kStatMod",
+     "label": "Flex",
+     "perks": [5008, 5010, 5001]
+    },
+    {
+     "type": "kStatMod",
+     "label": "Defense",
+     "perks": [5011, 5013, 5001]
+    }
+   ]
+  },
+  {
+   "id": 8100,
+   "name": "Domination",
+   "slots": [
+    {
+     "type": "kKeyStone",
+     "label": "",
+     "perks": [8112, 8128, 9923]
+    },
+    {
+     "type": "kMixedRegularSplashable",
+     "label": "Malice",
+     "perks": [8126, 8139, 8143]
+    },
+    {
+     "type": "kMixedRegularSplashable",
+     "label": "Tracking",
+     "perks": [8137, 8140, 8141]
+    },
+    {
+     "type": "kMixedRegularSplashable",
+     "label": "Hunter",
+     "perks": [8135, 8105, 8106]
+    },
+    {
+     "type": "kStatMod",
+     "label": "Offense",
+     "perks": [5008, 5005, 5007]
+    },
+    {
+     "type": "kStatMod",
+     "label": "Flex",
+     "perks": [5008, 5010, 5001]
+    },
+    {
+     "type": "kStatMod",
+     "label": "Defense",
+     "perks": [5011, 5013, 5001]
+    }
+   ]
+  },
+  {
+   "id": 8000,
+   "name": "Precision",
+   "slots": [
+    {
+     "type": "kKeyStone",
+     "label": "",
+     "perks": [8005, 8008, 8021, 8010]
+    },
+    {
+     "type": "kMixedRegularSplashable",
+     "label": "Heroism",
+     "perks": [9101, 9111, 8009]
+    },
+    {
+     "type": "kMixedRegularSplashable",
+     "label": "Legend",
+     "perks": [9104, 9105, 9103]
+    },
+    {
+     "type": "kMixedRegularSplashable",
+     "label": "Combat",
+     "perks": [8014, 8017, 8299]
+    },
+    {
+     "type": "kStatMod",
+     "label": "Offense",
+     "perks": [5008, 5005, 5007]
+    },
+    {
+     "type": "kStatMod",
+     "label": "Flex",
+     "perks": [5008, 5010, 5001]
+    },
+    {
+     "type": "kStatMod",
+     "label": "Defense",
+     "perks": [5011, 5013, 5001]
+    }
+   ]
+  },
+  {
+   "id": 8200,
+   "name": "Sorcery",
+   "slots": [
+    {
+     "type": "kKeyStone",
+     "label": "",
+     "perks": [8214, 8229, 8230, 8992]
+    },
+    {
+     "type": "kMixedRegularSplashable",
+     "label": "Artifact",
+     "perks": [8224, 8226, 8275]
+    },
+    {
+     "type": "kMixedRegularSplashable",
+     "label": "Excellence",
+     "perks": [8210, 8234, 8233]
+    },
+    {
+     "type": "kMixedRegularSplashable",
+     "label": "Power",
+     "perks": [8237, 8232, 8236]
+    },
+    {
+     "type": "kStatMod",
+     "label": "Offense",
+     "perks": [5008, 5005, 5007]
+    },
+    {
+     "type": "kStatMod",
+     "label": "Flex",
+     "perks": [5008, 5010, 5001]
+    },
+    {
+     "type": "kStatMod",
+     "label": "Defense",
+     "perks": [5011, 5013, 5001]
+    }
+   ]
+  },
+  {
+   "id": 8300,
+   "name": "Inspiration",
+   "slots": [
+    {
+     "type": "kKeyStone",
+     "label": "",
+     "perks": [8351, 8369, 8359, 8360]
+    },
+    {
+     "type": "kMixedRegularSplashable",
+     "label": "Contraptions",
+     "perks": [8306, 8304, 8321]
+    },
+    {
+     "type": "kMixedRegularSplashable",
+     "label": "Tomorrow",
+     "perks": [8313, 8352, 8345]
+    },
+    {
+     "type": "kMixedRegularSplashable",
+     "label": "Beyond",
+     "perks": [8347, 8410, 8316]
+    },
+    {
+     "type": "kStatMod",
+     "label": "Offense",
+     "perks": [5008, 5005, 5007]
+    },
+    {
+     "type": "kStatMod",
+     "label": "Flex",
+     "perks": [5008, 5010, 5001]
+    },
+    {
+     "type": "kStatMod",
+     "label": "Defense",
+     "perks": [5011, 5013, 5001]
+    }
+   ]
+  }
+ ],
+ "perks": {
+  "8136": {
+   "id": 8136,
+   "name": "Zombie Ward",
+   "internalName": "ZombieWard",
+   "dataValues": {
+    "WardDuration": 120,
+    "{fcc6f3ad}": 1,
+    "AdaptiveForce": 2,
+    "CompletionBonus": 10,
+    "MaxStacks": 10
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_ZombieWard",
+    "shortKey": "perk_short_desc_ZombieWard",
+    "nameKey": "perk_displayname_ZombieWard"
+   },
+   "script": "ASSETS/Perks/Styles/Domination/ZombieWard/ZombieWard.lua",
+   "lastMajorChange": "8.14",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Domination/ZombieWard/ZombieWard.png"
+  },
+  "8126": {
+   "id": 8126,
+   "name": "Cheap Shot",
+   "internalName": "CheapShot",
+   "dataValues": {
+    "DamageIncMin": 10,
+    "DamageIncMax": 45,
+    "Cooldown": 4
+   },
+   "calculations": {
+    "DamageCalc": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mFormulaParts": [
+      {
+       "mStartValue": 10,
+       "mEndValue": 45,
+       "__type": "ByCharLevelInterpolationCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_CheapShot",
+    "shortKey": "perk_short_desc_CheapShot",
+    "nameKey": "perk_displayname_CheapShot"
+   },
+   "script": "ASSETS/Perks/Styles/Domination/CheapShot/CheapShot.lua",
+   "lastMajorChange": "9.9",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Domination/CheapShot/CheapShot.png"
+  },
+  "8128": {
+   "id": 8128,
+   "name": "Dark Harvest",
+   "internalName": "DarkHarvest",
+   "dataValues": {
+    "HarvestThreshold": 0.5,
+    "Cooldown": 35,
+    "BaseDamage": 30,
+    "ADRatio": 0.1,
+    "APRatio": 0.05,
+    "DamagePerSoulEssence": 11,
+    "CooldownResetValue": 1
+   },
+   "calculations": {
+    "TotalDamage": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mFormulaParts": [
+      {
+       "mDataValue": "BaseDamage",
+       "__type": "NamedDataValueCalculationPart"
+      },
+      {
+       "mDataValue": "APRatio",
+       "__type": "StatByNamedDataValueCalculationPart"
+      },
+      {
+       "mStat": 2,
+       "mStatFormula": 2,
+       "mDataValue": "ADRatio",
+       "__type": "StatByNamedDataValueCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_DarkHarvest",
+    "shortKey": "perk_short_desc_DarkHarvest",
+    "nameKey": "perk_displayname_DarkHarvest"
+   },
+   "script": "ASSETS/Perks/Styles/Domination/DarkHarvest/DarkHarvest.lua",
+   "lastMajorChange": "8.23",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Domination/DarkHarvest/DarkHarvest.png"
+  },
+  "8112": {
+   "id": 8112,
+   "name": "Electrocute",
+   "internalName": "Electrocute",
+   "dataValues": {
+    "Cooldown": 20,
+    "DamageBase": 70,
+    "DamageMax": 240,
+    "BonusADRatio": 0.1,
+    "WindowDuration": 3,
+    "APRatio": 0.05,
+    "CooldownMin": 20
+   },
+   "calculations": {
+    "TotalDamage": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mFormulaParts": [
+      {
+       "mStartValue": 70,
+       "mEndValue": 240,
+       "__type": "ByCharLevelInterpolationCalculationPart"
+      },
+      {
+       "mDataValue": "APRatio",
+       "__type": "StatByNamedDataValueCalculationPart"
+      },
+      {
+       "mStat": 2,
+       "mStatFormula": 2,
+       "mDataValue": "BonusADRatio",
+       "__type": "StatByNamedDataValueCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_8112",
+    "shortKey": "perk_short_desc_8112",
+    "nameKey": "perk_displayname_Electrocute"
+   },
+   "script": "ASSETS/Perks/Styles/Domination/Electrocute/Electrocute.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Domination/Electrocute/Electrocute.png"
+  },
+  "8124": {
+   "id": 8124,
+   "name": "Predator",
+   "internalName": "Predator",
+   "dataValues": {
+    "InitialTimer": 0,
+    "{13a08f19}": 120,
+    "MSBase": 0.1,
+    "{f218c654}": 0.25,
+    "{f95758f2}": 1800,
+    "HuntDuration": 10,
+    "DamageMin": 20,
+    "DamageMax": 180,
+    "ADRatio": 0.25,
+    "APRatio": 0.15,
+    "CooldownMin": 60,
+    "ChannelDuration": 1.5,
+    "{89005c04}": 0.5
+   },
+   "calculations": {
+    "MaxMSLevelCalc": {
+     "mFormulaParts": [
+      {
+       "mLevel1Value": 0.25,
+       "mBreakpoints": [
+        {
+         "mLevel": 8,
+         "mBonusPerLevelAtAndAfter": 0.023,
+         "__type": "Breakpoint"
+        }
+       ],
+       "__type": "ByCharLevelBreakpointsCalculationPart"
+      }
+     ],
+     "mDisplayAsPercent": true,
+     "__type": "GameCalculation"
+    },
+    "{cfbbaef5}": {
+     "mMultiplier": {
+      "mNumber": 20,
+      "__type": "NumberCalculationPart"
+     },
+     "mFormulaParts": [
+      {
+       "mNumber": 1,
+       "__type": "NumberCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_Predator",
+    "shortKey": "perk_short_desc_Predator",
+    "nameKey": "perk_displayname_Predator"
+   },
+   "script": "ASSETS/Perks/Styles/Domination/Predator/Predator.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Domination/Predator/Predator.png"
+  },
+  "8141": {
+   "id": 8141,
+   "name": "Deep Ward",
+   "internalName": "DeepWard",
+   "dataValues": {
+    "ExtraHealth": 1,
+    "LevelThreshold": 9,
+    "TTDurationIncreaseMin": 30,
+    "TTDurationIncreaseMax": 45,
+    "TTTrinketDurationIncreaseMin": 45,
+    "TTTrinketDurationIncreaseMax": 150
+   },
+   "calculations": {
+    "DurationIncrease": {
+     "mFormulaParts": [
+      {
+       "mStartValue": 30,
+       "mEndValue": 45,
+       "__type": "ByCharLevelInterpolationCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    },
+    "TrinketDurationIncrease": {
+     "mFormulaParts": [
+      {
+       "mStartValue": 45,
+       "mEndValue": 150,
+       "__type": "ByCharLevelInterpolationCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_DeepWard",
+    "shortKey": "perk_short_desc_DeepWard",
+    "nameKey": "perk_displayname_DeepWard"
+   },
+   "script": "ASSETS/Perks/Styles/Domination/DeepWard/DeepWard.lua",
+   "lastMajorChange": "14.1",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Domination/DeepWard/DeepWard.png"
+  },
+  "8139": {
+   "id": 8139,
+   "name": "Taste of Blood",
+   "internalName": "TasteOfBlood",
+   "dataValues": {
+    "HealAmount": 16,
+    "Cooldown": 20,
+    "HealAmountMax": 40,
+    "RegenDuration": 4,
+    "ADRatio": 0.1,
+    "APRatio": 0.05
+   },
+   "calculations": {
+    "HealCalc": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mFormulaParts": [
+      {
+       "mStartValue": 16,
+       "mEndValue": 40,
+       "__type": "ByCharLevelInterpolationCalculationPart"
+      },
+      {
+       "mDataValue": "APRatio",
+       "__type": "StatByNamedDataValueCalculationPart"
+      },
+      {
+       "mStat": 2,
+       "mStatFormula": 2,
+       "mDataValue": "ADRatio",
+       "__type": "StatByNamedDataValueCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_TasteOfBlood",
+    "shortKey": "perk_short_desc_TasteOfBlood",
+    "nameKey": "perk_displayname_TasteOfBlood"
+   },
+   "script": "ASSETS/Perks/Styles/Domination/TasteOfBlood/TasteOfBloodTemp.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Domination/TasteOfBlood/GreenTerror_TasteOfBlood.png"
+  },
+  "8106": {
+   "id": 8106,
+   "name": "Ultimate Hunter",
+   "internalName": "UltimateHunter",
+   "dataValues": {
+    "AdditionalUltAH": 5,
+    "StartingUltAH": 6
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_UltimateHunter",
+    "shortKey": "perk_short_desc_UltimateHunter",
+    "nameKey": "perk_displayname_UltimateHunter"
+   },
+   "script": "ASSETS/Perks/Styles/Domination/UltimateHunter/UltimateHunter.lua",
+   "lastMajorChange": "9.9",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Domination/UltimateHunter/UltimateHunter.png"
+  },
+  "8120": {
+   "id": 8120,
+   "name": "Ghost Poro",
+   "internalName": "GhostPoro",
+   "dataValues": {
+    "MaxDuration": 90,
+    "AdaptiveForce": 2,
+    "CompletionBonus": 10,
+    "MaxStacks": 10,
+    "RevealDuration": 6
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_GhostPoro",
+    "shortKey": "perk_short_desc_GhostPoro",
+    "nameKey": "perk_displayname_GhostPoro"
+   },
+   "script": "ASSETS/Perks/Styles/Domination/GhostPoro/GhostPoro.lua",
+   "lastMajorChange": "9.9",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Domination/GhostPoro/GhostPoro.png"
+  },
+  "8115": {
+   "id": 8115,
+   "name": "The Aether Blade",
+   "internalName": "DomSorSetBonus",
+   "dataValues": {
+    "AdaptiveForce": 0,
+    "AdaptiveAP": 0,
+    "AdaptiveAD": 0
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_DomSorSetBonus",
+    "shortKey": "perk_short_desc_DomSorSetBonus",
+    "nameKey": "perk_displayname_DomSorSetBonus"
+   },
+   "script": "ASSETS/Perks/Styles/Domination/DomSorSetBonus/DomSorSetBonus.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/RunesIcon.png"
+  },
+  "8137": {
+   "id": 8137,
+   "name": "Sixth Sense",
+   "internalName": "SixthSense",
+   "dataValues": {
+    "{d3bd04a2}": 900,
+    "MeleeItemCalcValue": 250,
+    "RangedItemCalcValue": 250,
+    "LevelThreshold": 11,
+    "RevealDuration": 10
+   },
+   "calculations": {
+    "ChampRange": {
+     "mSimpleTooltipCalculationDisplay": 5,
+     "mExpandedTooltipCalculationDisplay": 5,
+     "mDefaultGameCalculation": "{792cf56b}",
+     "mConditionalGameCalculation": "{06387172}",
+     "mConditionalCalculationRequirements": {
+      "__type": "IsRangedCastRequirement"
+     },
+     "__type": "GameCalculationConditional"
+    },
+    "{792cf56b}": {
+     "mFormulaParts": [
+      {
+       "mNumber": 1,
+       "__type": "NumberCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    },
+    "{06387172}": {
+     "mFormulaParts": [
+      {
+       "mNumber": 2,
+       "__type": "NumberCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_SixthSense",
+    "shortKey": "perk_short_desc_SixthSense",
+    "nameKey": "perk_displayname_SixthSense"
+   },
+   "script": "ASSETS/Perks/Styles/Domination/SixthSense/SixthSense_SEASONAL.lua",
+   "lastMajorChange": "14.1",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Domination/SixthSense/SixthSense.png"
+  },
+  "8135": {
+   "id": 8135,
+   "name": "Treasure Hunter",
+   "internalName": "TreasureHunter",
+   "dataValues": {
+    "BaseGoldAmount": 50,
+    "GoldGrowth": 20,
+    "TOOLTIPMaxGoldAmount": 130
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_TreasureHunter",
+    "shortKey": "perk_short_desc_TreasureHunter",
+    "nameKey": "perk_displayname_TreasureHunter"
+   },
+   "script": "ASSETS/Perks/Styles/Domination/TreasureHunter/TreasureHunter.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Domination/TreasureHunter/TreasureHunter.png"
+  },
+  "8134": {
+   "id": 8134,
+   "name": "Ingenious Hunter",
+   "internalName": "IngeniousHunter",
+   "dataValues": {
+    "ActiveItemAHPerStack": 6,
+    "StartingActiveItemAH": 20
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_IngeniousHunter",
+    "shortKey": "perk_short_desc_IngeniousHunter",
+    "nameKey": "perk_displayname_IngeniousHunter"
+   },
+   "script": "ASSETS/Perks/Styles/Domination/IngeniousHunter/IngeniousHunter.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Domination/IngeniousHunter/IngeniousHunter.png"
+  },
+  "8105": {
+   "id": 8105,
+   "name": "Relentless Hunter",
+   "internalName": "RelentlessHunter",
+   "dataValues": {
+    "OOCMS": 8,
+    "StartingOOCMS": 0
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_8105",
+    "shortKey": "perk_short_desc_8105",
+    "nameKey": "perk_displayname_8105"
+   },
+   "script": "ASSETS/Perks/Styles/Domination/RelentlessHunter/RelentlessHunter.lua",
+   "lastMajorChange": "9.9",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Domination/RelentlessHunter/RelentlessHunter.png"
+  },
+  "8109": {
+   "id": 8109,
+   "name": "The Wicked Maestro ",
+   "internalName": "DomInsSetBonus",
+   "dataValues": {
+    "AdaptiveForce": 0,
+    "AdaptiveAP": 0,
+    "AdaptiveAD": 0
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_DomInsSetBonus",
+    "shortKey": "perk_short_desc_DomInsSetBonus",
+    "nameKey": "perk_displayname_DomInsSetBonus"
+   },
+   "script": "ASSETS/Perks/Styles/Domination/DomInsSetBonus/DomInsSetBonus.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/RunesIcon.png"
+  },
+  "9923": {
+   "id": 9923,
+   "name": "Hail of Blades",
+   "internalName": "HailOfBlades",
+   "dataValues": {
+    "NumHits": 3,
+    "Duration": 3,
+    "ASBoost": 0.9,
+    "Cooldown": 10,
+    "ASBoostRanged": 0.6,
+    "BonusDamageMin": 2,
+    "BonusDamageMax": 20,
+    "BonusADRatio": 0.12,
+    "APRatio": 0.1,
+    "MaxBonusHits": 2
+   },
+   "calculations": {
+    "MeleeItemCalcValue": {
+     "mMultiplier": {
+      "mNumber": 100,
+      "__type": "NumberCalculationPart"
+     },
+     "mFormulaParts": [
+      {
+       "mDataValue": "ASBoost",
+       "__type": "NamedDataValueCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    },
+    "RangedItemCalcValue": {
+     "mMultiplier": {
+      "mNumber": 100,
+      "__type": "NumberCalculationPart"
+     },
+     "mFormulaParts": [
+      {
+       "mDataValue": "ASBoostRanged",
+       "__type": "NamedDataValueCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    },
+    "ChampRange": {
+     "mDefaultGameCalculation": "{792cf56b}",
+     "mConditionalGameCalculation": "{06387172}",
+     "mConditionalCalculationRequirements": {
+      "__type": "IsRangedCastRequirement"
+     },
+     "__type": "GameCalculationConditional"
+    },
+    "{792cf56b}": {
+     "mFormulaParts": [
+      {
+       "mNumber": 1,
+       "__type": "NumberCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    },
+    "{06387172}": {
+     "mFormulaParts": [
+      {
+       "mNumber": 2,
+       "__type": "NumberCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    },
+    "BonusDamage": {
+     "mFormulaParts": [
+      {
+       "StartDataValue": "BonusDamageMin",
+       "EndDataValue": "BonusDamageMax",
+       "__type": "ByCharLevelInterpolationNamedPart"
+      },
+      {
+       "mDataValue": "APRatio",
+       "__type": "StatByNamedDataValueCalculationPart"
+      },
+      {
+       "mStat": 2,
+       "mStatFormula": 2,
+       "mDataValue": "BonusADRatio",
+       "__type": "StatByNamedDataValueCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_HailOfBlades",
+    "shortKey": "perk_short_desc_HailOfBlades",
+    "nameKey": "perk_displayname_HailOfBlades"
+   },
+   "script": "ASSETS/Perks/Styles/Domination/HailOfBlades/HailOfBlades.lua",
+   "lastMajorChange": "16.9",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Domination/HailOfBlades/HailOfBlades.png"
+  },
+  "8114": {
+   "id": 8114,
+   "name": "The Immortal Butcher",
+   "internalName": "DomResSetBonus",
+   "dataValues": {
+    "AdaptiveForce": 0,
+    "AdaptiveAP": 0,
+    "AdaptiveAD": 0,
+    "Health": 0,
+    "HealthPerLevel": 0,
+    "HealthAtEighteen": 0
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_DomResSplitBonus",
+    "shortKey": "perk_short_desc_DomResSetBonus",
+    "nameKey": "perk_displayname_DomResSetBonus"
+   },
+   "script": "ASSETS/Perks/Styles/Domination/DomResSetBonus/DomResSetBonus.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/RunesIcon.png"
+  },
+  "8138": {
+   "id": 8138,
+   "name": "Eyeball Collection",
+   "internalName": "EyeballCollection",
+   "dataValues": {
+    "AdaptiveForce": 2,
+    "StacksPerTakedown": 1,
+    "MaxEyeballs": 10,
+    "CompletionBonus": 10,
+    "StacksPerAssist": 1
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_EyeballCollection",
+    "shortKey": "perk_short_desc_EyeballCollection",
+    "nameKey": "perk_displayname_EyeballCollection"
+   },
+   "script": "ASSETS/Perks/Styles/Domination/EyeballCollection/EyeballCollection.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Domination/EyeballCollection/EyeballCollection.png"
+  },
+  "8127": {
+   "id": 8127,
+   "name": "The Twisted Surgeon",
+   "internalName": "DomPreSetBonus",
+   "dataValues": {
+    "AdaptiveForce": 0,
+    "AdaptiveAP": 0,
+    "AdaptiveAD": 0,
+    "AttackSpeed": 0
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_DomPreSetBonus",
+    "shortKey": "perk_short_desc_DomPreSetBonus",
+    "nameKey": "perk_displayname_DomPreSetBonus"
+   },
+   "script": "ASSETS/Perks/Styles/Domination/DomPreSetBonus/DomPreSetBonus.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/RunesIcon.png"
+  },
+  "8140": {
+   "id": 8140,
+   "name": "Grisly Mementos",
+   "internalName": "GrislyMementos",
+   "dataValues": {
+    "TrinketAH": 6,
+    "StacksPerTakedown": 1,
+    "SummonerAH": 3,
+    "MaxStacks": 18
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_GrislyMementos",
+    "shortKey": "perk_short_desc_GrislyMementos",
+    "nameKey": "perk_displayname_GrislyMementos"
+   },
+   "script": "ASSETS/Perks/Styles/Domination/GrislyMementos/GrislyMementos.lua",
+   "lastMajorChange": "14.1",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Domination/GrislyMementos/GrislyMementos.png"
+  },
+  "8143": {
+   "id": 8143,
+   "name": "Sudden Impact",
+   "internalName": "SuddenImpact",
+   "dataValues": {
+    "ArmedDuration": 4,
+    "Cooldown": 10,
+    "MinDamageTooltip": 20,
+    "MaxDamageTooltip": 80
+   },
+   "calculations": {
+    "BaseDamage": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mFormulaParts": [
+      {
+       "mStartValue": 20,
+       "mEndValue": 80,
+       "__type": "ByCharLevelInterpolationCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_SuddenImpact",
+    "shortKey": "perk_short_desc_SuddenImpact",
+    "nameKey": "perk_displayname_SuddenImpact"
+   },
+   "script": "ASSETS/Perks/Styles/Domination/SuddenImpact/SuddenImpact.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Domination/SuddenImpact/SuddenImpact.png"
+  },
+  "8351": {
+   "id": 8351,
+   "name": "Glacial Augment",
+   "internalName": "GlacialAugment",
+   "dataValues": {
+    "SlowZoneDuration": 3,
+    "SlowZoneSlowBase": 20,
+    "SlowZoneLength": 700,
+    "SlowZoneWidth": 80,
+    "RayCount": 3,
+    "Cooldown": 25,
+    "BeamPosIndent": 100,
+    "CCCarryOverRatio": 100,
+    "DmgReduction": 0.15,
+    "SlowZoneSlowAPRatio": 0.06,
+    "SlowZoneSlowbADRatio": 0.07,
+    "SlowZoneSlowHealShieldRatio": 90
+   },
+   "calculations": {
+    "SlowZoneCalc": {
+     "mMultiplier": {
+      "mNumber": 0.01,
+      "__type": "NumberCalculationPart"
+     },
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mFormulaParts": [
+      {
+       "mDataValue": "SlowZoneSlowBase",
+       "__type": "NamedDataValueCalculationPart"
+      },
+      {
+       "mDataValue": "SlowZoneSlowAPRatio",
+       "__type": "StatByNamedDataValueCalculationPart"
+      },
+      {
+       "mStat": 2,
+       "mStatFormula": 2,
+       "mDataValue": "SlowZoneSlowbADRatio",
+       "__type": "StatByNamedDataValueCalculationPart"
+      },
+      {
+       "mStat": 34,
+       "mDataValue": "SlowZoneSlowHealShieldRatio",
+       "__type": "StatByNamedDataValueCalculationPart"
+      }
+     ],
+     "mDisplayAsPercent": true,
+     "mPrecision": 1,
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_GlacialAugment",
+    "shortKey": "perk_short_desc_GlacialAugment",
+    "nameKey": "perk_displayname_GlacialAugment"
+   },
+   "script": "ASSETS/Perks/Styles/Inspiration/GlacialAugment/GlacialAugment.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Inspiration/GlacialAugment/GlacialAugment.png"
+  },
+  "8369": {
+   "id": 8369,
+   "name": "First Strike",
+   "internalName": "FirstStrike",
+   "dataValues": {
+    "Duration": 3,
+    "DamageAmp": 0.09,
+    "OOCTimer": 10,
+    "GoldProcBonus": 5,
+    "GoldPercentBonusMelee": 0.3,
+    "GoldPercentBonusRangedTT": 20,
+    "TooltipOnlyCooldownEndAmount": 15,
+    "MissileNoiseNumberLimiter": 3,
+    "MissileNoiseRangeLimiter": 1500,
+    "ModesCooldownReduction": 1,
+    "GraceWindow": 0.25,
+    "TooltipOnlyCooldownStartAmount": 25,
+    "GoldPercentBonusRanged": 0.2
+   },
+   "calculations": {
+    "Cooldown": {
+     "mFormulaParts": [
+      {
+       "mPart1": {
+        "mStartValue": 25,
+        "mEndValue": 15,
+        "mScalePastDefaultMaxLevel": false,
+        "__type": "ByCharLevelInterpolationCalculationPart"
+       },
+       "mPart2": {
+        "mDataValue": "ModesCooldownReduction",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "__type": "ProductOfSubPartsCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    },
+    "GoldPercent": {
+     "mSimpleTooltipCalculationDisplay": 5,
+     "mExpandedTooltipCalculationDisplay": 5,
+     "mFormulaParts": [
+      {
+       "mDataValue": "GoldPercentBonusMelee",
+       "__type": "NamedDataValueCalculationPart"
+      }
+     ],
+     "mDisplayAsPercent": true,
+     "mRangedMultiplier": {
+      "mNumber": 0.667,
+      "__type": "NumberCalculationPart"
+     },
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_FirstStrike",
+    "shortKey": "perk_short_desc_FirstStrike",
+    "nameKey": "perk_displayname_FirstStrike"
+   },
+   "script": "ASSETS/Perks/Styles/Inspiration/FirstStrike/FirstStrike.lua",
+   "lastMajorChange": "17.01",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Inspiration/FirstStrike/FirstStrike.png"
+  },
+  "8359": {
+   "id": 8359,
+   "name": "Kleptomancy",
+   "internalName": "Kleptomancy",
+   "dataValues": {
+    "MeleeRangeIncrease": 0,
+    "RangedRangeIncrease": 0,
+    "GoldToGiveOnFailedLoot": 5,
+    "{17c9208f}": 0.08,
+    "{05b57c81}": 0.6,
+    "{50a64b4d}": 0.15,
+    "{06754de4}": 120,
+    "{f42fdf5e}": 1,
+    "{bfee400f}": 2,
+    "{5b90fdb9}": 4,
+    "{848aadb6}": 1,
+    "{8eb3bb97}": 1,
+    "{0c1d9ab7}": 1,
+    "{975ae1db}": 1,
+    "{a9a67a86}": 2,
+    "{46b7a76d}": 2,
+    "{f2a59282}": 5,
+    "{7b4d3445}": 1,
+    "{9b828003}": 2,
+    "{67d7205c}": 1,
+    "{26b124a0}": 1,
+    "{f0047b10}": 3,
+    "{d3b81c76}": 1,
+    "{9b78c5b9}": 1,
+    "{00ae0d2e}": 1,
+    "{5a22ff59}": 1,
+    "{c6c44884}": 2,
+    "{2d77192c}": 1,
+    "{cbee6b99}": 1,
+    "{eb8937ea}": 1,
+    "{b7afbe93}": 4,
+    "{a68faac4}": 0,
+    "{81db2d24}": 0,
+    "{8ae96429}": 0,
+    "{b89c85f3}": 3,
+    "{af8f1a95}": 3,
+    "{62c6bdf9}": 1,
+    "{068734fe}": 3,
+    "{0bdb38f1}": 3,
+    "{d8af7bd8}": 3,
+    "{3ba1f41d}": 1,
+    "{377e6dfb}": 6,
+    "{60c3e07f}": 20,
+    "{cd2b5fde}": 4,
+    "{a91c15ec}": 0.33,
+    "{27e742e8}": 0.2,
+    "{20dd4169}": 0.2,
+    "{df57a340}": 7.5,
+    "KleptoCharges": 2,
+    "CapstoneDiscountTT": 7,
+    "{12f2ad36}": 0.02,
+    "{0d4653b3}": 0.025,
+    "{cf7cbea8}": -0.3,
+    "{294cec82}": 1.5
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_Kleptomancy",
+    "shortKey": "perk_short_desc_Kleptomancy",
+    "nameKey": "perk_displayname_Kleptomancy"
+   },
+   "script": "ASSETS/Perks/Styles/Inspiration/Kleptomancy/Kleptomancy.lua",
+   "lastMajorChange": "17.01",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Inspiration/Kleptomancy/Kleptomancy.png"
+  },
+  "8410": {
+   "id": 8410,
+   "name": "Approach Velocity",
+   "internalName": "ApproachVelocity",
+   "dataValues": {
+    "MovementSpeedPercentBonus": 0.15,
+    "ActivationDistance": 1000
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_ApproachVelocity",
+    "shortKey": "perk_short_desc_ApproachVelocity",
+    "nameKey": "perk_displayname_ApproachVelocity"
+   },
+   "script": "ASSETS/Perks/Styles/Resolve/ApproachVelocity/ApproachVelocity.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Resolve/ApproachVelocity/ApproachVelocity.png"
+  },
+  "8306": {
+   "id": 8306,
+   "name": "Hextech Flashtraption",
+   "internalName": "HextechFlashtraption",
+   "dataValues": {
+    "ChannelDuration": 2,
+    "{c85ef93c}": 10,
+    "CooldownTime": 20,
+    "ChampionCombatCooldown": 10,
+    "MinimumChannelDuration": 1,
+    "{d6487c09}": 0.5
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_8306",
+    "shortKey": "perk_short_desc_8306",
+    "nameKey": "perk_displayname_HextechFlashtraption"
+   },
+   "script": "ASSETS/Perks/Styles/Inspiration/HextechFlashtraption/HextechFlashtraption.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Inspiration/HextechFlashtraption/HextechFlashtraption.png"
+  },
+  "8360": {
+   "id": 8360,
+   "name": "Unsealed Spellbook",
+   "internalName": "UnsealedSpellbook",
+   "dataValues": {
+    "{ea768132}": 1,
+    "{9a847429}": 0,
+    "{0f920874}": 1,
+    "ShardRechargeMinutes": 4.5,
+    "ShardFirstMinutes": 6,
+    "{9d01feeb}": 5,
+    "{b7e0131f}": 5,
+    "NumSummonersBeforeRepeat": 3,
+    "ShardRechargeReductionSeconds": 25,
+    "{a8402a49}": 10,
+    "{0bb7b933}": 6
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_UnsealedSpellbook",
+    "shortKey": "perk_short_desc_UnsealedSpellbook",
+    "nameKey": "perk_displayname_UnsealedSpellbook"
+   },
+   "script": "ASSETS/Perks/Styles/Inspiration/UnsealedSpellbook/UnsealedSpellbook.lua",
+   "lastMajorChange": "8.9",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Inspiration/UnsealedSpellbook/UnsealedSpellbook.png"
+  },
+  "8339": {
+   "id": 8339,
+   "name": "Celestial Body",
+   "internalName": "CelestialBody",
+   "dataValues": {
+    "EndTime": 10,
+    "HealthBonus": 100,
+    "ChampionDamagePenalty": 0.1,
+    "MonsterDamagePenalty": 0.1
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_CelestialBody",
+    "shortKey": "perk_short_desc_CelestialBody",
+    "nameKey": "perk_displayname_CelestialBody"
+   },
+   "script": "ASSETS/Perks/Styles/Inspiration/CelestialBody/CelestialBody.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Inspiration/CelestialBody/CelestialBody.png"
+  },
+  "8352": {
+   "id": 8352,
+   "name": "Time Warp Tonic",
+   "internalName": "TimeWarpTonic",
+   "dataValues": {
+    "BonusMS": 0,
+    "RestorationPercentage": 0.4,
+    "Cooldown": 20
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_TimeWarpTonic",
+    "shortKey": "perk_short_desc_TimeWarpTonic",
+    "nameKey": "perk_displayname_TimeWarpTonic"
+   },
+   "script": "ASSETS/Perks/Styles/Inspiration/TimeWarpTonic/TimeWarpTonic_SRI.lua",
+   "lastMajorChange": "8.22",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Inspiration/TimeWarpTonic/TimeWarpTonic.png"
+  },
+  "8320": {
+   "id": 8320,
+   "name": "The Timeless",
+   "internalName": "InsResSetBonus",
+   "dataValues": {
+    "Health": 0,
+    "{38d2ce32}": 0,
+    "HealthPerLevel": 0,
+    "HealthAtEighteen": 0
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_InsResSetBonus",
+    "shortKey": "perk_short_desc_InsResSetBonus",
+    "nameKey": "perk_displayname_InsResSetBonus"
+   },
+   "script": "ASSETS/Perks/Styles/Inspiration/InsResSetBonus/InsResSetBonus.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/RunesIcon.png"
+  },
+  "8319": {
+   "id": 8319,
+   "name": "The Stargazer",
+   "internalName": "InsSorSetBonus",
+   "dataValues": {
+    "AdaptiveForce": 0,
+    "AdaptiveAP": 0,
+    "AdaptiveAD": 0,
+    "{38d2ce32}": 0
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_InsSorSetBonus",
+    "shortKey": "perk_short_desc_InsSorSetBonus",
+    "nameKey": "perk_displayname_InsSorSetBonus"
+   },
+   "script": "ASSETS/Perks/Styles/Inspiration/InsSorSetBonus/InsSorSetBonus.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/RunesIcon.png"
+  },
+  "8313": {
+   "id": 8313,
+   "name": "Triple Tonic",
+   "internalName": "PerfectTiming",
+   "dataValues": {
+    "FirstElixirLevel": 3,
+    "SecondElixirLevel": 6,
+    "ThirdElixirLevel": 9
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_8313",
+    "shortKey": "perk_short_desc_8313",
+    "nameKey": "perk_displayname_PerfectTiming"
+   },
+   "script": "ASSETS/Perks/Styles/Inspiration/TillGottenGains/TillGottenGains.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Inspiration/PerfectTiming/AlchemistCabinet.png"
+  },
+  "8318": {
+   "id": 8318,
+   "name": "The Ruthless Visionary",
+   "internalName": "InsDomSetBonus",
+   "dataValues": {
+    "AdaptiveForce": 0,
+    "{38d2ce32}": 0,
+    "AdaptiveAP": 0,
+    "AdaptiveAD": 0
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_InsDomSetBonus",
+    "shortKey": "perk_short_desc_InsDomSetBonus",
+    "nameKey": "perk_displayname_InsDomSetBonus"
+   },
+   "script": "ASSETS/Perks/Styles/Inspiration/InsDomSetBonus/InsDomSetBonus.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/RunesIcon.png"
+  },
+  "8304": {
+   "id": 8304,
+   "name": "Magical Footwear",
+   "internalName": "MagicalFootwear",
+   "dataValues": {
+    "GiveBootsAtMinute": 12,
+    "{c07791e4}": 300,
+    "SecondsSoonerPerTakedown": 45,
+    "AdditionalMovementSpeed": 10
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_8304",
+    "shortKey": "perk_short_desc_8304",
+    "nameKey": "perk_displayname_MagicalFootwear"
+   },
+   "script": "ASSETS/Perks/Styles/Inspiration/MagicalFootwear/MagicalFootwear.lua",
+   "lastMajorChange": "9.9",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Inspiration/MagicalFootwear/MagicalFootwear.png"
+  },
+  "8345": {
+   "id": 8345,
+   "name": "Biscuit Delivery",
+   "internalName": "BiscuitDelivery",
+   "dataValues": {
+    "BiscuitMinuteInterval": 2,
+    "SwapOverMinute": 6,
+    "PermanentHP": 30,
+    "HealthHealPercent": 0.015,
+    "DurationOfEffect": 5,
+    "FlatHeal": 20,
+    "{936e8fc2}": 0.3,
+    "MaximumHealIncrease": 1
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_BiscuitDelivery",
+    "shortKey": "perk_short_desc_BiscuitDelivery",
+    "nameKey": "perk_displayname_BiscuitDelivery"
+   },
+   "script": "ASSETS/Perks/Styles/Inspiration/BiscuitDelivery/BiscuitDelivery.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Inspiration/BiscuitDelivery/BiscuitDelivery.png"
+  },
+  "8347": {
+   "id": 8347,
+   "name": "Cosmic Insight",
+   "internalName": "CosmicInsight",
+   "dataValues": {
+    "ItemHaste": 10,
+    "SummonerHaste": 18
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_CosmicInsight",
+    "shortKey": "perk_short_desc_CosmicInsight",
+    "nameKey": "perk_displayname_CosmicInsight"
+   },
+   "script": "ASSETS/Perks/Styles/Inspiration/CosmicInsight/CosmicInsight.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Inspiration/CosmicInsight/CosmicInsight.png"
+  },
+  "8316": {
+   "id": 8316,
+   "name": "Jack Of All Trades",
+   "internalName": "JackOfAllTrades",
+   "dataValues": {
+    "Adaptive5": 8,
+    "Adaptive10": 20,
+    "HastePerStack": 1
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_MinionDematerializer",
+    "shortKey": "perk_short_desc_MinionDematerializer",
+    "nameKey": "perk_displayname_MinionDematerializer"
+   },
+   "script": "ASSETS/Perks/Styles/Inspiration/JackOfAllTrades/JackOfAllTrades.lua",
+   "lastMajorChange": "9.6",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Inspiration/JackOfAllTrades/JackofAllTrades2.png"
+  },
+  "8344": {
+   "id": 8344,
+   "name": "The Elegant Duelist ",
+   "internalName": "InsPreSetBonus",
+   "dataValues": {
+    "AttackSpeed": 0,
+    "{38d2ce32}": 0
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_InsPreSetBonus",
+    "shortKey": "perk_short_desc_InsPreSetBonus",
+    "nameKey": "perk_displayname_InsPreSetBonus"
+   },
+   "script": "ASSETS/Perks/Styles/Inspiration/InsPreSetBonus/InsPreSetBonus.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/RunesIcon.png"
+  },
+  "8321": {
+   "id": 8321,
+   "name": "Cash Back",
+   "internalName": "CashBack",
+   "dataValues": {
+    "{d856a8af}": 0,
+    "GoldLowerBoundPerMinute": 8,
+    "{c0de5a7f}": 8,
+    "DebtAccumulationStartsAtMinute": 2,
+    "{7957e8a3}": 20,
+    "{8d08b1b5}": 0,
+    "ExcessCostPenaltyFlat": 50,
+    "GoldLowerBoundInitial": 100,
+    "{fa03b4f1}": 150,
+    "{ebbc116e}": -150,
+    "PercentRefund": 0.075
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_FuturesMarket",
+    "shortKey": "perk_short_desc_FuturesMarket",
+    "nameKey": "perk_displayname_FuturesMarket"
+   },
+   "script": "ASSETS/Perks/Styles/Inspiration/CashBack/CashBack.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Inspiration/CashBack/CashBack2.png"
+  },
+  "8473": {
+   "id": 8473,
+   "name": "Bone Plating",
+   "internalName": "BonePlating",
+   "dataValues": {
+    "BlockBase": 30,
+    "BlockMax": 60,
+    "BlockCount": 3,
+    "BlockDuration": 1.5,
+    "Cooldown": 55
+   },
+   "calculations": {
+    "BlockCalc": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mFormulaParts": [
+      {
+       "mStartValue": 30,
+       "mEndValue": 60,
+       "__type": "ByCharLevelInterpolationCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_BonePlating",
+    "shortKey": "perk_short_desc_BonePlating",
+    "nameKey": "perk_displayname_BonePlating"
+   },
+   "script": "ASSETS/Perks/Styles/Resolve/BonePlating/BonePlating.lua",
+   "lastMajorChange": "9.9",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Resolve/BonePlating/BonePlating.png"
+  },
+  "8465": {
+   "id": 8465,
+   "name": "Guardian",
+   "internalName": "Guardian",
+   "dataValues": {
+    "SnuggleRange": 350,
+    "ShieldBase": 40,
+    "ShieldMax": 150,
+    "APRatio": 0.2,
+    "HPRatio": 0.06,
+    "ShieldDuration": 1.5,
+    "Cooldown": 75,
+    "GuardDuration": 2.5,
+    "CooldownMaxLevel": 40,
+    "ThresholdMin": 50,
+    "ThresholdMax": 165
+   },
+   "calculations": {
+    "ThresholdCalc": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mFormulaParts": [
+      {
+       "mStartValue": 40,
+       "mEndValue": 150,
+       "__type": "ByCharLevelInterpolationCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    },
+    "ShieldCalc": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mFormulaParts": [
+      {
+       "mStartValue": 40,
+       "mEndValue": 150,
+       "__type": "ByCharLevelInterpolationCalculationPart"
+      },
+      {
+       "mStatFormula": 2,
+       "mDataValue": "APRatio",
+       "__type": "StatByNamedDataValueCalculationPart"
+      },
+      {
+       "mStat": 12,
+       "mStatFormula": 2,
+       "mDataValue": "HPRatio",
+       "__type": "StatByNamedDataValueCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    },
+    "CooldownCalc": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mFormulaParts": [
+      {
+       "mStartValue": 75,
+       "mEndValue": 40,
+       "__type": "ByCharLevelInterpolationCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_Guardian",
+    "shortKey": "perk_short_desc_Guardian",
+    "nameKey": "perk_displayname_Guardian"
+   },
+   "script": "ASSETS/Perks/Styles/Resolve/Guardian/Guardian.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Resolve/Guardian/Guardian.png"
+  },
+  "8446": {
+   "id": 8446,
+   "name": "Demolish",
+   "internalName": "Demolish",
+   "dataValues": {
+    "CooldownSeconds": 30,
+    "{8d810998}": 8,
+    "{97664ba4}": 3,
+    "BaseDamageMelee": 85,
+    "BaseDamageRanged": 50,
+    "HPRatioMelee": 0.28,
+    "HPRatioRanged": 0.2
+   },
+   "calculations": {
+    "DamageCalc": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mDefaultGameCalculation": "{4e3f20aa}",
+     "mConditionalGameCalculation": "{5fecac03}",
+     "mConditionalCalculationRequirements": {
+      "__type": "IsMeleeCastRequirement"
+     },
+     "__type": "GameCalculationConditional"
+    },
+    "{4e3f20aa}": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "DamageType": 0,
+     "mFormulaParts": [
+      {
+       "mDataValue": "BaseDamageRanged",
+       "__type": "NamedDataValueCalculationPart"
+      },
+      {
+       "mStat": 12,
+       "mDataValue": "HPRatioRanged",
+       "__type": "StatByNamedDataValueCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    },
+    "{5fecac03}": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "DamageType": 0,
+     "mFormulaParts": [
+      {
+       "mDataValue": "BaseDamageMelee",
+       "__type": "NamedDataValueCalculationPart"
+      },
+      {
+       "mStat": 12,
+       "mDataValue": "HPRatioMelee",
+       "__type": "StatByNamedDataValueCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_8446",
+    "shortKey": "perk_short_desc_8446",
+    "nameKey": "perk_displayname_8446"
+   },
+   "script": "ASSETS/Perks/Styles/Resolve/Demolish/Demolish_SEASONAL.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Resolve/Demolish/Demolish.png"
+  },
+  "8466": {
+   "id": 8466,
+   "name": "Titanborn",
+   "internalName": "Titanborn",
+   "dataValues": {
+    "ResistPerc": 0.01,
+    "ResistPercMaxTT": 7,
+    "ResistDurationNonPeriodic": 4,
+    "MaxStacks": 7,
+    "SizeIncrease": 0.15,
+    "MoveSpeedModMeleeTT": 50,
+    "MoveSpeedDuration": 0.75,
+    "SlowRadius": 350,
+    "SlowCD": 7,
+    "MoveSpeedModRangedTT": 20,
+    "HPRatioMeleeTT": 4,
+    "HPRatioRangedTT": 1.5,
+    "ResistDurationPeriodic": 2
+   },
+   "calculations": {
+    "MoveSpeedMod": {
+     "mFormulaParts": [
+      {
+       "mNumber": 0.5,
+       "__type": "NumberCalculationPart"
+      }
+     ],
+     "mDisplayAsPercent": true,
+     "mRangedMultiplier": {
+      "mNumber": 0.4,
+      "__type": "NumberCalculationPart"
+     },
+     "__type": "GameCalculation"
+    },
+    "TotalDamage": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mFormulaParts": [
+      {
+       "mStat": 12,
+       "mCoefficient": 0.04,
+       "__type": "StatByCoefficientCalculationPart"
+      }
+     ],
+     "mRangedMultiplier": {
+      "mNumber": 0.375,
+      "__type": "NumberCalculationPart"
+     },
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_Titanborn",
+    "shortKey": "perk_short_desc_Titanborn",
+    "nameKey": "perk_displayname_Titanborn"
+   },
+   "script": "ASSETS/Perks/Styles/Resolve/Titanborn/Titanborn.lua",
+   "lastMajorChange": "17.01",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Resolve/Titanborn/128_Titanborn_LCU.png"
+  },
+  "8415": {
+   "id": 8415,
+   "name": "The Arcane Colossus",
+   "internalName": "ResSorSetBonus",
+   "dataValues": {
+    "Health": 0,
+    "AdaptiveForce": 0,
+    "AdaptiveAP": 0,
+    "AdaptiveAD": 0,
+    "HealthPerLevel": 0,
+    "HealthAtEighteen": 0
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_ResSorSplit",
+    "shortKey": "perk_short_desc_ResSorSetBonus",
+    "nameKey": "perk_displayname_ResSorSetBonus"
+   },
+   "script": "ASSETS/Perks/Styles/Resolve/ResSorSetBonus/ResSorSetBonus.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/RunesIcon.png"
+  },
+  "8429": {
+   "id": 8429,
+   "name": "Conditioning",
+   "internalName": "Conditioning",
+   "dataValues": {
+    "ArmorBase": 8,
+    "MRBase": 8,
+    "ExtraResist": 0.03,
+    "Range": 800,
+    "MinutesRequired": 12
+   },
+   "calculations": {
+    "ArmorCalcTooltip": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mFormulaParts": [
+      {
+       "mDataValue": "ArmorBase",
+       "__type": "NamedDataValueCalculationPart"
+      },
+      {
+       "mStat": 1,
+       "mDataValue": "ExtraResist",
+       "__type": "StatByNamedDataValueCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    },
+    "MagicResistCalcTooltip": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mFormulaParts": [
+      {
+       "mDataValue": "MRBase",
+       "__type": "NamedDataValueCalculationPart"
+      },
+      {
+       "mStat": 6,
+       "mDataValue": "ExtraResist",
+       "__type": "StatByNamedDataValueCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_Conditioning",
+    "shortKey": "perk_short_desc_Conditioning",
+    "nameKey": "perk_displayname_Conditioning"
+   },
+   "script": "ASSETS/Perks/Styles/Resolve/Conditioning/Conditioning.lua",
+   "lastMajorChange": "9.9",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Resolve/Conditioning/Conditioning.png"
+  },
+  "8453": {
+   "id": 8453,
+   "name": "Revitalize",
+   "internalName": "Revitalize",
+   "dataValues": {
+    "HealShieldPower": 0.05,
+    "HealthCutOff": 40,
+    "ExtraAmp": 10
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_Revitalize",
+    "shortKey": "perk_short_desc_Revitalize",
+    "nameKey": "perk_displayname_Revitalize"
+   },
+   "script": "ASSETS/Perks/Styles/Resolve/Revitalize/Revitalize.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Resolve/Revitalize/Revitalize.png"
+  },
+  "8439": {
+   "id": 8439,
+   "name": "Aftershock",
+   "internalName": "Aftershock",
+   "dataValues": {
+    "DamageRadius": 350,
+    "Cooldown": 20,
+    "StartingBaseDamage": 25,
+    "MaxBaseDamage": 120,
+    "DelayBeforeBurst": 2.5,
+    "HealthRatio": 0.08,
+    "FlatResists": 45,
+    "BonusResistMin": 80,
+    "BonusResistMax": 150,
+    "PercentBonusResist": 0.75
+   },
+   "calculations": {
+    "MaxResistCalc": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mFormulaParts": [
+      {
+       "mStartValue": 80,
+       "mEndValue": 150,
+       "__type": "ByCharLevelInterpolationCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    },
+    "ArmorBuff": {
+     "mSimpleTooltipCalculationDisplay": 2,
+     "mFormulaParts": [
+      {
+       "mDataValue": "FlatResists",
+       "__type": "NamedDataValueCalculationPart"
+      },
+      {
+       "mStat": 1,
+       "mStatFormula": 2,
+       "mDataValue": "PercentBonusResist",
+       "__type": "StatByNamedDataValueCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    },
+    "MagicResistBuff": {
+     "mSimpleTooltipCalculationDisplay": 2,
+     "mFormulaParts": [
+      {
+       "mDataValue": "FlatResists",
+       "__type": "NamedDataValueCalculationPart"
+      },
+      {
+       "mStat": 6,
+       "mStatFormula": 2,
+       "mDataValue": "PercentBonusResist",
+       "__type": "StatByNamedDataValueCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    },
+    "DamageCalc": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mFormulaParts": [
+      {
+       "mStartValue": 25,
+       "mEndValue": 120,
+       "__type": "ByCharLevelInterpolationCalculationPart"
+      },
+      {
+       "mStat": 12,
+       "mStatFormula": 2,
+       "mDataValue": "HealthRatio",
+       "__type": "StatByNamedDataValueCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_VeteranAftershock",
+    "shortKey": "perk_short_desc_VeteranAftershock",
+    "nameKey": "perk_displayname_VeteranAftershock"
+   },
+   "script": "ASSETS/Perks/Styles/Resolve/VeteranAftershock/VeteranAftershock.lua",
+   "lastMajorChange": "9.9",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Resolve/VeteranAftershock/VeteranAftershock.png"
+  },
+  "8242": {
+   "id": 8242,
+   "name": "Unflinching",
+   "internalName": "Unflinching",
+   "dataValues": {
+    "ResistMin": 10,
+    "ResistMax": 10,
+    "Duration": 2
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_Unflinching",
+    "shortKey": "perk_short_desc_Unflinching",
+    "nameKey": "perk_displayname_Unflinching"
+   },
+   "script": "ASSETS/Perks/Styles/Resolve/UnflinchingResists/UnflinchingResists.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Sorcery/Unflinching/Unflinching.png"
+  },
+  "8463": {
+   "id": 8463,
+   "name": "Font of Life",
+   "internalName": "FontOfLife",
+   "dataValues": {
+    "Cooldown": 20,
+    "RangedMod": 0.7
+   },
+   "calculations": {
+    "BaseHeal": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mFormulaParts": [
+      {
+       "mStartValue": 10,
+       "mEndValue": 50,
+       "__type": "ByCharLevelInterpolationCalculationPart"
+      }
+     ],
+     "mRangedMultiplier": {
+      "mDataValue": "RangedMod",
+      "__type": "NamedDataValueCalculationPart"
+     },
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_FontOfLife",
+    "shortKey": "perk_short_desc_FontOfLife",
+    "nameKey": "perk_displayname_FontOfLife"
+   },
+   "script": "ASSETS/Perks/Styles/Resolve/FontOfLife/FontOfLife.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Resolve/FontOfLife/FontOfLife.png"
+  },
+  "8472": {
+   "id": 8472,
+   "name": "Chrysalis",
+   "internalName": "Chrysalis",
+   "dataValues": {
+    "AdaptiveForce": 10,
+    "StartingHealth": 40,
+    "MaxTakedowns": 4,
+    "PercentHealthConsumed": 1
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_Chrysalis",
+    "shortKey": "perk_short_desc_Chrysalis",
+    "nameKey": "perk_displayname_Chrysalis"
+   },
+   "script": "ASSETS/Perks/Styles/Resolve/Chrysalis/Chrysalis.lua",
+   "lastMajorChange": "8.6",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Resolve/Chrysalis/Chrysalis.png"
+  },
+  "8435": {
+   "id": 8435,
+   "name": "Mirror Shell",
+   "internalName": "MirrorShell",
+   "dataValues": {
+    "MRBase": 6,
+    "EvolveShellDuration": 3,
+    "FlatHealThreshold": 20,
+    "EvolveBonusMR": 0.05
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_MirrorShell",
+    "shortKey": "perk_short_desc_MirrorShell",
+    "nameKey": "perk_displayname_MirrorShell"
+   },
+   "script": "ASSETS/Perks/Styles/Resolve/MirrorShell/MirrorShell.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Resolve/MirrorShell/MirrorShell.png"
+  },
+  "8437": {
+   "id": 8437,
+   "name": "Grasp of the Undying",
+   "internalName": "GraspOfTheUndying",
+   "dataValues": {
+    "PercentHealthDamage": 0.035,
+    "Window": 5,
+    "TriggerTime": 4,
+    "PercentHealthHeal": 0.013,
+    "MaxHealthPerProc": 5,
+    "RangedPenaltyMod": 0.4,
+    "RangedHealthPerProc": 2,
+    "MeleeFlatHeal": 0
+   },
+   "calculations": {
+    "DamageCalc": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mFormulaParts": [
+      {
+       "mStat": 12,
+       "mDataValue": "PercentHealthDamage",
+       "__type": "StatByNamedDataValueCalculationPart"
+      }
+     ],
+     "mRangedMultiplier": {
+      "mDataValue": "RangedPenaltyMod",
+      "__type": "NamedDataValueCalculationPart"
+     },
+     "__type": "GameCalculation"
+    },
+    "HealCalc": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mFormulaParts": [
+      {
+       "mStat": 12,
+       "mDataValue": "PercentHealthHeal",
+       "__type": "StatByNamedDataValueCalculationPart"
+      }
+     ],
+     "mRangedMultiplier": {
+      "mDataValue": "RangedPenaltyMod",
+      "__type": "NamedDataValueCalculationPart"
+     },
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_GraspOfTheUndying",
+    "shortKey": "perk_short_desc_GraspOfTheUndying",
+    "nameKey": "perk_displayname_GraspOfTheUndying"
+   },
+   "script": "ASSETS/Perks/Styles/Resolve/GraspOfTheUndying/GraspOfTheUndying.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Resolve/GraspOfTheUndying/GraspOfTheUndying.png"
+  },
+  "8401": {
+   "id": 8401,
+   "name": "Shield Bash",
+   "internalName": "ShieldBash",
+   "dataValues": {
+    "ProcDuration": 2,
+    "ShieldRatio": 15,
+    "BonusHealthRatio": 2.5,
+    "BonusShieldMult": 0.1,
+    "ProcBaseMin": 5,
+    "ProcBaseMax": 30
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_ShieldBash",
+    "shortKey": "perk_short_desc_ShieldBash",
+    "nameKey": "perk_displayname_ShieldBash"
+   },
+   "script": "ASSETS/Perks/Styles/Resolve/ShieldBash/ShieldBash.lua",
+   "lastMajorChange": "8.23",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Resolve/MirrorShell/MirrorShell.png"
+  },
+  "8454": {
+   "id": 8454,
+   "name": "The Leviathan",
+   "internalName": "ResDomSetBonus",
+   "dataValues": {
+    "Health": 0,
+    "AdaptiveForce": 0,
+    "AdaptiveAP": 0,
+    "AdaptiveAD": 0,
+    "HealthPerLevel": 0,
+    "HealthAtEighteen": 0
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_ResDomSplit",
+    "shortKey": "perk_short_desc_ResDomSetBonus",
+    "nameKey": "perk_displayname_ResDomSetBonus"
+   },
+   "script": "ASSETS/Perks/Styles/Resolve/ResDomSetBonus/ResDomSetBonus.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/RunesIcon.png"
+  },
+  "8414": {
+   "id": 8414,
+   "name": "The Behemoth",
+   "internalName": "ResPreSetBonus",
+   "dataValues": {
+    "Health": 0,
+    "AttackSpeed": 0,
+    "HealthPerLevel": 0,
+    "HealthAtEighteen": 0
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_ResPreSplit",
+    "shortKey": "perk_short_desc_ResPreSetBonus",
+    "nameKey": "perk_displayname_ResPreSetBonus"
+   },
+   "script": "ASSETS/Perks/Styles/Resolve/ResPreSetBonus/ResPreSetBonus.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/RunesIcon.png"
+  },
+  "8430": {
+   "id": 8430,
+   "name": "Iron Skin",
+   "internalName": "IronSkin",
+   "dataValues": {
+    "ArmorBase": 5,
+    "TotalExtraArmor": 0.05,
+    "EvolveArmorDuration": 3,
+    "FlatHealThreshold": 20
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_IronSkin",
+    "shortKey": "perk_short_desc_IronSkin",
+    "nameKey": "perk_displayname_IronSkin"
+   },
+   "script": "ASSETS/Perks/Styles/Resolve/IronSkin/IronSkin.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Resolve/IronSkin/IronSkin.png"
+  },
+  "8451": {
+   "id": 8451,
+   "name": "Overgrowth",
+   "internalName": "Overgrowth",
+   "dataValues": {
+    "{1663f8e7}": 0.75,
+    "Range": 1400,
+    "UnitsPerTier": 8,
+    "{ca029a2b}": 2,
+    "FlatHealthPerTier": 3,
+    "ThresholdUnits": 120,
+    "ThresholdMaxHealthRatio": 0.035
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_Overgrowth",
+    "shortKey": "perk_short_desc_Overgrowth",
+    "nameKey": "perk_displayname_Overgrowth"
+   },
+   "script": "ASSETS/Perks/Styles/Resolve/Overgrowth/Overgrowth.lua",
+   "lastMajorChange": "8.23",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Resolve/Overgrowth/Overgrowth.png"
+  },
+  "8416": {
+   "id": 8416,
+   "name": "The Enlightened Titan",
+   "internalName": "ResInsSetBonus",
+   "dataValues": {
+    "Health": 0,
+    "HealthPerLevel": 0,
+    "HealthAtEighteen": 0
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_ResInsSetBonus",
+    "shortKey": "perk_short_desc_ResInsSetBonus",
+    "nameKey": "perk_displayname_ResInsSetBonus"
+   },
+   "script": "ASSETS/Perks/Styles/Resolve/ResInsSetBonus/ResInsSetBonus.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/RunesIcon.png"
+  },
+  "8444": {
+   "id": 8444,
+   "name": "Second Wind",
+   "internalName": "SecondWind",
+   "dataValues": {
+    "RegenSeconds": 8,
+    "RegenPercent": 2.5,
+    "{1331027f}": 0,
+    "RegenFlatMaxMelee": 15,
+    "RegenFlatMaxRangedTT": 10
+   },
+   "calculations": {
+    "RegenFlatMax": {
+     "mFormulaParts": [
+      {
+       "mDataValue": "RegenFlatMaxMelee",
+       "__type": "NamedDataValueCalculationPart"
+      }
+     ],
+     "mRangedMultiplier": {
+      "mNumber": 0.666,
+      "__type": "NumberCalculationPart"
+     },
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_SecondWind",
+    "shortKey": "perk_short_desc_SecondWind",
+    "nameKey": "perk_displayname_SecondWind"
+   },
+   "script": "ASSETS/Perks/Styles/Resolve/SecondWind/SecondWind.lua",
+   "lastMajorChange": "17.01",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Resolve/SecondWind/SecondWind.png"
+  },
+  "8229": {
+   "id": 8229,
+   "name": "Arcane Comet",
+   "internalName": "ArcaneComet",
+   "dataValues": {
+    "RechargeTime": 20,
+    "DamageBase": 15,
+    "DamageMax": 100,
+    "APRatio": 0.05,
+    "ADRatio": 0.1,
+    "RechargeTimeMin": 8,
+    "PercentRefund": 0.2,
+    "DotPercentRefund": 0.05,
+    "AoEPercentRefund": 0.1,
+    "MaxDamageAmp": 1,
+    "MaxRange": 750
+   },
+   "calculations": {
+    "DamageCalc": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mFormulaParts": [
+      {
+       "mStartValue": 15,
+       "mEndValue": 100,
+       "__type": "ByCharLevelInterpolationCalculationPart"
+      },
+      {
+       "mDataValue": "APRatio",
+       "__type": "StatByNamedDataValueCalculationPart"
+      },
+      {
+       "mStat": 2,
+       "mStatFormula": 2,
+       "mDataValue": "ADRatio",
+       "__type": "StatByNamedDataValueCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    },
+    "CooldownCalc": {
+     "mFormulaParts": [
+      {
+       "mCeiling": 20,
+       "mFloor": 0.3,
+       "mSubparts": [
+        {
+         "mStartValue": 20,
+         "mEndValue": 8,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "ClampSubPartsCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_ArcaneComet",
+    "shortKey": "perk_short_desc_ArcaneComet",
+    "nameKey": "perk_displayname_ArcaneComet"
+   },
+   "script": "ASSETS/Perks/Styles/Sorcery/ArcaneComet/ArcaneCometSnipe.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Sorcery/ArcaneComet/ArcaneComet.png"
+  },
+  "8224": {
+   "id": 8224,
+   "name": "Axiom Arcanist",
+   "internalName": "NullifyingOrb",
+   "dataValues": {
+    "UltimateRefundBase": 7,
+    "DamageAmp": 0.12,
+    "AOEAmp": 0.08
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_AxiomArcanist",
+    "shortKey": "perk_short_desc_AxiomArcanist",
+    "nameKey": "perk_displayname_AxiomArcanist"
+   },
+   "script": "ASSETS/Perks/Styles/Sorcery/NullifyingOrb/AxiomArcanist.lua",
+   "lastMajorChange": "14.1",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Sorcery/NullifyingOrb/Axiom_Arcanist.png"
+  },
+  "8230": {
+   "id": 8230,
+   "name": "Stormraider's Surge",
+   "internalName": "PhaseRush",
+   "dataValues": {
+    "SlowResist": 0.5,
+    "Duration": 4,
+    "Window": 3,
+    "MinCooldown": 10,
+    "MaxCooldown": 20,
+    "RangedEffectiveness": 0.75,
+    "DamageThreshold": 0.25,
+    "HasteMax": 0.48
+   },
+   "calculations": {
+    "CooldownCalc": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mFormulaParts": [
+      {
+       "mStartValue": 20,
+       "mEndValue": 10,
+       "__type": "ByCharLevelInterpolationCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    },
+    "MoveSpeedCalc": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mFormulaParts": [
+      {
+       "mStartValue": 0.48,
+       "mEndValue": 0.48,
+       "__type": "ByCharLevelInterpolationCalculationPart"
+      }
+     ],
+     "mDisplayAsPercent": true,
+     "mRangedMultiplier": {
+      "mDataValue": "RangedEffectiveness",
+      "__type": "NamedDataValueCalculationPart"
+     },
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_PhaseRush",
+    "shortKey": "perk_short_desc_PhaseRush",
+    "nameKey": "perk_displayname_PhaseRush"
+   },
+   "script": "ASSETS/Perks/Styles/Sorcery/PhaseRush/StormraidersSurge.lua",
+   "lastMajorChange": "16.9",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Sorcery/PhaseRush/StormraidersSurgeRuneIcon2.png"
+  },
+  "8214": {
+   "id": 8214,
+   "name": "Summon Aery",
+   "internalName": "SummonAery",
+   "dataValues": {
+    "ShieldBase": 20,
+    "ShieldMax": 100,
+    "ShieldRatio": 0.05,
+    "DamageMax": 50,
+    "DamageBase": 10,
+    "DamageAPRatio": 0.05,
+    "DamageADRatio": 0.1,
+    "ShieldRatioAD": 0.1,
+    "ShieldDuration": 2.5
+   },
+   "calculations": {
+    "DamageCalc": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mFormulaParts": [
+      {
+       "mStartValue": 10,
+       "mEndValue": 50,
+       "__type": "ByCharLevelInterpolationCalculationPart"
+      },
+      {
+       "mDataValue": "DamageAPRatio",
+       "__type": "StatByNamedDataValueCalculationPart"
+      },
+      {
+       "mStat": 2,
+       "mStatFormula": 2,
+       "mDataValue": "DamageADRatio",
+       "__type": "StatByNamedDataValueCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    },
+    "ShieldCalc": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mFormulaParts": [
+      {
+       "mStartValue": 20,
+       "mEndValue": 100,
+       "__type": "ByCharLevelInterpolationCalculationPart"
+      },
+      {
+       "mDataValue": "ShieldRatio",
+       "__type": "StatByNamedDataValueCalculationPart"
+      },
+      {
+       "mStat": 2,
+       "mStatFormula": 2,
+       "mDataValue": "ShieldRatioAD",
+       "__type": "StatByNamedDataValueCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_SummonAery",
+    "shortKey": "perk_short_desc_SummonAery",
+    "nameKey": "perk_displayname_SummonAery"
+   },
+   "script": "ASSETS/Perks/Styles/Sorcery/SummonAery/SummonAery.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Sorcery/SummonAery/SummonAery.png"
+  },
+  "8232": {
+   "id": 8232,
+   "name": "Waterwalking",
+   "internalName": "Waterwalking",
+   "dataValues": {
+    "MovementSpeed": 10,
+    "{6f2f0d30}": 1,
+    "MinAdaptive": 13,
+    "MaxAdaptive": 30
+   },
+   "calculations": {
+    "AdaptiveForceCalc": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mFormulaParts": [
+      {
+       "mStartValue": 13,
+       "mEndValue": 30,
+       "__type": "ByCharLevelInterpolationCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_8232",
+    "shortKey": "perk_short_desc_8232",
+    "nameKey": "perk_displayname_Waterwalking"
+   },
+   "script": "ASSETS/Perks/Styles/Sorcery/Waterwalking/Waterwalking.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Sorcery/Waterwalking/Waterwalking.png"
+  },
+  "8234": {
+   "id": 8234,
+   "name": "Celerity",
+   "internalName": "Celerity",
+   "dataValues": {
+    "PercentHasteMod": 0.07,
+    "PercentMS": 0.01
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_Celerity",
+    "shortKey": "perk_short_desc_Celerity",
+    "nameKey": "perk_displayname_Celerity"
+   },
+   "script": "ASSETS/Perks/Styles/Sorcery/Celerity/Celerity.lua",
+   "lastMajorChange": "9.9",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Sorcery/Celerity/CelerityTemp.png"
+  },
+  "8275": {
+   "id": 8275,
+   "name": "Nimbus Cloak",
+   "internalName": "NimbusCloak",
+   "dataValues": {
+    "Duration": 2,
+    "LowCDMSBoost": 0.15,
+    "{1c32110c}": 0.35,
+    "HighCDMSBoost": 0.45,
+    "{2fd68801}": 100,
+    "{b0d06764}": 250
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_NimbusCloak",
+    "shortKey": "perk_short_desc_NimbusCloak",
+    "nameKey": "perk_displayname_NimbusCloak"
+   },
+   "script": "ASSETS/Perks/Styles/Sorcery/NimbusCloak/NimbusCloak.lua",
+   "lastMajorChange": "8.11",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Sorcery/NimbusCloak/6361.png"
+  },
+  "8220": {
+   "id": 8220,
+   "name": "The Calamity",
+   "internalName": "SorDomSetBonus",
+   "dataValues": {
+    "AdaptiveForce": 0,
+    "AdaptiveAP": 0,
+    "AdaptiveAD": 0
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_SorDomSetBonus",
+    "shortKey": "perk_short_desc_SorDomSetBonus",
+    "nameKey": "perk_displayname_SorDomSetBonus"
+   },
+   "script": "ASSETS/Perks/Styles/Sorcery/SorDomSetBonus/SorDomSetBonus.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/RunesIcon.png"
+  },
+  "8237": {
+   "id": 8237,
+   "name": "Scorch",
+   "internalName": "Scorch",
+   "dataValues": {
+    "BurnlockoutDuration": 10,
+    "Damage": 20,
+    "DamageMax": 40,
+    "DotDuration": 1,
+    "OOCTimer": 0,
+    "{89367404}": 0.1
+   },
+   "calculations": {
+    "DamageCalc": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mFormulaParts": [
+      {
+       "mStartValue": 20,
+       "mEndValue": 40,
+       "__type": "ByCharLevelInterpolationCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_Scorch",
+    "shortKey": "perk_short_desc_Scorch",
+    "nameKey": "perk_displayname_Scorch"
+   },
+   "script": "ASSETS/Perks/Styles/Sorcery/Scorch/Scorch.lua",
+   "lastMajorChange": "9.9",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Sorcery/Scorch/Scorch.png"
+  },
+  "8210": {
+   "id": 8210,
+   "name": "Transcendence",
+   "internalName": "Transcendence",
+   "dataValues": {
+    "HasteBonus1": 0.05,
+    "LevelToTurnOn": 5,
+    "LevelToTurnOn2": 8,
+    "HasteBonus2": 0.05,
+    "KillCooldownRefund": 0.2,
+    "LevelToTurnOn3": 11
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_Transcendence",
+    "shortKey": "perk_short_desc_Transcendence",
+    "nameKey": "perk_displayname_Transcendence"
+   },
+   "script": "ASSETS/Perks/Styles/Sorcery/Transcendence/Transcendence.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Sorcery/Transcendence/Transcendence.png"
+  },
+  "8992": {
+   "id": 8992,
+   "name": "Deathfire Touch",
+   "internalName": "DeathfireTouch",
+   "dataValues": {
+    "ADRatio": 0.07,
+    "APRatio": 0.025,
+    "Duration": 4,
+    "TimeToAmp": 3,
+    "DamageMultiplier": 0.75,
+    "AoEDuration": 2,
+    "DotDuration": 1,
+    "Level1DamageTOOLTIP": 3,
+    "Level18DamageTOOLTIP": 12,
+    "TicksPerSecond": 2,
+    "APRatioTT": 2.5,
+    "ADRatioTT": 7
+   },
+   "calculations": {
+    "DamageCalc": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mFormulaParts": [
+      {
+       "mStartValue": 3,
+       "mEndValue": 12,
+       "__type": "ByCharLevelInterpolationCalculationPart"
+      },
+      {
+       "mDataValue": "APRatio",
+       "__type": "StatByNamedDataValueCalculationPart"
+      },
+      {
+       "mStat": 2,
+       "mStatFormula": 2,
+       "mDataValue": "ADRatio",
+       "__type": "StatByNamedDataValueCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_DeathfireTouch",
+    "shortKey": "perk_short_desc_DeathfireTouch",
+    "nameKey": "perk_displayname_DeathfireTouch"
+   },
+   "script": "ASSETS/Perks/Styles/Sorcery/DeathfireTouch/DeathfireTouchManager.lua",
+   "lastMajorChange": "16.9",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Sorcery/DeathfireTouch/DEATHFIRE_TOUCH_KEYSTONE.png"
+  },
+  "8226": {
+   "id": 8226,
+   "name": "Manaflow Band",
+   "internalName": "ManaflowBand",
+   "dataValues": {
+    "{2f748280}": 0.1,
+    "Cooldown": 15,
+    "{2cde474e}": 0.4,
+    "ManaIncrease": 25,
+    "MaxManaIncrease": 250,
+    "PercentManaRestore": 0.01,
+    "PercentManaRestoreCooldown": 5
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_8226",
+    "shortKey": "perk_short_desc_8226",
+    "nameKey": "perk_displayname_8226"
+   },
+   "script": "ASSETS/Perks/Styles/Sorcery/ManaflowBand/ManaflowBand.lua",
+   "lastMajorChange": "8.7",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Sorcery/ManaflowBand/ManaflowBand.png"
+  },
+  "8207": {
+   "id": 8207,
+   "name": "The Cryptic",
+   "internalName": "SorInsSetBonus",
+   "dataValues": {
+    "AdaptiveForce": 0,
+    "AdaptiveAP": 0,
+    "AdaptiveAD": 0
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_SorInsSetBonus",
+    "shortKey": "perk_short_desc_SorInsSetBonus",
+    "nameKey": "perk_displayname_SorInsSetBonus"
+   },
+   "script": "ASSETS/Perks/Styles/Sorcery/SorInsSetBonus/SorInsSetBonus.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/RunesIcon.png"
+  },
+  "8236": {
+   "id": 8236,
+   "name": "Gathering Storm",
+   "internalName": "GatheringStorm",
+   "dataValues": {
+    "UpdateAfterMinutes": 10,
+    "AdaptiveAP": 8,
+    "AdaptiveAD": 6,
+    "{c5d14564}": 8
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_GatheringStorm",
+    "shortKey": "perk_short_desc_GatheringStorm",
+    "nameKey": "perk_displayname_GatheringStorm"
+   },
+   "script": "ASSETS/Perks/Styles/Sorcery/GatheringStorm/GatheringStorm.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Sorcery/GatheringStorm/GatheringStorm.png"
+  },
+  "8205": {
+   "id": 8205,
+   "name": "The Incontestable Spellslinger",
+   "internalName": "SorPreSetBonus",
+   "dataValues": {
+    "AdaptiveForce": 0,
+    "AdaptiveAP": 0,
+    "AdaptiveAD": 0,
+    "AttackSpeed": 0
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_SorPreSetBonus",
+    "shortKey": "perk_short_desc_SorPreSetBonus",
+    "nameKey": "perk_displayname_SorPreSetBonus"
+   },
+   "script": "ASSETS/Perks/Styles/Sorcery/SorPreSetBonus/SorPreSetBonus.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/RunesIcon.png"
+  },
+  "8233": {
+   "id": 8233,
+   "name": "Absolute Focus",
+   "internalName": "AbsoluteFocus",
+   "dataValues": {
+    "HealthPercent": 0.7,
+    "MinAdaptive": 3,
+    "MaxAdaptive": 30
+   },
+   "calculations": {
+    "AdaptiveForceCalc": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mFormulaParts": [
+      {
+       "mStartValue": 3,
+       "mEndValue": 30,
+       "__type": "ByCharLevelInterpolationCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_8233",
+    "shortKey": "perk_short_desc_8233",
+    "nameKey": "perk_displayname_8233"
+   },
+   "script": "ASSETS/Perks/Styles/Sorcery/AbsoluteFocus/AbsoluteFocus.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Sorcery/AbsoluteFocus/AbsoluteFocus.png"
+  },
+  "8208": {
+   "id": 8208,
+   "name": "The Ancient One",
+   "internalName": "SorResSetBonus",
+   "dataValues": {
+    "AdaptiveForce": 0,
+    "AdaptiveAP": 0,
+    "AdaptiveAD": 0,
+    "Health": 0,
+    "HealthPerLevel": 0,
+    "HealthAtEighteen": 0
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_SorResSplitBonus",
+    "shortKey": "perk_short_desc_SorResSetBonus",
+    "nameKey": "perk_displayname_SorResSetBonus"
+   },
+   "script": "ASSETS/Perks/Styles/Sorcery/SorResSetBonus/SorResSetBonus.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/RunesIcon.png"
+  },
+  "8021": {
+   "id": 8021,
+   "name": "Fleet Footwork",
+   "internalName": "FleetFootwork",
+   "dataValues": {
+    "HealBonusADRatio": 0.1,
+    "HealAPRatio": 0.05,
+    "HealBase": 15,
+    "HealMax": 160,
+    "MSBuff": 0.2,
+    "MSDuration": 1,
+    "RangedMSMod": 0.75,
+    "RangedHealMod": 0.6,
+    "MinionHealMod": 0.15
+   },
+   "calculations": {
+    "HealAmount": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mFormulaParts": [
+      {
+       "mStartValue": 15,
+       "mEndValue": 160,
+       "mScaleByStatProgressionMultiplier": true,
+       "__type": "ByCharLevelInterpolationCalculationPart"
+      },
+      {
+       "mStat": 2,
+       "mStatFormula": 2,
+       "mDataValue": "HealBonusADRatio",
+       "__type": "StatByNamedDataValueCalculationPart"
+      },
+      {
+       "mDataValue": "HealAPRatio",
+       "__type": "StatByNamedDataValueCalculationPart"
+      }
+     ],
+     "mRangedMultiplier": {
+      "mDataValue": "RangedHealMod",
+      "__type": "NamedDataValueCalculationPart"
+     },
+     "__type": "GameCalculation"
+    },
+    "{ad820ad4}": {
+     "mFormulaParts": [
+      {
+       "mStartValue": 5,
+       "mEndValue": 100,
+       "mScaleByStatProgressionMultiplier": true,
+       "__type": "ByCharLevelInterpolationCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    },
+    "MoveSpeedCalc": {
+     "mFormulaParts": [
+      {
+       "mDataValue": "MSBuff",
+       "__type": "NamedDataValueCalculationPart"
+      }
+     ],
+     "mDisplayAsPercent": true,
+     "mRangedMultiplier": {
+      "mDataValue": "RangedMSMod",
+      "__type": "NamedDataValueCalculationPart"
+     },
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_FleetFootwork",
+    "shortKey": "perk_short_desc_FleetFootwork",
+    "nameKey": "perk_displayname_FleetFootwork"
+   },
+   "script": "ASSETS/Perks/Styles/Precision/FleetFootwork/FleetFootwork.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Precision/FleetFootwork/FleetFootwork.png"
+  },
+  "8008": {
+   "id": 8008,
+   "name": "Lethal Tempo",
+   "internalName": "LethalTempo",
+   "dataValues": {
+    "Duration": 6,
+    "MaxStacks": 6,
+    "TTASPerStackMelee": 0.06,
+    "PerfectlyTimedForgivance": 0.25,
+    "TTASPerStackRanged": 0.04,
+    "TTMinNoteDamageMelee": 9,
+    "TTMaxNoteDamageMelee": 30,
+    "TTMinNoteDamageRanged": 6,
+    "TTMaxNoteDamageRanged": 24
+   },
+   "calculations": {
+    "NoteDamage": {
+     "mMultiplier": {
+      "mSubparts": [
+       {
+        "mNumber": 1,
+        "__type": "NumberCalculationPart"
+       },
+       {
+        "mStat": 4,
+        "mStatFormula": 2,
+        "mCoefficient": 1,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "SumOfSubPartsCalculationPart"
+     },
+     "mFormulaParts": [
+      {
+       "mStartValue": 9,
+       "mEndValue": 30,
+       "__type": "ByCharLevelInterpolationCalculationPart"
+      }
+     ],
+     "mPrecision": 1,
+     "mRangedMultiplier": {
+      "mNumber": 0.667,
+      "__type": "NumberCalculationPart"
+     },
+     "__type": "GameCalculation"
+    },
+    "ASPerStack": {
+     "mFormulaParts": [
+      {
+       "mNumber": 0.06,
+       "__type": "NumberCalculationPart"
+      }
+     ],
+     "mDisplayAsPercent": true,
+     "mPrecision": 1,
+     "mRangedMultiplier": {
+      "mNumber": 0.8,
+      "__type": "NumberCalculationPart"
+     },
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_LethalTempo",
+    "shortKey": "perk_short_desc_LethalTempo",
+    "nameKey": "perk_displayname_LethalTempo"
+   },
+   "script": "ASSETS/Perks/Styles/Precision/LethalTempo/LethalTempo.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Precision/LethalTempo/LethalTempoTemp.png"
+  },
+  "9103": {
+   "id": 9103,
+   "name": "Legend: Bloodline",
+   "internalName": "LegendBloodline",
+   "dataValues": {
+    "LifeStealPerStack": 0.45,
+    "LifeStealBase": 0,
+    "MaxLegendStacks": 15,
+    "{3e1fdd4a}": 100,
+    "{8fb410e2}": 100,
+    "{f6570baa}": 100,
+    "LargeMonsterKillValue": 25,
+    "MinionKillValue": 4,
+    "BonusHealth": 85
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_LegendBloodline",
+    "shortKey": "perk_short_desc_LegendBloodline",
+    "nameKey": "perk_displayname_9103"
+   },
+   "script": "ASSETS/Perks/Styles/Precision/LegendBloodline/LegendBloodline.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Precision/LegendBloodline/LegendBloodline.png"
+  },
+  "8299": {
+   "id": 8299,
+   "name": "Last Stand",
+   "internalName": "LastStand",
+   "dataValues": {
+    "MinBonusDamagePercent": 0.05,
+    "MaxBonusDamagePercent": 0.11,
+    "HealthThresholdStart": 0.6,
+    "HealthThresholdEnd": 0.3
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_8234",
+    "shortKey": "perk_short_desc_8234",
+    "nameKey": "perk_displayname_8234"
+   },
+   "script": "ASSETS/Perks/Styles/Sorcery/LastStand/LastStand.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Sorcery/LastStand/LastStand.png"
+  },
+  "9111": {
+   "id": 9111,
+   "name": "Triumph",
+   "internalName": "Triumph",
+   "dataValues": {
+    "MissingHealthRestored": 0.05,
+    "BonusGold": 20,
+    "TriumphMaxHealthRestored": 0.025
+   },
+   "calculations": {
+    "MaxHealthCalc": {
+     "mSimpleTooltipCalculationDisplay": 4,
+     "mFormulaParts": [
+      {
+       "mStat": 12,
+       "mDataValue": "TriumphMaxHealthRestored",
+       "__type": "StatByNamedDataValueCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_9111",
+    "shortKey": "perk_short_desc_9111",
+    "nameKey": "perk_displayname_9111"
+   },
+   "script": "ASSETS/Perks/Styles/Precision/Triumph.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Precision/Triumph.png"
+  },
+  "8004": {
+   "id": 8004,
+   "name": "The Brazen Perfect",
+   "internalName": "PreSorSetBonus",
+   "dataValues": {
+    "AttackSpeed": 0,
+    "AdaptiveForce": 0,
+    "AdaptiveAP": 0,
+    "AdaptiveAD": 0
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_PreSorSetBonus",
+    "shortKey": "perk_short_desc_PreSorSetBonus",
+    "nameKey": "perk_displayname_PreSorSetBonus"
+   },
+   "script": "ASSETS/Perks/Styles/Precision/PreSorSetBonus/PreSorSetBonus.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/RunesIcon.png"
+  },
+  "8016": {
+   "id": 8016,
+   "name": "The Merciless Elite",
+   "internalName": "PreDomSetBonus",
+   "dataValues": {
+    "AttackSpeed": 0,
+    "AdaptiveForce": 0,
+    "AdaptiveAP": 0,
+    "AdaptiveAD": 0
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_PreDomSetBonus",
+    "shortKey": "perk_short_desc_PreDomSetBonus",
+    "nameKey": "perk_displayname_PreDomSetBonus"
+   },
+   "script": "ASSETS/Perks/Styles/Precision/PreDomSetBonus/PreDomSetBonus.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/RunesIcon.png"
+  },
+  "9101": {
+   "id": 9101,
+   "name": "Absorb Life",
+   "internalName": "AbsorbLife",
+   "dataValues": {
+    "TooltipMinHeal": 1,
+    "TooltipMaxHeal": 23
+   },
+   "calculations": {
+    "HealAmount": {
+     "mFormulaParts": [
+      {
+       "mLevel1Value": 1,
+       "mInitialBonusPerLevel": 0.25,
+       "mBreakpoints": [
+        {
+         "mLevel": 6,
+         "mBonusPerLevelAtAndAfter": 1,
+         "__type": "Breakpoint"
+        },
+        {
+         "mLevel": 11,
+         "mBonusPerLevelAtAndAfter": 2,
+         "__type": "Breakpoint"
+        }
+       ],
+       "__type": "ByCharLevelBreakpointsCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_9101",
+    "shortKey": "perk_short_desc_9101",
+    "nameKey": "perk_displayname_9101"
+   },
+   "script": "ASSETS/Perks/Styles/Precision/AbsorbLife/AbsorbLife.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Precision/AbsorbLife/AbsorbLife.png"
+  },
+  "8005": {
+   "id": 8005,
+   "name": "Press the Attack",
+   "internalName": "PressTheAttack",
+   "dataValues": {
+    "MinDamage": 40,
+    "MaxDamage": 160,
+    "BonusADRatio": 0,
+    "APRatio": 0,
+    "LethalityRatio": 0,
+    "HitsRequired": 3,
+    "TimeBetweenHits": 4,
+    "AmpPotencyMaxSelf": 0.08,
+    "AmpDuration": 5,
+    "AmpPotencyMaxOthers": 0.08,
+    "AmpPotencyStartSelf": 0.08,
+    "AmpPotencyStartOthers": 0.08,
+    "BonusPercentDamage": 0.08,
+    "OutOfCombatTimer": 5,
+    "Cooldown": 6
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_PressTheAttack",
+    "shortKey": "perk_short_desc_PressTheAttack",
+    "nameKey": "perk_displayname_PressTheAttack"
+   },
+   "script": "ASSETS/Perks/Styles/Precision/PressTheAttack/PressTheAttack.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Precision/PressTheAttack/PressTheAttack.png"
+  },
+  "8010": {
+   "id": 8010,
+   "name": "Conqueror",
+   "internalName": "Conqueror",
+   "dataValues": {
+    "MinAdaptivePerStack": 1.8,
+    "MaxAdaptivePerStack": 4,
+    "MaxStacks": 12,
+    "BuffDuration": 5,
+    "TimeUntilNextStackFromSameSpell": 4,
+    "HealingPercent": 0.08,
+    "RangedHealingPercent": 0.05
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_Conqueror",
+    "shortKey": "perk_short_desc_Conqueror",
+    "nameKey": "perk_displayname_Conqueror"
+   },
+   "script": "ASSETS/Perks/Styles/Precision/Conqueror/Conqueror.lua",
+   "lastMajorChange": "9.4",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Precision/Conqueror/Conqueror.png"
+  },
+  "9105": {
+   "id": 9105,
+   "name": "Legend: Haste",
+   "internalName": "LegendHaste",
+   "dataValues": {
+    "HastePerStack": 1.5,
+    "HasteBase": 0,
+    "MaxLegendStacks": 10,
+    "{3e1fdd4a}": 100,
+    "{8fb410e2}": 100,
+    "{f6570baa}": 100,
+    "LargeMonsterKillValue": 25,
+    "MinionKillValue": 4
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_LegendHaste",
+    "shortKey": "perk_short_desc_LegendHaste",
+    "nameKey": "perk_displayname_9105"
+   },
+   "script": "ASSETS/Perks/Styles/Precision/LegendHaste/LegendHaste.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Precision/LegendHaste/LegendHaste.png"
+  },
+  "8017": {
+   "id": 8017,
+   "name": "Cut Down",
+   "internalName": "CutDown",
+   "dataValues": {
+    "MinBonusDamagePercent": 0.05,
+    "MaxBonusDamagePercent": 0.15,
+    "MinHealthDifference": 0.1,
+    "MaxHealthDifference": 1,
+    "EnemyHealthPercentageThreshold": 0.6,
+    "BonusPercentDamage": 0.08
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_CutDown",
+    "shortKey": "perk_short_desc_CutDown",
+    "nameKey": "perk_displayname_CutDown"
+   },
+   "script": "ASSETS/Perks/Styles/Precision/CutDown/CutDown.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Precision/CutDown/CutDown.png"
+  },
+  "8009": {
+   "id": 8009,
+   "name": "Presence of Mind",
+   "internalName": "PresenceOfMind",
+   "dataValues": {
+    "PercentManaRestore": 0.15,
+    "CooldownDuration": 8,
+    "MinFlatRestore": 6,
+    "MaxFlatRestore": 50,
+    "EnergyRestore": 6
+   },
+   "calculations": {
+    "RegenAmount": {
+     "mFormulaParts": [
+      {
+       "values": [6, 6, 6.8, 7.6, 8.4, 9.2, 10, 12, 14, 16, 18, 20, 23.200001, 26.4, 29.6, 32.799999, 36, 40, 44, 52, 56, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60],
+       "__type": "ByCharLevelFormulaCalculationPart"
+      }
+     ],
+     "mPrecision": 1,
+     "__type": "GameCalculation"
+    }
+   },
+   "tooltip": {
+    "key": "perk_long_desc_PresenceOfMind",
+    "shortKey": "perk_short_desc_PresenceOfMind",
+    "nameKey": "perk_displayname_PresenceOfMind"
+   },
+   "script": "ASSETS/Perks/Styles/Precision/PresenceOfMind/PresenceOfMind.lua",
+   "lastMajorChange": "8.7",
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Precision/PresenceOfMind/PresenceOfMind.png"
+  },
+  "8014": {
+   "id": 8014,
+   "name": "Coup de Grace",
+   "internalName": "CoupDeGrace",
+   "dataValues": {
+    "EnemyHealthPercentageThreshold": 0.4,
+    "BonusPercentDamage": 0.08
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_CoupDeGrace",
+    "shortKey": "perk_short_desc_CoupDeGrace",
+    "nameKey": "perk_displayname_CoupDeGrace"
+   },
+   "script": "ASSETS/Perks/Styles/Precision/CoupDeGrace/CoupDeGrace.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Precision/CoupDeGrace/CoupDeGrace.png"
+  },
+  "8006": {
+   "id": 8006,
+   "name": "The Eternal Champion",
+   "internalName": "PreResSetBonus",
+   "dataValues": {
+    "AttackSpeed": 0,
+    "Health": 0,
+    "HealthPerLevel": 0,
+    "HealthAtEighteen": 0
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_PreSorSplitBonus",
+    "shortKey": "perk_short_desc_PreResSetBonus",
+    "nameKey": "perk_displayname_PreResSetBonus"
+   },
+   "script": "ASSETS/Perks/Styles/Precision/PreResSetBonus/PreResSetBonus.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/RunesIcon.png"
+  },
+  "9104": {
+   "id": 9104,
+   "name": "Legend: Alacrity",
+   "internalName": "LegendAlacrity",
+   "dataValues": {
+    "AttackSpeedPerStack": 0.015,
+    "AttackSpeedBase": 0.03,
+    "MaxLegendStacks": 10,
+    "{3e1fdd4a}": 100,
+    "{8fb410e2}": 100,
+    "{f6570baa}": 100,
+    "LargeMonsterKillValue": 25,
+    "MinionKillValue": 4
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_LegendHeroism",
+    "shortKey": "perk_short_desc_LegendHeroism",
+    "nameKey": "perk_displayname_9104"
+   },
+   "script": "ASSETS/Perks/Styles/Precision/LegendAlacrity/LegendAlacrity.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/Precision/LegendAlacrity/LegendAlacrity.png"
+  },
+  "8007": {
+   "id": 8007,
+   "name": "The Savant",
+   "internalName": "PreInsSetBonus",
+   "dataValues": {
+    "AttackSpeed": 0
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_PreInsSetBonus",
+    "shortKey": "perk_short_desc_PreInsSetBonus",
+    "nameKey": "perk_displayname_PreInsSetBonus"
+   },
+   "script": "ASSETS/Perks/Styles/Precision/PreInsSetBonus/PreInsSetBonus.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Styles/RunesIcon.png"
+  },
+  "5004": {
+   "id": 5004,
+   "name": "Attack Damage",
+   "internalName": "AttackDamage",
+   "dataValues": {
+    "StatGain": 5.6
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": null,
+    "shortKey": null,
+    "nameKey": "perk_displayname_AttackDamage"
+   },
+   "script": "ASSETS/Perks/StatMods/StatModAttackDamage.lua",
+   "lastMajorChange": null,
+   "icon": null
+  },
+  "5003": {
+   "id": 5003,
+   "name": "Magic Resist",
+   "internalName": "MagicRes",
+   "dataValues": {
+    "StatGain": 8
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_StatModMagicResist",
+    "shortKey": "perk_long_desc_StatModMagicResist",
+    "nameKey": "perk_displayname_MagicRes"
+   },
+   "script": "ASSETS/Perks/StatMods/StatModMagicRes.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/StatMods/StatModsMagicResIcon.png"
+  },
+  "5012": {
+   "id": 5012,
+   "name": "Resist Scaling",
+   "internalName": "ResistScaling",
+   "dataValues": {
+    "StatGainMin": 1,
+    "StatGainMax": 8
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_StatModResistScaling",
+    "shortKey": "perk_short_desc_StatModResistScaling",
+    "nameKey": "perk_displayname_StatModResistScaling"
+   },
+   "script": "ASSETS/Perks/StatMods/StatModResistScaling.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/StatMods/StatModsAdaptiveForceScalingIcon.png"
+  },
+  "5009": {
+   "id": 5009,
+   "name": "Scaling Adaptive Force",
+   "internalName": "AdaptiveScaling",
+   "dataValues": {
+    "{86600d85}": 3,
+    "{92602069}": 1.8,
+    "{3b68cb47}": 22,
+    "{2768abcb}": 12
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": null,
+    "shortKey": null,
+    "nameKey": "perk_displayname_AdaptiveScaling"
+   },
+   "script": "ASSETS/Perks/StatMods/StatModAdaptiveScaling.lua",
+   "lastMajorChange": null,
+   "icon": null
+  },
+  "5002": {
+   "id": 5002,
+   "name": "Armor",
+   "internalName": "Armor",
+   "dataValues": {
+    "StatGain": 6
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_StatModArmor",
+    "shortKey": "perk_long_desc_StatModArmor",
+    "nameKey": "perk_displayname_Armor"
+   },
+   "script": "ASSETS/Perks/StatMods/StatModArmor.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/StatMods/StatModsArmorIcon.png"
+  },
+  "5011": {
+   "id": 5011,
+   "name": "Health",
+   "internalName": "Health",
+   "dataValues": {
+    "StatGain": 65
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_short_desc_StatModHealth",
+    "shortKey": "perk_short_desc_StatModHealth",
+    "nameKey": "perk_displayname_Health"
+   },
+   "script": "ASSETS/Perks/StatMods/StatModHealth.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/StatMods/StatModsHealthScalingIcon.png"
+  },
+  "5013": {
+   "id": 5013,
+   "name": "Tenacity and Slow Resist",
+   "internalName": "Tenacity",
+   "dataValues": {
+    "StatGain": 15
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_short_desc_StatModTenacity",
+    "shortKey": "perk_short_desc_StatModTenacity",
+    "nameKey": "perk_displayname_Tenacity"
+   },
+   "script": "ASSETS/Perks/StatMods/StatModTenacity.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/StatMods/StatModsTenacityIcon.png"
+  },
+  "5008": {
+   "id": 5008,
+   "name": "Adaptive Force",
+   "internalName": "Adaptive",
+   "dataValues": {
+    "StatGain2": 9,
+    "StatGain1": 5.4
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_StatModAdaptive",
+    "shortKey": "perk_long_desc_StatModAdaptive",
+    "nameKey": "perk_displayname_Adaptive"
+   },
+   "script": "ASSETS/Perks/StatMods/StatModAdaptive.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/StatMods/StatModsAdaptiveForceIcon.png"
+  },
+  "5001": {
+   "id": 5001,
+   "name": "Health Scaling",
+   "internalName": "HealthScaling",
+   "dataValues": {
+    "StatGainMin": 10,
+    "StatGainMax": 180
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_StatModHealthScaling",
+    "shortKey": "perk_long_desc_StatModHealthScaling",
+    "nameKey": "perk_displayname_HealthScaling"
+   },
+   "script": "ASSETS/Perks/StatMods/StatModHealthScaling.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/StatMods/StatModsHealthPlusIcon.png"
+  },
+  "5007": {
+   "id": 5007,
+   "name": "Ability Haste",
+   "internalName": "CDRScaling",
+   "dataValues": {
+    "HasteGain": 8
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_StatModCooldownReductionScaling",
+    "shortKey": "perk_long_desc_StatModCooldownReductionScaling",
+    "nameKey": "perk_displayname_CDRScaling"
+   },
+   "script": "ASSETS/Perks/StatMods/StatModCDRScaling.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/StatMods/StatModsCDRScalingIcon.png"
+  },
+  "5005": {
+   "id": 5005,
+   "name": "Attack Speed",
+   "internalName": "AttackSpeed",
+   "dataValues": {
+    "StatGain": 10
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_StatModAttackSpeed",
+    "shortKey": "perk_long_desc_StatModAttackSpeed",
+    "nameKey": "perk_displayname_AttackSpeed"
+   },
+   "script": "ASSETS/Perks/StatMods/StatModAttackSpeed.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/StatMods/StatModsAttackSpeedIcon.png"
+  },
+  "5010": {
+   "id": 5010,
+   "name": "Move Speed",
+   "internalName": "MovementSpeed",
+   "dataValues": {
+    "StatGain1": 2.5
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_StatModMovementSpeed",
+    "shortKey": "perk_long_desc_StatModMovementSpeed",
+    "nameKey": "perk_displayname_MovementSpeed"
+   },
+   "script": "ASSETS/Perks/StatMods/StatModMovementSpeed.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/StatMods/StatModsMovementSpeedIcon.png"
+  },
+  "5006": {
+   "id": 5006,
+   "name": "Ability Power",
+   "internalName": "AbilityPower",
+   "dataValues": {
+    "StatGain": 9
+   },
+   "calculations": {},
+   "tooltip": {
+    "key": null,
+    "shortKey": null,
+    "nameKey": "perk_displayname_AbilityPower"
+   },
+   "script": "ASSETS/Perks/StatMods/StatModAbilityPower.lua",
+   "lastMajorChange": null,
+   "icon": null
+  },
+  "7000": {
+   "id": 7000,
+   "name": "Template",
+   "internalName": "Template",
+   "dataValues": {},
+   "calculations": {},
+   "tooltip": {
+    "key": "perk_long_desc_7000",
+    "shortKey": "perk_short_desc_7000",
+    "nameKey": "perk_displayname_7000"
+   },
+   "script": "ASSETS/Perks/Template/7000.lua",
+   "lastMajorChange": null,
+   "icon": "/lol-game-data/assets/v1/perk-images/Template/7000.png"
+  }
+ }
+}

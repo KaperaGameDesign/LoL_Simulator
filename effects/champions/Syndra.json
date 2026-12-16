@@ -1,0 +1,41 @@
+{
+  "source": "champion:Syndra",
+  "spell": "P",
+  "controls": [
+    {
+      "id": "splinters",
+      "label": "Splinters of Wrath",
+      "type": "number",
+      "default": 0,
+      "uiDefault": 0,
+      "max": {
+        "data": "MaxStackAmount"
+      }
+    }
+  ],
+  "effects": [
+    {
+      "name": "Transcendent: ability power at 120 Splinters",
+      "mode": "amplify",
+      "stat": "ap",
+      "value": {
+        "data": "CapstoneAPPerc"
+      },
+      "when": {
+        "atLeast": [
+          {
+            "var": "splinters"
+          },
+          {
+            "data": "MaxStackAmount"
+          }
+        ]
+      },
+      "basis": "PBE Syndra P, wiki"
+    }
+  ],
+  "notModeled": [
+    "Splinters gained in the fight",
+    "mana restored by Splinters"
+  ]
+}

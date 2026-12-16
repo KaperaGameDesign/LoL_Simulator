@@ -1,0 +1,770 @@
+{
+ "alias": "Janna",
+ "name": "Janna",
+ "stats": {
+  "hp": {
+   "base": 570,
+   "perLevel": 90
+  },
+  "hpRegen": {
+   "base": 1.1,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 47,
+   "perLevel": 2.5
+  },
+  "armor": {
+   "base": 28,
+   "perLevel": 4.5
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 360,
+   "perLevel": 50,
+   "regen": 2.3,
+   "regenPerLevel": 0.08
+  },
+  "moveSpeed": 325,
+  "attackRange": 550,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 3
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.1,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.1,
+    "mAttackProbability": 0.5,
+    "mAttackName": "JannaBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.1,
+    "mAttackName": "JannaCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "JannaCritAttack": {
+   "script": "JannaCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 14,
+   "missileSpeed": 1600,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1600,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "JannaBasicAttack": {
+   "script": "JannaBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "mCastTime": 0.3226,
+   "castFrame": 7,
+   "missileSpeed": 1600,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1600,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "JannaBasicAttack2": {
+   "script": "JannaBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 9,
+   "missileSpeed": 1600,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1600,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "HowlingGale",
+   "ability": "HowlingGaleAbility",
+   "spells": {
+    "HowlingGale": {
+     "script": "HowlingGale",
+     "name": "Howling Gale",
+     "cooldown": [14, 14, 14, 14, 14, 14, 14],
+     "cost": [0, 90, 95, 100, 105, 110, 110],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "MissileTravelTime": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+      "MinionMod": [1, 1, 1, 1, 1, 1, 1],
+      "BaseRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+      "MinDamage": [20, 55, 90, 125, 160, 195, 230],
+      "MinimumRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "BonusDamage": [5, 10, 15, 20, 25, 30, 35],
+      "BonusRatio": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "ChargeDistancePercent": [20, 20, 20, 20, 20, 20, 20],
+      "BaseKnockup": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "ChargeKnockup": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "MaxDuration": [3, 3, 3, 3, 3, 3, 3]
+     },
+     "calculations": {
+      "MinimumDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "MinDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "MinimumRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ExtraDamagePerSecondCharged": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BonusDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "BonusRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mExpandedTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "MinDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "MinimumRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mPart1": {
+          "mDataValue": "MaxDuration",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mSubparts": [
+           {
+            "mDataValue": "BonusDamage",
+            "__type": "NamedDataValueCalculationPart"
+           },
+           {
+            "mDataValue": "BonusRatio",
+            "__type": "StatByNamedDataValueCalculationPart"
+           }
+          ],
+          "__type": "SumOfSubPartsCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxKnockup": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseKnockup",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mPart1": {
+          "mDataValue": "MaxDuration",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mDataValue": "ChargeKnockup",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "mPrecision": 2,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_HowlingGale_Tooltip",
+      "nameKey": "Spell_HowlingGale_Name",
+      "costKey": null,
+      "levelUp": ["MinDamage", "BonusDamage", "Cost"]
+     },
+     "castFrame": 10,
+     "missileSpeed": 0,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mSpellTags": ["Trait_ChannelSpell", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_SignatureSpell", "Trait_Ranged_Piercing", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "Howling_Gale": {
+     "script": "Howling_Gale",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "HowlingGale_URF": {
+     "script": "HowlingGale_URF",
+     "name": null,
+     "cooldown": [30, 28, 26, 24, 22, 20, 20],
+     "cost": [0, 90, 105, 120, 135, 150, 165],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [35, 60, 85, 110, 135, 160, 185],
+      [10, 15, 20, 25, 30, 35, 40],
+      [20, 20, 20, 20, 20, 20, 20],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 10,
+     "missileSpeed": 0,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mSpellTags": ["Trait_ChannelSpell"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "HowlingGaleSpell": {
+     "script": "HowlingGaleSpell",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [30, 66, 132, 231, 308, 440, 540],
+      [2.75, 3, 3.25, 3.5, 3.75, 4, 4.25],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 1,
+     "missileSpeed": 667.666992,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 667.666992,
+      "travelTime": null,
+      "width": 120
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "SowTheWind",
+   "ability": "SowTheWindAbility",
+   "spells": {
+    "SowTheWind": {
+     "script": "SowTheWind",
+     "name": "Zephyr",
+     "cooldown": [8, 8, 7.5, 7, 6.5, 6, 6],
+     "cost": [0, 50, 55, 60, 65, 70, 70],
+     "castRange": [550, 550, 550, 550, 550, 550, 550],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "MSPercent": [0.05, 0.06, 0.07, 0.08, 0.09, 0.1, 0.11],
+      "BaseDamage": [25, 55, 85, 115, 145, 175, 205],
+      "APRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "SlowDuration": [2, 2, 2, 2, 2, 2, 2],
+      "SlowPercent": [16, 20, 24, 28, 32, 36, 40],
+      "MSAPRatio": [0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002],
+      "SlowAPRatio": [0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06]
+     },
+     "calculations": {
+      "TotalMS": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MSPercent",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "MSAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalSlow": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "SlowPercent",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "SlowAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SowTheWind_Tooltip",
+      "nameKey": "Spell_SowTheWind_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "SlowPercent", "MSPercent", "Cooldown", "Cost"]
+     },
+     "mCastTime": 0.245,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1600,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility"],
+     "mAnimationName": "Spell2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "Zephyr": {
+     "script": "Zephyr",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "EyeOfTheStorm",
+   "ability": "EyeOfTheStormAbility",
+   "spells": {
+    "EyeOfTheStorm": {
+     "script": "EyeOfTheStorm",
+     "name": "Eye Of The Storm",
+     "cooldown": [16, 16, 15, 14, 13, 12, 12],
+     "cost": [0, 70, 75, 80, 85, 90, 90],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "ECDRefundforCC": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "EmpowerDuration": [5, 5, 5, 5, 5, 5, 5],
+      "EmpowerPercent": [],
+      "DecayGracePeriod": [4, 4, 4, 4, 4, 4, 4],
+      "BaseShield": [40, 80, 120, 160, 200, 240, 280],
+      "ShieldAPRatio": [0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55],
+      "BonusAD": [5, 10, 15, 20, 25, 30, 35],
+      "ADAPRatio": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "ShieldDuration": [4, 4, 4, 4, 4, 4, 4]
+     },
+     "calculations": {
+      "TotalShield": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseShield",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "ShieldAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalAD": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BonusAD",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "ADAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_EyeOfTheStorm_Tooltip",
+      "nameKey": "Spell_EyeOfTheStorm_Name",
+      "costKey": null,
+      "levelUp": ["BaseShield", "BonusAD", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 3.48,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 65,
+     "mSpellTags": ["PositiveEffect_Boon", "Trait_Shield"],
+     "mAnimationName": "Spell3"
+    },
+    "Eye_Of_The_Storm": {
+     "script": "Eye_Of_The_Storm",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "EyeOfTheStormEmpower": {
+     "script": "EyeOfTheStormEmpower",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "ReapTheWhirlwind",
+   "ability": "ReapTheWhirlwindAbility",
+   "spells": {
+    "ReapTheWhirlwind": {
+     "script": "ReapTheWhirlwind",
+     "name": "Monsoon",
+     "cooldown": [130, 130, 115, 100, 100, 100, 100],
+     "cost": [0, 100, 100, 100, 0, 0, 0],
+     "castRange": [725, 725, 725, 725, 725, 725, 725],
+     "castRadius": [600, 600, 600, 600, 600, 600, 600],
+     "dataValues": {
+      "HealBasePerSecond": [50, 100, 150, 200, 250, 300, 350],
+      "Duration": [0, 3, 3, 3, 0, 0, 0],
+      "Range": [700, 700, 700, 700, 700, 700, 700],
+      "MaxKnockback": [875, 875, 875, 875, 875, 875, 875],
+      "KnockbackBaseRange": [875, 875, 875, 875, 875, 875, 875],
+      "KnockbackSpeed": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+      "KnockbackGravity": [10, 10, 10, 10, 10, 10, 10],
+      "KnockbackDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "HealPerSecond": {
+       "mExpandedTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "HealBasePerSecond",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalHeal": {
+       "mMultiplier": {
+        "mDataValue": "Duration",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "HealPerSecond",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [
+      [],
+      [0, 300, 450, 600, 0, 0, 0],
+      [0, 3, 3, 3, 0, 0, 0],
+      [700, 700, 700, 700, 700, 700, 700],
+      [875, 875, 875, 875, 875, 875, 875],
+      [875, 875, 875, 875, 875, 875, 875],
+      [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+      [10, 10, 10, 10, 10, 10, 10],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_ReapTheWhirlwind_Tooltip",
+      "nameKey": "Spell_ReapTheWhirlwind_Name",
+      "costKey": null,
+      "levelUp": ["HealBasePerSecond", "Cooldown"]
+     },
+     "mCastTime": 0.001,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 5.17,
+     "missileSpeed": 828.5,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_Boon", "Trait_ImmobilizingCCSpell", "Trait_KnockBack", "Trait_ActiveHeal", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "Reap_The_Whirlwind": {
+     "script": "Reap_The_Whirlwind",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "TailwindSelf",
+   "ability": "TailwindSelfAbility",
+   "spells": {
+    "TailwindSelf": {
+     "script": "TailwindSelf",
+     "name": "Tailwind",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [],
+     "dataValues": {
+      "MSPercentAlly": [0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06],
+      "MSPercentSelf": [],
+      "MSBonusMagicDamage": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+     },
+     "calculations": {
+      "MSToOnHitConversionRate": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MSBonusMagicDamage",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "BonusDamage": {
+       "DamageType": 1,
+       "mFormulaParts": [
+        {
+         "mStat": 7,
+         "mStatFormula": 2,
+         "mDataValue": "MSBonusMagicDamage",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TailwindSelf_Tooltip",
+      "nameKey": "Spell_TailwindSelf_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "Tailwind": {
+     "script": "Tailwind",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 40,
+ "roles": ["support", "mage"]
+}

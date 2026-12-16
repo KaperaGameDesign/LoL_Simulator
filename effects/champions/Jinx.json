@@ -1,0 +1,90 @@
+{
+  "source": "champion:Jinx",
+  "spell": "P",
+  "controls": [
+    {"id": "excited", "combat": true, "type": "number", "label": "Get Excited! stacks", "default": 0, "max": 5, "spell": "P"},
+    {
+      "id": "revd", "combat": true,
+      "type": "number",
+      "label": "Rev'd up stacks (minigun)",
+      "default": 0,
+      "max": {"data": "MinigunAttackSpeedStacks"},
+      "spell": "Q"
+    },
+    {
+      "id": "rockets", "combat": true,
+      "type": "toggle",
+      "label": "Rockets (Fishbones), after the first rocket",
+      "default": false, "combatMax": false
+    }
+  ],
+  "effects": [
+    {
+      "name": "Get Excited!: AS multiplier",
+      "mode": "asMultiplier",
+      "value": {"mul": [{"data": "ASBuff"}, 0.01, {"var": "excited"}]},
+      "spell": "P",
+      "note": "stacks add up in the multiplier: 1 + 0.25 × stacks (📖 wiki: max 125%); a takedown in the fight adds a stack (proc below)",
+      "basis": "✔ T1 and J4 (one stack multiplies minigun and penalized rocket AS by 1.25)"
+    },
+    {
+      "name": "Get Excited!: AS cap",
+      "mode": "asCap",
+      "value": 90,
+      "when": {"atLeast": [{"var": "excited"}, 1]},
+      "spell": "P",
+      "basis": "wiki"
+    },
+    {
+      "name": "Rev'd up: minigun AS",
+      "mode": "flat",
+      "stat": "attackSpeed",
+      "value": {"mul": [{"data": "MinigunAttackSpeedMax"}, 0.0025, {"add": [{"var": "revd"}, 1]}]},
+      "when": {"atLeast": [{"add": [{"var": "revd"}, {"mul": [{"var": "rockets"}, -10]}]}, 1]},
+      "spell": "Q",
+      "basis": "data (max) + wiki (1st stack = 50% of max, each further one +25%); ✔ J1 panel",
+      "note": "not with rockets: the stacks stay but give nothing (✔ J3); the first rocket after switching still benefits, because `rockets` turns on when it is launched (the kit does that)"
+    },
+    {
+      "name": "Rockets: −10% bonus AS",
+      "mode": "amplifyBonus",
+      "stat": "attackSpeed",
+      "value": {"mul": [{"data": "RocketASPDPenalty"}, -1]},
+      "when": "rockets",
+      "spell": "Q",
+      "basis": "data + wiki; ✔ J3",
+      "note": "from the launch of the first rocket after switching (✔ J3: 2.28 → 1.95)"
+    },
+    {
+      "name": "Rockets: range",
+      "mode": "flat",
+      "stat": "attackRange",
+      "value": {"data": "RocketBonusRange"},
+      "when": "rockets",
+      "spell": "Q",
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Get Excited!: takedown",
+      "on": "takedown",
+      "do": [
+        {
+          "stacks": "excited",
+          "add": 1,
+          "max": 5,
+          "duration": {"data": "BuffDuration"},
+          "policy": "refresh",
+          "control": "excited"
+        }
+      ],
+      "note": "a champion takedown within 3 s of damaging it (the engine only sees targets the champion damaged); stacks share one 6 s timer; stacks set by hand at the start are replaced by the counted ones",
+      "basis": "tooltip; wiki"
+    }
+  ],
+  "notModeled": [
+    "MS from the passive (decaying)",
+    "first stack from epic monsters and structures (no such targets)"
+  ]
+}

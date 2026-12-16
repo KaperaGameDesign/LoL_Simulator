@@ -1,0 +1,22 @@
+{
+  "source": "rune:8345",
+  "controls": [
+    {
+      "id": "biscuits",
+      "type": "number",
+      "label": "Biscuits consumed",
+      "default": 0,
+      "max": {"div": [{"data": "SwapOverMinute"}, {"data": "BiscuitMinuteInterval"}]}
+    }
+  ],
+  "effects": [
+    {
+      "name": "Biscuit Delivery: permanent HP",
+      "mode": "flat",
+      "stat": "hp",
+      "value": {"mul": [{"data": "PermanentHP"}, {"var": "biscuits"}]},
+      "basis": "tooltip"
+    }
+  ],
+  "notModeled": ["biscuit healing"]
+}

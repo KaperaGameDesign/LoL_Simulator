@@ -1,0 +1,705 @@
+{
+ "alias": "Aphelios",
+ "name": "Aphelios",
+ "stats": {
+  "hp": {
+   "base": 600,
+   "perLevel": 102
+  },
+  "hpRegen": {
+   "base": 0.65,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 55,
+   "perLevel": 2.3
+  },
+  "armor": {
+   "base": 26,
+   "perLevel": 4.2
+  },
+  "mr": {
+   "base": 33,
+   "perLevel": 1.1
+  },
+  "resource": {
+   "type": 0,
+   "base": 348,
+   "perLevel": 42,
+   "regen": 1.3,
+   "regenPerLevel": 0.08
+  },
+  "moveSpeed": 325,
+  "attackRange": 550,
+  "attackSpeed": {
+   "base": 0.665,
+   "ratio": 0.658,
+   "perLevelPercent": 2.1
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.23,
+   "mAttackTotalTime": 1.5,
+   "mAttackProbability": 1,
+   "mAttackName": "ApheliosBasicAttack"
+  },
+  "extra": [
+   {
+    "mAttackCastTime": 0.16,
+    "mAttackTotalTime": 1.5,
+    "mAttackProbability": 0,
+    "mAttackName": "ApheliosCrescendumAttack"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackCastTime": 0.23,
+    "mAttackTotalTime": 1.5,
+    "mAttackProbability": 1,
+    "mAttackName": "ApheliosBasicAttack"
+   },
+   {
+    "mAttackCastTime": 0.1,
+    "mAttackTotalTime": 1.5,
+    "mAttackProbability": 0,
+    "mAttackName": "ApheliosCrescendumAttack"
+   }
+  ]
+ },
+ "attackSpells": {},
+ "spells": {
+  "Q": {
+   "root": "ApheliosQ_ClientTooltipWrapper",
+   "ability": null,
+   "spells": {
+    "ApheliosQ_ClientTooltipWrapper": {
+     "script": "ApheliosQ_ClientTooltipWrapper",
+     "name": "Weapon Abilites",
+     "cooldown": [9, 9, 9, 9, 9, 9, 9],
+     "cost": [0, 60, 60, 60, 60, 60, 60],
+     "castRange": [1450, 1450, 1450, 1450, 1450, 1450, 1450],
+     "castRadius": [175, 175, 175, 175, 175, 175, 175],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": "Spell_ApheliosQ_ClientTooltipWrapper_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.35,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7,
+     "missileSpeed": 1850,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mLineWidth": 60,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_SwapsIntoImmobilizingCCAbility"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "B_Spell1"
+    }
+   }
+  },
+  "W": {
+   "root": "ApheliosW",
+   "ability": "ApheliosWAbility",
+   "spells": {
+    "ApheliosW": {
+     "script": "ApheliosW",
+     "name": "Phase",
+     "cooldown": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+     "cost": [],
+     "castRange": [250, 250, 250, 250, 250, 250, 250],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "Test": []
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ApheliosW_Tooltip",
+      "nameKey": "Spell_ApheliosW_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": []
+     },
+     "spellTotalTime": 1.36,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1024,
+     "mSpellTags": ["Trait_Toggle"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "E": {
+   "root": "ApheliosE_ClientTooltipWrapper",
+   "ability": null,
+   "spells": {
+    "ApheliosE_ClientTooltipWrapper": {
+     "script": "ApheliosE_ClientTooltipWrapper",
+     "name": "Weapon Queue System",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": "Spell_ApheliosE_ClientTooltipWrapper_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.5,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8192,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "None"
+    }
+   }
+  },
+  "R": {
+   "root": "ApheliosR",
+   "ability": "ApheliosRAbility",
+   "spells": {
+    "ApheliosR": {
+     "script": "ApheliosR",
+     "name": "Moonlight Vigil",
+     "cooldown": [120, 120, 110, 100, 100, 100, 100],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [1300, 1300, 1300, 1300, 1300, 1300, 1300],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "RBaseDamage": [75, 125, 175, 225, 275, 325, 375],
+      "SeverumRHealBonus": [150, 250, 350, 450, 550, 650, 750],
+      "CalibrumRMarkBonusDamage": [20, 50, 80, 110, 140, 170, 200],
+      "CrescendumRBonusMinis": [0, 5, 5, 5, 5, 5, 5],
+      "InfernumRBonusDamageBase": [0, 50, 100, 150, 200, 250, 300],
+      "GravitumRBonusSlowBase": [0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99],
+      "CritDamageMod": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "GravitumRRootDuration": [1.35, 1.35, 1.35, 1.35, 1.35, 1.35, 1.35]
+     },
+     "calculations": {
+      "MaxDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "RBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.2,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "InfernumRBonusDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "InfernumRBonusDamageBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.25,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "GravitumRBonusSlow": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mDataValue": "GravitumRBonusSlowBase",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "CritDamageModCalc": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mNumber": 1,
+         "__type": "NumberCalculationPart"
+        },
+        {
+         "mPart1": {
+          "mDataValue": "CritDamageMod",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mPart1": {
+           "mStat": 8,
+           "mCoefficient": 1,
+           "__type": "StatByCoefficientCalculationPart"
+          },
+          "mPart2": {
+           "mSubparts": [
+            {
+             "mStat": 9,
+             "mCoefficient": 1,
+             "__type": "StatByCoefficientCalculationPart"
+            },
+            {
+             "mNumber": -1,
+             "__type": "NumberCalculationPart"
+            }
+           ],
+           "__type": "SumOfSubPartsCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "InfernumRPenalty": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mNumber": 0.9,
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "{36ebd3cf}": {
+       "mFormulaParts": [
+        {
+         "mStat": 9,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ApheliosR_Tooltip",
+      "nameKey": "Spell_ApheliosR_Name",
+      "costKey": null,
+      "levelUp": ["RBaseDamage", "CalibrumRMarkBonusDamage", "SeverumRHealBonus", "InfernumRBonusDamageBase"]
+     },
+     "mCastTime": 0.5,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 15,
+     "missileSpeed": 1000,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mLineWidth": 110,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "ApheliosRMis": {
+     "script": "ApheliosRMis",
+     "name": null,
+     "cooldown": [3, 3, 3, 3, 3, 3, 3],
+     "cost": [],
+     "castRange": [1300, 1300, 1300, 1300, 1300, 1300, 1300],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 1,
+     "missileSpeed": 6000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 125,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 2,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2050,
+      "travelTime": null,
+      "width": 125
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "ApheliosP",
+   "ability": "ApheliosPAbility",
+   "spells": {
+    "ApheliosP": {
+     "script": "ApheliosP",
+     "name": "The Hitman and the Seer",
+     "cooldown": [2, 2, 2, 2, 2, 2, 2],
+     "cost": [0, 20, 20, 20, 20, 20, 20],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "dataValues": {
+      "MaxRanksPerStat": [6, 6, 6, 6, 6, 6, 6],
+      "ADPerRank": [4, 4, 4, 4, 4, 4, 4],
+      "ASPerRank": [0.09, 0.09, 0.09, 0.09, 0.09, 0.09, 0.09],
+      "APPerRank": [4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5]
+     },
+     "calculations": {
+      "AttackSpeed": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mBuffName": "{f6907f1b}",
+         "mDataValue": "ASPerRank",
+         "__type": "BuffCounterByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "AttackSpeedMax": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mDataValue": "MaxRanksPerStat",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mDataValue": "ASPerRank",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "AttackDamage": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mBuffName": "{eb906dca}",
+         "mDataValue": "ADPerRank",
+         "__type": "BuffCounterByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "AttackDamageMax": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mDataValue": "MaxRanksPerStat",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mDataValue": "ADPerRank",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ArPenBonus": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mBuffName": "{f79080ae}",
+         "mDataValue": "APPerRank",
+         "__type": "BuffCounterByNamedDataValueCalculationPart"
+        }
+       ],
+       "mPrecision": -1,
+       "__type": "GameCalculation"
+      },
+      "ArPenBonusMax": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mDataValue": "MaxRanksPerStat",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mDataValue": "APPerRank",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ApheliosP_Tooltip",
+      "nameKey": "Spell_ApheliosP_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "ApheliosPDefinitions": {
+     "script": "ApheliosPDefinitions",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ApheliosPBuffAD": {
+     "script": "ApheliosPBuffAD",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ApheliosPBuffAP": {
+     "script": "ApheliosPBuffAP",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ApheliosPBuffAS": {
+     "script": "ApheliosPBuffAS",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ApheliosPReload": {
+     "script": "ApheliosPReload",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ApheliosOffHandBuffCalibrum": {
+     "script": "ApheliosOffHandBuffCalibrum",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ApheliosOffHandBuffCrescendum": {
+     "script": "ApheliosOffHandBuffCrescendum",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ApheliosOffHandBuffGravitum": {
+     "script": "ApheliosOffHandBuffGravitum",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ApheliosOffHandBuffInfernum": {
+     "script": "ApheliosOffHandBuffInfernum",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ApheliosOffHandBuffSeverum": {
+     "script": "ApheliosOffHandBuffSeverum",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ApheliosOffHandOrbitMissile": {
+     "script": "ApheliosOffHandOrbitMissile",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [2500, 2500, 2500, 2500, 2500, 2500, 2500],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastType": 7,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 14346,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "SyncCircleMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": 50
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 523,
+ "roles": ["marksman"]
+}

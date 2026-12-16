@@ -1,0 +1,656 @@
+{
+ "alias": "Anivia",
+ "name": "Anivia",
+ "stats": {
+  "hp": {
+   "base": 550,
+   "perLevel": 92
+  },
+  "hpRegen": {
+   "base": 1.1,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 51,
+   "perLevel": 3.2
+  },
+  "armor": {
+   "base": 19,
+   "perLevel": 4.1
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 495,
+   "perLevel": 45,
+   "regen": 1.6,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 325,
+  "attackRange": 600,
+  "attackSpeed": {
+   "base": 0.658,
+   "ratio": 0.625,
+   "perLevelPercent": 1.68
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.1,
+   "mAttackProbability": 0.6
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.4,
+    "mAttackName": "AniviaBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.1,
+    "mAttackName": "AniviaCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "AniviaBasicAttack": {
+   "script": "AniviaBasicAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [650, 650, 650, 650, 650, 650, 650],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.29385,
+   "castFrame": 14,
+   "missileSpeed": 1500,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 8143,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1600,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "AniviaBasicAttack2": {
+   "script": "AniviaBasicAttack2",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [650, 650, 650, 650, 650, 650, 650],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.29385,
+   "castFrame": 14,
+   "missileSpeed": 1500,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 8143,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1600,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "AniviaCritAttack": {
+   "script": "AniviaCritAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [650, 650, 650, 650, 650, 650, 650],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.29385,
+   "castFrame": 14.22,
+   "missileSpeed": 1500,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 8143,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1600,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "FlashFrost",
+   "ability": "FlashFrostAbility",
+   "spells": {
+    "FlashFrost": {
+     "script": "FlashFrost",
+     "name": "Flash Frost",
+     "cooldown": [11, 11, 10, 9, 8, 7, 7],
+     "cost": [0, 80, 85, 90, 95, 100, 100],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "PassthroughBaseDamage": [30, 50, 70, 90, 110, 130, 150],
+      "ExplosionBaseDamage": [25, 60, 95, 130, 165, 200, 235],
+      "StunDuration": [1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6],
+      "SlowDuration": [3, 3, 3, 3, 3, 3, 3]
+     },
+     "calculations": {
+      "TotalPassthroughDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "PassthroughBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.25,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalExplosionDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "ExplosionBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.45,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_FlashFrost_Tooltip",
+      "nameKey": "Spell_FlashFrost_Name",
+      "costKey": null,
+      "levelUp": ["PassthroughBaseDamage", "ExplosionBaseDamage", "StunDuration", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 850,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 110,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_Ranged_StopsFirstHit", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "FlashFrostSpell": {
+     "script": "FlashFrostSpell",
+     "name": null,
+     "cooldown": [10, 10, 9.5, 9, 8.5, 8, 8],
+     "cost": [],
+     "castRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 850,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 110,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 950,
+      "travelTime": null,
+      "width": 110
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "Crystallize",
+   "ability": "CrystallizeAbility",
+   "spells": {
+    "Crystallize": {
+     "script": "Crystallize",
+     "name": "Crystallize",
+     "cooldown": [17, 17, 17, 17, 17, 17, 17],
+     "cost": [0, 70, 70, 70, 70, 70, 70],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "WallDuration": [5, 5, 5, 5, 5, 5, 5],
+      "WallWidth": [300, 400, 500, 600, 700, 800, 900],
+      "WallChunks": [3, 4, 5, 6, 7, 8, 9],
+      "ChampPushDistance": [120, 120, 120, 120, 120, 120, 120],
+      "NonChampPushDistance": [250, 250, 250, 250, 250, 250, 250]
+     },
+     "calculations": {},
+     "effectAmount": [
+      [5, 5, 5, 5, 5, 5, 5],
+      [400, 400, 500, 600, 700, 800, 900],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_Crystallize_Tooltip",
+      "nameKey": "Spell_Crystallize_Name",
+      "costKey": null,
+      "levelUp": ["WallWidth"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mSpellTags": ["Trait_CreateTerrain"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "E": {
+   "root": "Frostbite",
+   "ability": "FrostbiteAbility",
+   "spells": {
+    "Frostbite": {
+     "script": "Frostbite",
+     "name": "Frostbite",
+     "cooldown": [4, 4, 4, 4, 4, 4, 4],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {
+      "BaseDamage": [30, 55, 80, 105, 130, 155, 180]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.55,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "EmpoweredDamage": {
+       "mMultiplier": {
+        "mNumber": 2,
+        "__type": "NumberCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_Frostbite_Tooltip",
+      "nameKey": "Spell_Frostbite_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1600,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell"],
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "GlacialStorm",
+   "ability": "GlacialStormAbility",
+   "spells": {
+    "GlacialStorm": {
+     "script": "GlacialStorm",
+     "name": "Glacial Storm",
+     "cooldown": [4, 4, 3, 2, 2, 2, 2],
+     "cost": [0, 60, 60, 60, 60, 60, 60],
+     "castRange": [750, 750, 750, 750, 750, 750, 750],
+     "castRadius": [200, 200, 200, 200, 200, 200, 200],
+     "dataValues": {
+      "DamagePerSecond": [15, 30, 45, 60, 75, 90, 105],
+      "BonusMultiplier": [300, 300, 300, 300, 300, 300, 300],
+      "ManaCostPerSecond": [25, 35, 45, 55, 65, 75, 85],
+      "TickRate": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "SlowAmount": [20, 20, 30, 40, 50, 60, 70],
+      "ChillDuration": [1, 1, 1, 1, 1, 1, 1],
+      "GrowthTime": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "AdditionalSlowPercentAtMax": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "SlowDurationAtMaxMultiplier": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "LeashWarning": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+      "LeashBreak": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+      "SlowPercentEmpoweredTT": [15, 30, 45, 60, 75, 90, 105],
+      "MinCooldown": [0, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "TotalDamagePerSecond": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "DamagePerSecond",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.125,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "EnhancedSlow": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mSubparts": [
+           {
+            "mDataValue": "AdditionalSlowPercentAtMax",
+            "__type": "NamedDataValueCalculationPart"
+           },
+           {
+            "mNumber": 1,
+            "__type": "NumberCalculationPart"
+           }
+          ],
+          "__type": "SumOfSubPartsCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "SlowAmount",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "EmpoweredDamagePerSecondTooltipOnly": {
+       "mMultiplier": {
+        "mNumber": 3,
+        "__type": "NumberCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "TotalDamagePerSecond",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GlacialStorm_Tooltip",
+      "nameKey": "Spell_GlacialStorm_Name",
+      "costKey": "Spell_GlacialStorm_Cost",
+      "levelUp": ["DamagePerSecond", "SlowAmount", "SlowPercentEmpoweredTT", "ManaCostPerSecond", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 23.780001,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 150,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_DoT", "Trait_Toggle", "Trait_Toggle", "Trait_Target_Area", "Trait_Ranged_Zone", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "GlacialStormSpell": {
+     "script": "GlacialStormSpell",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 24.07,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "ChilledAniviaUlt": {
+     "script": "ChilledAniviaUlt",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "RebirthMarker",
+   "ability": "RebirthMarkerAbility",
+   "spells": {
+    "RebirthMarker": {
+     "script": "RebirthMarker",
+     "name": "Rebirth",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "Cooldown": [240, 240, 240, 240, 240, 240, 240]
+     },
+     "calculations": {
+      "BonusResists": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": -40,
+         "mBreakpoints": [
+          {
+           "mLevel": 5,
+           "mAdditionalBonusAtThisLevel": 15,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 8,
+           "mAdditionalBonusAtThisLevel": 15,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 12,
+           "mAdditionalBonusAtThisLevel": 15,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 15,
+           "mAdditionalBonusAtThisLevel": 15,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BonusResistsTooltip": {
+       "mMultiplier": {
+        "mNumber": -1,
+        "__type": "NumberCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mExpandedTooltipCalculationDisplay": 1,
+       "mModifiedGameCalculation": "BonusResists",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_RebirthMarker_Tooltip",
+      "nameKey": "Spell_RebirthMarker_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "Rebirth": {
+     "script": "Rebirth",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "RebirthCooldown": {
+     "script": "RebirthCooldown",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "RebirthReady": {
+     "script": "RebirthReady",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 34,
+ "roles": ["mage"]
+}

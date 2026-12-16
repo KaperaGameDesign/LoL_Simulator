@@ -1,0 +1,13 @@
+{
+  "source": "Practice Tool PBE, stat panel (C)",
+  "date": "2026-12-09",
+  "patch": "PBE 27.1",
+  "test": "S1: Rabadon's amplify comes after conversions, so it also amplifies AP converted from mana: (200 + 6) × 1.3 = 267.8. The other order would give 266.",
+  "champion": "Xerath",
+  "level": 1,
+  "shards": [5007, 5001, 5001],
+  "itemsOwned": [3003, 3089],
+  "championStats": [
+    { "stat": "ap", "expected": 268, "tolerance": 0.5, "shown": "AP 268 (HUD rounds AP)" }
+  ]
+}

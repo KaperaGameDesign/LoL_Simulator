@@ -1,0 +1,7 @@
+[
+  {
+    "name":"R E Q W AA",
+    "description":"Blink in, Force Pulse and Null Sphere, then the empowered attack.",
+    "timeline":[{"do":"R"},{"do":"E"},{"do":"Q"},{"do":"W"},{"do":"AA"}]
+  }
+]

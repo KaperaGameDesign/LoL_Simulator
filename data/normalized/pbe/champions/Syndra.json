@@ -1,0 +1,1004 @@
+{
+ "alias": "Syndra",
+ "name": "Syndra",
+ "stats": {
+  "hp": {
+   "base": 583,
+   "perLevel": 100
+  },
+  "hpRegen": {
+   "base": 1.3,
+   "perLevel": 0.12
+  },
+  "ad": {
+   "base": 54,
+   "perLevel": 2.9
+  },
+  "armor": {
+   "base": 25,
+   "perLevel": 4
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 480,
+   "perLevel": 40,
+   "regen": 1.6,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 330,
+  "attackRange": 550,
+  "attackSpeed": {
+   "base": 0.658,
+   "ratio": 0.625,
+   "perLevelPercent": 2
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.1125,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "SyndraBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackName": "SyndraCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "SyndraBasicAttack": {
+   "script": "SyndraBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "mCastTime": 0.335,
+   "spellCastTime": 0.32575,
+   "castFrame": 10,
+   "missileSpeed": 1800,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1800,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "SyndraBasicAttack2": {
+   "script": "SyndraBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32575,
+   "castFrame": 10,
+   "missileSpeed": 1800,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1800,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "SyndraCritAttack": {
+   "script": "SyndraCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32575,
+   "castFrame": 10,
+   "missileSpeed": 1800,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1800,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "SyndraQ",
+   "ability": "SyndraQAbility",
+   "spells": {
+    "SyndraQ": {
+     "script": "SyndraQ",
+     "name": "Dark Sphere",
+     "cooldown": [7, 7, 7, 7, 7, 7, 7],
+     "cost": [0, 40, 45, 50, 55, 60, 60],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [180, 180, 180, 180, 180, 180, 180],
+     "dataValues": {
+      "Upgrade1MaxAmmo": [2, 2, 2, 2, 2, 2, 2],
+      "Upgrade2MaxAmmo": [3, 3, 3, 3, 3, 3, 3],
+      "SphereDuration": [6, 6, 6, 6, 6, 6, 6],
+      "BaseDamage": [55, 90, 125, 160, 195, 230, 265]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.7,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SyndraQ_Tooltip",
+      "nameKey": "Spell_SyndraQ_Name",
+      "costKey": null,
+      "levelUp": ["Cost", "BaseDamage"]
+     },
+     "spellCastTime": 0.375,
+     "spellTotalTime": 1.5,
+     "castFrame": 7.5,
+     "missileSpeed": 1750,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Ammo", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "AreaClamped"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "SyndraQSpell": {
+     "script": "SyndraQSpell",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+     "castRadius": [225, 225, 225, 225, 225, 225, 225],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "mChannelDuration": [1, 1, 1, 1, 1, 1, 1],
+     "missileSpeed": 1600,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 10,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23567,
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.6,
+      "width": 10
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "SyndraW",
+   "ability": "SyndraWAbility",
+   "spells": {
+    "SyndraW": {
+     "script": "SyndraW",
+     "name": "Force of Will",
+     "cooldown": [13, 13, 12, 11, 10, 9, 9],
+     "cost": [0, 60, 70, 80, 90, 100, 100],
+     "castRange": [925, 925, 925, 925, 925, 925, 925],
+     "castRadius": [],
+     "dataValues": {
+      "BaseSlow": [25, 25, 25, 25, 25, 25, 25],
+      "SlowDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "BaseDamage": [40, 70, 100, 130, 160, 190, 220],
+      "ExtraSpherePickupRadius": [450, 450, 450, 450, 450, 450, 450]
+     },
+     "calculations": {
+      "ThrowDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.65,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "PassiveBonusDamage": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 0.12,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mPart1": {
+           "mCoefficient": 0.02,
+           "__type": "StatByCoefficientCalculationPart"
+          },
+          "mPart2": {
+           "mNumber": 0.01,
+           "__type": "NumberCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mModifiedGameCalculation": "ThrowDamage",
+       "__type": "GameCalculationModified"
+      },
+      "TotalSlowAmount": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseSlow",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TOOLTIPONLYPassiveBonusPercent": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mNumber": 12,
+         "__type": "NumberCalculationPart"
+        },
+        {
+         "mCoefficient": 0.02,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SyndraW_Tooltip",
+      "nameKey": "Spell_SyndraW_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "Cost", "BaseDamage"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0,
+     "castFrame": 14.85,
+     "missileSpeed": 1450,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7375,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "SyndraWCast": {
+     "script": "SyndraWCast",
+     "name": null,
+     "cooldown": [13, 12, 11, 10, 9, 8, 8],
+     "cost": [],
+     "castRange": [950, 950, 950, 950, 950, 950, 950],
+     "castRadius": [195, 195, 195, 195, 195, 195, 195],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [20, 25, 30, 35, 40, 45, 50],
+      [30, 70, 110, 150, 190, 230, 270],
+      [13, 12, 11, 10, 9, 8, 7],
+      [2, 2, 2, 2, 2, 2, 2],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [1, 1, 1, 1, 1, 1, 1]
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0,
+     "castFrame": 4.535,
+     "missileSpeed": 20,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mSpellTags": ["Trait_FreeRecast"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 20,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "SyndraWCDTimer": {
+     "script": "SyndraWCDTimer",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+     "castRadius": [225, 225, 225, 225, 225, 225, 225],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 8],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 100,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23567,
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 100,
+      "travelTime": null,
+      "width": 120
+     }
+    },
+    "SyndraWDebuff": {
+     "script": "SyndraWDebuff",
+     "name": null,
+     "cooldown": [13, 12, 11, 10, 9, 8, 8],
+     "cost": [],
+     "castRange": [950, 950, 950, 950, 950, 950, 950],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [25, 70, 115, 160, 205, 250, 295],
+      [24, 22, 20, 18, 16, 14, 12],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 4.535,
+     "missileSpeed": 20,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 20,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "SyndraE",
+   "ability": "SyndraEAbility",
+   "spells": {
+    "SyndraE": {
+     "script": "SyndraE",
+     "name": "Scatter the Weak",
+     "cooldown": [17, 17, 16.5, 16, 15.5, 15, 15],
+     "cost": [0, 60, 60, 60, 60, 60, 60],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "ConeAngle": [56, 56, 56, 56, 56, 56, 56],
+      "StunDuration": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+      "UpgradedSlowDuration": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+      "UpgradedSlowAmount": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      "UpgradedConeAngle": [84, 84, 84, 84, 84, 84, 84],
+      "BaseDamage": [25, 60, 95, 130, 165, 200, 235],
+      "APRatio": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SyndraE_Tooltip",
+      "nameKey": "Spell_SyndraE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0,
+     "castFrame": 7.5,
+     "missileSpeed": 902,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 675,
+     "mAffectsTypeFlags": 23759,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_KnockBack", "Trait_Ranged_Piercing", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Cone"
+     },
+     "mAnimationName": "Spell3_start"
+    },
+    "SyndraE5": {
+     "script": "SyndraE5",
+     "name": null,
+     "cooldown": [17, 17, 16.5, 16, 15.5, 15, 15],
+     "cost": [0, 60, 60, 60, 60, 60, 60],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0,
+     "castFrame": 7.5,
+     "missileSpeed": 902,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 675,
+     "mAffectsTypeFlags": 23759,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell"],
+     "mTargetingTypeData": {
+      "__type": "Cone"
+     },
+     "mAnimationName": "Spell3_start"
+    },
+    "SyndraE5Sound": {
+     "script": "SyndraE5Sound",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 15.075,
+     "missileSpeed": 1500,
+     "mCastType": 3,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Attack2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1500,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "SyndraEDebuff": {
+     "script": "SyndraEDebuff",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 15.075,
+     "missileSpeed": 2000,
+     "mCastType": 3,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Attack2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "SyndraEMissile2": {
+     "script": "SyndraEMissile2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 15.075,
+     "missileSpeed": 1600,
+     "mCastType": 3,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1028,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Attack2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "SyndraEMissile3": {
+     "script": "SyndraEMissile3",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 15.075,
+     "missileSpeed": 1100,
+     "mCastType": 3,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1028,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Attack2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1100,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "SyndraESound": {
+     "script": "SyndraESound",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 15.075,
+     "missileSpeed": 1500,
+     "mCastType": 3,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Attack2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1500,
+      "travelTime": null,
+      "width": 300
+     }
+    },
+    "SyndraESphereMissile": {
+     "script": "SyndraESphereMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [3000, 3000, 3000, 3000, 3000, 3000, 3000],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 15.075,
+     "missileSpeed": 0,
+     "mCastType": 3,
+     "mLineWidth": 100,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Attack2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": 100
+     }
+    },
+    "SyndraEMissile": {
+     "script": "SyndraEMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 15.075,
+     "missileSpeed": 2500,
+     "mCastType": 3,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Attack2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2500,
+      "travelTime": null,
+      "width": 60
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "SyndraR",
+   "ability": "SyndraRAbility",
+   "spells": {
+    "SyndraR": {
+     "script": "SyndraR",
+     "name": "Unleashed Power",
+     "cooldown": [120, 120, 100, 80, 60, 60, 60],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [675, 675, 675, 675, 675, 675, 675],
+     "castRadius": [1010, 1010, 1010, 1010, 1010, 1010, 1010],
+     "dataValues": {
+      "DamagePerSphere": [40, 80, 120, 160, 200, 240, 280],
+      "MaxSpheresToUse": [7, 7, 7, 7, 7, 7, 7],
+      "UpgradeExecuteThreshold": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "QHastePerRank": [10, 10, 10, 10, 10, 10, 10],
+      "TOOLTIPONLYTotalQHaste": [0, 10, 20, 30, 40, 50, 60],
+      "MinSpheresToUse": [3, 3, 3, 3, 3, 3, 3],
+      "APRatio": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2]
+     },
+     "calculations": {
+      "DamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "DamagePerSphere",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MinDamageCalc": {
+       "mMultiplier": {
+        "mDataValue": "MinSpheresToUse",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "DamageCalc",
+       "__type": "GameCalculationModified"
+      },
+      "MaxDamageCalc": {
+       "mMultiplier": {
+        "mDataValue": "MaxSpheresToUse",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mModifiedGameCalculation": "DamageCalc",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SyndraR_Tooltip",
+      "nameKey": "Spell_SyndraR_Name",
+      "costKey": null,
+      "levelUp": ["DamagePerSphere", "Cooldown", "TOOLTIPONLYTotalQHaste"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1100,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4106,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility"],
+     "mAnimationName": "Spell4_start"
+    },
+    "SyndraRSpell": {
+     "script": "SyndraRSpell",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [4000, 4000, 4000, 4000, 4000, 4000, 4000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 1,
+     "missileSpeed": 1,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7375,
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "AcceleratingMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "SyndraPassive",
+   "ability": "SyndraPassiveAbility",
+   "spells": {
+    "SyndraPassive": {
+     "script": "SyndraPassive",
+     "name": "Transcendent",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "MarkDuration": [4, 4, 4, 4, 4, 4, 4],
+      "Q1UpgradeThreshold": [40, 40, 40, 40, 40, 40, 40],
+      "WUpgradeThreshold": [60, 60, 60, 60, 60, 60, 60],
+      "EUpgradeThreshold": [80, 80, 80, 80, 80, 80, 80],
+      "RUpgradeThreshold": [100, 100, 100, 100, 100, 100, 100],
+      "CapstoneAPPerc": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "MaxStackAmount": [120, 120, 120, 120, 120, 120, 120],
+      "StackPerSiege": [1, 1, 1, 1, 1, 1, 1],
+      "PassiveMarkCooldown": [8, 8, 8, 8, 8, 8, 8],
+      "PassiveStacksPerLevel": [5, 5, 5, 5, 5, 5, 5]
+     },
+     "calculations": {
+      "StacksPerProc": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 1,
+         "mBreakpoints": [
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": 1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 18,
+           "mAdditionalBonusAtThisLevel": 1,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ManaPerProc": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 20,
+         "mInitialBonusPerLevel": 4,
+         "mBreakpoints": [
+          {
+           "mLevel": 7,
+           "mBonusPerLevelAtAndAfter": 6,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mBonusPerLevelAtAndAfter": 15,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mBonusPerLevelAtAndAfter": 20,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SyndraPassive_Tooltip",
+      "nameKey": "Spell_SyndraPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 134,
+ "roles": ["mage"]
+}

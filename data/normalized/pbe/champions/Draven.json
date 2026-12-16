@@ -1,0 +1,945 @@
+{
+ "alias": "Draven",
+ "name": "Draven",
+ "stats": {
+  "hp": {
+   "base": 675,
+   "perLevel": 104
+  },
+  "hpRegen": {
+   "base": 0.75,
+   "perLevel": 0.14
+  },
+  "ad": {
+   "base": 64,
+   "perLevel": 3.4
+  },
+  "armor": {
+   "base": 29,
+   "perLevel": 4.5
+  },
+  "mr": {
+   "base": 33,
+   "perLevel": 1.1
+  },
+  "resource": {
+   "type": 0,
+   "base": 361,
+   "perLevel": 39,
+   "regen": 1.61,
+   "regenPerLevel": 0.13
+  },
+  "moveSpeed": 330,
+  "attackRange": 550,
+  "attackSpeed": {
+   "base": 0.679,
+   "ratio": 0.679,
+   "perLevelPercent": 2.7
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.23,
+   "mAttackTotalTime": 1.473,
+   "mAttackDelayCastOffsetPercent": -0.118841,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "DravenBasicAttack2"
+   },
+   {
+    "mAttackName": "DravenAttackP_L"
+   },
+   {
+    "mAttackName": "DravenAttackP_R"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.118841,
+    "mAttackName": "DravenCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "DravenBasicAttack2": {
+   "script": "DravenBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [387.5, 387.5, 387.5, 387.5, 387.5, 387.5, 387.5],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0,
+   "castFrame": 7.2,
+   "missileSpeed": 1600,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24575,
+   "mAnimationName": "Attack2"
+  },
+  "DravenCritAttack": {
+   "script": "DravenCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [387.5, 387.5, 387.5, 387.5, 387.5, 387.5, 387.5],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0,
+   "castFrame": 7.2,
+   "missileSpeed": 1600,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24575,
+   "mAnimationName": "Crit"
+  },
+  "DravenBasicAttack": {
+   "script": "DravenBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [387.5, 387.5, 387.5, 387.5, 387.5, 387.5, 387.5],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0,
+   "castFrame": 7.2,
+   "missileSpeed": 1600,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24575
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "DravenSpinning",
+   "ability": "DravenSpinningAbility",
+   "spells": {
+    "DravenSpinning": {
+     "script": "DravenSpinning",
+     "name": "Spinning Axe",
+     "cooldown": [12, 12, 11, 10, 9, 8, 8],
+     "cost": [0, 45, 45, 45, 45, 45, 45],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [35, 40, 45, 50, 55, 60, 65],
+      "ADScaling": [0.65, 0.75, 0.85, 0.95, 1.05, 1.15, 1.25],
+      "DurationTOOLTIP": [6, 6, 6, 6, 6, 6, 6],
+      "AxeDuration": [5.75, 5.75, 5.75, 5.75, 5.75, 5.75, 5.75]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADScaling",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [75, 75, 75, 75, 75, 75, 75],
+      [],
+      [5.75, 5.75, 5.75, 5.75, 5.75, 5.75, 5.75],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_DravenSpinning_Tooltip",
+      "nameKey": "Spell_DravenSpinning_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "ADScaling", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 50,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mSpellTags": ["Trait_DamageAbility"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "DravenSpinningAttack": {
+     "script": "DravenSpinningAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [387.5, 387.5, 387.5, 387.5, 387.5, 387.5, 387.5],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "castFrame": 8,
+     "missileSpeed": 1700,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 24527,
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1700,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "DravenSpinningAttack2": {
+     "script": "DravenSpinningAttack2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [387.5, 387.5, 387.5, 387.5, 387.5, 387.5, 387.5],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "castFrame": 8,
+     "missileSpeed": 1700,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 24527,
+     "mAnimationName": "Attack2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1700,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "DravenSpinningAttack2Crit": {
+     "script": "DravenSpinningAttack2Crit",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [387.5, 387.5, 387.5, 387.5, 387.5, 387.5, 387.5],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.2333,
+     "spellCastTime": 0,
+     "castFrame": 8,
+     "missileSpeed": 1700,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 24527,
+     "mAnimationName": "Crit_Left",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1700,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "DravenSpinningAttackCrit": {
+     "script": "DravenSpinningAttackCrit",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [387.5, 387.5, 387.5, 387.5, 387.5, 387.5, 387.5],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.2333,
+     "spellCastTime": 0,
+     "castFrame": 8,
+     "missileSpeed": 1700,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 24527,
+     "mAnimationName": "Crit",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1700,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "DravenSpinningReturn": {
+     "script": "DravenSpinningReturn",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 700,
+     "mCastType": 1,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 1.2,
+      "width": 120
+     }
+    },
+    "DravenSpinningReturnCatch": {
+     "script": "DravenSpinningReturnCatch",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 700,
+     "mCastType": 1,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.8666,
+      "width": 120
+     }
+    },
+    "DravenSpinningReturnLeftAxe": {
+     "script": "DravenSpinningReturnLeftAxe",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 700,
+     "mCastType": 1,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 1.2,
+      "width": 120
+     }
+    },
+    "DravenSpinningSpellPassive": {
+     "script": "DravenSpinningSpellPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "DravenFury",
+   "ability": "DravenFuryAbility",
+   "spells": {
+    "DravenFury": {
+     "script": "DravenFury",
+     "name": "Blood Rush",
+     "cooldown": [12, 12, 12, 12, 12, 12, 12],
+     "cost": [0, 40, 35, 30, 25, 20, 15],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "dataValues": {
+      "AttackSpeed": [0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45],
+      "AttackSpeedDuration": [3, 3, 3, 3, 3, 3, 3],
+      "MoveSpeed": [0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75],
+      "MoveSpeedDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "Temp_MSMod": [45, 50, 55, 60, 65, 70, 75],
+      "Temp_MSDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "Temp_AS": [20, 20, 25, 30, 35, 40, 45],
+      "Temp_ASDuration": [3, 3, 3, 3, 3, 3, 3],
+      "Temp_MSDecay": [-0.056, -0.062, -0.069, -0.075, -0.081, -0.087, -0.094]
+     },
+     "calculations": {},
+     "effectAmount": [
+      [],
+      [45, 50, 55, 60, 65, 70, 75],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [20, 20, 25, 30, 35, 40, 45],
+      [3, 3, 3, 3, 3, 3, 3],
+      [-0.056, -0.062, -0.069, -0.075, -0.081, -0.087, -0.094],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_DravenFury_Tooltip",
+      "nameKey": "Spell_DravenFury_Name",
+      "costKey": null,
+      "levelUp": ["MoveSpeed", "AttackSpeed", "Cost"]
+     },
+     "mCastTime": 0.2419,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_AttackBuff_Duration", "Trait_SignatureSpell"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "DravenFuryBuff": {
+     "script": "DravenFuryBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "DravenDoubleShot",
+   "ability": "DravenDoubleShotAbility",
+   "spells": {
+    "DravenDoubleShot": {
+     "script": "DravenDoubleShot",
+     "name": "Stand Aside",
+     "cooldown": [17, 16, 15, 14, 13, 12, 11],
+     "cost": [0, 70, 70, 70, 70, 70, 70],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [40, 75, 110, 145, 180, 215, 250],
+      "SlowAmount": [15, 20, 25, 30, 35, 40, 45],
+      "SlowDuration": [2, 2, 2, 2, 2, 2, 2],
+      "KnockbackDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [40, 75, 110, 145, 180, 215, 250],
+      [15, 20, 25, 30, 35, 40, 45],
+      [2, 2, 2, 2, 2, 2, 2],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_DravenDoubleShot_Tooltip",
+      "nameKey": "Spell_DravenDoubleShot_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "SlowAmount", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 130,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_KnockBack", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "DravenDoubleBump": {
+     "script": "DravenDoubleBump",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "DravenDoubleShotMissile": {
+     "script": "DravenDoubleShotMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [30, 90, 150, 245, 315, 440, 565],
+      [2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.251,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.53,
+     "missileSpeed": 1400,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 130,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1400,
+      "travelTime": null,
+      "width": 130
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "DravenRCast",
+   "ability": "DravenRCastAbility",
+   "spells": {
+    "DravenRCast": {
+     "script": "DravenRCast",
+     "name": "Whirling Death",
+     "cooldown": [100, 100, 90, 80, 0, 0, 0],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [20000, 20000, 20000, 20000, 20000, 20000, 20000],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {
+      "RBaseDamage": [100, 200, 300, 400, 500, 600, 700],
+      "RMinDamagePercent": [50, 50, 50, 50, 50, 50, 50],
+      "RDamageReductionPerHit": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05],
+      "RCoefficient": [0.9, 1.1, 1.3, 1.5, 1.7, 1.9, 2.1],
+      "RPassiveStacksCoefficient": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "RCalculatedDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "RBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "RCoefficient",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "RPassiveTrueDamage": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mBuffName": "{577427b5}",
+         "mDataValue": "RPassiveStacksCoefficient",
+         "__type": "BuffCounterByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_DravenRCast_Tooltip",
+      "nameKey": "Spell_DravenRCast_Name",
+      "costKey": null,
+      "levelUp": ["RBaseDamage", "Cooldown", "RCoefficient"]
+     },
+     "mCastTime": 0.5,
+     "spellCastTime": 1,
+     "spellTotalTime": 1,
+     "castFrame": 15,
+     "missileSpeed": 2000,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 160,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "DravenRDoublecast": {
+     "script": "DravenRDoublecast",
+     "name": null,
+     "cooldown": [1, 1, 1, 1, 1.5, 1.5, 1.5],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [75, 200, 325, 450, 0, 0, 125],
+      [10, 10, 10, 10, 50, 60, 60],
+      [33, 28, 23, 18, 0, 0, 0],
+      [0, 1, 2, 3, 0, 0, 1],
+      [1, 1, 1, 1, 1, 1, 1],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_DravenRDoublecast_Tooltip",
+      "nameKey": null,
+      "costKey": "Spell_Cost_Empty",
+      "levelUp": []
+     },
+     "castFrame": 15,
+     "missileSpeed": 2200,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "DravenR": {
+     "script": "DravenR",
+     "name": null,
+     "cooldown": [120, 110, 100, 90, 10, 10, 10],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [],
+      [40, 40, 40, 40, 0, 0, 0],
+      [100, 100, 100, 100, 100, 100, 100],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.5,
+     "spellCastTime": 1,
+     "spellTotalTime": 1,
+     "castFrame": 15,
+     "missileSpeed": 2000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 160,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "DecelToLocationMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": 160
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "DravenPassive",
+   "ability": "DravenPassiveAbility",
+   "spells": {
+    "DravenPassive": {
+     "script": "DravenPassive",
+     "name": "League of Draven",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "PassiveGoldBase": [25, 25, 25, 25, 25, 25, 25],
+      "PassiveGoldPerStack": [2, 2, 2, 2, 2, 2, 2],
+      "PercentOfStacksLost": [50, 50, 50, 50, 50, 50, 50],
+      "StackGain": [1, 1, 1, 1, 1, 1, 1],
+      "StackGainEnemy": [10, 10, 10, 10, 10, 10, 10],
+      "CherryStacksPerRoundBeforeMultiplier": [10, 10, 10, 10, 10, 10, 10],
+      "CherryStackMultiplier": [5, 5, 5, 5, 5, 5, 5]
+     },
+     "calculations": {
+      "DravenPassiveGoldEarned": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mBuffName": "DravenPassiveGoldEarned",
+         "mCoefficient": 1,
+         "__type": "BuffCounterByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "DravenPassiveHighestBounty": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mBuffName": "DravenPassiveHighestBounty",
+         "mCoefficient": 1,
+         "__type": "BuffCounterByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_DravenPassive_Tooltip",
+      "nameKey": "Spell_DravenPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "DravenMinionStreak": {
+     "script": "DravenMinionStreak",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "DravenPassiveStacks": {
+     "script": "DravenPassiveStacks",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": 8414464,
+ "id": 119,
+ "roles": ["marksman"]
+}

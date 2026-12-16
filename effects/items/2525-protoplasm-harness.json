@@ -1,0 +1,138 @@
+{
+  "source": "item:2525",
+  "controls": [
+    {
+      "id": "lifeline",
+      "combat": true,
+      "type": "toggle",
+      "label": "Lifeline active",
+      "default": false
+    }
+  ],
+  "effects": [
+    {
+      "name": "Lifeline: max HP",
+      "mode": "flat",
+      "stat": "hp",
+      "value": {
+        "calc": "MaxHealthGain"
+      },
+      "when": "lifeline",
+      "note": "bonus health: effects that scale with bonus HP see it",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Lifeline: move speed",
+      "mode": "flat",
+      "stat": "moveSpeedPercent",
+      "value": {
+        "data": "MSAmount"
+      },
+      "when": "lifeline",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Lifeline: tenacity",
+      "mode": "flat",
+      "stat": "tenacity",
+      "value": {
+        "data": "TenacityAmount"
+      },
+      "when": "lifeline",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Lifeline: size",
+      "mode": "flat",
+      "stat": "size",
+      "value": {
+        "data": "SizeIncrease"
+      },
+      "when": "lifeline",
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Lifeline",
+      "on": "beforeHurt",
+      "when": [
+        {
+          "hpBelow": {
+            "data": "LowHealthThreshold"
+          }
+        }
+      ],
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "cooldownKey": "lifeline",
+      "do": [
+        {
+          "stacks": "lifelineTime",
+          "add": 1,
+          "max": 1,
+          "duration": {
+            "data": "Duration"
+          },
+          "control": "lifeline",
+          "timeline": "buff",
+          "label": "Lifeline"
+        },
+        {
+          "heal": {
+            "div": [
+              {
+                "calc": "TotalHealthRegen"
+              },
+              20
+            ]
+          },
+          "hits": 19,
+          "interval": {"div": [{"data": "Duration"}, 20]},
+          "delay": {"div": [{"data": "Duration"}, 20]}
+        }
+      ],
+      "note": "Grants max HP before the triggering hit (A66). A79 showed 19 subsequent heals on Briar, each consistent with 1/20 of TotalHealthRegen before received healing modifiers. Estimated timing 0.25–4.75 s. All Lifeline items share a cooldown.",
+      "basis": "PBE tooltip and A79"
+    }
+  ],
+  "values": [
+    {
+      "label": "Lifeline max HP",
+      "value": {
+        "calc": "MaxHealthGain"
+      },
+      "unit": "HP",
+      "note": "for 5 s, below 30% HP"
+    },
+    {
+      "label": "Lifeline healing after hit",
+      "value": {
+        "mul": [
+          {
+            "calc": "TotalHealthRegen"
+          },
+          {"div": [19, 20]},
+          {
+            "add": [
+              1,
+              {
+                "stat": "healShieldPower"
+              }
+            ]
+          }
+        ]
+      },
+      "unit": "heal",
+      "note": "19 observed ticks over 5 s, before healing received modifiers"
+    },
+    {
+      "label": "Lifeline cooldown",
+      "value": {
+        "data": "Cooldown"
+      },
+      "unit": "s"
+    }
+  ]
+}

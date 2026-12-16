@@ -1,0 +1,727 @@
+{
+ "alias": "Fiora",
+ "name": "Fiora",
+ "stats": {
+  "hp": {
+   "base": 620,
+   "perLevel": 105
+  },
+  "hpRegen": {
+   "base": 1.7,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 66,
+   "perLevel": 3.3
+  },
+  "armor": {
+   "base": 33,
+   "perLevel": 5
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.15
+  },
+  "resource": {
+   "type": 0,
+   "base": 300,
+   "perLevel": 60,
+   "regen": 1.6,
+   "regenPerLevel": 0.14
+  },
+  "moveSpeed": 345,
+  "attackRange": 150,
+  "attackSpeed": {
+   "base": 0.69,
+   "ratio": 0.69,
+   "perLevelPercent": 3.2
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.2,
+   "mAttackTotalTime": 1.45,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "FioraBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackName": "FioraCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "FioraBasicAttack2": {
+   "script": "FioraBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 10,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Attack2"
+  },
+  "FioraBasicAttack": {
+   "script": "FioraBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [125, 125, 125, 125, 125, 125, 125],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 10,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234
+  },
+  "FioraCritAttack": {
+   "script": "FioraCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 10,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Crit"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "FioraQ",
+   "ability": "FioraQAbility",
+   "spells": {
+    "FioraQ": {
+     "script": "FioraQ",
+     "name": "Lunge",
+     "cooldown": [13, 13, 11.25, 9.5, 7.75, 6, 6],
+     "cost": [0, 20, 20, 20, 20, 20, 20],
+     "castRange": [],
+     "castRadius": [360, 360, 360, 360, 360, 360, 360],
+     "dataValues": {
+      "Damage": [60, 70, 80, 90, 100, 110, 120],
+      "bADRatio": [0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15],
+      "CDRefundPercent": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mSubpart": {
+          "mDataValue": "BADRatio",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_FioraQ_Tooltip",
+      "nameKey": "Spell_FioraQ_Name",
+      "costKey": null,
+      "levelUp": ["Damage", "bADRatio", "Cooldown"]
+     },
+     "spellCastTime": -0.375,
+     "spellTotalTime": -1.5,
+     "castFrame": 7.5,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 4106,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_Strike", "Trait_SignatureSpell"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "FioraQAttack": {
+     "script": "FioraQAttack",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "FioraQManager": {
+     "script": "FioraQManager",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "FioraW",
+   "ability": "FioraWAbility",
+   "spells": {
+    "FioraW": {
+     "script": "FioraW",
+     "name": "Riposte",
+     "cooldown": [26, 24, 22, 20, 18, 16, 14],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [3000, 3000, 3000, 3000, 3000, 3000, 3000],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {
+      "BaseDamage": [70, 110, 150, 190, 230, 270, 310],
+      "ParryDuration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "CCDuration": [2, 2, 2, 2, 2, 2, 2],
+      "MSSlowPercent": [-0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5],
+      "SmallBlockPercent": [0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03],
+      "BigBlockPercent": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "AttackSlowPercent": [-0.25, -0.25, -0.25, -0.25, -0.25, -0.25, -0.25]
+     },
+     "calculations": {
+      "StabDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_FioraW_Tooltip",
+      "nameKey": "Spell_FioraW_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "mCastTime": 0.01,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 95,
+     "mAffectsTypeFlags": 12298,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Parry", "Trait_Immune", "Trait_Low_Damage"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "FioraWMissile": {
+     "script": "FioraWMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [5000, 5000, 5000, 5000, 5000, 5000, 5000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 7.53,
+     "missileSpeed": 3200,
+     "mCastType": 3,
+     "mLineWidth": 70,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 3200,
+      "travelTime": null,
+      "width": 70
+     }
+    },
+    "FioraWMissile2": {
+     "script": "FioraWMissile2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [5000, 5000, 5000, 5000, 5000, 5000, 5000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 7.53,
+     "missileSpeed": 3200,
+     "mCastType": 3,
+     "mLineWidth": 70,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 3200,
+      "travelTime": null,
+      "width": 70
+     }
+    },
+    "FioraWSlow": {
+     "script": "FioraWSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "FioraWBlockCCSound": {
+     "script": "FioraWBlockCCSound",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "FioraE",
+   "ability": "FioraEAbility",
+   "spells": {
+    "FioraE": {
+     "script": "FioraE",
+     "name": "Bladework",
+     "cooldown": [11, 11, 10, 9, 8, 7, 7],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [425, 425, 425, 425, 425, 425, 425],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BuffDuration": [3, 3, 3, 3, 3, 3, 3],
+      "SlowDuration": [1, 1, 1, 1, 1, 1, 1],
+      "SlowPercent": [-0.3, -0.3, -0.3, -0.3, -0.3, -0.3, -0.3],
+      "ASPercent": [0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1],
+      "AttackOnePercentTAD": [1, 1, 1, 1, 1, 1, 1],
+      "AttackTwoPercentTAD": [1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_FioraE_Tooltip",
+      "nameKey": "Spell_FioraE_Name",
+      "costKey": null,
+      "levelUp": ["AttackTwoPercentTAD", "Cooldown", "ASPercent"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 3.5,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 40,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 12298,
+     "mSpellTags": ["Trait_AttackReset", "Trait_DamageAbility", "Trait_Strike", "Trait_Low_Damage"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4b"
+    },
+    "FioraE2": {
+     "script": "FioraE2",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "FioraEAttack": {
+     "script": "FioraEAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [125, 125, 125, 125, 125, 125, 125],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.32465,
+     "castFrame": 10,
+     "missileSpeed": 467,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4234
+    },
+    "FioraEAttack2": {
+     "script": "FioraEAttack2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [100, 100, 100, 100, 100, 100, 100],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.32465,
+     "castFrame": 10,
+     "missileSpeed": 467,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4234,
+     "mAnimationName": "Attack2"
+    },
+    "FioraESlow": {
+     "script": "FioraESlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "FioraR",
+   "ability": "FioraRAbility",
+   "spells": {
+    "FioraR": {
+     "script": "FioraR",
+     "name": "Grand Challenge",
+     "cooldown": [10, 110, 90, 70, 10, 10, 10],
+     "cost": [0, 100, 100, 100, 0, 0, 0],
+     "castRange": [500, 500, 500, 500, 500, 500, 500],
+     "castRadius": [],
+     "dataValues": {
+      "MarkDuration": [8, 8, 8, 8, 8, 8, 8],
+      "PassiveAS": [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8],
+      "PercentMS": [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8],
+      "MSRingRadius": [500, 500, 500, 500, 500, 500, 500],
+      "HealDuration": [5, 5, 5, 5, 5, 5, 5],
+      "HealPerSecond": [55, 80, 105, 130, 155, 180, 205],
+      "HealRingRadius": [600, 600, 600, 600, 600, 600, 600],
+      "MinHealDuration": [],
+      "HealDurationExtension": [1, 1, 1, 1, 1, 1, 1],
+      "Ratio": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7]
+     },
+     "calculations": {
+      "HealPerSecondCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "HealPerSecond",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.7,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_FioraR_Tooltip",
+      "nameKey": "Spell_FioraR_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "PercentMS", "HealPerSecond"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 1.98,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 50,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 4106,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_ActiveHeal"]
+    },
+    "FioraRBuff": {
+     "script": "FioraRBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "FioraRHeal": {
+     "script": "FioraRHeal",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "FioraRMark": {
+     "script": "FioraRMark",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "FioraPassive",
+   "ability": "FioraPassiveAbility",
+   "spells": {
+    "FioraPassive": {
+     "script": "FioraPassive",
+     "name": "Duelist's Dance",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+     "castRadius": [],
+     "dataValues": {
+      "PassiveDamageADRatio": [0.0004, 0.0004, 0.0004, 0.0004, 0.0004, 0.0004, 0.0004],
+      "PassiveDamageBase": [0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03],
+      "MovementSpeedDuration": [2, 2, 2, 2, 2, 2, 2]
+     },
+     "calculations": {
+      "PassiveHealAmount": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 35,
+         "mEndValue": 100,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "PassiveDamageTotal": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "PassiveDamageBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "PassiveDamageADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "RDamageTotal": {
+       "mMultiplier": {
+        "mNumber": 4,
+        "__type": "NumberCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mModifiedGameCalculation": "PassiveDamageTotal",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_FioraPassive_Tooltip",
+      "nameKey": "Spell_FioraPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "FioraPassiveLock": {
+     "script": "FioraPassiveLock",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "FioraPassiveManager": {
+     "script": "FioraPassiveManager",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "FioraPassiveSpeed": {
+     "script": "FioraPassiveSpeed",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 114,
+ "roles": ["fighter", "assassin"]
+}

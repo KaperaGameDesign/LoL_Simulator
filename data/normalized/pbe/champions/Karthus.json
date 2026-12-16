@@ -1,0 +1,1180 @@
+{
+ "alias": "Karthus",
+ "name": "Karthus",
+ "stats": {
+  "hp": {
+   "base": 620,
+   "perLevel": 110
+  },
+  "hpRegen": {
+   "base": 1.3,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 46,
+   "perLevel": 3.25
+  },
+  "armor": {
+   "base": 21,
+   "perLevel": 4.7
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 467,
+   "perLevel": 31,
+   "regen": 1.6,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 335,
+  "attackRange": 450,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 2.11
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackProbability": 0.75
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.25,
+    "mAttackName": "KarthusBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": 0.04375,
+    "mAttackName": "KarthusCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "KarthusCritAttack": {
+   "script": "KarthusCritAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [800, 800, 800, 800, 800, 800, 800],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.33065,
+   "castFrame": 16.5,
+   "missileSpeed": 1200,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "KarthusBasicAttack2": {
+   "script": "KarthusBasicAttack2",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [800, 800, 800, 800, 800, 800, 800],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.33065,
+   "castFrame": 14,
+   "missileSpeed": 1200,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "KarthusBasicAttack": {
+   "script": "KarthusBasicAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [800, 800, 800, 800, 800, 800, 800],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.33065,
+   "castFrame": 14,
+   "missileSpeed": 1200,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "KarthusCritAttack2": {
+   "script": "KarthusCritAttack2",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [800, 800, 800, 800, 800, 800, 800],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.33065,
+   "castFrame": 16.5,
+   "missileSpeed": 1200,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1500,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "KarthusLayWasteA1",
+   "ability": "KarthusLayWasteA1Ability",
+   "spells": {
+    "KarthusLayWasteA1": {
+     "script": "KarthusLayWasteA1",
+     "name": "Lay Waste",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [0, 20, 25, 30, 35, 40, 45],
+     "castRange": [875, 875, 875, 875, 875, 875, 875],
+     "castRadius": [160, 160, 160, 160, 160, 160, 160],
+     "dataValues": {
+      "MonsterMod": [1, 1, 1, 1, 1, 1, 1],
+      "BaseDamage": [21, 40, 59, 78, 97, 116, 135],
+      "APRatio": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35]
+     },
+     "calculations": {
+      "QDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "QSingleTargetDamage": {
+       "mMultiplier": {
+        "mNumber": 2,
+        "__type": "NumberCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "QDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [
+      [45, 45, 65, 85, 105, 125, 145],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_KarthusLayWasteA1_Tooltip",
+      "nameKey": "Spell_KarthusLayWasteA1_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 20,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoRechargeTime": [1, 1, 1, 1, 1, 1, 1],
+     "mMaxAmmo": [2, 2, 2, 2, 2, 2, 2],
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Target_Area", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell1_a"
+    },
+    "KarthusLayWaste2": {
+     "script": "KarthusLayWaste2",
+     "name": null,
+     "cooldown": [1, 1, 1, 1, 1, 1, 1],
+     "cost": [0, 20, 26, 32, 38, 44, 50],
+     "castRange": [875, 875, 875, 875, 875, 875, 875],
+     "castRadius": [160, 160, 160, 160, 160, 160, 160],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [20, 40, 60, 80, 100, 120, 140],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "castFrame": 10,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mTargetingTypeData": {
+      "__type": "Area"
+     }
+    },
+    "KarthusLayWasteA2": {
+     "script": "KarthusLayWasteA2",
+     "name": null,
+     "cooldown": [1, 1, 1, 1, 1, 1, 1],
+     "cost": [0, 20, 26, 32, 38, 44, 50],
+     "castRange": [875, 875, 875, 875, 875, 875, 875],
+     "castRadius": [160, 160, 160, 160, 160, 160, 160],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [20, 40, 60, 80, 100, 120, 140],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "castFrame": 20,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell1_b"
+    },
+    "KarthusLayWasteA3": {
+     "script": "KarthusLayWasteA3",
+     "name": null,
+     "cooldown": [1, 1, 1, 1, 1, 1, 1],
+     "cost": [0, 20, 26, 32, 38, 44, 50],
+     "castRange": [875, 875, 875, 875, 875, 875, 875],
+     "castRadius": [160, 160, 160, 160, 160, 160, 160],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [20, 40, 60, 80, 100, 120, 140],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "castFrame": 20,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell1_c"
+    },
+    "KarthusLayWasteDeadA1": {
+     "script": "KarthusLayWasteDeadA1",
+     "name": null,
+     "cooldown": [1, 1, 1, 1, 1, 1, 1],
+     "cost": [0, 20, 26, 32, 38, 44, 50],
+     "castRange": [875, 875, 875, 875, 875, 875, 875],
+     "castRadius": [160, 160, 160, 160, 160, 160, 160],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [20, 40, 60, 80, 100, 120, 140],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "castFrame": 10,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell1_Passive"
+    },
+    "KarthusLayWasteDeadA2": {
+     "script": "KarthusLayWasteDeadA2",
+     "name": null,
+     "cooldown": [1, 1, 1, 1, 1, 1, 1],
+     "cost": [0, 20, 26, 32, 38, 44, 50],
+     "castRange": [875, 875, 875, 875, 875, 875, 875],
+     "castRadius": [160, 160, 160, 160, 160, 160, 160],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [20, 40, 60, 80, 100, 120, 140],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "castFrame": 10,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell1_Passive"
+    },
+    "KarthusLayWasteDeadA3": {
+     "script": "KarthusLayWasteDeadA3",
+     "name": null,
+     "cooldown": [1, 1, 1, 1, 1, 1, 1],
+     "cost": [0, 20, 26, 32, 38, 44, 50],
+     "castRange": [875, 875, 875, 875, 875, 875, 875],
+     "castRadius": [160, 160, 160, 160, 160, 160, 160],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [20, 40, 60, 80, 100, 120, 140],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "castFrame": 10,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell1_Passive"
+    },
+    "KarthusLayWasteExtra": {
+     "script": "KarthusLayWasteExtra",
+     "name": null,
+     "cooldown": [1, 1, 1, 1, 1, 1, 1],
+     "cost": [],
+     "castRange": [900, 900, 900, 900, 900, 900, 900],
+     "castRadius": [160, 160, 160, 160, 160, 160, 160],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [15, 35, 55, 75, 95, 115, 135],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 13,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "W": {
+   "root": "KarthusWallOfPain",
+   "ability": "KarthusWallOfPainAbility",
+   "spells": {
+    "KarthusWallOfPain": {
+     "script": "KarthusWallOfPain",
+     "name": "Wall of Pain",
+     "cooldown": [15, 15, 15, 15, 15, 15, 15],
+     "cost": [0, 70, 70, 70, 70, 70, 70],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "MagicResistShred": [25, 25, 25, 25, 25, 25, 25],
+      "TT_WallWidth": [700, 800, 900, 1000, 1100, 1200, 1300],
+      "SlowPercent": [30, 40, 50, 60, 70, 80, 90],
+      "WallDuration": [5, 5, 5, 5, 5, 5, 5],
+      "DebuffDuration": [5, 5, 5, 5, 5, 5, 5]
+     },
+     "calculations": {},
+     "effectAmount": [
+      [25, 25, 25, 25, 25, 25, 25],
+      [700, 800, 900, 1000, 1100, 1200, 1300],
+      [30, 40, 50, 60, 70, 80, 90],
+      [5, 5, 5, 5, 5, 5, 5],
+      [5, 5, 5, 5, 5, 5, 5],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_KarthusWallOfPain_Tooltip",
+      "nameKey": "Spell_KarthusWallOfPain_Name",
+      "costKey": null,
+      "levelUp": ["TT_WallWidth", "SlowPercent"]
+     },
+     "mCastTime": 0.25,
+     "castFrame": 19.684999,
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mSpellTags": ["Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "KarthusWallOfPain2": {
+     "script": "KarthusWallOfPain2",
+     "name": null,
+     "cooldown": [15, 15, 15, 15, 15, 15, 15],
+     "cost": [0, 70, 70, 70, 70, 70, 70],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [25, 25, 25, 25, 25, 25, 25],
+      [700, 800, 900, 1000, 1100, 1200, 1300],
+      [30, 40, 50, 60, 70, 80, 90],
+      [5, 5, 5, 5, 5, 5, 5],
+      [5, 5, 5, 5, 5, 5, 5],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 19.684999,
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell2_Passive"
+    },
+    "KarthusWallofPainExtra": {
+     "script": "KarthusWallofPainExtra",
+     "name": null,
+     "cooldown": [22, 22, 22, 22, 22, 22, 22],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [10, 15, 20, 25, 30, 35, 40],
+      [700, 800, 900, 1000, 1100, 1200, 1300],
+      [30, 40, 50, 60, 70, 80, 90],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 19.684999,
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 130,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "KarthusWallOfPainExtra2": {
+     "script": "KarthusWallOfPainExtra2",
+     "name": null,
+     "cooldown": [22, 22, 22, 22, 22, 22, 22],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [10, 15, 20, 25, 30, 35, 40],
+      [700, 800, 900, 1000, 1100, 1200, 1300],
+      [30, 40, 50, 60, 70, 80, 90],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 19.684999,
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 130,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "Wall_of_Pain": {
+     "script": "Wall_of_Pain",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "Wall_of_Pain_Slow": {
+     "script": "Wall_of_Pain_Slow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "KarthusDefile",
+   "ability": "KarthusDefileAbility",
+   "spells": {
+    "KarthusDefile": {
+     "script": "KarthusDefile",
+     "name": "Defile",
+     "cooldown": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+     "cost": [0, 30, 42, 54, 66, 78, 90],
+     "castRange": [550, 550, 550, 550, 550, 550, 550],
+     "castRadius": [1, 1, 1, 1, 1, 1, 1],
+     "dataValues": {
+      "DamagePerSecond": [10, 30, 50, 70, 90, 110, 130],
+      "APRatioPerSecond": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "ManaRestoreOnKill": [0, 10, 20, 30, 40, 50, 60]
+     },
+     "calculations": {
+      "TotalDPS": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "DamagePerSecond",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatioPerSecond",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{57456bbc}": {
+       "mMultiplier": {
+        "mNumber": 0.25,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalDPS",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [
+      [10, 30, 50, 70, 90, 110, 130],
+      [0, 10, 20, 30, 40, 50, 60],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_KarthusDefile_Tooltip",
+      "nameKey": "Spell_KarthusDefile_Name",
+      "costKey": "Spell_Cost_Mana_per_Second",
+      "levelUp": ["DamagePerSecond", "ManaRestoreOnKill", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "castFrame": 13,
+     "missileSpeed": 1000,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 150,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_DoT", "Trait_Toggle", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "KarthusDefileSoundDummy2": {
+     "script": "KarthusDefileSoundDummy2",
+     "name": null,
+     "cooldown": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+     "cost": [],
+     "castRange": [550, 550, 550, 550, 550, 550, 550],
+     "castRadius": [1, 1, 1, 1, 1, 1, 1],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [10, 30, 50, 70, 90, 110, 130],
+      [13, 20, 27, 34, 41, 48, 55],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "castFrame": 13,
+     "missileSpeed": 1000,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 150,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "KarthusDefile2": {
+     "script": "KarthusDefile2",
+     "name": null,
+     "cooldown": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+     "cost": [0, 30, 42, 54, 66, 78, 90],
+     "castRange": [550, 550, 550, 550, 550, 550, 550],
+     "castRadius": [1, 1, 1, 1, 1, 1, 1],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [10, 30, 50, 70, 90, 110, 130],
+      [13, 20, 27, 34, 41, 48, 55],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "castFrame": 13,
+     "missileSpeed": 1000,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 150,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "KarthusDefilePassive": {
+     "script": "KarthusDefilePassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "KarthusFallenOne",
+   "ability": "KarthusFallenOneAbility",
+   "spells": {
+    "KarthusFallenOne": {
+     "script": "KarthusFallenOne",
+     "name": "Requiem",
+     "cooldown": [200, 200, 180, 160, 180, 180, 200],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "dataValues": {
+      "BaseDamage": [50, 200, 350, 500, 650, 800, 950],
+      "APRatio": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_KarthusFallenOne_Tooltip",
+      "nameKey": "Spell_KarthusFallenOne_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "castFrame": 10,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ChannelSpell", "Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "KarthusFallenOne2": {
+     "script": "KarthusFallenOne2",
+     "name": null,
+     "cooldown": [220, 200, 180, 160, 180, 180, 180],
+     "cost": [0, 150, 175, 200, 0, 0, 25],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [100, 250, 400, 550, 0, 0, 150],
+      [100, 200, 300, 400, 0, 0, 100],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "castFrame": 10,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mSpellTags": ["Trait_Ultimate"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4_Passive"
+    },
+    "KarthusFallenOneExtra": {
+     "script": "KarthusFallenOneExtra",
+     "name": null,
+     "cooldown": [210, 180, 150, 120, 180, 180, 180],
+     "cost": [],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [100, 250, 400, 550, 0, 0, 150],
+      [100, 200, 300, 400, 0, 0, 100],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 10,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "KarthusFallenOneExtra2": {
+     "script": "KarthusFallenOneExtra2",
+     "name": null,
+     "cooldown": [210, 180, 150, 120, 180, 180, 180],
+     "cost": [],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [100, 250, 400, 550, 0, 0, 150],
+      [100, 200, 300, 400, 0, 0, 100],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 10,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "KarthusLayWaste": {
+     "script": "KarthusLayWaste",
+     "name": null,
+     "cooldown": [1, 1, 1, 1, 1, 1, 1],
+     "cost": [0, 20, 26, 32, 38, 44, 50],
+     "castRange": [875, 875, 875, 875, 875, 875, 875],
+     "castRadius": [160, 160, 160, 160, 160, 160, 160],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [20, 40, 60, 80, 100, 120, 140],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "castFrame": 20,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell1"
+    }
+   }
+  },
+  "P": {
+   "root": "KarthusDeathDefied",
+   "ability": "KarthusDeathDefiedAbility",
+   "spells": {
+    "KarthusDeathDefied": {
+     "script": "KarthusDeathDefied",
+     "name": "Death Defied",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "PassiveDuration": [7, 7, 7, 7, 7, 7, 7]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_KarthusDeathDefied_Tooltip",
+      "nameKey": "Spell_KarthusDeathDefied_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "KarthusDeathDefiedBuff": {
+     "script": "KarthusDeathDefiedBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "Death_Defied": {
+     "script": "Death_Defied",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "Death_Defied_Buff": {
+     "script": "Death_Defied_Buff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 30,
+ "roles": ["mage"]
+}

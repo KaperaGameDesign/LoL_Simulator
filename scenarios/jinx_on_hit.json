@@ -1,0 +1,15 @@
+{
+  "name": "Jinx lvl 13, on-hit build: 8 minigun attacks (Rev'd up)",
+  "champion": "Jinx",
+  "level": 13,
+  "ranks": { "Q": 5, "W": 5, "E": 1, "R": 2 },
+  "items": [3006, 6672, 3124, 3153],
+  "runes": [8008, 9104, 8017, 5005, 5008, 5001],
+  "target": { "hp": 2600, "armor": 100, "mr": 60 },
+  "distance": 500,
+  "timeline": [
+    { "do": "AA" }, { "do": "AA" }, { "do": "AA" }, { "do": "AA" },
+    { "do": "AA" }, { "do": "AA" }, { "do": "AA" }, { "do": "AA" }
+  ],
+  "marginal": true
+}

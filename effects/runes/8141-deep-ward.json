@@ -1,0 +1,34 @@
+{
+  "source": "rune:8141",
+  "values": [
+    {
+      "label": "extra ward duration",
+      "value": {
+        "byLevel": [
+          {
+            "data": "TTDurationIncreaseMin"
+          },
+          {
+            "data": "TTDurationIncreaseMax"
+          }
+        ]
+      },
+      "unit": "s",
+      "note": "wards in the enemy jungle (from level 9 the river too), +1 ward HP; by level (assumed: the tooltip does not say what the range follows)"
+    },
+    {
+      "label": "extra Stealth Ward (trinket) duration",
+      "value": {
+        "byLevel": [
+          {
+            "data": "TTTrinketDurationIncreaseMin"
+          },
+          {
+            "data": "TTTrinketDurationIncreaseMax"
+          }
+        ]
+      },
+      "unit": "s"
+    }
+  ]
+}

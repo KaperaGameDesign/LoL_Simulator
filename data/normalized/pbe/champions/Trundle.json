@@ -1,0 +1,593 @@
+{
+ "alias": "Trundle",
+ "name": "Trundle",
+ "stats": {
+  "hp": {
+   "base": 650,
+   "perLevel": 115
+  },
+  "hpRegen": {
+   "base": 1.2,
+   "perLevel": 0.15
+  },
+  "ad": {
+   "base": 68,
+   "perLevel": 4.6
+  },
+  "armor": {
+   "base": 37,
+   "perLevel": 4.5
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 340,
+   "perLevel": 45,
+   "regen": 1.5,
+   "regenPerLevel": 0.12
+  },
+  "moveSpeed": 350,
+  "attackRange": 175,
+  "attackSpeed": {
+   "base": 0.67,
+   "ratio": 0.67,
+   "perLevelPercent": 2.9
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.091667,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "TrundleBasicAttack2"
+   },
+   {
+    "mAttackName": "TrundleBasicAttack3"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.091667,
+    "mAttackName": "TrundleCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "TrundleBasicAttack": {
+   "script": "TrundleBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 7,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  },
+  "TrundleCritAttack": {
+   "script": "TrundleCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 7,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  },
+  "TrundleBasicAttack3": {
+   "script": "TrundleBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 7,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  },
+  "TrundleBasicAttack2": {
+   "script": "TrundleBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 7,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "TrundleTrollSmash",
+   "ability": "TrundleTrollSmashAbility",
+   "spells": {
+    "TrundleTrollSmash": {
+     "script": "TrundleTrollSmash",
+     "name": "Chomp",
+     "cooldown": [3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5],
+     "cost": [0, 20, 20, 20, 20, 20, 20],
+     "castRange": [300, 300, 300, 300, 300, 300, 300],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "TooltipQADRatio": [0.05, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65],
+      "BonusRange": [25, 25, 25, 25, 25, 25, 25],
+      "ADScaling": [1.05, 1.15, 1.25, 1.35, 1.45, 1.55, 1.65],
+      "BonusDamage": [-10, 10, 30, 50, 70, 90, 110],
+      "BonusAD": [15, 20, 25, 30, 35, 40, 45],
+      "SappedAD": [-7.5, -10, -12.5, -15, -17.5, -20, -22.5],
+      "SapDebuffDuration": [5, 5, 5, 5, 5, 5, 5],
+      "SlowDuration": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "SlowAmount": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "PrepDuration": [7, 7, 7, 7, 7, 7, 7]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BonusDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "ADScaling",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TrundleTrollSmash_Tooltip",
+      "nameKey": "Spell_TrundleTrollSmash_Name",
+      "costKey": null,
+      "levelUp": ["BonusDamage", "ADScaling", "BonusAD", "SappedAD"]
+     },
+     "spellCastTime": 0.52175,
+     "spellTotalTime": 1.5334,
+     "castFrame": 5.265,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 14472,
+     "mSpellTags": ["PositiveEffect_EmpowerAttack", "Trait_AttackReset", "Trait_DamageAbility", "Trait_Strike", "Trait_SignatureSpell"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "TrundleQ": {
+     "script": "TrundleQ",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [20, 20, 40, 60, 80, 100, 120],
+      [1, 1, 1.05, 1.1, 1.15, 1.2, 1.25],
+      [20, 20, 25, 30, 35, 40, 45],
+      [-10, -10, -12.5, -15, -17.5, -20, -22.5],
+      [7, 7, 7, 7, 7, 7, 7],
+      [8, 8, 8, 8, 8, 8, 8],
+      [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6186,
+     "mAnimationName": "Spell1"
+    },
+    "TrundleQDebuff": {
+     "script": "TrundleQDebuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "trundledesecrate",
+   "ability": "trundledesecrateAbility",
+   "spells": {
+    "trundledesecrate": {
+     "script": "trundledesecrate",
+     "name": "Frozen Domain",
+     "cooldown": [18, 18, 17, 16, 15, 14, 13],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [750, 750, 750, 750, 750, 750, 750],
+     "dataValues": {
+      "MSBonus": [0.12, 0.2, 0.28, 0.36, 0.44, 0.52, 0.6],
+      "ASBonus": [0.1, 0.3, 0.5, 0.7, 0.9, 1.1, 1.3],
+      "HealingBonus": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "Duration": [8, 8, 8, 8, 8, 8, 8],
+      "DomainArea": [775, 775, 775, 775, 775, 775, 775]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_trundledesecrate_Tooltip",
+      "nameKey": "Spell_trundledesecrate_Name",
+      "costKey": null,
+      "levelUp": ["MSBonus", "ASBonus", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 8,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15372,
+     "mSpellTags": ["Trait_ActiveHeal", "Trait_Target_Area"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "TrundleDesecrateBuffs": {
+     "script": "TrundleDesecrateBuffs",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "TrundleCircle",
+   "ability": "TrundleCircleAbility",
+   "spells": {
+    "TrundleCircle": {
+     "script": "TrundleCircle",
+     "name": "Pillar of Ice",
+     "cooldown": [21, 21, 19.5, 18, 16.5, 15, 15],
+     "cost": [0, 75, 75, 75, 75, 75, 75],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [125, 125, 125, 125, 125, 125, 125],
+     "dataValues": {
+      "PillarDuration": [6, 6, 6, 6, 6, 6, 6],
+      "SlowAmount": [30, 34, 38, 42, 46, 50, 54],
+      "SlowRadius": [360, 360, 360, 360, 360, 360, 360],
+      "KnockbackRadius": [225, 225, 225, 225, 225, 225, 225],
+      "AllyDisplacementRange": [150, 150, 150, 150, 150, 150, 150],
+      "EnemyDisplacementRange": [225, 225, 225, 225, 225, 225, 225],
+      "EnemyDisplacementSpeed": [400, 400, 400, 400, 400, 400, 400],
+      "EnemyDisplacementGravity": [60, 60, 60, 60, 60, 60, 60]
+     },
+     "calculations": {},
+     "effectAmount": [
+      [6, 6, 6, 6, 6, 6, 6],
+      [30, 34, 38, 42, 46, 50, 54],
+      [360, 360, 360, 360, 360, 360, 360],
+      [225, 225, 225, 225, 225, 225, 225],
+      [150, 150, 150, 150, 150, 150, 150],
+      [225, 225, 225, 225, 225, 225, 225],
+      [400, 400, 400, 400, 400, 400, 400],
+      [60, 60, 60, 60, 60, 60, 60],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_TrundleCircle_Tooltip",
+      "nameKey": "Spell_TrundleCircle_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "SlowAmount"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 8,
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_KnockBack", "Trait_CreateTerrain", "Trait_Ranged_Zone", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "TrundleCircleSlow": {
+     "script": "TrundleCircleSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "TrundlePain",
+   "ability": "TrundlePainAbility",
+   "spells": {
+    "TrundlePain": {
+     "script": "TrundlePain",
+     "name": "Subjugate",
+     "cooldown": [120, 120, 100, 80, 80, 80, 80],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {
+      "PercentHPDamage": [0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45],
+      "ArmorMRShred": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "DurationOfDrainForTooltip": [4, 4, 4, 4, 4, 4, 4],
+      "NumberOfTicks": [4, 4, 4, 4, 4, 4, 4],
+      "ShredDuration": [8, 8, 8, 8, 8, 8, 8],
+      "PercentOfDamageAndShredUpfront": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "ActualDurationOfDrainBuff": [5, 5, 5, 5, 5, 5, 5],
+      "ScaleModelAmount": [0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02],
+      "PercentHPDamageAPRatio": [0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002]
+     },
+     "calculations": {
+      "TotalPercentHPDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "PercentHPDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "PercentHPDamageAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TrundlePain_Tooltip",
+      "nameKey": "Spell_TrundlePain_Name",
+      "costKey": null,
+      "levelUp": ["PercentHPDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 11,
+     "missileSpeed": 1400,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4106,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_ActiveHeal", "Trait_DoT", "Trait_AttackBuff_Duration"],
+     "mAnimationName": "Spell4"
+    },
+    "TrundlePainBuff": {
+     "script": "TrundlePainBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TrundlePainHeal": {
+     "script": "TrundlePainHeal",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 1,
+     "missileSpeed": 1000,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7375,
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "TrundlePainHealBig": {
+     "script": "TrundlePainHealBig",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 1,
+     "missileSpeed": 1000,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7375,
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "TrundlePainShred": {
+     "script": "TrundlePainShred",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "TrundleDiseaseOverseer",
+   "ability": "TrundleDiseaseOverseerAbility",
+   "spells": {
+    "TrundleDiseaseOverseer": {
+     "script": "TrundleDiseaseOverseer",
+     "name": "King's Tribute",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [1400, 1400, 1400, 1400, 1400, 1400, 1400],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {
+      "RegenPercent": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 0.018,
+         "mEndValue": 0.055,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TrundleDiseaseOverseer_Tooltip",
+      "nameKey": "Spell_TrundleDiseaseOverseer_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mSpellTags": ["Trait_AttackBuff_Duration"]
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 48,
+ "roles": ["fighter", "tank"]
+}

@@ -1,0 +1,676 @@
+{
+ "alias": "Teemo",
+ "name": "Teemo",
+ "stats": {
+  "hp": {
+   "base": 615,
+   "perLevel": 104
+  },
+  "hpRegen": {
+   "base": 1.1,
+   "perLevel": 0.13
+  },
+  "ad": {
+   "base": 54,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 24,
+   "perLevel": 4.5
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 334,
+   "perLevel": 25,
+   "regen": 1.92,
+   "regenPerLevel": 0.09
+  },
+  "moveSpeed": 330,
+  "attackRange": 500,
+  "attackSpeed": {
+   "base": 0.69,
+   "ratio": 0.69,
+   "perLevelPercent": 3.38
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.1,
+   "mAttackName": "TeemoBasicAttack"
+  },
+  "extra": [],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.084257,
+    "mAttackName": "TeemoCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "TeemoBasicAttack": {
+   "script": "TeemoBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 10,
+   "missileSpeed": 1300,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Attack_SEL",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "TeemoCritAttack": {
+   "script": "TeemoCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 10.83,
+   "missileSpeed": 1300,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1500,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "TeemoQ",
+   "ability": "TeemoQAbility",
+   "spells": {
+    "TeemoQ": {
+     "script": "TeemoQ",
+     "name": "Blinding Dart",
+     "cooldown": [7, 7, 7, 7, 7, 7, 7],
+     "cost": [0, 70, 75, 80, 85, 90, 95],
+     "castRange": [680, 680, 680, 680, 680, 680, 680],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "BaseDamage": [35, 80, 125, 170, 215, 260, 305],
+      "APRatio": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      "BlindDuration": [1.75, 2, 2.25, 2.5, 2.75, 3, 3.25],
+      "MissChance": [1, 1, 1, 1, 1, 1, 1],
+      "MinionMonsterDurationMod": [2, 2, 2, 2, 2, 2, 2]
+     },
+     "calculations": {
+      "CalculatedDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{0f87e4ba}": {
+       "mMultiplier": {
+        "mDataValue": "MinionMonsterDurationMod",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "BlindDuration",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TeemoQ_Tooltip",
+      "nameKey": "Spell_TeemoQ_Name",
+      "costKey": null,
+      "levelUp": ["Cost", "BlindDuration", "BaseDamage"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 14.79,
+     "missileSpeed": 2500,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell"],
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2500,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "TeemoW",
+   "ability": "TeemoWAbility",
+   "spells": {
+    "TeemoW": {
+     "script": "TeemoW",
+     "name": "Move Quick",
+     "cooldown": [14, 14, 14, 14, 14, 14, 14],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [20, 20, 20, 20, 20, 20, 20],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "PassiveMoveSpeedBonus": [0.08, 0.12, 0.16, 0.2, 0.24, 0.28, 0.32],
+      "ActiveMoveSpeedBuffDuration": [3, 3, 3, 3, 3, 3, 3],
+      "ActiveMoveSpeedBonus": [0.16, 0.24, 0.32, 0.4, 0.48, 0.56, 0.64],
+      "PassiveCooldownOnDamageTaken": [5, 5, 5, 5, 5, 5, 5]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TeemoW_Tooltip",
+      "nameKey": "Spell_TeemoW_Name",
+      "costKey": null,
+      "levelUp": ["PassiveMoveSpeedBonus", "ActiveMoveSpeedBonus"]
+     },
+     "spellCastTime": 0.5287,
+     "castFrame": 18.025,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_AttackBuff_Duration"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "TeemoWPassiveBuff": {
+     "script": "TeemoWPassiveBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TeemoWPassiveCooldown": {
+     "script": "TeemoWPassiveCooldown",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TeemoWPassive": {
+     "script": "TeemoWPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "TeemoE",
+   "ability": "TeemoEAbility",
+   "spells": {
+    "TeemoE": {
+     "script": "TeemoE",
+     "name": "Toxic Shot",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [680, 680, 680, 680, 680, 680, 680],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "TickBaseDamage": [0, 6, 12, 18, 24, 30, 36],
+      "TickAPRatio": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "ImpactBaseDamage": [-5, 9, 23, 37, 51, 65, 79],
+      "ImpactAPRatio": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "PoisonDuration": [4, 4, 4, 4, 4, 4, 4],
+      "TickFrequency": [1, 1, 1, 1, 1, 1, 1],
+      "MonsterMod": [1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6],
+      "TickBonusADRatio": [0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025],
+      "ImpactBonusADRatio": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05]
+     },
+     "calculations": {
+      "TickCalculatedDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "TickBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "TickAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "TickBonusADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ImpactCalculatedDamage": {
+       "DamageType": 1,
+       "mFormulaParts": [
+        {
+         "mDataValue": "ImpactBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "ImpactAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ImpactBonusADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalDotDamage": {
+       "mMultiplier": {
+        "mDataValue": "PoisonDuration",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "TickCalculatedDamage",
+       "__type": "GameCalculationModified"
+      },
+      "{8b70cfd6}": {
+       "mMultiplier": {
+        "mDataValue": "monstermod",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "ImpactCalculatedDamage",
+       "__type": "GameCalculationModified"
+      },
+      "{938cba49}": {
+       "mMultiplier": {
+        "mDataValue": "monstermod",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "TickCalculatedDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TeemoE_Tooltip",
+      "nameKey": "Spell_TeemoE_Name",
+      "costKey": "Spell_Passive",
+      "levelUp": ["ImpactBaseDamage", "TickBaseDamage"]
+     },
+     "castFrame": 10,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_DoT", "Trait_PassiveSlot", "Trait_NoCooldown"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1500,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "TeemoEAttack": {
+     "script": "TeemoEAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 10,
+     "missileSpeed": 1300,
+     "mCastType": 1,
+     "mApplyAttackDamage": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6314,
+     "mAnimationName": "Attack_SEL",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1300,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "TeemoEDot": {
+     "script": "TeemoEDot",
+     "name": null,
+     "cooldown": [8, 8, 8, 8, 8, 8, 8],
+     "cost": [0, 30, 35, 40, 45, 50, 55],
+     "castRange": [680, 680, 680, 680, 680, 680, 680],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 10,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1500,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "TeemoR",
+   "ability": "TeemoRAbility",
+   "spells": {
+    "TeemoR": {
+     "script": "TeemoR",
+     "name": "Noxious Trap",
+     "cooldown": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+     "cost": [0, 75, 55, 35, 35, 35, 35],
+     "castRange": [600, 600, 750, 900, 900, 900, 900],
+     "castRadius": [135, 135, 135, 135, 135, 135, 135],
+     "dataValues": {
+      "TriggerRadius": [160, 160, 160, 160, 160, 160, 160],
+      "MaxAmmo": [2, 3, 4, 5, 6, 7, 8],
+      "MaxBounceDistance": [360, 360, 440, 550, 550, 550, 550],
+      "ArmTime": [1, 1, 1, 1, 1, 1, 1],
+      "MushroomDuration": [5, 5, 5, 5, 5, 5, 5],
+      "BaseDamage": [75, 200, 325, 450, 575, 700, 825],
+      "SlowAmount": [20, 30, 40, 50, 60, 70, 80],
+      "DebuffDuration": [4, 4, 4, 4, 4, 4, 4],
+      "APRatioPerTick": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "ExplosionRadius": [450, 450, 450, 450, 450, 450, 450],
+      "MaxTraps": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+      "MinTossDistanceBounceThreshold": [150, 220, 500, 500, 500, 500, 500],
+      "VisionRadius": [210, 210, 210, 210, 210, 210, 210]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatioPerTick",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TeemoR_Tooltip",
+      "nameKey": "Spell_TeemoR_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "SlowAmount", "CastRange", "MaxBounceDistance", "MaxAmmo", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 19.5,
+     "missileSpeed": 1000,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mAmmoRechargeTime": [0, 35, 30, 25, 0, 0, 0],
+     "mMaxAmmo": [3, 3, 4, 5, 3, 3, 3],
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6794,
+     "mSpellTags": ["Trait_Ultimate", "Trait_Trap", "Trait_DamageAbility", "Trait_DoT", "Trait_Ammo", "Trait_Target_Area", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "TeemoRTrap": {
+     "script": "TeemoRTrap",
+     "name": null,
+     "cooldown": [0.25, 0.25, 0.25, 0.25, 0, 0, 0],
+     "cost": [],
+     "castRange": [2000, 2000, 2000, 2000, 2000, 2000, 2000],
+     "castRadius": [135, 135, 135, 135, 135, 135, 135],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 19.5,
+     "missileSpeed": 1000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mAmmoRechargeTime": [40, 34, 28, 22, 0, 0, 0],
+     "mMaxAmmo": [3, 3, 3, 3, 3, 3, 3],
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1000,
+      "travelTime": null,
+      "width": 120
+     }
+    },
+    "TeemoRDot": {
+     "script": "TeemoRDot",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {
+      "VisionRadius": [175, 175, 175, 175, 175, 175, 175]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "TeemoPassive",
+   "ability": "TeemoPassiveAbility",
+   "spells": {
+    "TeemoPassive": {
+     "script": "TeemoPassive",
+     "name": "Guerrilla Warfare",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "AttackSpeedDuration": [5, 5, 5, 5, 5, 5, 5],
+      "StealthCooldownDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5]
+     },
+     "calculations": {
+      "BonusAttackSpeed": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.2,
+         "mBreakpoints": [
+          {
+           "mLevel": 5,
+           "mAdditionalBonusAtThisLevel": 0.2,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 10,
+           "mAdditionalBonusAtThisLevel": 0.2,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 15,
+           "mAdditionalBonusAtThisLevel": 0.2,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Buff_TeemoPassive_Tooltip",
+      "nameKey": "Buff_TeemoPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mSpellTags": ["Trait_Invisibility"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "TeemoPAttackSpeedBuff": {
+     "script": "TeemoPAttackSpeedBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TeemoPStealthBuff": {
+     "script": "TeemoPStealthBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": 545268992,
+ "id": 17,
+ "roles": ["marksman", "mage"]
+}

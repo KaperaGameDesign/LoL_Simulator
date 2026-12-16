@@ -1,0 +1,755 @@
+{
+ "alias": "Taric",
+ "name": "Taric",
+ "stats": {
+  "hp": {
+   "base": 645,
+   "perLevel": 99
+  },
+  "hpRegen": {
+   "base": 1.2,
+   "perLevel": 0.1
+  },
+  "ad": {
+   "base": 55,
+   "perLevel": 3.5
+  },
+  "armor": {
+   "base": 40,
+   "perLevel": 4.3
+  },
+  "mr": {
+   "base": 28,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 300,
+   "perLevel": 60,
+   "regen": 1.7,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 340,
+  "attackRange": 150,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 2
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.12,
+   "mAttackDelayCastOffsetPercentAttackSpeedRatio": 0.25,
+   "mAttackName": "TaricBasicAttack"
+  },
+  "extra": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.12,
+    "mAttackDelayCastOffsetPercentAttackSpeedRatio": 0.25,
+    "mAttackName": "TaricBasicAttack2"
+   },
+   {
+    "mAttackDelayCastOffsetPercent": -0.12,
+    "mAttackDelayCastOffsetPercentAttackSpeedRatio": 0.25,
+    "mAttackName": "TaricBasicAttack3"
+   },
+   {
+    "mAttackDelayCastOffsetPercent": -0.12,
+    "mAttackDelayCastOffsetPercentAttackSpeedRatio": 0.25,
+    "mAttackName": "TaricPassiveAttack"
+   },
+   {
+    "mAttackDelayCastOffsetPercent": -0.12,
+    "mAttackDelayCastOffsetPercentAttackSpeedRatio": 0.25,
+    "mAttackName": "TaricPassiveAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.12,
+    "mAttackDelayCastOffsetPercentAttackSpeedRatio": 0.25,
+    "mAttackName": "TaricCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "TaricBasicAttack": {
+   "script": "TaricBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34875,
+   "castFrame": 8.5,
+   "missileSpeed": 0,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6826
+  },
+  "TaricCritAttack": {
+   "script": "TaricCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34875,
+   "castFrame": 16,
+   "missileSpeed": 0,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6826,
+   "mAnimationName": "Crit"
+  },
+  "TaricBasicAttack3": {
+   "script": "TaricBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34875,
+   "castFrame": 10,
+   "missileSpeed": 0,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6826,
+   "mAnimationName": "Attack3"
+  },
+  "TaricBasicAttack2": {
+   "script": "TaricBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34875,
+   "castFrame": 10,
+   "missileSpeed": 0,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6826,
+   "mAnimationName": "Attack2"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "TaricQ",
+   "ability": "TaricQAbility",
+   "spells": {
+    "TaricQ": {
+     "script": "TaricQ",
+     "name": "Starlight's Touch",
+     "cooldown": [3, 3, 3, 3, 3, 3, 3],
+     "cost": [0, 60, 60, 60, 60, 60, 60],
+     "castRange": [325, 325, 325, 325, 325, 325, 325],
+     "castRadius": [325, 325, 325, 325, 325, 325, 325],
+     "dataValues": {
+      "Recharge": [15, 15, 15, 15, 15, 15, 15],
+      "HealingPerStackBase": [25, 25, 25, 25, 25, 25, 25],
+      "HealingAPRatio": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "HealingHPRatio": [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01],
+      "BaseHealMax": [25, 25, 50, 75, 100, 125, 125],
+      "MaxCharges": [1, 1, 2, 3, 4, 5, 6]
+     },
+     "calculations": {
+      "StackCooldown": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mDataValue": "Recharge",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "HealingPerStack": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "HealingPerStackBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "HealingAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mDataValue": "HealingHPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxStackHealing": {
+       "mMultiplier": {
+        "mDataValue": "MaxCharges",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "HealingPerStackBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "HealingAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mDataValue": "HealingHPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [25, 25, 25, 25, 25, 25, 25],
+      [1, 1, 1, 1, 1, 1, 1],
+      [0.15, 0.15, 0.3, 0.45, 0.6, 0.75, 1],
+      [0.75, 0.75, 1.5, 2.25, 3, 3.75, 6],
+      [25, 25, 50, 75, 100, 125, 125],
+      [1, 1, 2, 3, 4, 5, 6],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_TaricQ_Tooltip",
+      "nameKey": "Spell_TaricQ_Name",
+      "costKey": "Spell_TaricQ_Cost",
+      "levelUp": ["MaxCharges", "BaseHealMax"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0,
+     "castFrame": 10,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoRechargeTime": [15, 15, 15, 15, 15, 15, 15],
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["PositiveEffect_Boon", "Trait_ActiveHeal", "Trait_SignatureSpell", "Trait_Ammo"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "TaricQHandGlowManager": {
+     "script": "TaricQHandGlowManager",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "TaricW",
+   "ability": "TaricWAbility",
+   "spells": {
+    "TaricW": {
+     "script": "TaricW",
+     "name": "Bastion",
+     "cooldown": [15, 15, 15, 15, 15, 15, 15],
+     "cost": [0, 60, 60, 60, 60, 60, 60],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [125, 125, 125, 125, 125, 125, 125],
+     "dataValues": {
+      "ArmorBonusPercentage": [0.05, 0.06, 0.07, 0.08, 0.09, 0.1, 0.11],
+      "ShieldHPRatio": [6, 7, 8, 9, 10, 11, 12],
+      "ShieldDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "LeashBreakWarningRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+      "LeashBreakActualRange": [1300, 1300, 1300, 1300, 1300, 1300, 1300]
+     },
+     "calculations": {
+      "BonusArmor": {
+       "mFormulaParts": [
+        {
+         "mStat": 1,
+         "mDataValue": "ArmorBonusPercentage",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [6, 7, 8, 9, 10, 11, 12],
+      [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+      [1300, 1300, 1300, 1300, 1300, 1300, 1300],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_TaricW_Tooltip",
+      "nameKey": "Spell_TaricW_Name",
+      "costKey": null,
+      "levelUp": ["ArmorBonusPercentage", "ShieldHPRatio"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0,
+     "castFrame": 9.45,
+     "missileSpeed": 1700,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1,
+     "mSpellTags": ["PositiveEffect_Boon", "Trait_Shield"],
+     "mAnimationName": "Spell2"
+    },
+    "TaricWAllyBuff": {
+     "script": "TaricWAllyBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TaricWAllyBuffMissile": {
+     "script": "TaricWAllyBuffMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 8.7,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1500,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "TaricWSelfBuff": {
+     "script": "TaricWSelfBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TaricWShoulderManager": {
+     "script": "TaricWShoulderManager",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "PassiveGemIdleVFX": {
+     "script": "PassiveGemIdleVFX",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "TaricE",
+   "ability": "TaricEAbility",
+   "spells": {
+    "TaricE": {
+     "script": "TaricE",
+     "name": "Dazzle",
+     "cooldown": [17, 16, 15, 14, 13, 12, 11],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [50, 90, 130, 170, 210, 250, 290],
+      "StunDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "ChargeDuration": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mStat": 1,
+         "mStatFormula": 2,
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [50, 90, 130, 170, 210, 250, 290],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [1, 1, 1, 1, 1, 1, 1],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_TaricE_Tooltip",
+      "nameKey": "Spell_TaricE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0,
+     "castFrame": 10,
+     "missileSpeed": 1750,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "TaricEChargeBuff": {
+     "script": "TaricEChargeBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "TaricR",
+   "ability": "TaricRAbility",
+   "spells": {
+    "TaricR": {
+     "script": "TaricR",
+     "name": "Cosmic Radiance",
+     "cooldown": [210, 180, 150, 120, 90, 60, 30],
+     "cost": [0, 100, 100, 100, 0, 0, 0],
+     "castRange": [],
+     "castRadius": [400, 400, 400, 400, 400, 400, 400],
+     "dataValues": {
+      "InitialDelay": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "InvulnDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TaricR_Tooltip",
+      "nameKey": "Spell_TaricR_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0,
+     "castFrame": 10,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_Boon", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": ""
+    },
+    "TaricRIndicator": {
+     "script": "TaricRIndicator",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TaricRTarget": {
+     "script": "TaricRTarget",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "TaricPassive",
+   "ability": "TaricPassiveAbility",
+   "spells": {
+    "TaricPassive": {
+     "script": "TaricPassive",
+     "name": "Bravado",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "Duration": [5, 5, 5, 5, 5, 5, 5],
+      "BaseDamageMultiplierForModesBalance": [1, 1, 1, 1, 1, 1, 1],
+      "ArmorDamageValue": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mStartValue": 25,
+          "mEndValue": 93,
+          "__type": "ByCharLevelInterpolationCalculationPart"
+         },
+         "mPart2": {
+          "mDataValue": "BaseDamageMultiplierForModesBalance",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        },
+        {
+         "mStat": 1,
+         "mStatFormula": 2,
+         "mDataValue": "ArmorDamageValue",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "CDR": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mSubparts": [
+          {
+           "mNumber": 1,
+           "__type": "NumberCalculationPart"
+          },
+          {
+           "mSubparts": [
+            {
+             "mNumber": 1,
+             "__type": "NumberCalculationPart"
+            },
+            {
+             "mPart1": {
+              "__type": "CooldownMultiplierCalculationPart"
+             },
+             "mPart2": {
+              "mNumber": -1,
+              "__type": "NumberCalculationPart"
+             },
+             "__type": "ProductOfSubPartsCalculationPart"
+            }
+           ],
+           "__type": "SumOfSubPartsCalculationPart"
+          }
+         ],
+         "__type": "SumOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TaricPassive_Tooltip",
+      "nameKey": "Spell_TaricPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TaricPassiveAttack": {
+     "script": "TaricPassiveAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.375,
+     "castFrame": 20,
+     "mApplyAttackDamage": true,
+     "mApplyAttackEffect": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6826,
+     "mAnimationName": "Passive_Attack1"
+    },
+    "TaricPassiveAttack2": {
+     "script": "TaricPassiveAttack2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.375,
+     "castFrame": 20,
+     "mApplyAttackDamage": true,
+     "mApplyAttackEffect": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6826,
+     "mAnimationName": "Passive_Attack2"
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 44,
+ "roles": ["support", "tank"]
+}

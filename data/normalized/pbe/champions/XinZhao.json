@@ -1,0 +1,788 @@
+{
+ "alias": "XinZhao",
+ "name": "Xin Zhao",
+ "stats": {
+  "hp": {
+   "base": 620,
+   "perLevel": 106
+  },
+  "hpRegen": {
+   "base": 1.6,
+   "perLevel": 0.14
+  },
+  "ad": {
+   "base": 63,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 35,
+   "perLevel": 4.4
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 274,
+   "perLevel": 55,
+   "regen": 1.45,
+   "regenPerLevel": 0.09
+  },
+  "moveSpeed": 345,
+  "attackRange": 175,
+  "attackSpeed": {
+   "base": 0.645,
+   "ratio": 0.645,
+   "perLevelPercent": 3.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.29,
+   "mAttackTotalTime": 1.55,
+   "mAttackProbability": 0.5,
+   "mAttackName": "XinZhaoBasicAttack"
+  },
+  "extra": [
+   {
+    "mAttackCastTime": 0.29,
+    "mAttackTotalTime": 1.55,
+    "mAttackProbability": 0.5,
+    "mAttackName": "XinZhaoBasicAttack2"
+   },
+   {
+    "mAttackCastTime": 0.2,
+    "mAttackTotalTime": 1.55,
+    "mAttackName": "XinZhaoQThrust1"
+   },
+   {
+    "mAttackCastTime": 0.2,
+    "mAttackTotalTime": 1.55,
+    "mAttackName": "XinZhaoQThrust2"
+   },
+   {
+    "mAttackCastTime": 0.2,
+    "mAttackTotalTime": 1.55,
+    "mAttackName": "XinZhaoQThrust3"
+   },
+   {
+    "mAttackCastTime": 0.29,
+    "mAttackTotalTime": 1.55,
+    "mAttackName": "XinZhaoPassiveCritAttack"
+   },
+   {
+    "mAttackCastTime": 0.29,
+    "mAttackTotalTime": 1.55,
+    "mAttackName": "XinZhaoEBasicAttack"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackCastTime": 0.32,
+    "mAttackTotalTime": 1.55,
+    "mAttackName": "XinZhaoCritAttack"
+   },
+   {
+    "mAttackCastTime": 0.2,
+    "mAttackTotalTime": 1.55,
+    "mAttackName": "XinZhaoQThrust1"
+   },
+   {
+    "mAttackCastTime": 0.2,
+    "mAttackTotalTime": 1.55,
+    "mAttackName": "XinZhaoQThrust2"
+   },
+   {
+    "mAttackCastTime": 0.2,
+    "mAttackTotalTime": 1.55,
+    "mAttackName": "XinZhaoQThrust3"
+   },
+   {
+    "mAttackCastTime": 0.29,
+    "mAttackTotalTime": 1.55,
+    "mAttackName": "XinZhaoPassiveCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "XinZhaoBasicAttack": {
+   "script": "XinZhaoBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 8.1,
+   "missileSpeed": 20,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  },
+  "XinZhaoEBasicAttack": {
+   "script": "XinZhaoEBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 8.1,
+   "missileSpeed": 20,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Spell3_AA"
+  },
+  "XinZhaoBasicAttack2": {
+   "script": "XinZhaoBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 7.8,
+   "missileSpeed": 0,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  },
+  "XinZhaoCritAttack": {
+   "script": "XinZhaoCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 7.36,
+   "missileSpeed": 0,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  },
+  "XinZhaoPassiveCritAttack": {
+   "script": "XinZhaoPassiveCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [625, 625, 625, 625, 625, 625, 625],
+   "castRadius": [210, 210, 210, 210, 210, 210, 210],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.175,
+   "spellTotalTime": 1.4,
+   "castFrame": 9,
+   "missileSpeed": 0,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6826,
+   "mAnimationName": "Attack_Passive"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "XinZhaoQ",
+   "ability": "XinZhaoQAbility",
+   "spells": {
+    "XinZhaoQ": {
+     "script": "XinZhaoQ",
+     "name": "Three Talon Strike",
+     "cooldown": [7, 7, 6.5, 6, 5.5, 5, 5],
+     "cost": [0, 30, 30, 30, 30, 30, 30],
+     "castRange": [375, 375, 375, 375, 375, 375, 375],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BADRatio": [0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45],
+      "BaseDamage": [0, 15, 30, 45, 60, 75, 90],
+      "KnockUpDuration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75]
+     },
+     "calculations": {
+      "BonusDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "BADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_XinZhaoQ_Tooltip",
+      "nameKey": "Spell_XinZhaoQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.395,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_AttackReset", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Strike"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell1"
+    }
+   }
+  },
+  "W": {
+   "root": "XinZhaoW",
+   "ability": "XinZhaoWAbility",
+   "spells": {
+    "XinZhaoW": {
+     "script": "XinZhaoW",
+     "name": "Wind Becomes Lightning",
+     "cooldown": [12, 12, 11, 10, 9, 8, 7],
+     "cost": [0, 60, 60, 60, 60, 60, 60],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "SlashBaseDamage": [20, 30, 40, 50, 60, 70, 80],
+      "ThrustBaseDamage": [15, 50, 85, 120, 155, 190, 225],
+      "CritChanceAmp": [0.333, 0.333, 0.333, 0.333, 0.333, 0.333, 0.333],
+      "MarkDuration": [3, 3, 3, 3, 3, 3, 3],
+      "HitNum": [4, 4, 4, 4, 4, 4, 4],
+      "DelayTime": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05],
+      "BaseSlowDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5]
+     },
+     "calculations": {
+      "SlashDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "SlashBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 0.3,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ThrustDamage": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mStat": 8,
+          "mDataValue": "CritChanceAmp",
+          "__type": "StatByNamedDataValueCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "ThrustBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 0.9,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 0.65,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MinionMod": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 50,
+         "mInitialBonusPerLevel": 3.333,
+         "mBreakpoints": [
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": 3.34,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalSlowDuration": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseSlowDuration",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.005,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [-0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5],
+      [],
+      [140, 140, 140, 140, 140, 140, 140],
+      [200, 200, 200, 200, 200, 200, 200],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_XinZhaoW_Tooltip",
+      "nameKey": "Spell_XinZhaoW_Name",
+      "costKey": null,
+      "levelUp": ["SlashBaseDamage", "ThrustBaseDamage", "Cooldown"]
+     },
+     "mCastTime": 0.6,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 70,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_ActiveHeal", "Trait_SignatureSpell", "Trait_Target_Directional", "Trait_Ranged_Piercing", "Trait_Melee_SmallWindup", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell2_SlashStab"
+    },
+    "XinZhaoWMissile": {
+     "script": "XinZhaoWMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [30, 90, 150, 245, 315, 440, 565],
+      [2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 1,
+     "castFrame": 7.53,
+     "missileSpeed": 7500,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 40,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 6250,
+      "travelTime": null,
+      "width": 40
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "XinZhaoE",
+   "ability": "XinZhaoEAbility",
+   "spells": {
+    "XinZhaoE": {
+     "script": "XinZhaoE",
+     "name": "Audacious Charge",
+     "cooldown": [11, 11, 11, 11, 11, 11, 11],
+     "cost": [0, 60, 60, 60, 60, 60, 60],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "APRatio": [1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2],
+      "ASMod": [0.38, 0.38, 0.46, 0.54, 0.62, 0.7, 0.78],
+      "BaseDamage": [25, 50, 75, 100, 125, 150, 175],
+      "ASDuration": [5, 5, 5, 5, 5, 5, 5],
+      "SlowDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "SlowAmount": [30, 30, 30, 30, 30, 30, 30],
+      "APToASRatio": [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001],
+      "PermanentASToASRatio": [4, 4, 4, 4, 4, 4, 4],
+      "AoERadius": [250, 250, 250, 250, 250, 250, 250]
+     },
+     "calculations": {
+      "ChargeDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_XinZhaoE_Tooltip",
+      "nameKey": "Spell_XinZhaoE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "ASMod"]
+     },
+     "spellCastTime": 0,
+     "castFrame": 9,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 22538,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_DamageAbility"],
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "XinZhaoEPassive": {
+     "script": "XinZhaoEPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "XinZhaoR",
+   "ability": "XinZhaoRAbility",
+   "spells": {
+    "XinZhaoR": {
+     "script": "XinZhaoR",
+     "name": "Crescent Guard",
+     "cooldown": [120, 120, 110, 100, 100, 100, 100],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [500, 500, 500, 500, 500, 500, 500],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [-25, 75, 175, 275, 375, 475, 575],
+      "PercentCurrentHealthDamage": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "MissileDefenseBaseDuration": [4, 4, 4, 4, 4, 4, 4],
+      "MissileDefenseRadius": [450, 450, 450, 450, 450, 450, 450],
+      "MarkDuration": [3, 3, 3, 3, 3, 3, 3]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 1.1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_XinZhaoR_Tooltip",
+      "nameKey": "Spell_XinZhaoR_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.325,
+     "spellTotalTime": 1.3,
+     "castFrame": 10,
+     "missileSpeed": 347.799988,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_KnockBack", "Trait_AttackBuff_Duration", "Trait_Melee_SmallWindup", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "P": {
+   "root": "XinZhaoP",
+   "ability": "XinZhaoPAbility",
+   "spells": {
+    "XinZhaoP": {
+     "script": "XinZhaoP",
+     "name": "Determination",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mSubpart": {
+          "mLevel1Value": 0.15,
+          "mBreakpoints": [
+           {
+            "mLevel": 6,
+            "mAdditionalBonusAtThisLevel": 0.15,
+            "__type": "Breakpoint"
+           },
+           {
+            "mLevel": 11,
+            "mAdditionalBonusAtThisLevel": 0.15,
+            "__type": "Breakpoint"
+           },
+           {
+            "mLevel": 16,
+            "mAdditionalBonusAtThisLevel": 0.15,
+            "__type": "Breakpoint"
+           },
+           {
+            "mLevel": 21,
+            "mAdditionalBonusAtThisLevel": 0.15,
+            "__type": "Breakpoint"
+           },
+           {
+            "mLevel": 26,
+            "mAdditionalBonusAtThisLevel": 0.15,
+            "__type": "Breakpoint"
+           }
+          ],
+          "__type": "ByCharLevelBreakpointsCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        },
+        {
+         "mSubpart": {
+          "mLevel1Value": 0.05,
+          "mBreakpoints": [
+           {
+            "mLevel": 6,
+            "mAdditionalBonusAtThisLevel": 0.05,
+            "__type": "Breakpoint"
+           },
+           {
+            "mLevel": 11,
+            "mAdditionalBonusAtThisLevel": 0.05,
+            "__type": "Breakpoint"
+           },
+           {
+            "mLevel": 16,
+            "mAdditionalBonusAtThisLevel": 0.05,
+            "__type": "Breakpoint"
+           },
+           {
+            "mLevel": 21,
+            "mAdditionalBonusAtThisLevel": 0.05,
+            "__type": "Breakpoint"
+           },
+           {
+            "mLevel": 26,
+            "mAdditionalBonusAtThisLevel": 0.05,
+            "__type": "Breakpoint"
+           }
+          ],
+          "__type": "ByCharLevelBreakpointsCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalHealing": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mStat": 12,
+         "mSubpart": {
+          "mSpellCalculationKey": "HealHPRatio",
+          "__type": "CalculationReferencePart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        },
+        {
+         "mSubpart": {
+          "mSpellCalculationKey": "HealAPRatio",
+          "__type": "CalculationReferencePart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "HealHPRatio": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.02,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": 0.015,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": 0.015,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "HealAPRatio": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.4,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": 0.1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": 0.2,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_XinZhaoP_Tooltip",
+      "nameKey": "Spell_XinZhaoP_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.38125,
+     "spellTotalTime": 1.54,
+     "castFrame": 20.209999,
+     "missileSpeed": 347.799988,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4"
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8414472,
+ "id": 5,
+ "roles": ["fighter", "tank"]
+}

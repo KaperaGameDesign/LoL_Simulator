@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-13",
+  "observations": {
+    "AT1": {
+      "afterQ1ExpiryApprox": 2,
+      "afterQ2ExpiryApprox": 2,
+      "afterFastQ3": 6,
+      "afterSpacedQ3": 6
+    },
+    "AT2": { "initialHitRefunds": true, "pullRefunds": true },
+    "AH1": {
+      "fps": 144,
+      "unit": "[whole seconds, frame within second]",
+      "near": { "start": [2,44], "spawn": [2,58], "hits": [[2,125],[3,5],[3,10]] },
+      "farther": { "start": [23,6], "spawn": [23,35], "launch": [23,84], "hits": [[23,107],[23,131],[24,7]] },
+      "notes": "Exact distances and prior Charm or basic attack status not recorded."
+    }
+  }
+}

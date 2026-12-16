@@ -1,0 +1,91 @@
+{
+  "source": "item:2530",
+  "effects": [
+    {
+      "name": "Harmony: heal and shield power from mana",
+      "mode": "convert",
+      "stat": "healShieldPower",
+      "value": {
+        "div": [
+          {
+            "calc": "BonusHSPCalc"
+          },
+          100
+        ]
+      },
+      "note": "formula: 0.5% per 100 bonus mana (tooltip shows it in %)",
+      "basis": "tooltip; formula"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Consonance",
+      "on": "damage",
+      "cooldown": 1,
+      "cooldownKey": "consonance",
+      "do": [
+        {
+          "heal": {
+            "calc": "ManaToHeal"
+          },
+          "target": "ally",
+          "label": "Consonance"
+        }
+      ],
+      "note": "in combat with champions, once a second: heals the most wounded nearby ally for 0.8% of your max mana (📖 wiki); in the simulation, at most once a second while you deal or take damage, and the ally is healed (PBE A81, never the holder); heal and shield power applies",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Consonance (taking damage)",
+      "on": "hurt",
+      "cooldown": 1,
+      "cooldownKey": "consonance",
+      "do": [
+        {
+          "heal": {
+            "calc": "ManaToHeal"
+          },
+          "target": "ally",
+          "label": "Consonance"
+        }
+      ],
+      "mark": "none",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Harmony",
+      "value": {
+        "div": [
+          {
+            "calc": "BonusHSPCalc"
+          },
+          100
+        ]
+      },
+      "unit": "%",
+      "note": "heal and shield power: 0.5% per 100 bonus mana"
+    },
+    {
+      "label": "Consonance",
+      "value": {
+        "mul": [
+          {
+            "calc": "ManaToHeal"
+          },
+          {
+            "add": [
+              1,
+              {
+                "stat": "healShieldPower"
+              }
+            ]
+          }
+        ]
+      },
+      "unit": "heal",
+      "note": "on an ally, each second in combat: 0.8% of max mana"
+    }
+  ]
+}

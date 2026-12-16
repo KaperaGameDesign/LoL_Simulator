@@ -1,0 +1,42 @@
+{
+  "source": "item:3430",
+  "controls": [
+    {
+      "id": "casts", "combat": true,
+      "type": "number",
+      "label": "Stacks (abilities cast within 6 s)",
+      "default": 0,
+      "max": {"div": [{"data": "BonusCritCap"}, {"data": "CritPerCast"}]}
+    }
+  ],
+  "effects": [
+    {
+      "name": "Crit per ability cast",
+      "mode": "flat",
+      "stat": "critChance",
+      "value": {"min": [{"data": "BonusCritCap"}, {"mul": [{"data": "CritPerCast"}, {"var": "casts"}]}]},
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Crit per cast",
+      "on": "cast",
+      "do": [
+        {
+          "stacks": "casts",
+          "add": 1,
+          "max": {"div": [{"data": "BonusCritCap"}, {"data": "CritPerCast"}]},
+          "duration": {"data": "Duration"},
+          "policy": "independent",
+          "control": "casts"
+        }
+      ],
+      "note": "each cast has its own 6 s timer; the item is not sold on Summoner's Rift (shopSR false): the optimizer must leave it out",
+      "basis": "tooltip"
+    }
+  ],
+  "notModeled": [
+    "shield"
+  ]
+}

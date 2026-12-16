@@ -1,0 +1,1211 @@
+{
+ "alias": "Zeri",
+ "name": "Zeri",
+ "stats": {
+  "hp": {
+   "base": 600,
+   "perLevel": 110
+  },
+  "hpRegen": {
+   "base": 0.65,
+   "perLevel": 0.14
+  },
+  "ad": {
+   "base": 56,
+   "perLevel": 2
+  },
+  "armor": {
+   "base": 24,
+   "perLevel": 4.2
+  },
+  "mr": {
+   "base": 33,
+   "perLevel": 1.1
+  },
+  "resource": {
+   "type": 0,
+   "base": 250,
+   "perLevel": 45,
+   "regen": 1.2,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 330,
+  "attackRange": 550,
+  "attackSpeed": {
+   "base": 0.658,
+   "ratio": 0.625,
+   "perLevelPercent": 2
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.25,
+   "mAttackTotalTime": 1.6,
+   "mAttackProbability": 1,
+   "mAttackName": "ZeriBasicAttack"
+  },
+  "extra": [],
+  "crit": [
+   {
+    "mAttackCastTime": 0.25,
+    "mAttackTotalTime": 1.6,
+    "mAttackProbability": 1,
+    "mAttackName": "ZeriBasicAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "ZeriQBasicAttack": {
+   "script": "ZeriQBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [625, 625, 625, 625, 625, 625, 625],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4327,
+   "castFrame": 8,
+   "missileSpeed": 8000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527
+  },
+  "ZeriQBasicAttackSlow": {
+   "script": "ZeriQBasicAttackSlow",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   }
+  },
+  "ZeriQBasicAttackEmpowered": {
+   "script": "ZeriQBasicAttackEmpowered",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [625, 625, 625, 625, 625, 625, 625],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4327,
+   "castFrame": 8,
+   "missileSpeed": 8000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Attack2"
+  },
+  "ZeriBasicAttack": {
+   "script": "ZeriBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [625, 625, 625, 625, 625, 625, 625],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4327,
+   "castFrame": 8,
+   "missileSpeed": 8000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "ZeriQ",
+   "ability": "ZeriQAbility",
+   "spells": {
+    "ZeriQ": {
+     "script": "ZeriQ",
+     "name": "Burst Fire",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "MinCooldown": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "AttackSpeedCap": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "ExcessAttackSpeedToADMult": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "BaseDamage": [18, 22, 26, 30, 34, 38, 42],
+      "ActiveADRatio": [1, 1.02, 1.04, 1.06, 1.08, 1.1, 1.12],
+      "NumberOfMissiles": [7, 7, 7, 7, 7, 7, 7],
+      "EnergizedMissiles": [3, 3, 3, 3, 3, 3, 3],
+      "SlowDuration": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "SlowPercent": [0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99],
+      "ActivePercentDamageToTowers": [1, 1, 1, 1, 1, 1, 1],
+      "MaxPercentHealthToMonsters": [300, 300, 300, 300, 300, 300, 300],
+      "ChargePerAttack": [10, 10, 10, 10, 10, 10, 10],
+      "ChargeDistanceMultiplier": [0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025]
+     },
+     "calculations": {
+      "ActiveDamageThatCanCrit": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "ActiveADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MinDamage": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 10,
+         "mEndValue": 25,
+         "mScaleByStatProgressionMultiplier": true,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mCoefficient": 0.03,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "CurrentCritDamage": {
+       "mFormulaParts": [
+        {
+         "mStat": 9,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "PassiveMaxDamage": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 75,
+         "mEndValue": 160,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mCoefficient": 1.1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "PassiveMaxChargePercentHealth": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 0.01,
+         "mEndValue": 0.11,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "PassiveExecuteThreshold": {
+       "DamageType": 2,
+       "mFormulaParts": [
+        {
+         "mStartValue": 70,
+         "mEndValue": 160,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mCoefficient": 0.2,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ZeriQ_Tooltip",
+      "nameKey": "Spell_ZeriQ_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["BaseDamage", "ActiveADRatio"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0.25,
+     "castFrame": 15,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 15,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Ranged_StopsFirstHit", "Trait_NotBenefitFromHaste"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "ZeriQMis": {
+     "script": "ZeriQMis",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [750, 750, 750, 750, 750, 750, 750],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [-5, 5, 15, 25, 35, 45, 55],
+      "CDRefund": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "CDRefundUrf": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "AttackSpeed": [0.3, 0.45, 0.6, 0.75, 0.9, 1.05, 1.2]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 0.15,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 15,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mApplyAttackEffect": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6826,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2600,
+      "travelTime": null,
+      "width": 40
+     }
+    },
+    "ZeriQMisEmpowered": {
+     "script": "ZeriQMisEmpowered",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [750, 750, 750, 750, 750, 750, 750],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [-5, 5, 15, 25, 35, 45, 55],
+      "CDRefund": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "CDRefundUrf": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "AttackSpeed": [0.3, 0.45, 0.6, 0.75, 0.9, 1.05, 1.2]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 0.15,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 9,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mApplyAttackEffect": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6826,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 3400,
+      "travelTime": null,
+      "width": 40
+     }
+    },
+    "ZeriQMisEmpoweredParent": {
+     "script": "ZeriQMisEmpoweredParent",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [750, 750, 750, 750, 750, 750, 750],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.53,
+     "missileSpeed": 2000,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 10,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 16384,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "None",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 10,
+      "width": 10
+     }
+    },
+    "ZeriQMisEmpoweredPierce": {
+     "script": "ZeriQMisEmpoweredPierce",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [750, 750, 750, 750, 750, 750, 750],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [-5, 5, 15, 25, 35, 45, 55],
+      "CDRefund": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "CDRefundUrf": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "AttackSpeed": [0.3, 0.45, 0.6, 0.75, 0.9, 1.05, 1.2]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 0.15,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 15,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mApplyAttackEffect": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6826,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Passive",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 3400,
+      "travelTime": null,
+      "width": 40
+     }
+    },
+    "ZeriQMisEmpoweredPierceParent": {
+     "script": "ZeriQMisEmpoweredPierceParent",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [750, 750, 750, 750, 750, 750, 750],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.53,
+     "missileSpeed": 2000,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 10,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 16384,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "None",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 10,
+      "width": 10
+     }
+    },
+    "ZeriQMisParent": {
+     "script": "ZeriQMisParent",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [825, 825, 825, 825, 825, 825, 825],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.53,
+     "missileSpeed": 2000,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 10,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 16384,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "None",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 10,
+      "width": 10
+     }
+    },
+    "ZeriQMisPierce": {
+     "script": "ZeriQMisPierce",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [750, 750, 750, 750, 750, 750, 750],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [-5, 5, 15, 25, 35, 45, 55],
+      "CDRefund": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "CDRefundUrf": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "AttackSpeed": [0.3, 0.45, 0.6, 0.75, 0.9, 1.05, 1.2]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 0.15,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 15,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mApplyAttackEffect": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6826,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2600,
+      "travelTime": null,
+      "width": 40
+     }
+    },
+    "ZeriQMisPierceParent": {
+     "script": "ZeriQMisPierceParent",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [750, 750, 750, 750, 750, 750, 750],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.53,
+     "missileSpeed": 2000,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 10,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 16384,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "None",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 10,
+      "width": 10
+     }
+    },
+    "ZeriQPassive": {
+     "script": "ZeriQPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ZeriQBasicAttack": {
+     "script": "ZeriQBasicAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [625, 625, 625, 625, 625, 625, 625],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.4327,
+     "castFrame": 8,
+     "missileSpeed": 8000,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 24527
+    },
+    "ZeriQBasicAttackEmpowered": {
+     "script": "ZeriQBasicAttackEmpowered",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [625, 625, 625, 625, 625, 625, 625],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.4327,
+     "castFrame": 8,
+     "missileSpeed": 8000,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 24527,
+     "mAnimationName": "Attack2"
+    },
+    "ZeriQPassiveReady": {
+     "script": "ZeriQPassiveReady",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "ZeriW",
+   "ability": "ZeriWAbility",
+   "spells": {
+    "ZeriW": {
+     "script": "ZeriW",
+     "name": "Ultrashock Laser",
+     "cooldown": [12, 12, 11, 10, 9, 8, 8],
+     "cost": [0, 50, 60, 70, 80, 90, 100],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "dataValues": {
+      "Damage": [-10, 30, 70, 110, 150, 190, 230],
+      "ADRatio": [1, 1, 1, 1, 1, 1, 1],
+      "CriticalEffectiveness": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "SlowPercent": [0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55],
+      "SlowDuration": [2, 2, 2, 2, 2, 2, 2],
+      "WallBeamRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+      "BeamWidth": [200, 200, 200, 200, 200, 200, 200],
+      "BeamCastTime": [0.85, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85],
+      "MinCastTime": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "ASpeedCastTimeScalarPerHundrethSecond": [0.09, 0.09, 0.09, 0.09, 0.09, 0.09, 0.09],
+      "BaseCastTime": [0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55],
+      "APRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "WallDamage": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mPart1": {
+           "mDataValue": "CriticalEffectiveness",
+           "__type": "NamedDataValueCalculationPart"
+          },
+          "mPart2": {
+           "mSubparts": [
+            {
+             "mStat": 9,
+             "mCoefficient": 1,
+             "__type": "StatByCoefficientCalculationPart"
+            },
+            {
+             "mNumber": -1,
+             "__type": "NumberCalculationPart"
+            }
+           ],
+           "__type": "SumOfSubPartsCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ZeriW_Tooltip",
+      "nameKey": "Spell_ZeriW_Name",
+      "costKey": null,
+      "levelUp": ["Damage", "SlowPercent", "Cost", "Cooldown"]
+     },
+     "mCastTime": 0.55,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 9,
+     "missileSpeed": 3300,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 40,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Ranged_Piercing", "Trait_Ranged_StopsFirstHit", "Trait_Melee_SmallWindup", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "DetectionRange": 1120,
+      "__type": "WallDetection"
+     },
+     "mAnimationName": "Spell2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2500,
+      "travelTime": null,
+      "width": 40
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "ZeriE",
+   "ability": "ZeriEAbility",
+   "spells": {
+    "ZeriE": {
+     "script": "ZeriE",
+     "name": "Spark Surge",
+     "cooldown": [24, 24, 22.5, 21, 19.5, 18, 18],
+     "cost": [0, 90, 85, 80, 75, 70, 70],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [3000, 3000, 3000, 3000, 3000, 3000, 3000],
+     "dataValues": {
+      "MaxDistance": [300, 300, 300, 300, 300, 300, 300],
+      "MaxDistanceOverWalls": [3000, 3000, 3000, 3000, 3000, 3000, 3000],
+      "BuffDuration": [5, 5, 5, 5, 5, 5, 5],
+      "NumberOfPierceShots": [3, 3, 3, 3, 3, 3, 3],
+      "PenDamagePercent": [0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05],
+      "CDReductionPerHit": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "ShortHopAnimCutoff": [250, 250, 250, 250, 250, 250, 250],
+      "MediumHopAnimCutoff": [550, 550, 550, 550, 550, 550, 550],
+      "RevealRangeOverWalls": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+      "BonusDamageBase": [20, 22, 24, 26, 28, 30, 32],
+      "BonusAPRatio": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "IndicatorRevealTime": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "CritScalingMod": [1, 1, 1, 1, 1, 1, 1],
+      "CritCDReductionPerHit": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "CDReductionModNonChamp": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "DashSpeed": {
+       "mFormulaParts": [
+        {
+         "mNumber": 600,
+         "__type": "NumberCalculationPart"
+        },
+        {
+         "mStat": 7,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BonusDamageTotal": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mPart1": {
+           "mStat": 8,
+           "mDataValue": "CritScalingMod",
+           "__type": "StatByNamedDataValueCalculationPart"
+          },
+          "mPart2": {
+           "mSubparts": [
+            {
+             "mStat": 9,
+             "mCoefficient": 1,
+             "__type": "StatByCoefficientCalculationPart"
+            },
+            {
+             "mNumber": -1,
+             "__type": "NumberCalculationPart"
+            }
+           ],
+           "__type": "SumOfSubPartsCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "BonusDamageBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "BonusAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{93e3e1a0}": {
+       "mFormulaParts": [
+        {
+         "mNumber": 600,
+         "__type": "NumberCalculationPart"
+        },
+        {
+         "mStat": 7,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ZeriE_Tooltip",
+      "nameKey": "Spell_ZeriE_Name",
+      "costKey": null,
+      "levelUp": ["PenDamagePercent", "BonusDamageBase", "Cooldown", "Cost"]
+     },
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 50,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_AttackReset", "Trait_PlayerSelectedDashDirection", "Trait_AttackBuff_Duration"],
+     "mTargetingTypeData": {
+      "DetectionRange": 300,
+      "__type": "WallDetection"
+     },
+     "mAnimationName": "Run"
+    },
+    "ZeriESpecialRounds": {
+     "script": "ZeriESpecialRounds",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "ZeriR",
+   "ability": "ZeriRAbility",
+   "spells": {
+    "ZeriR": {
+     "script": "ZeriR",
+     "name": "Lightning Crash",
+     "cooldown": [80, 80, 75, 70, 70, 70, 70],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [800, 800, 800, 800, 800, 800, 800],
+     "dataValues": {
+      "StackDuration": [5, 5, 5, 5, 5, 5, 5],
+      "MaxStacks": [100000, 100000, 100000, 100000, 100000, 100000, 100000],
+      "DurationIncreasePerHit": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "MaxHyperchargeDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "BaseASPercent": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "MSPercent": [0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015],
+      "RDuration": [5, 5, 5, 5, 5, 5, 5],
+      "BonusMagicDamage": [0, 5, 10, 15, 20, 25, 30],
+      "ActiveDamage": [50, 150, 250, 350, 450, 550, 650],
+      "NovaRange": [825, 825, 825, 825, 825, 825, 825],
+      "StacksPerHit": [],
+      "MaxChainTargets": [5, 5, 5, 5, 5, 5, 5],
+      "BaseBonusMS": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "ChainADRatio": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4]
+     },
+     "calculations": {
+      "TotalBonusDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BonusMagicDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.15,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalActiveDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "ActiveDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 1.1,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.6,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ChainPhysicalDamage": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mDataValue": "ChainADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ZeriR_Tooltip",
+      "nameKey": "Spell_ZeriR_Name",
+      "costKey": null,
+      "levelUp": ["ActiveDamage", "MSPercent", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0.25,
+     "castFrame": 7.5,
+     "missileSpeed": 779.900024,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_AttackBuff_Duration", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "ZeriRStacks": {
+     "script": "ZeriRStacks",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "ZeriPassive",
+   "ability": "ZeriPassiveAbility",
+   "spells": {
+    "ZeriPassive": {
+     "script": "ZeriPassive",
+     "name": "Living Battery",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "ShieldDuration": [3, 3, 3, 3, 3, 3, 3],
+      "HastePercent": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "EnergizedDuration": [2, 2, 2, 2, 2, 2, 2],
+      "PercentShieldSteal": [0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45],
+      "ChampHitHasteDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5]
+     },
+     "calculations": {
+      "PassiveAttackSpeed": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.2,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": 0.05,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": 0.05,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ZeriPassive_Tooltip",
+      "nameKey": "Spell_ZeriPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mSpellTags": ["Trait_Strike"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "ZeriPShieldMissile": {
+     "script": "ZeriPShieldMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [80000, 80000, 80000, 80000, 80000, 80000, 80000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 1,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mDoesntBreakChannels": true,
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.3,
+      "width": null
+     }
+    },
+    "ZeriPassiveShield": {
+     "script": "ZeriPassiveShield",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 221,
+ "roles": ["marksman"]
+}

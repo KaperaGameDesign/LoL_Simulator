@@ -1,0 +1,1084 @@
+{
+ "alias": "AurelionSol",
+ "name": "Aurelion Sol",
+ "stats": {
+  "hp": {
+   "base": 600,
+   "perLevel": 90
+  },
+  "hpRegen": {
+   "base": 1.1,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 58,
+   "perLevel": 3.2
+  },
+  "armor": {
+   "base": 22,
+   "perLevel": 4
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 530,
+   "perLevel": 40,
+   "regen": 1.6,
+   "regenPerLevel": 0.15
+  },
+  "moveSpeed": 340,
+  "attackRange": 550,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 1.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.23,
+   "mAttackTotalTime": 1.5,
+   "mAttackProbability": 1
+  },
+  "extra": [],
+  "crit": [
+   {
+    "mAttackCastTime": 0.23,
+    "mAttackTotalTime": 1.5,
+    "mAttackName": "AurelionSolCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "AurelionSolBasicAttack": {
+   "script": "AurelionSolBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [300, 300, 300, 300, 300, 300, 300],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32575,
+   "castFrame": 7.75,
+   "missileSpeed": 4000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "missile": {
+    "type": "AcceleratingMovement",
+    "speed": null,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "AurelionSolCritAttack": {
+   "script": "AurelionSolCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [300, 300, 300, 300, 300, 300, 300],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32575,
+   "castFrame": 7.75,
+   "missileSpeed": 4000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "missile": {
+    "type": "AcceleratingMovement",
+    "speed": null,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "AurelionSolQ",
+   "ability": "AurelionSolQAbility",
+   "spells": {
+    "AurelionSolQ": {
+     "script": "AurelionSolQ",
+     "name": "Breath of Light",
+     "cooldown": [3, 3, 3, 3, 3, 3, 3],
+     "cost": [0, 30, 35, 40, 45, 50, 55],
+     "castRange": [750, 750, 750, 750, 750, 750, 750],
+     "castRadius": [],
+     "dataValues": {
+      "AngularDegreesPerSec": [180, 180, 180, 180, 180, 180, 180],
+      "BeamWidth": [140, 140, 140, 140, 140, 140, 140],
+      "MaxChannelDuration": [3.25, 3.25, 3.25, 3.25, 3.25, 9999, 9999],
+      "BurstAfter": [1, 1, 1, 1, 1, 1, 1],
+      "ManaCostPerSecond": [25, 30, 35, 40, 45, 50, 55],
+      "RankDamagePerSecond": [30, 45, 60, 75, 90, 105, 120],
+      "APPerSecond": [0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55],
+      "RankBurstDamage": [50, 60, 70, 80, 90, 100, 110],
+      "BurstAPRatio": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "BeamSegments": [6, 6, 6, 6, 6, 6, 6],
+      "WProcCooldown": [1, 1, 1, 1, 1, 1, 1],
+      "QMassStolen": [2, 2, 2, 2, 2, 2, 2],
+      "DistancePerMass": [0.375, 0.375, 0.375, 0.375, 0.375, 0.375, 0.375],
+      "QMaxHealthTrueDamagePerStack": [0.00031, 0.00031, 0.00031, 0.00031, 0.00031, 0.00031, 0.00031],
+      "MonsterDamageCap": [300, 300, 300, 300, 300, 300, 300],
+      "AOEModifier": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "DamagePerSecond": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "RankDamagePerSecond",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APPerSecond",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BurstDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "RankBurstDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "BurstAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BurstBonusTrueDamageToChamps": {
+       "mFormulaParts": [
+        {
+         "mBuffName": "{c9372c6b}",
+         "mIconKey": "%i:asolStackIcon%",
+         "mDataValue": "QMaxHealthTrueDamagePerStack",
+         "__type": "BuffCounterByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "LevelBasedRangeScaling": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 750,
+         "mInitialBonusPerLevel": 10,
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AurelionSolQ_Tooltip",
+      "nameKey": "Spell_AurelionSolQ_Name",
+      "costKey": "Spell_AurelionSolQ1_Cost",
+      "levelUp": ["Cost", "RankDamagePerSecond", "RankBurstDamage", "MaxChannelDuration"]
+     },
+     "spellCastTime": 0.01,
+     "spellTotalTime": 0,
+     "castFrame": 5,
+     "mChannelDuration": [3.25, 3.25, 3.25, 3.25, 3.25, 3.25, 3.25],
+     "missileSpeed": 1500,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ChannelSpell", "Trait_DamageAbility", "Trait_SignatureSpell", "Trait_DoT", "Trait_Ranged_StopsFirstHit", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "W": {
+   "root": "AurelionSolW",
+   "ability": "AurelionSolWAbility",
+   "spells": {
+    "AurelionSolW": {
+     "script": "AurelionSolW",
+     "name": "Astral Flight",
+     "cooldown": [24, 22, 20, 18, 16, 14, 12],
+     "cost": [0, 50, 55, 60, 65, 70, 70],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [350, 350, 350, 350, 350, 350, 350],
+     "dataValues": {
+      "TrueDamageBonus": [0.07, 0.08, 0.09, 0.1, 0.11, 0.12, 0.13],
+      "BaseMS": [340, 340, 340, 340, 340, 340, 340],
+      "BaseCruiseMS": [340, 340, 340, 340, 340, 340, 340],
+      "DistancePerMass": [7.5, 7.5, 7.5, 7.5, 7.5, 7.5, 7.5],
+      "ResetWindow": [3, 3, 3, 3, 3, 3, 3],
+      "TakedownCooldownMultiplier": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "TooltipTakedownCooldownMultiplier": [90, 90, 90, 90, 90, 90, 90],
+      "FakeCastTime": [0.375, 0.375, 0.375, 0.375, 0.375, 0.375, 0.375],
+      "OverrideECastRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+      "CD": [22, 22, 20.5, 19, 17.5, 16, 16]
+     },
+     "calculations": {
+      "DashSpeed": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseMS",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 7,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{70212d39}": {
+       "mMultiplier": {
+        "mNumber": 0.5,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "{ffd78035}",
+       "__type": "GameCalculationModified"
+      },
+      "{ffd78035}": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseMS",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 7,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{e3ddb2ca}": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 0.8,
+         "mEndValue": 1.2,
+         "mScalePastDefaultMaxLevel": false,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AurelionSolW_Tooltip",
+      "nameKey": "Spell_AurelionSolW_Name",
+      "costKey": null,
+      "levelUp": ["TrueDamageBonus", "Cost", "Cooldown"]
+     },
+     "spellCastTime": 0.375,
+     "spellTotalTime": 0,
+     "castFrame": 0.375,
+     "missileSpeed": 828.5,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_PlayerSelectedDashDirection", "Trait_RecastOrReplaceSpell"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": ""
+    },
+    "AurelionSolWToggle": {
+     "script": "AurelionSolWToggle",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [350, 350, 350, 350, 350, 350, 350],
+     "dataValues": {
+      "TrueDamageBonus": [0.07, 0.08, 0.09, 0.1, 0.11, 0.12, 0.13],
+      "BaseMS": [340, 340, 340, 340, 340, 340, 340],
+      "BaseCruiseMS": [340, 340, 340, 340, 340, 340, 340],
+      "DistancePerMass": [7.5, 7.5, 7.5, 7.5, 7.5, 7.5, 7.5],
+      "ResetWindow": [3, 3, 3, 3, 3, 3, 3],
+      "TakedownCooldownMultiplier": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "TooltipTakedownCooldownMultiplier": [90, 90, 90, 90, 90, 90, 90],
+      "FakeCastTime": [0.375, 0.375, 0.375, 0.375, 0.375, 0.375, 0.375],
+      "OverrideECastRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+      "CD": [22, 22, 20.5, 19, 17.5, 16, 16]
+     },
+     "calculations": {
+      "DashSpeed": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseMS",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 7,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{70212d39}": {
+       "mMultiplier": {
+        "mNumber": 0.5,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "{ffd78035}",
+       "__type": "GameCalculationModified"
+      },
+      "{ffd78035}": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseMS",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 7,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{e3ddb2ca}": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 0.8,
+         "mEndValue": 1.2,
+         "mScalePastDefaultMaxLevel": false,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.375,
+     "spellTotalTime": 0,
+     "missileSpeed": 828.5,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 8192,
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "E": {
+   "root": "AurelionSolE",
+   "ability": "AurelionSolEAbility",
+   "spells": {
+    "AurelionSolE": {
+     "script": "AurelionSolE",
+     "name": "Singularity",
+     "cooldown": [12, 12, 12, 12, 12, 12, 12],
+     "cost": [0, 90, 90, 90, 90, 90, 90],
+     "castRange": [750, 750, 750, 750, 750, 750, 750],
+     "castRadius": [295, 295, 295, 295, 295, 295, 295],
+     "dataValues": {
+      "ChampionMassPerSecond": [1, 1, 1, 1, 1, 1, 1],
+      "MinionMassDeath": [1, 1, 1, 1, 1, 1, 1],
+      "LargeMinionCountBonus": [2, 2, 2, 2, 2, 2, 2],
+      "LargeMonsterCountBonus": [2, 2, 2, 2, 2, 2, 2],
+      "ChampionCountBonus": [2, 2, 2, 2, 2, 2, 2],
+      "EpicMonsterCountBonus": [2, 2, 2, 2, 2, 2, 2],
+      "StartingRadius": [275, 275, 275, 275, 275, 275, 275],
+      "StartingInnerRadius": [120, 120, 120, 120, 120, 120, 120],
+      "GrowthBreakPoint": [1, 1, 1, 1, 1, 1, 1],
+      "StartingGravity": [150, 150, 150, 150, 150, 150, 150],
+      "NonChampGravity": [300, 300, 300, 300, 300, 300, 300],
+      "GravityIncPerBreakpoint": [],
+      "Duration": [5, 5, 5, 5, 5, 5, 5],
+      "BaseDamagePerSecond": [4, 10, 16, 22, 28, 34, 40],
+      "DamageperSecondAPRatio": [0.11, 0.12, 0.13, 0.14, 0.15, 0.16, 0.17],
+      "BaseExecutionThreshold": [5, 5, 5, 5, 5, 5, 5],
+      "ExecutionGrowthPerBreakpoint": [0.026, 0.026, 0.026, 0.026, 0.026, 0.026, 0.026],
+      "OuterRadiusAreaPerStack": [900, 900, 900, 900, 900, 900, 900],
+      "InnerRadiusAreaPerStack": [180, 180, 180, 180, 180, 180, 180],
+      "PI": [3.14159, 3.14159, 3.14159, 3.14159, 3.14159, 3.14159, 3.14159],
+      "InversePI": [0.31831, 0.31831, 0.31831, 0.31831, 0.31831, 0.31831, 0.31831],
+      "DamageAPRatioTT": [0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85]
+     },
+     "calculations": {
+      "DamagePerSecond": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamagePerSecond",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "DamageperSecondAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{b0a79c98}": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "StartingRadius",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mBuffName": "{c9372c6b}",
+         "mCoefficient": 1,
+         "__type": "BuffCounterByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "CurrentExecutionThreshold": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseExecutionThreshold",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mBuffName": "{c9372c6b}",
+         "mIconKey": "%i:asolStackIcon%",
+         "mDataValue": "ExecutionGrowthPerBreakpoint",
+         "__type": "BuffCounterByNamedDataValueCalculationPart"
+        }
+       ],
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "{57c521f0}": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "StartingGravity",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mBuffName": "{c9372c6b}",
+         "mDataValue": "GravityIncPerBreakpoint",
+         "__type": "BuffCounterByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{7741d788}": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 120,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": 10,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 7,
+           "mAdditionalBonusAtThisLevel": 10,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 8,
+           "mAdditionalBonusAtThisLevel": 10,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "LevelBasedRangeScaling": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 750,
+         "mInitialBonusPerLevel": 10,
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{5dfac189}": {
+       "ResultModifier": 1,
+       "mMultiplier": {
+        "mDataValue": "InversePI",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mDataValue": "StartingRadius",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mPart1": {
+           "mDataValue": "StartingRadius",
+           "__type": "NamedDataValueCalculationPart"
+          },
+          "mPart2": {
+           "mDataValue": "PI",
+           "__type": "NamedDataValueCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        },
+        {
+         "mBuffName": "{c9372c6b}",
+         "mIconKey": "%i:asolStackIcon%",
+         "mDataValue": "OuterRadiusAreaPerStack",
+         "__type": "BuffCounterByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{94f76880}": {
+       "mMultiplier": {
+        "mNumber": 0.2,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "{5dfac189}",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AurelionSolE_Tooltip",
+      "nameKey": "Spell_AurelionSolE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamagePerSecond", "DamageAPRatioTT"]
+     },
+     "mCastTime": 0.2,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.5,
+     "missileSpeed": 1300,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_DoT", "Trait_Kinematic", "Trait_Target_Area", "Trait_Low_Damage", "Trait_AoE"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2500000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "AurelionSolEToggle": {
+     "script": "AurelionSolEToggle",
+     "name": null,
+     "cooldown": [10, 10, 9.5, 9, 8.5, 8, 8],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [250, 250, 250, 250, 250, 250, 250],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [20, 25, 30, 35, 40, 45, 50],
+      [15, 60, 105, 150, 195, 240, 285],
+      [5, 5, 5, 5, 5, 5, 5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.425,
+     "spellTotalTime": 0.8,
+     "castFrame": 10.005,
+     "missileSpeed": 1400,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "AurelionSolEPassive": {
+     "script": "AurelionSolEPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "AurelionSolR",
+   "ability": "AurelionSolRAbility",
+   "spells": {
+    "AurelionSolR": {
+     "script": "AurelionSolR",
+     "name": "Falling Star / The Skies Descend",
+     "cooldown": [120, 120, 110, 100, 100, 100, 100],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [1250, 1250, 1250, 1250, 1250, 1250, 1250],
+     "castRadius": [1, 1, 1, 1, 1, 1, 1],
+     "dataValues": {
+      "CalamityStacks": [75, 75, 75, 75, 75, 75, 75],
+      "StartingRadius": [275, 275, 275, 275, 275, 275, 275],
+      "SkiesDescendStartingRadius": [550, 550, 550, 550, 550, 550, 550],
+      "CalamitySizeBonus": [2, 2, 2, 2, 2, 2, 2],
+      "MassStolen": [5, 5, 5, 5, 5, 5, 5],
+      "BaseDamage": [50, 150, 250, 350, 450, 550, 650],
+      "APRatio": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "StunDuration": [1, 1, 1, 1, 1, 1, 1],
+      "R2DamageRatio": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+      "ShockwaveDamageRatio": [0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9],
+      "ShockwaveSlow": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "AreaPerPassiveStack": [900, 900, 900, 900, 900, 900, 900],
+      "PI": [3.14159, 3.14159, 3.14159, 3.14159, 3.14159, 3.14159, 3.14159],
+      "InversePI": [0.31831, 0.31831, 0.31831, 0.31831, 0.31831, 0.31831, 0.31831]
+     },
+     "calculations": {
+      "MaxDamageTooltip": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "R2Damage": {
+       "mMultiplier": {
+        "mDataValue": "R2DamageRatio",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "MaxDamageTooltip",
+       "__type": "GameCalculationModified"
+      },
+      "ShockwaveDamage": {
+       "mMultiplier": {
+        "mDataValue": "ShockwaveDamageRatio",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "MaxDamageTooltip",
+       "__type": "GameCalculationModified"
+      },
+      "{1d7ce9ef}": {
+       "ResultModifier": 1,
+       "mMultiplier": {
+        "mDataValue": "InversePI",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mDataValue": "StartingRadius",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mPart1": {
+           "mDataValue": "StartingRadius",
+           "__type": "NamedDataValueCalculationPart"
+          },
+          "mPart2": {
+           "mDataValue": "PI",
+           "__type": "NamedDataValueCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        },
+        {
+         "mBuffName": "{c9372c6b}",
+         "mIconKey": "%i:asolStackIcon%",
+         "mDataValue": "AreaPerPassiveStack",
+         "__type": "BuffCounterByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AurelionSolR_Tooltip",
+      "nameKey": "Spell_AurelionSolR_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "BaseDamage", "BaseDamage", "BaseDamage"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 15,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 16384,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_Target_Area", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1200,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "AurelionSolRManager": {
+     "script": "AurelionSolRManager",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "AurelionSolRMissile": {
+     "script": "AurelionSolRMissile",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [400000, 400000, 400000, 400000, 400000, 400000, 400000],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellTotalTime": 1,
+     "castFrame": 7.96,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6826,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 1.25,
+      "width": null
+     }
+    },
+    "AurelionSolR2": {
+     "script": "AurelionSolR2",
+     "name": null,
+     "cooldown": [120, 120, 110, 100, 100, 100, 100],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [1250, 1250, 1250, 1250, 1250, 1250, 1250],
+     "castRadius": [1, 1, 1, 1, 1, 1, 1],
+     "dataValues": {
+      "BaseDamage": [125, 200, 275, 350, 425, 500, 575],
+      "APRatio": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "BaseDamageCenter": [100, 300, 500, 700, 900, 1100, 1300],
+      "APRatioCenter": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "MinDamageAtEdge": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "MinStunAtEdge": [0.33333, 0.33333, 0.33333, 0.33333, 0.33333, 0.33333, 0.33333],
+      "CalamityBaseDamage": [150, 250, 350, 450, 550, 650, 750],
+      "CalamityAPRatio": [1, 1, 1, 1, 1, 1, 1],
+      "CalamityStacks": [50, 50, 50, 50, 50, 50, 50],
+      "StartingRadius": [275, 275, 275, 275, 275, 275, 275],
+      "AreaPerPassiveStacks": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+      "PI": [3.14159, 3.14159, 3.14159, 3.14159, 3.14159, 3.14159, 3.14159],
+      "InversePI": [0.31831, 0.31831, 0.31831, 0.31831, 0.31831, 0.31831, 0.31831]
+     },
+     "calculations": {
+      "MaxDamageTooltip": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamageCenter",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatioCenter",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MinDamageTooltip": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{047a61eb}": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "CalamityBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "CalamityAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{06c03ad2}": {
+       "ResultModifier": 1,
+       "mMultiplier": {
+        "mDataValue": "InversePI",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mDataValue": "StartingRadius",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mPart1": {
+           "mDataValue": "StartingRadius",
+           "__type": "NamedDataValueCalculationPart"
+          },
+          "mPart2": {
+           "mPart1": {
+            "mNumber": 2,
+            "__type": "NumberCalculationPart"
+           },
+           "mPart2": {
+            "mDataValue": "PI",
+            "__type": "NamedDataValueCalculationPart"
+           },
+           "__type": "ProductOfSubPartsCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        },
+        {
+         "mBuffName": "{c9372c6b}",
+         "mIconKey": "%i:asolStackIcon%",
+         "mDataValue": "AreaPerPassiveStacks",
+         "__type": "BuffCounterByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 16384,
+     "mSpellTags": ["Trait_Ultimate"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1200,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "AurelionSolR2Missile": {
+     "script": "AurelionSolR2Missile",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [400000, 400000, 400000, 400000, 400000, 400000, 400000],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellTotalTime": 1,
+     "castFrame": 7.96,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6826,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 2,
+      "width": null
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "AurelionSolPassive",
+   "ability": "AurelionSolPassiveAbility",
+   "spells": {
+    "AurelionSolPassive": {
+     "script": "AurelionSolPassive",
+     "name": "Cosmic Creator",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "QMaxHealthTrueDamagePerStack": [0.00031, 0.00031, 0.00031, 0.00031, 0.00031, 0.00031, 0.00031],
+      "BaseExecutionThreshold": [5, 5, 5, 5, 5, 5, 5],
+      "ExecutionGrowthPerBreakpoint": [0.026, 0.026, 0.026, 0.026, 0.026, 0.026, 0.026]
+     },
+     "calculations": {
+      "QPassiveScaling": {
+       "mFormulaParts": [
+        {
+         "mBuffName": "{c9372c6b}",
+         "mIconKey": "%i:asolStackIcon%",
+         "mDataValue": "QMaxHealthTrueDamagePerStack",
+         "__type": "BuffCounterByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "EPassiveScalingExecute": {
+       "mFormulaParts": [
+        {
+         "mBuffName": "{c9372c6b}",
+         "mIconKey": "%i:asolStackIcon%",
+         "mDataValue": "ExecutionGrowthPerBreakpoint",
+         "__type": "BuffCounterByNamedDataValueCalculationPart"
+        }
+       ],
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "ExecuteHealthThreshold": {
+       "mFormulaParts": [
+        {
+         "{a8cb9c14}": true,
+         "mStat": 12,
+         "mSubpart": {
+          "mSubparts": [
+           {
+            "mPart1": {
+             "mDataValue": "BaseExecutionThreshold",
+             "__type": "NamedDataValueCalculationPart"
+            },
+            "mPart2": {
+             "mNumber": 0.01,
+             "__type": "NumberCalculationPart"
+            },
+            "__type": "ProductOfSubPartsCalculationPart"
+           },
+           {
+            "mPart1": {
+             "mSpellCalculationKey": "EPassiveScalingExecute",
+             "__type": "CalculationReferencePart"
+            },
+            "mPart2": {
+             "mNumber": 0.01,
+             "__type": "NumberCalculationPart"
+            },
+            "__type": "ProductOfSubPartsCalculationPart"
+           }
+          ],
+          "__type": "SumOfSubPartsCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AurelionSolPassive_Tooltip",
+      "nameKey": "Spell_AurelionSolPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mAnimationName": ""
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 136,
+ "roles": ["mage"]
+}

@@ -1,0 +1,17 @@
+{
+  "source": "item:3039",
+  "effects": [
+    {
+      "name": "Crit from bonus HP",
+      "mode": "convert",
+      "stat": "critChance",
+      "value": {
+        "min": [
+          {"data": "BonusCritCap"},
+          {"mul": [{"div": [{"stat": "hp", "part": "bonus"}, 100]}, {"data": "BonusCritPerHundred"}]}
+        ]
+      },
+      "basis": "tooltip"
+    }
+  ]
+}

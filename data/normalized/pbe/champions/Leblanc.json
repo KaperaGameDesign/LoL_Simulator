@@ -1,0 +1,705 @@
+{
+ "alias": "Leblanc",
+ "name": "LeBlanc",
+ "stats": {
+  "hp": {
+   "base": 598,
+   "perLevel": 108
+  },
+  "hpRegen": {
+   "base": 1.5,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 55,
+   "perLevel": 2.2
+  },
+  "armor": {
+   "base": 22,
+   "perLevel": 4.2
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 400,
+   "perLevel": 25,
+   "regen": 1.6,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 340,
+  "attackRange": 525,
+  "attackSpeed": {
+   "base": 0.658,
+   "ratio": 0.625,
+   "perLevelPercent": 1.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.133333,
+   "mAttackProbability": 0.5,
+   "mAttackName": "LeblancBasicAttack"
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "LeblancBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.133333,
+    "mAttackName": "LeblancCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "LeblancBasicAttack": {
+   "script": "LeblancBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32575,
+   "castFrame": 8,
+   "missileSpeed": 1700,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1700,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "LeblancBasicAttack2": {
+   "script": "LeblancBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32575,
+   "castFrame": 8,
+   "missileSpeed": 1700,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1700,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "LeblancCritAttack": {
+   "script": "LeblancCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4327,
+   "castFrame": 8,
+   "missileSpeed": 1700,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1700,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "LeblancQ",
+   "ability": "LeblancQAbility",
+   "spells": {
+    "LeblancQ": {
+     "script": "LeblancQ",
+     "name": "Sigil of Malice",
+     "cooldown": [6, 6, 6, 6, 6, 6, 6],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [800, 800, 800, 800, 800, 800, 800],
+     "dataValues": {
+      "BaseDamage": [40, 65, 90, 115, 140, 165, 190],
+      "BaseMarkDamage": [40, 65, 90, 115, 140, 165, 190],
+      "MarkDuration": [3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5],
+      "CooldownRefund": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "ManaRefund": [1, 1, 1, 1, 1, 1, 1],
+      "APRatio": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MarkDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseMarkDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BonusMinionDamage": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 10,
+         "mInitialBonusPerLevel": 8,
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_LeblancQ_Tooltip",
+      "nameKey": "Spell_LeblancQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "BaseMarkDamage"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 12.035,
+     "missileSpeed": 2000,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility"],
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "LeblancQMark": {
+     "script": "LeblancQMark",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "LeblancW",
+   "ability": "LeblancWAbility",
+   "spells": {
+    "LeblancW": {
+     "script": "LeblancW",
+     "name": "Distortion",
+     "cooldown": [15, 15, 13.75, 12.5, 11.25, 10, 10],
+     "cost": [0, 60, 70, 80, 90, 100, 120],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [220, 220, 220, 220, 220, 220, 220],
+     "dataValues": {
+      "WAPRatio": [0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9],
+      "BaseDamage": [35, 75, 115, 155, 195, 235, 275],
+      "SnapbackTimeAllowed": [4, 4, 4, 4, 4, 4, 4],
+      "SnapbackDelay": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "SnapbackQueueWindow": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "SpellMaxRange": [600, 600, 600, 600, 600, 600, 600]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "WAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [2, 2, 2, 2, 2, 2, 2],
+      [4, 4, 4, 4, 4, 4, 4],
+      [600, 600, 600, 600, 600, 600, 600],
+      [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_LeblancW_Tooltip",
+      "nameKey": "Spell_LeblancW_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 15,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_SignatureSpell", "Trait_Melee_SmallWindup", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "LeblancWMove": {
+     "script": "LeblancWMove",
+     "name": null,
+     "cooldown": [22, 20, 18, 16, 14, 12, 12],
+     "cost": [0, 80, 90, 100, 110, 120, 130],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [220, 220, 220, 220, 220, 220, 220],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [45, 85, 125, 165, 205, 245, 285],
+      [2, 2, 2, 2, 2, 2, 2],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 15,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "LeblancWReturn": {
+     "script": "LeblancWReturn",
+     "name": "Distortion Return",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [200, 200, 200, 200, 200, 200, 200],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [45, 85, 125, 165, 205, 245, 285],
+      [2, 2, 2, 2, 2, 2, 2],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_LeblancWReturn_Tooltip",
+      "nameKey": "Spell_LeblancWReturn_Name",
+      "costKey": "Spell_Cost_Empty",
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 2.3666,
+     "castFrame": 7.935,
+     "missileSpeed": 0,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_Teleport", "Trait_FreeRecast"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    }
+   }
+  },
+  "E": {
+   "root": "LeblancE",
+   "ability": "LeblancEAbility",
+   "spells": {
+    "LeblancE": {
+     "script": "LeblancE",
+     "name": "Ethereal Chains",
+     "cooldown": [14, 14, 13.25, 12.5, 11.75, 11, 11],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseInitialDamage": [30, 50, 70, 90, 110, 130, 150],
+      "BaseDelayedDamage": [40, 80, 120, 160, 200, 240, 280],
+      "InitialAPRatio": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "DelayedAPRatio": [0.85, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85],
+      "TetherDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "RootDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "TetherDistance": [865, 865, 865, 865, 865, 865, 865]
+     },
+     "calculations": {
+      "InitialDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseInitialDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "InitialAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "DelayedDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDelayedDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "DelayedAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [865, 865, 865, 865, 865, 865, 865],
+      [14, 14, 13.25, 12.5, 11.75, 11, 11],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_LeblancE_Tooltip",
+      "nameKey": "Spell_LeblancE_Name",
+      "costKey": null,
+      "levelUp": ["BaseInitialDamage", "BaseDelayedDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 11,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 55,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Ranged_StopsFirstHit", "Trait_Low_Damage"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "LeblancEMissile": {
+     "script": "LeblancEMissile",
+     "name": null,
+     "cooldown": [10.5, 10, 9.5, 9, 8.5, 8, 8],
+     "cost": [],
+     "castRange": [950, 950, 950, 950, 950, 950, 950],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [15, 40, 65, 90, 115, 140, 165],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [25, 25, 25, 25, 25, 25, 25],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 11,
+     "missileSpeed": 1750,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 55,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1750,
+      "travelTime": null,
+      "width": 55
+     }
+    },
+    "LeblancEBeam": {
+     "script": "LeblancEBeam",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "LeblancERoot": {
+     "script": "LeblancERoot",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "LeblancR",
+   "ability": "LeblancRAbility",
+   "spells": {
+    "LeblancR": {
+     "script": "LeblancR",
+     "name": "Mimic",
+     "cooldown": [45, 45, 35, 25, 25, 25, 25],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "dataValues": {
+      "RQ1Base": [-10, 70, 150, 230, 310, 390, 470],
+      "RQ2Base": [-20, 140, 300, 460, 620, 780, 940],
+      "RWBase": [-15, 150, 315, 480, 645, 810, 975],
+      "RE1Base": [-10, 70, 150, 230, 310, 390, 470],
+      "RE2Base": [-20, 140, 300, 460, 620, 780, 940],
+      "RQMarkDuration": [3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5],
+      "RQ1RE1BaseAPRatio": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4]
+     },
+     "calculations": {
+      "RQ1Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "RQ1Base",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "RQ1RE1BaseAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "RQ2Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "RQ2Base",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.8,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "RWDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "RWBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.9,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "RE1Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "RE1Base",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "RQ1RE1BaseAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "RE2Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "RE2Base",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.85,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_LeblancR_Tooltip",
+      "nameKey": "Spell_LeblancR_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["RQ1Base", "RQ2Base", "RWBase", "Cooldown"]
+     },
+     "spellCastTime": 0.425,
+     "spellTotalTime": 1,
+     "castFrame": 14.645,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoRechargeTime": [5, 5, 5, 5, 5, 5, 5],
+     "mMaxAmmo": [2, 2, 2, 2, 2, 2, 2],
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_Ultimate", "Trait_SwapsIntoImmobilizingCCAbility", "Trait_DamageAbility", "Trait_Upgrade"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    }
+   }
+  },
+  "P": {
+   "root": "LeblancP",
+   "ability": "LeblancPAbility",
+   "spells": {
+    "LeblancP": {
+     "script": "LeblancP",
+     "name": "Mirror Image",
+     "cooldown": [60, 60, 60, 60, 60, 60, 60],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "TooltipCooldown": [60, 60, 60, 60, 60, 60, 60],
+      "Cooldown": [60, 60, 60, 60, 60, 60, 60]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "game_character_passiveTooltip_LeBlanc",
+      "nameKey": "game_character_passiveName_Leblanc",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": 545285376,
+ "id": 7,
+ "roles": ["assassin", "mage"]
+}

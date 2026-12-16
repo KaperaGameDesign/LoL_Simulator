@@ -1,0 +1,641 @@
+{
+ "alias": "Elise",
+ "name": "Elise",
+ "stats": {
+  "hp": {
+   "base": 620,
+   "perLevel": 109
+  },
+  "hpRegen": {
+   "base": 1.1,
+   "perLevel": 0.12
+  },
+  "ad": {
+   "base": 55,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 30,
+   "perLevel": 4.5
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 324,
+   "perLevel": 50,
+   "regen": 1.2,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 330,
+  "attackRange": 550,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 1.75
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.1125,
+   "mAttackProbability": 0.35
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.35,
+    "mAttackName": "EliseBasicAttack2"
+   },
+   {
+    "mAttackProbability": 0.3
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.1125,
+    "mAttackName": "EliseCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "EliseBasicAttack": {
+   "script": "EliseBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [300, 300, 300, 300, 300, 300, 300],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.427161,
+   "castFrame": 9,
+   "missileSpeed": 1600,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1600,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "EliseBasicAttack3": {
+   "script": "EliseBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [300, 300, 300, 300, 300, 300, 300],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.427161,
+   "castFrame": 9,
+   "missileSpeed": 1600,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "mAnimationName": "Attack3",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1600,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "EliseBasicAttack2": {
+   "script": "EliseBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [300, 300, 300, 300, 300, 300, 300],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.427161,
+   "castFrame": 9,
+   "missileSpeed": 1600,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1600,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "EliseCritAttack": {
+   "script": "EliseCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [300, 300, 300, 300, 300, 300, 300],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.427161,
+   "castFrame": 9,
+   "missileSpeed": 1600,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1600,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "EliseHumanQ",
+   "ability": "EliseHumanQAbility",
+   "spells": {
+    "EliseHumanQ": {
+     "script": "EliseHumanQ",
+     "name": "Neurotoxin / Venomous Bite",
+     "cooldown": [6, 6, 6, 6, 6, 6, 6],
+     "cost": [0, 80, 85, 90, 95, 100, 105],
+     "castRange": [575, 575, 575, 575, 575, 575, 575],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {
+      "BaseDamage": [10, 40, 70, 100, 130, 160, 190],
+      "MonsterCapDamage": [45, 65, 85, 105, 125, 145, 165],
+      "APRatio": [0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03],
+      "TargetHPDamage": [4, 4, 4, 4, 4, 4, 4],
+      "SpiderBaseDamage": [20, 50, 80, 110, 140, 170, 200]
+     },
+     "calculations": {
+      "HumanPercentHealth": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "TargetHPDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "MonsterDamageCapCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MonsterCapDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.9,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_EliseHumanQ_Tooltip",
+      "nameKey": "Spell_EliseHumanQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "SpiderBaseDamage", "MonsterCapDamage", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.125,
+     "spellTotalTime": 0.5,
+     "castFrame": 7.5,
+     "missileSpeed": 2200,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility"],
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2200,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "EliseHumanW",
+   "ability": "EliseHumanWAbility",
+   "spells": {
+    "EliseHumanW": {
+     "script": "EliseHumanW",
+     "name": "Volatile Spiderling / Skittering Frenzy",
+     "cooldown": [12, 12, 12, 12, 12, 12, 12],
+     "cost": [0, 60, 70, 80, 90, 100, 110],
+     "castRange": [950, 950, 950, 950, 950, 950, 950],
+     "castRadius": [235, 235, 235, 235, 235, 235, 235],
+     "dataValues": {
+      "BaseDamage": [20, 60, 100, 140, 180, 220, 260],
+      "APRatio": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "TimeToExplode": [3, 3, 3, 3, 3, 3, 3],
+      "ExplosionSize": [275, 275, 275, 275, 275, 275, 275],
+      "UnnamedEffectAmount2": []
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [4, 4, 4, 4, 4, 4, 4],
+      [],
+      [],
+      [3, 3, 3, 3, 3, 3, 3],
+      [55, 65, 75, 85, 95, 105, 115],
+      [275, 275, 275, 275, 275, 275, 275],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_EliseHumanW_Tooltip",
+      "nameKey": "Spell_EliseHumanW_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cost"]
+     },
+     "spellCastTime": 0.125,
+     "spellTotalTime": 0.5,
+     "castFrame": 7.5,
+     "missileSpeed": 10000,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 100,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "E": {
+   "root": "EliseHumanE",
+   "ability": "EliseHumanEAbility",
+   "spells": {
+    "EliseHumanE": {
+     "script": "EliseHumanE",
+     "name": "Cocoon / Rappel",
+     "cooldown": [12, 12, 11.5, 11, 10.5, 10, 10],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseStunDuration": [1.4, 1.6, 1.8, 2, 2.2, 2.4, 2.6],
+      "VisionRadius": [250, 250, 250, 250, 250, 250, 250],
+      "RappelCooldown": [22, 22, 21, 20, 19, 18, 17],
+      "RappelDamageAmp": [25, 40, 55, 70, 85, 100, 115]
+     },
+     "calculations": {
+      "TotalStunDuration": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseStunDuration",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [12, 12, 11.5, 11, 10.5, 10, 9.5],
+      [10, 15, 20, 25, 30, 35, 40],
+      [22, 22, 21, 20, 19, 18, 18],
+      [2, 2, 2, 2, 2, 2, 2],
+      [],
+      [25, 40, 55, 70, 85, 100, 115],
+      [250, 250, 250, 250, 250, 250, 250],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_EliseHumanE_Tooltip",
+      "nameKey": "Spell_EliseHumanE_Name",
+      "costKey": null,
+      "levelUp": ["BaseStunDuration", "Cooldown", "RappelCooldown", "RappelDamageAmp"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 4.545,
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 55,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Ranged_StopsFirstHit", "Trait_Low_Damage"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3"
+    }
+   }
+  },
+  "R": {
+   "root": "EliseR",
+   "ability": "EliseRAbility",
+   "spells": {
+    "EliseR": {
+     "script": "EliseR",
+     "name": "Spider Form",
+     "cooldown": [3, 3, 3, 3, 3, 3, 3],
+     "cost": [],
+     "castRange": [20, 20, 20, 20, 20, 20, 20],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "PassiveBonusDamage": [4, 14, 24, 34, 44, 54, 64],
+      "PassiveHealing": [4, 6, 8, 10, 12, 14, 16],
+      "PassiveMSOnHit": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "BaseSpiderlingsStored": [2, 2, 3, 4, 5, 6, 7],
+      "SpiderlingBaseDamage": [0, 10, 20, 30, 40, 50, 60],
+      "SpiderlingAPRatio": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "SpiderlingBonusResist": [-20, 0, 20, 40, 60, 80, 100],
+      "UnnamedEffectAmount0": [],
+      "SpiderlingArmor": [0, 30, 50, 70, 90, 0, 0],
+      "SpiderlingsStoredCap": [20, 20, 20, 20, 20, 20, 20],
+      "SpiderlingMagicResist": [0, 50, 70, 90, 110, 0, 0]
+     },
+     "calculations": {
+      "PassiveTotalDamage": {
+       "DamageType": 1,
+       "mFormulaParts": [
+        {
+         "mDataValue": "PassiveBonusDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.15,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "PassiveTotalHealing": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "PassiveHealing",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.08,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "SpiderlingTotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "DamageType": 1,
+       "mFormulaParts": [
+        {
+         "mDataValue": "SpiderlingBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "SpiderlingAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{84a53877}": {
+       "mConditionalGameCalculation": "{60195651}",
+       "mConditionalCalculationRequirements": {
+        "mBuffName": "{93251bfb}",
+        "__type": "HasBuffCastRequirement"
+       },
+       "__type": "GameCalculationConditional"
+      },
+      "{e5407a95}": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "SourceObject": "Characters/Elise/Spells/EliseSpiderEAbility/EliseSpiderEInitial",
+          "DataValue": "PBonusIncrease",
+          "__type": "{9e9e2e5c}"
+         },
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mModifiedGameCalculation": "PassiveTotalDamage",
+       "__type": "GameCalculationModified"
+      },
+      "{60195651}": {
+       "mDefaultGameCalculation": "PassiveTotalDamage",
+       "mConditionalGameCalculation": "{e5407a95}",
+       "mConditionalCalculationRequirements": {
+        "mBuffName": "{e6fdcc5d}",
+        "__type": "HasBuffCastRequirement"
+       },
+       "__type": "GameCalculationConditional"
+      }
+     },
+     "effectAmount": [
+      [],
+      [0, 14, 24, 34, 44, 0, 0],
+      [0, 25, 25, 25, 25, 0, 0],
+      [0, 25, 25, 25, 25, 0, 0],
+      [0, 2, 3, 4, 5, 0, 0],
+      [0, 30, 50, 70, 90, 0, 0],
+      [0, 50, 70, 90, 110, 0, 0],
+      [4, 6, 8, 10, 12, 0, 0],
+      [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_EliseR_Tooltip",
+      "nameKey": "Spell_EliseR_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["PassiveBonusDamage", "SpiderlingBaseDamage", "BaseSpiderlingsStored", "SpiderlingArmor", "SpiderlingMagicResist"]
+     },
+     "spellCastTime": 0.5287,
+     "missileSpeed": 943.799988,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_Transformation", "Trait_Ultimate", "Trait_RecastOrReplaceSpell"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "EliseRSpider": {
+     "script": "EliseRSpider",
+     "name": "Human Form",
+     "cooldown": [3, 3, 3, 3, 3, 3, 3],
+     "cost": [],
+     "castRange": [20, 20, 20, 20, 20, 20, 20],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "SpiderlingDamageTooltipOnly": [0, 10, 20, 30, 40, 0, 0],
+      "EliseBiteDamage": [0, 12, 22, 32, 42, 0, 0],
+      "SpiderlingCap": [0, 2, 3, 4, 5, 0, 0],
+      "SpiderlingArmor": [0, 30, 50, 70, 90, 0, 0],
+      "SpiderlingMagicResist": [0, 50, 70, 90, 110, 0, 0]
+     },
+     "calculations": {},
+     "effectAmount": [
+      [0, 10, 20, 30, 40, 0, 0],
+      [0, 12, 22, 32, 42, 0, 0],
+      [0, 25, 25, 25, 25, 0, 0],
+      [0, 25, 25, 25, 25, 0, 0],
+      [0, 2, 3, 4, 5, 0, 0],
+      [0, 30, 50, 70, 90, 0, 0],
+      [0, 50, 70, 90, 110, 0, 0],
+      [0, 4, 6, 8, 10, 0, 0],
+      [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_EliseRSpider_Tooltip",
+      "nameKey": "Spell_EliseRSpider_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["EliseBiteDamage", "SpiderlingDamageTooltipOnly", "SpiderlingCap", "SpiderlingArmor", "SpiderlingMagicResist"]
+     },
+     "spellCastTime": 0.5287,
+     "missileSpeed": 943.799988,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_Ultimate"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "P": {
+   "root": "ElisePassive",
+   "ability": "ElisePassiveAbility",
+   "spells": {
+    "ElisePassive": {
+     "script": "ElisePassive",
+     "name": "Spider Queen",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "SpiderlingAPRatio": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "SpiderlingAoEReduction": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75]
+     },
+     "calculations": {
+      "{38943004}": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 5,
+         "mInitialBonusPerLevel": 10,
+         "mBreakpoints": [
+          {
+           "mLevel": 8,
+           "mBonusPerLevelAtAndAfter": 15,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mBonusPerLevelAtAndAfter": 20,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 14,
+           "mBonusPerLevelAtAndAfter": 25,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 17,
+           "mBonusPerLevelAtAndAfter": 30,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ElisePassive_Tooltip",
+      "nameKey": "Spell_ElisePassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged", "Melee"],
+ "flags": null,
+ "id": 60,
+ "roles": ["assassin", "mage"]
+}

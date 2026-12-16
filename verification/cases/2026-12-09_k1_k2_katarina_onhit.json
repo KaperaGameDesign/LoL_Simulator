@@ -1,0 +1,87 @@
+{
+  "source": "Practice Tool PBE, user measurements (numbers above the dummy, the dummy's 'last hit' and total counter)",
+  "date": "2026-12-09",
+  "patch": "PBE 27.1 (17.1.8460050)",
+  "test": "K1 + K2: the dagger applies on-hit at 100%; R applies on-hit and on-attack at 25% (Wit's End, BotRK, Terminus, Fatetaker)",
+  "champion": "Katarina",
+  "level": 6,
+  "shards": [
+    5007,
+    5001,
+    5001
+  ],
+  "notes": "Dummy: 1000 HP, 0 armor, 0 MR. Numbers above the target are TRUNCATED (floor): 95.65 -> 95, 23.82 -> 23. The dummy's 'last hit' and totals are rounded normally.",
+  "spells": [
+    {
+      "slot": "P",
+      "rank": 1,
+      "calc": "TotalDamage",
+      "expected": 95.5,
+      "tolerance": 0.5,
+      "shown": "dagger without items: 95 (floor of 95.65)"
+    },
+    {
+      "slot": "R",
+      "rank": 1,
+      "calc": "DamageCalc",
+      "expected": 25,
+      "tolerance": 0.5,
+      "shown": "25 per knife"
+    },
+    {
+      "slot": "R",
+      "rank": 1,
+      "calc": "TotalDamageCalc",
+      "expected": 375,
+      "tolerance": 0.5,
+      "shown": "total 375 without items"
+    }
+  ],
+  "items": [
+    {
+      "id": 3091,
+      "calc": "MinOnHitScaling",
+      "expected": 23.5,
+      "tolerance": 0.5,
+      "shown": "attack 70 + 23 (floor of 23.82) at full target HP"
+    }
+  ],
+  "observations": [
+    {
+      "what": "dagger (passive) + Wit's End",
+      "shown": 119,
+      "engine": "95.65 + 23.82 = 119.47",
+      "result": "on-hit 100% ✔"
+    },
+    {
+      "what": "R + Wit's End, total",
+      "shown": 464,
+      "engine": "15 × (25 + 0.25 × 23.82) = 464.3",
+      "result": "on-hit 25% ✔; '5' above the target (floor of 5.96), last hit 31"
+    },
+    {
+      "what": "R + Fatetaker, total",
+      "shown": 438,
+      "engine": "375 + 5 × 0.25 × 50 = 437.5",
+      "result": "knives count toward the 3 hits, every 3rd knife +12.5 (hits 25 / 38) ✔"
+    },
+    {
+      "what": "R + BotRK, total / BotRK",
+      "shown": "817 / 225, last hit 45",
+      "engine": "BotRK: 0.25 × 10% current HP per knife, dummy 1000 HP -> 224.9, last hit 44.6 ✔; total 803.5",
+      "result": "BotRK ✔; total = 803.5 + 1 extra physical part (13.6) = 817 ✔ (K2b)"
+    },
+    {
+      "what": "R + Terminus, total",
+      "shown": "743, last hit 49",
+      "engine": "15 × (25 + 13.62 phys. + 0.25 × 40) = 729.3, 48.6 per knife",
+      "result": "per knife ✔; total = 729.3 + 1 extra physical part (13.6) = 743 ✔ (K2b); knives alternate Light/Dark and stack Terminus"
+    },
+    {
+      "what": "K2b: R with only B. F. Sword, total",
+      "shown": 512,
+      "engine": "15 × 25 magic + 16 × 8.56 phys. = 512.0 (15 × phys. = 503.5)",
+      "result": "the physical part hits 16 times, magic and on-hit 15 times ✔ (explains the +13.6 with Terminus and BotRK)"
+    }
+  ]
+}

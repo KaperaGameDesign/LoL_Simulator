@@ -1,0 +1,488 @@
+{
+ "alias": "Veigar",
+ "name": "Veigar",
+ "stats": {
+  "hp": {
+   "base": 580,
+   "perLevel": 108
+  },
+  "hpRegen": {
+   "base": 1.3,
+   "perLevel": 0.12
+  },
+  "ad": {
+   "base": 52,
+   "perLevel": 2.7
+  },
+  "armor": {
+   "base": 18,
+   "perLevel": 5.2
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 490,
+   "perLevel": 26,
+   "regen": 1.6,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 340,
+  "attackRange": 550,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 2.24
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.109063,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "VeigarBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.109063,
+    "mAttackName": "VeigarCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "VeigarBasicAttack": {
+   "script": "VeigarBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4236,
+   "castFrame": 9,
+   "missileSpeed": 1100,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 512,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "VeigarBasicAttack2": {
+   "script": "VeigarBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4236,
+   "castFrame": 9,
+   "missileSpeed": 1100,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 512,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "VeigarCritAttack": {
+   "script": "VeigarCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4236,
+   "castFrame": 9,
+   "missileSpeed": 1100,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 512,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1500,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "VeigarBalefulStrike",
+   "ability": "VeigarBalefulStrikeAbility",
+   "spells": {
+    "VeigarBalefulStrike": {
+     "script": "VeigarBalefulStrike",
+     "name": "Baleful Strike",
+     "cooldown": [6.5, 6, 5.5, 5, 4.5, 4, 3.5],
+     "cost": [0, 30, 35, 40, 45, 50, 50],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "APRatio": [0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75],
+      "BaseDamage": [40, 80, 120, 160, 200, 240, 280]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [1, 1, 1, 1, 1, 1, 1],
+      [2, 2, 2, 2, 2, 2, 2],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_VeigarBalefulStrike_Tooltip",
+      "nameKey": "Spell_VeigarBalefulStrike_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "APRatio", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 1.98,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 70,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "{5723d947}": {
+     "script": "VeigarBalefulStrikeMis",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1050, 1050, 1050, 1050, 1050, 1050, 1050],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [30, 70, 110, 150, 190, 230, 270],
+      [0, 1, 2, 3, 4, 5, 6],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.251,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.53,
+     "missileSpeed": 2200,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 70,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2200,
+      "travelTime": null,
+      "width": 70
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "VeigarDarkMatter",
+   "ability": "VeigarDarkMatterAbility",
+   "spells": {
+    "VeigarDarkMatter": {
+     "script": "VeigarDarkMatter",
+     "name": "Dark Matter",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [0, 60, 65, 70, 75, 80, 85],
+     "castRange": [950, 950, 950, 950, 950, 950, 950],
+     "castRadius": [225, 225, 225, 225, 225, 225, 225],
+     "dataValues": {
+      "APRatio": [0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2],
+      "BaseDamage": [30, 85, 140, 195, 250, 305, 360],
+      "ImpactDelay": [1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2],
+      "BaseCooldown": [8, 8, 8, 8, 8, 8, 8]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2],
+      [8, 8, 8, 8, 8, 8, 8],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_VeigarDarkMatter_Tooltip",
+      "nameKey": "Spell_VeigarDarkMatter_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "APRatio", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 13,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 14474,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "E": {
+   "root": "VeigarEventHorizon",
+   "ability": "VeigarEventHorizonAbility",
+   "spells": {
+    "VeigarEventHorizon": {
+     "script": "VeigarEventHorizon",
+     "name": "Event Horizon",
+     "cooldown": [20, 20, 18.5, 17, 15.5, 14, 14],
+     "cost": [0, 70, 75, 80, 85, 90, 95],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [390, 390, 390, 390, 390, 390, 390],
+     "dataValues": {
+      "StunDuration": [1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75],
+      "CageDelay": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {},
+     "effectAmount": [
+      [1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_VeigarEventHorizon_Tooltip",
+      "nameKey": "Spell_VeigarEventHorizon_Name",
+      "costKey": null,
+      "levelUp": ["StunDuration", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 20.16,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_Ranged_Zone", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell3"
+    }
+   }
+  },
+  "R": {
+   "root": "VeigarR",
+   "ability": "VeigarRAbility",
+   "spells": {
+    "VeigarR": {
+     "script": "VeigarR",
+     "name": "Primordial Burst",
+     "cooldown": [120, 120, 90, 60, 30, 30, 30],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [],
+     "dataValues": {
+      "APRatio": [0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9],
+      "BaseDamage": [100, 175, 250, 325, 400, 475, 550],
+      "MaxExecuteMult": [2, 2, 2, 2, 2, 2, 2]
+     },
+     "calculations": {
+      "MinDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxDamage": {
+       "mMultiplier": {
+        "mNumber": 2,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "MinDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_VeigarR_Tooltip",
+      "nameKey": "Spell_VeigarR_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "APRatio", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.96,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4106,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility"],
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "AcceleratingMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "VeigarPassive",
+   "ability": "VeigarPassiveAbility",
+   "spells": {
+    "VeigarPassive": {
+     "script": "VeigarPassive",
+     "name": "Phenomenal Evil Power",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "dQKillStacks": [1, 1, 1, 1, 1, 1, 1],
+      "dAbilityStacks": [1, 1, 1, 1, 1, 1, 1],
+      "dTakedownStacks": [5, 5, 5, 5, 5, 5, 5],
+      "dQKillStacksLarge": [3, 3, 3, 3, 3, 3, 3],
+      "PStacksPerDarkMatterCDR": [50, 50, 50, 50, 50, 50, 50],
+      "DarkMatterCDRIncrement": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+     },
+     "calculations": {
+      "APPerStack": {
+       "mFormulaParts": [
+        {
+         "mNumber": 1,
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_VeigarPassive_Tooltip",
+      "nameKey": "Spell_VeigarPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 45,
+ "roles": ["mage"]
+}

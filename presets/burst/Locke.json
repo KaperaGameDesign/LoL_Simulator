@@ -1,0 +1,36 @@
+[
+  {
+    "name": "R E Q Q Q AA W AA AA",
+    "description": "Purgatory's mark, a blink to close the gap, three nails, then the attack command dashes and pulls them out.",
+    "timeline": [
+      {
+        "do": "R"
+      },
+      {
+        "do": "E",
+        "blink": false
+      },
+      {
+        "do": "Q"
+      },
+      {
+        "do": "Q"
+      },
+      {
+        "do": "Q"
+      },
+      {
+        "do": "AA"
+      },
+      {
+        "do": "W"
+      },
+      {
+        "do": "AA"
+      },
+      {
+        "do": "AA"
+      }
+    ]
+  }
+]

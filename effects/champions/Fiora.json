@@ -1,0 +1,18 @@
+{
+  "source": "champion:Fiora",
+  "spell": "E",
+  "controls": [
+    {"id": "bladework", "label": "Bladework", "type": "toggle", "internal": true, "combat": true, "combatMax": false, "default": false}
+  ],
+  "effects": [
+    {
+      "name": "Bladework: attack speed",
+      "mode": "flat",
+      "stat": "attackSpeed",
+      "value": {"data": "ASPercent"},
+      "when": "bladework",
+      "basis": "PBE Fiora E, wiki"
+    }
+  ],
+  "notModeled": ["Duelist's Dance and Grand Challenge movement speed"]
+}

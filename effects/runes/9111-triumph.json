@@ -1,0 +1,34 @@
+{
+  "source": "rune:9111",
+  "procs": [
+    {
+      "name": "Triumph",
+      "on": "takedown",
+      "do": [
+        {
+          "heal": {
+            "add": [
+              {
+                "mul": [
+                  {
+                    "data": "MissingHealthRestored"
+                  },
+                  {
+                    "var": "missingHp"
+                  }
+                ]
+              },
+              {
+                "calc": "MaxHealthCalc"
+              }
+            ]
+          }
+        }
+      ],
+      "basis": "tooltip"
+    }
+  ],
+  "notModeled": [
+    "bonus gold"
+  ]
+}

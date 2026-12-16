@@ -1,0 +1,29 @@
+{
+  "source": "rune:9103",
+  "controls": [
+    {
+      "id": "legend",
+      "type": "number",
+      "label": "Legend stacks",
+      "default": 0,
+      "max": {"data": "MaxLegendStacks"}
+    }
+  ],
+  "effects": [
+    {
+      "name": "Legend: Bloodline",
+      "mode": "flat",
+      "stat": "lifeSteal",
+      "value": {"mul": [{"data": "LifeStealPerStack"}, 0.01, {"var": "legend"}]},
+      "basis": "tooltip"
+    },
+    {
+      "name": "Legend: Bloodline (max stacks)",
+      "mode": "flat",
+      "stat": "hp",
+      "value": {"data": "BonusHealth"},
+      "when": {"atLeast": [{"var": "legend"}, {"data": "MaxLegendStacks"}]},
+      "basis": "tooltip"
+    }
+  ]
+}

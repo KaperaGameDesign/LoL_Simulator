@@ -1,0 +1,100 @@
+{
+  "source": "item:6617",
+  "procs": [
+    {
+      "name": "Starlit Grace",
+      "on": "allyHealed",
+      "when": [
+        {
+          "notCausedBy": "item:6617"
+        },
+        {
+          "atLeast": [
+            {
+              "var": "allyHeal"
+            },
+            0.001
+          ]
+        }
+      ],
+      "cooldown": 0.3,
+      "do": [
+        {
+          "heal": {
+            "mul": [
+              {
+                "data": "ChainHeal"
+              },
+              {
+                "var": "allyHeal"
+              }
+            ]
+          },
+          "target": "ally",
+          "raw": true,
+          "label": "Starlit Grace (chain)"
+        }
+      ],
+      "note": "healing or shielding an ally chains to another ally (with no other ally: the same one) for 30% of the heal or 35% of the shield, without heal and shield power again (📖 wiki); 0.3 s per cast; heals of items count too (modeled by analogy with A80)",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Starlit Grace (shield)",
+      "on": "allyHealed",
+      "when": [
+        {
+          "notCausedBy": "item:6617"
+        },
+        {
+          "atLeast": [
+            {
+              "var": "allyShield"
+            },
+            0.001
+          ]
+        }
+      ],
+      "cooldown": 0.3,
+      "do": [
+        {
+          "shield": {
+            "mul": [
+              {
+                "data": "ChainShield"
+              },
+              {
+                "var": "allyShield"
+              }
+            ]
+          },
+          "duration": {
+            "var": "shieldDuration"
+          },
+          "target": "ally",
+          "raw": true,
+          "label": "Starlit Grace (chain)"
+        }
+      ],
+      "note": "healing or shielding an ally chains to another ally (with no other ally: the same one) for 30% of the heal or 35% of the shield, without heal and shield power again (📖 wiki); 0.3 s per cast; heals of items count too (modeled by analogy with A80)",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Starlit Grace",
+      "value": {
+        "data": "ChainHeal"
+      },
+      "unit": "%",
+      "note": "of a heal on an ally, to another ally"
+    },
+    {
+      "label": "Starlit Grace (shield)",
+      "value": {
+        "data": "ChainShield"
+      },
+      "unit": "%",
+      "note": "of a shield on an ally"
+    }
+  ]
+}

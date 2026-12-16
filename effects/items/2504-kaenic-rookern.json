@@ -1,0 +1,22 @@
+{
+  "source": "item:2504",
+  "procs": [
+    {
+      "name": "Magebane",
+      "on": "start",
+      "do": [
+        {
+          "shield": {
+            "calc": "ShieldCalc"
+          },
+          "against": "magic"
+        }
+      ],
+      "basis": "tooltip",
+      "note": "the fight starts with the shield up"
+    }
+  ],
+  "notModeled": [
+    "the shield comes back after 15 s without magic damage"
+  ]
+}

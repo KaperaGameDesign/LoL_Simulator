@@ -1,0 +1,37 @@
+{
+  "source": "champion:Gwen",
+  "spell": "E",
+  "controls": [
+    {"id": "snippy", "label": "Snip Snip! stacks at the fight start", "type": "number", "combat": true, "default": 0, "max": 4, "spell": "Q"},
+    {"id": "skip", "label": "Skip 'n Slash", "type": "toggle", "internal": true, "combat": true, "combatMax": false, "default": false},
+    {"id": "mist", "label": "Hallowed Mist", "type": "toggle", "internal": true, "combat": true, "combatMax": false, "default": false, "spell": "W"}
+  ],
+  "effects": [
+    {
+      "name": "Skip 'n Slash: attack speed",
+      "mode": "flat",
+      "stat": "attackSpeed",
+      "value": {"calc": "BonusAttackSpeed"},
+      "when": "skip",
+      "basis": "PBE Gwen E, wiki"
+    },
+    {
+      "name": "Skip 'n Slash: attack range",
+      "mode": "flat",
+      "stat": "attackRange",
+      "value": {"data": "BonusAttackRange"},
+      "when": "skip",
+      "basis": "PBE Gwen E, wiki"
+    },
+    {
+      "name": "Hallowed Mist: armor and magic resistance",
+      "mode": "flat",
+      "stat": ["armor", "mr"],
+      "value": {"calc": "TotalResists"},
+      "when": "mist",
+      "spell": "W",
+      "basis": "PBE Gwen W, wiki"
+    }
+  ],
+  "notModeled": ["Hallowed Mist untargetability"]
+}

@@ -1,0 +1,24 @@
+{
+  "source": "rune:8112",
+  "procs": [
+    {
+      "name": "Electrocute",
+      "on": "damage",
+      "when": [
+        {"damageClass": "attackOrAbility"},
+        {
+          "every": 3,
+          "id": "hits",
+          "window": {"data": "WindowDuration"},
+          "distinct": true,
+          "from": "first",
+          "perTarget": true
+        }
+      ],
+      "cooldown": {"data": "Cooldown"},
+      "do": [{"damage": {"calc": "TotalDamage"}, "damageType": "adaptive", "delay": 0.25}],
+      "note": "3 separate attacks or abilities within 3 s of the first; the lightning lands 0.25 s later (📖 wiki); each R shot and each attack is separate (✔ Practice Tool); item damage that counts as ability damage counts too: actives, Unending Despair, Redemption (✔ Practice Tool); Titanic's empowered attack does not; other procs and DoTs do not",
+      "basis": "tooltip"
+    }
+  ]
+}

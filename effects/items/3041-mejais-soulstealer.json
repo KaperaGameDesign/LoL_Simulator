@@ -1,0 +1,29 @@
+{
+  "source": "item:3041",
+  "controls": [
+    {
+      "id": "glory",
+      "type": "number",
+      "label": "Glory stacks",
+      "default": 0,
+      "max": {"data": "MaxGloryStacks"}
+    }
+  ],
+  "effects": [
+    {
+      "name": "Glory: AP",
+      "mode": "flat",
+      "stat": "ap",
+      "value": {"mul": [{"data": "APPerGlory"}, {"var": "glory"}]},
+      "basis": "tooltip"
+    },
+    {
+      "name": "Glory: MS at 10+ stacks",
+      "mode": "flat",
+      "stat": "moveSpeedPercent",
+      "value": {"data": "MoveSpeedMod"},
+      "when": {"atLeast": [{"var": "glory"}, {"data": "GloryThreshold"}]},
+      "basis": "tooltip"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "source": "misc:baron",
+  "name": "Hand of Baron",
+  "data": {"SecondsPerMinute": 60},
+  "effects": [
+    {
+      "name": "AD",
+      "stat": "ad",
+      "value": {"curve": {
+        "input": {"floor": {"mul": [{"var": "minute"}, {"data": "SecondsPerMinute"}]}},
+        "start": 1200, "step": 120, "values": [12, 14, 16, 19, 22, 26, 30, 34, 39, 43, 48]
+      }},
+      "note": "Game minute stands in for Baron kill time. Linear interpolation between the listed two-minute samples.",
+      "basis": "wiki Hand of Baron, AD tooltip (A60)"
+    },
+    {
+      "name": "AP",
+      "stat": "ap",
+      "value": {"curve": {
+        "input": {"floor": {"mul": [{"var": "minute"}, {"data": "SecondsPerMinute"}]}},
+        "start": 1200, "step": 120, "values": [20, 23, 27, 32, 37, 43, 50, 57, 65, 72, 80]
+      }},
+      "note": "Same time and interpolation as AD.",
+      "basis": "wiki Hand of Baron, AP tooltip (A60)"
+    }
+  ],
+  "notModeled": ["empowered recall", "empowered minions"]
+}

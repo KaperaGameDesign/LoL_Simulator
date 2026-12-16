@@ -1,0 +1,50 @@
+{
+  "source": "item:6692",
+  "procs": [
+    {
+      "name": "Ever Rising Moon",
+      "on": "damage",
+      "when": [
+        {
+          "damageClass": "attackOrAbility"
+        },
+        {
+          "every": 2,
+          "id": "hits",
+          "window": {
+            "data": "WindowDuration"
+          },
+          "distinct": true,
+          "perTarget": true
+        }
+      ],
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "do": [
+        {
+          "damage": {
+            "mul": [
+              {
+                "calc": "MaxHealthDamageCalc"
+              },
+              {
+                "var": "targetMaxHp"
+              }
+            ]
+          },
+          "damageType": "physical"
+        },
+        {
+          "shield": {
+            "calc": "ShieldSplit"
+          },
+          "duration": {
+            "data": "ShieldDuration"
+          }
+        }
+      ],
+      "basis": "tooltip; formula"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "name": "AA Q W R AA",
+    "description": "An attack marks, Piercing Darkness takes the Mist, then Last Embrace, Dawning Shadow and another attack.",
+    "timeline": [
+      {
+        "do": "AA"
+      },
+      {
+        "do": "Q"
+      },
+      {
+        "do": "W"
+      },
+      {
+        "do": "R"
+      },
+      {
+        "do": "AA"
+      }
+    ]
+  }
+]

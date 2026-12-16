@@ -1,0 +1,805 @@
+{
+ "alias": "Volibear",
+ "name": "Volibear",
+ "stats": {
+  "hp": {
+   "base": 650,
+   "perLevel": 104
+  },
+  "hpRegen": {
+   "base": 1.8,
+   "perLevel": 0.15
+  },
+  "ad": {
+   "base": 65,
+   "perLevel": 3.5
+  },
+  "armor": {
+   "base": 35,
+   "perLevel": 5.2
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 350,
+   "perLevel": 70,
+   "regen": 1.25,
+   "regenPerLevel": 0.1
+  },
+  "moveSpeed": 340,
+  "attackRange": 150,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.7,
+   "perLevelPercent": 2
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackName": "VolibearBasicAttack"
+  },
+  "extra": [
+   {
+    "mAttackName": "VolibearBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.07,
+    "mAttackName": "VolibearCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "VolibearBasicAttack": {
+   "script": "VolibearBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [125, 125, 125, 125, 125, 125, 125],
+   "castRadius": [125, 125, 125, 125, 125, 125, 125],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0,
+   "castFrame": 11,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234
+  },
+  "VolibearBasicAttackTower": {
+   "script": "VolibearBasicAttackTower",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [125, 125, 125, 125, 125, 125, 125],
+   "castRadius": [125, 125, 125, 125, 125, 125, 125],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0,
+   "castFrame": 11,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Tower_Attack"
+  },
+  "VolibearBasicAttack3": {
+   "script": "VolibearBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.41305,
+   "castFrame": 11,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "mAnimationName": "Attack2"
+  },
+  "VolibearBasicAttack2": {
+   "script": "VolibearBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.41305,
+   "castFrame": 11,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "mAnimationName": "Attack2"
+  },
+  "VolibearCritAttack": {
+   "script": "VolibearCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.41305,
+   "castFrame": 11,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "mAnimationName": "Crit"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "VolibearQ",
+   "ability": "VolibearQAbility",
+   "spells": {
+    "VolibearQ": {
+     "script": "VolibearQ",
+     "name": "Thundering Smash",
+     "cooldown": [0, 12, 11.5, 11, 10.5, 10, 10],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [300, 300, 300, 300, 300, 300, 300],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [0, 10, 20, 30, 40, 50, 60],
+      "MinSpeed": [0.085, 0.12, 0.155, 0.19, 0.225, 0.26, 0.295],
+      "MaxSpeed": [0.17, 0.24, 0.31, 0.38, 0.45, 0.52, 0.59],
+      "Duration": [4, 4, 4, 4, 4, 4, 4],
+      "StunDuration": [1, 1, 1, 1, 1, 1, 1],
+      "CDReset": [],
+      "BonusADRatio": [1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6],
+      "BonusRange": [25, 25, 25, 25, 25, 25, 25]
+     },
+     "calculations": {
+      "CalculatedDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "BonusADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ADRatioTooltip": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "BonusADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MinSpeedCalc": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "MinSpeed",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "MaxSpeedCalc": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "MaxSpeed",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "{10404951}": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "BonusADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_VolibearQ_Tooltip",
+      "nameKey": "Spell_VolibearQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "MinSpeed", "Cooldown"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 5.3,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 14984,
+     "mSpellTags": ["Trait_AttackReset", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Strike"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": ""
+    },
+    "VolibearQAttack": {
+     "script": "VolibearQAttack",
+     "name": "Thundering Smash",
+     "cooldown": [12, 12, 12, 12, 12, 12, 12],
+     "cost": [],
+     "castRange": [300, 300, 300, 300, 300, 300, 300],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "MinSpeed": [5, 10, 15, 20, 25, 30, 35],
+      "BaseDamage": [0, 20, 40, 60, 80, 100, 120],
+      "BurstSpeed": [12.5, 20, 27.5, 35, 42.5, 50, 57.5],
+      "MaxSpeed": [10, 20, 30, 40, 50, 60, 70]
+     },
+     "calculations": {},
+     "effectAmount": [
+      [0, 20, 40, 60, 80, 100, 120],
+      [20, 20, 30, 40, 50, 60, 70],
+      [4, 4, 4, 4, 4, 4, 4],
+      [10, 10, 15, 20, 25, 30, 35],
+      [400, 400, 400, 400, 400, 400, 400],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_VolibearR_Tooltip",
+      "nameKey": "Spell_VolibearQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "MinSpeed", "Cost"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 9,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mApplyAttackDamage": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15016,
+     "mSpellTags": ["Trait_AttackReset", "Trait_ImmobilizingCCSpell"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "",
+     "mOverrideAttackTime": {
+      "mTotalAttackTimeSecs": {
+       "mFormulaParts": [
+        {
+         "mNumber": 0.4,
+         "__type": "NumberCalculationPart"
+        },
+        {
+         "mStat": 4,
+         "mStatFormula": 2,
+         "mCoefficient": -0.1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "__type": "OverrideAttackTimeData"
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "VolibearW",
+   "ability": "VolibearWAbility",
+   "spells": {
+    "VolibearW": {
+     "script": "VolibearW",
+     "name": "Frenzied Maul",
+     "cooldown": [5, 5, 5, 5, 5, 5, 5],
+     "cost": [0, 20, 25, 30, 35, 40, 40],
+     "castRange": [325, 325, 325, 325, 325, 325, 325],
+     "castRadius": [325, 325, 325, 325, 325, 325, 325],
+     "dataValues": {
+      "BaseDamage": [-20, 5, 30, 55, 80, 105, 130],
+      "HealPercent": [0.05, 0.08, 0.11, 0.14, 0.17, 0.2, 0.23],
+      "BonusHealthRatio": [0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06],
+      "MarkDuration": [8, 8, 8, 8, 8, 8, 8],
+      "W2DamageMultiplier": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "BaseHeal": [5, 20, 35, 50, 65, 80, 95],
+      "MinionAndMonsterMod": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "W2BonusADDamageMultiplier": [0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 1.1,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mDataValue": "BonusHealthRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "EmpoweredDamage": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mDataValue": "W2DamageMultiplier",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         {
+          "mStat": 2,
+          "mStatFormula": 2,
+          "mDataValue": "W2BonusADDamageMultiplier",
+          "__type": "StatByNamedDataValueCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      },
+      "PercentMissingHealthHealingRatio": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "HealPercent",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_VolibearW_Tooltip",
+      "nameKey": "Spell_VolibearW_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "BaseHeal", "HealPercent", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0.25,
+     "castFrame": 7.5,
+     "missileSpeed": 1450,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_ActiveHeal", "Trait_Strike", "Trait_SignatureSpell"],
+     "mAnimationName": ""
+    }
+   }
+  },
+  "E": {
+   "root": "VolibearE",
+   "ability": "VolibearEAbility",
+   "spells": {
+    "VolibearE": {
+     "script": "VolibearE",
+     "name": "Sky Splitter",
+     "cooldown": [16, 16, 16, 16, 16, 16, 16],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [325, 325, 325, 325, 325, 325, 325],
+     "dataValues": {
+      "SlowAmount": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "BaseDamage": [50, 80, 110, 140, 170, 200, 230],
+      "PercentDamage": [0.1, 0.11, 0.12, 0.13, 0.14, 0.15, 0.16],
+      "ShieldAmount": [0.14, 0.14, 0.14, 0.14, 0.14, 0.14, 0.14],
+      "MonsterDamageCapBase": [35, 150, 265, 380, 495, 610, 725],
+      "ShieldDuration": [3, 3, 3, 3, 3, 3, 3],
+      "APRatio": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      "ShieldAPRatio": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "SlowDuration": [2, 2, 2, 2, 2, 2, 2]
+     },
+     "calculations": {
+      "ShieldValue": {
+       "mFormulaParts": [
+        {
+         "mStat": 12,
+         "mSubpart": {
+          "mDataValue": "ShieldAmount",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        },
+        {
+         "mDataValue": "ShieldAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "CalculatedDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "APRatioTooltip": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ShieldAPRatioTooltip": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "ShieldAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalDamageTooltip": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MonsterDamageCap": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MonsterDamageCapBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_VolibearE_Tooltip",
+      "nameKey": "Spell_VolibearE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "PercentDamage", "MonsterDamageCapBase"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0.25,
+     "castFrame": 25,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 200,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Shield", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "R": {
+   "root": "VolibearR",
+   "ability": "VolibearRAbility",
+   "spells": {
+    "VolibearR": {
+     "script": "VolibearR",
+     "name": "Stormbringer",
+     "cooldown": [160, 160, 135, 110, 110, 110, 110],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [550, 550, 550, 550, 550, 550, 550],
+     "dataValues": {
+      "SweetSpotDamage": [100, 300, 500, 700, 900, 1100, 1300],
+      "DashSpeed": [750, 750, 750, 750, 750, 750, 750],
+      "TransformDuration": [12, 12, 12, 12, 12, 12, 12],
+      "HealthAmount": [0, 175, 350, 525, 700, 875, 1050],
+      "TowerDamage": [0, 300, 500, 700, 900, 1100, 1300],
+      "SlowAmount": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "SlowDuration": [1, 1, 1, 1, 1, 1, 1],
+      "BonusAttackRange": [50, 50, 50, 50, 50, 50, 50],
+      "TowerDisableDuration": [1, 2, 3, 4, 5, 6, 7],
+      "APRatio": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25]
+     },
+     "calculations": {
+      "ADRatio": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 2.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{4402b0fa}": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "SweetSpotDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 2.5,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 1.25,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "APRatioTooltip": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TowerDamageTooltip": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "TowerDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 2.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "SweetSpotDamageTooltip": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "SweetSpotDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 2.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "HealthCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "HealthAmount",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [0, 75, 115, 155, 0, 0, 0],
+      [0, 9, 9, 9, 0, 0, 0],
+      [12, 12, 12, 12, 0, 0, 0],
+      [8, 8, 8, 8, 8, 8, 8],
+      [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_VolibearR_Tooltip",
+      "nameKey": "Spell_VolibearR_Name",
+      "costKey": null,
+      "levelUp": ["SweetSpotDamage", "HealthAmount", "TowerDisableDuration", "Cooldown"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 10,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_Melee_BigWindup", "Trait_AoE", "PositiveEffect_MoveBlock"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "P": {
+   "root": "VolibearP",
+   "ability": "VolibearPAbility",
+   "spells": {
+    "VolibearP": {
+     "script": "VolibearP",
+     "name": "The Relentless Storm",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {
+      "PDamageRatio": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "BounceCounterMax": [5, 5, 5, 5, 5, 5, 5],
+      "APRatio": [0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45],
+      "BuffDuration": [6, 6, 6, 6, 6, 6, 6],
+      "PAttackSpeed": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05]
+     },
+     "calculations": {
+      "ChainLightningDamage": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 11,
+         "mInitialBonusPerLevel": 1,
+         "mBreakpoints": [
+          {
+           "mLevel": 4,
+           "mBonusPerLevelAtAndAfter": 2,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 7,
+           "mBonusPerLevelAtAndAfter": 3,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 14,
+           "mBonusPerLevelAtAndAfter": 4,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.2,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "AttackSpeedCalc": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "PAttackSpeed",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.0004,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_VolibearP_Tooltip",
+      "nameKey": "Spell_VolibearP_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 106,
+ "roles": ["fighter", "tank"]
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LoL tool: builds and damage (PBE 27.1)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>LoL tool <span class="muted">PBE 27.1</span></h1>
+    <nav><button data-jump="builds">Builds</button><button data-jump="fight">Rotation</button><button data-jump="results">Results</button><button data-jump="optimizer">Optimizer</button></nav>
+    <div id="status" aria-live="polite">Loading data…</div>
+    <div class="spacer"></div>
+    <button id="copyLink" title="A link with both setups, the target and the mode">Copy link</button>
+    <button id="undoBuild" hidden>Undo</button>
+    <button id="clearBuild" title="Empty both columns (stays empty after F5)">Clear build</button>
+  </header>
+  <div id="flash" class="flash" hidden></div>
+  <section id="settings" aria-label="Fight settings"></section>
+  <main id="builds">
+    <section class="column colA" id="col0"></section>
+    <div class="divider" aria-hidden="true"><span>VS</span></div>
+    <section class="column colB" id="col1"></section>
+  </main>
+  <section id="fight"></section>
+  <section id="optimizer" aria-label="Build optimizer"></section>
+  <div id="picker" class="overlay" hidden>
+    <div class="dialog">
+      <div class="row"><b id="pickerTitle"></b><input id="pickerSearch" placeholder="Search items…" autocomplete="off"><button id="pickerClear">Empty the slot</button><button id="pickerClose">Close</button></div>
+      <div id="pickerFilters" class="chips"></div>
+      <div id="pickerList"></div>
+    </div>
+  </div>
+  <div id="champPicker" class="overlay" hidden>
+    <div class="dialog">
+      <div class="row"><b id="champPickerTitle">Champion</b><input id="champSearch" placeholder="Search champions…" autocomplete="off"><button id="champClose">Close</button></div>
+      <div id="champList"></div>
+    </div>
+  </div>
+  <footer class="legal">Fan-made project, not endorsed by Riot Games. It does not reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. League of Legends and Riot Games are trademarks or registered trademarks of Riot Games, Inc. Game data and icons come from PBE files via CommunityDragon. <a href="https://github.com/KaperaGameDesign/LoL_Simulator">Source on GitHub</a></footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

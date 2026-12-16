@@ -1,0 +1,140 @@
+{
+  "source": "item:6657",
+  "controls": [
+    {
+      "id": "stacks",
+      "type": "number",
+      "label": "Timeless stacks (one per minute owned)",
+      "default": 0,
+      "max": {
+        "data": "MaxStacks"
+      }
+    }
+  ],
+  "effects": [
+    {
+      "name": "Timeless: HP",
+      "mode": "flat",
+      "stat": "hp",
+      "value": {
+        "mul": [
+          {
+            "data": "HealthPerStack"
+          },
+          {
+            "var": "stacks"
+          }
+        ]
+      },
+      "basis": "tooltip"
+    },
+    {
+      "name": "Timeless: mana",
+      "mode": "flat",
+      "stat": "mana",
+      "value": {
+        "mul": [
+          {
+            "data": "ManaPerStack"
+          },
+          {
+            "var": "stacks"
+          }
+        ]
+      },
+      "basis": "tooltip"
+    },
+    {
+      "name": "Timeless: AP",
+      "mode": "flat",
+      "stat": "ap",
+      "value": {
+        "mul": [
+          {
+            "data": "APPerStack"
+          },
+          {
+            "var": "stacks"
+          }
+        ]
+      },
+      "basis": "tooltip"
+    }
+  ],
+  "levelUp": "stacks",
+  "procs": [
+    {
+      "name": "Eternity: heal",
+      "on": "manaSpent",
+      "do": [
+        {
+          "heal": {
+            "min": [
+              {
+                "data": "EternityMaxHealPerCast"
+              },
+              {
+                "mul": [
+                  {
+                    "data": "EternityHealthRestore"
+                  },
+                  {
+                    "var": "manaCost"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "note": "25% of the mana an ability costs, at most 20 per cast (📖 wiki)",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Eternity: mana",
+      "on": "hurt",
+      "do": [
+        {
+          "mana": {
+            "mul": [
+              {
+                "data": "EternityManaRestore"
+              },
+              {
+                "var": "damageTakenRaw"
+              }
+            ]
+          }
+        }
+      ],
+      "note": "10% of the damage taken from champions, before resistances (📖 wiki); survivability's target is a champion",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Timeless",
+      "value": {
+        "var": "stacks"
+      },
+      "unit": "stacks",
+      "note": "a level at 10 (up to the level cap)"
+    },
+    {
+      "label": "Eternity heal",
+      "value": {
+        "data": "EternityMaxHealPerCast"
+      },
+      "unit": "heal",
+      "note": "25% of the mana spent, at most this per cast"
+    },
+    {
+      "label": "Eternity mana",
+      "value": {
+        "data": "EternityManaRestore"
+      },
+      "unit": "%",
+      "note": "of the damage taken from champions, before resistances"
+    }
+  ]
+}

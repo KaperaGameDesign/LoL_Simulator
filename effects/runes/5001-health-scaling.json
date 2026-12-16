@@ -1,0 +1,12 @@
+{
+  "source": "rune:5001",
+  "effects": [
+    {
+      "name": "Health Scaling",
+      "mode": "flat",
+      "stat": "hp",
+      "value": {"byLevel": [{"data": "StatGainMin"}, {"data": "StatGainMax"}]},
+      "basis": "test (Katarina lvl 6, Xerath lvl 1/3, Ryze lvl 7)"
+    }
+  ]
+}

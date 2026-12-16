@@ -1,0 +1,33 @@
+{
+  "source": "item:2138",
+  "effects": [
+    {
+      "name": "Health",
+      "stat": "hp",
+      "value": {
+        "data": "Effect1Amount"
+      },
+      "basis": "tooltip"
+    },
+    {
+      "name": "Tenacity",
+      "stat": "tenacity",
+      "value": {
+        "data": "Effect2Amount"
+      },
+      "basis": "tooltip"
+    },
+    {
+      "name": "Size",
+      "stat": "size",
+      "value": {
+        "data": "Effect5Amount"
+      },
+      "basis": "data",
+      "note": "the tooltip gives no number: Effect5Amount (15%) is taken as the size (Effect4Amount is the path's move speed)"
+    }
+  ],
+  "notModeled": [
+    "path: allied MS"
+  ]
+}

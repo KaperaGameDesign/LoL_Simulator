@@ -1,0 +1,63 @@
+{
+  "source": "rune:8410",
+  "controls": [
+    {
+      "id": "chasing",
+      "combat": true,
+      "type": "toggle",
+      "label": "Chasing an enemy you impaired",
+      "default": false
+    }
+  ],
+  "effects": [
+    {
+      "name": "Approach Velocity",
+      "mode": "flat",
+      "stat": "moveSpeedPercent",
+      "value": {
+        "data": "MovementSpeedPercentBonus"
+      },
+      "when": "chasing",
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Approach Velocity",
+      "on": "cc",
+      "when": [
+        {
+          "cc": "moveImpair"
+        }
+      ],
+      "do": [
+        {
+          "stacks": "chasing",
+          "add": 1,
+          "max": 1,
+          "duration": {
+            "var": "ccDuration"
+          },
+          "control": "chasing",
+          "timeline": "buff",
+          "label": "Approach Velocity: move speed"
+        }
+      ],
+      "basis": "tooltip; wiki",
+      "note": "while an enemy you slowed, rooted or otherwise immobilized (or grounded) is impaired; assumes you move towards it"
+    }
+  ],
+  "values": [
+    {
+      "label": "move speed",
+      "value": {
+        "data": "MovementSpeedPercentBonus"
+      },
+      "unit": "%",
+      "note": "towards an enemy you impaired, while it lasts"
+    }
+  ],
+  "notModeled": [
+    "7.5% towards enemies your allies impaired (no allies in the engine)"
+  ]
+}

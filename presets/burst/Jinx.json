@@ -1,0 +1,7 @@
+[
+  {
+    "name": "W E rockets R",
+    "description": "W, E, switch to rockets, 3 rockets, R (2 targets)",
+    "timeline": [{"do": "W"}, {"do": "E", "targets": 2}, {"do": "Q"}, {"do": "AA", "targets": 2}, {"do": "AA", "targets": 2}, {"do": "AA", "targets": 2}, {"do": "R", "targets": 2}]
+  }
+]

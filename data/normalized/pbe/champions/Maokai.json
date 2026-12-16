@@ -1,0 +1,995 @@
+{
+ "alias": "Maokai",
+ "name": "Maokai",
+ "stats": {
+  "hp": {
+   "base": 665,
+   "perLevel": 109
+  },
+  "hpRegen": {
+   "base": 0,
+   "perLevel": 0.15
+  },
+  "ad": {
+   "base": 64,
+   "perLevel": 3.3
+  },
+  "armor": {
+   "base": 35,
+   "perLevel": 5.2
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 375,
+   "perLevel": 43,
+   "regen": 1.2,
+   "regenPerLevel": 0.12
+  },
+  "moveSpeed": 335,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.8,
+   "ratio": 0.695,
+   "perLevelPercent": 2.125
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": 0,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "MaokaiBasicAttack2"
+   },
+   {
+    "mAttackDelayCastOffsetPercent": -0.5,
+    "mAttackProbability": 0,
+    "mAttackName": "MaokaiFastAttack"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": 0.024074,
+    "mAttackName": "MaokaiCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "MaokaiBasicAttack2": {
+   "script": "MaokaiBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.41665,
+   "castFrame": 14,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  },
+  "MaokaiBasicAttack": {
+   "script": "MaokaiBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.41665,
+   "castFrame": 14,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  },
+  "MaokaiCritAttack": {
+   "script": "MaokaiCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.41665,
+   "castFrame": 14,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "MaokaiQ",
+   "ability": "MaokaiQAbility",
+   "spells": {
+    "MaokaiQ": {
+     "script": "MaokaiQ",
+     "name": "Bramble Smash",
+     "cooldown": [7, 7, 6.5, 6, 5.5, 5, 5],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [325, 325, 325, 325, 325, 325, 325],
+     "dataValues": {
+      "BaseDamage": [30, 75, 120, 165, 210, 255, 300],
+      "SlowAmount": [0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99],
+      "SlowDuration": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "LolipopRadius": [325, 325, 325, 325, 325, 325, 325],
+      "KnockbackSpeed": [950, 950, 950, 950, 950, 950, 950],
+      "KnockbackDistance": [400, 400, 400, 400, 400, 400, 400],
+      "BasePercentHealth": [0.02, 0.025, 0.03, 0.035, 0.04, 0.045, 0.05],
+      "NonChampMax": [9999, 9999, 9999, 9999, 9999, 9999, 9999],
+      "BonusMonsterDamage": [140, 150, 160, 170, 180, 190, 200],
+      "APRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalPercentHealth": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BasePercentHealth",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_MaokaiQ_Tooltip",
+      "nameKey": "Spell_MaokaiQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "BasePercentHealth", "BonusMonsterDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.375,
+     "spellTotalTime": 1.333,
+     "castFrame": 30,
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 70,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_KnockBack", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "MaokaiQMissile": {
+     "script": "MaokaiQMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 1,
+     "missileSpeed": 1600,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 110,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": 110
+     }
+    },
+    "MaokaiQKnockback": {
+     "script": "MaokaiQKnockback",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "MaokaiW",
+   "ability": "MaokaiWAbility",
+   "spells": {
+    "MaokaiW": {
+     "script": "MaokaiW",
+     "name": "Twisted Advance",
+     "cooldown": [14, 14, 13, 12, 11, 10, 10],
+     "cost": [0, 60, 60, 60, 60, 60, 60],
+     "castRange": [525, 525, 525, 525, 525, 525, 525],
+     "castRadius": [125, 125, 125, 125, 125, 125, 125],
+     "dataValues": {
+      "BaseDamage": [35, 60, 85, 110, 135, 160, 185],
+      "RootDuration": [0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5],
+      "DashSpeed": [1300, 1300, 1300, 1300, 1300, 1300, 1300],
+      "DashAcceleration": []
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.4,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [45, 60, 85, 110, 135, 160, 185],
+      [0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5],
+      [],
+      [],
+      [1300, 1300, 1300, 1300, 1300, 1300, 1300],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_MaokaiW_Tooltip",
+      "nameKey": "Spell_MaokaiW_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "RootDuration", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 15,
+     "missileSpeed": 1500,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Untargetable"],
+     "mAnimationName": "Run"
+    },
+    "MaokaiWRoot": {
+     "script": "MaokaiWRoot",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "MaokaiE",
+   "ability": "MaokaiEAbility",
+   "spells": {
+    "MaokaiE": {
+     "script": "MaokaiE",
+     "name": "Sapling Toss",
+     "cooldown": [18, 18, 17, 16, 15, 14, 14],
+     "cost": [0, 60, 65, 70, 75, 80, 80],
+     "castRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+     "castRadius": [],
+     "dataValues": {
+      "SaplingDuration": [30, 30, 30, 30, 30, 30, 30],
+      "BaseDamage": [25, 50, 75, 100, 125, 150, 175],
+      "GrowthDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "SlowAmount": [0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45],
+      "SlowDuration": [2, 2, 2, 2, 2, 2, 2],
+      "EmpoweredDoTDuration": [2, 2, 2, 2, 2, 2, 2],
+      "EmpoweredBaseDamage": [50, 100, 150, 200, 250, 300, 350],
+      "SaplingDetectionRadius": [550, 550, 550, 550, 550, 550, 550],
+      "BaseEmpoweredSlowAmount": [0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45],
+      "MaxTraps": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+      "BaseAPRatio": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "EmpoweredAPRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "EmpoweredSaplingDuration": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "SaplingDuration",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mCoefficient": 0.015,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "BaseApRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mCoefficient": 0.05,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalEmpoweredDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "EmpoweredBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "EmpoweredAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mCoefficient": 0.1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "EmpoweredSlowAmount": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseEmpoweredSlowAmount",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.0001,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mSubpart": {
+          "mPart1": {
+           "mNumber": 0.01,
+           "__type": "NumberCalculationPart"
+          },
+          "mPart2": {
+           "mNumber": 0.01,
+           "__type": "NumberCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "SaplingMoveSpeed": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 400,
+         "mInitialBonusPerLevel": 5,
+         "mBreakpoints": [
+          {
+           "mLevel": 14,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_MaokaiE_Tooltip",
+      "nameKey": "Spell_MaokaiE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "EmpoweredBaseDamage", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 15,
+     "missileSpeed": 1500,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Trap", "Trait_DamageAbility", "Trait_DoT", "Trait_Pet", "Trait_SignatureSpell", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "MaokaiEMark": {
+     "script": "MaokaiEMark",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "MaokaiEMissile": {
+     "script": "MaokaiEMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [20000, 20000, 20000, 20000, 20000, 20000, 20000],
+     "castRadius": [225, 225, 225, 225, 225, 225, 225],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.85,
+      "width": 120
+     }
+    },
+    "MaokaiEMissileBrush": {
+     "script": "MaokaiEMissileBrush",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [20000, 20000, 20000, 20000, 20000, 20000, 20000],
+     "castRadius": [225, 225, 225, 225, 225, 225, 225],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.85,
+      "width": 120
+     }
+    },
+    "MaokaiEMissileBrushTiny": {
+     "script": "MaokaiEMissileBrushTiny",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mDoesntBreakChannels": true,
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.35,
+      "width": 120
+     }
+    },
+    "MaokaiEMissileBrushTiny2": {
+     "script": "MaokaiEMissileBrushTiny2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mDoesntBreakChannels": true,
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.35,
+      "width": 120
+     }
+    },
+    "MaokaiSapling2": {
+     "script": "MaokaiSapling2",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TrapLimiter_Maokai": {
+     "script": "TrapLimiter_Maokai",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "MaokaiR",
+   "ability": "MaokaiRAbility",
+   "spells": {
+    "MaokaiR": {
+     "script": "MaokaiR",
+     "name": "Nature's Grasp",
+     "cooldown": [130, 130, 110, 90, 90, 90, 90],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [120, 120, 120, 120, 120, 120, 120],
+     "dataValues": {
+      "MinRootDuration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "MaxRootDuration": [2.25, 2.25, 2.25, 2.25, 2.25, 2.25, 2.25],
+      "BaseDamage": [75, 150, 225, 300, 375, 450, 525],
+      "MoveHaste": [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+      "HasteDuration": [2, 2, 2, 2, 2, 2, 2],
+      "RootDuration": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.75,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_MaokaiR_Tooltip",
+      "nameKey": "Spell_MaokaiR_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "MoveHaste", "Cooldown"]
+     },
+     "spellTotalTime": 1,
+     "castFrame": 35,
+     "missileSpeed": 1500,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "MaokaiRMis": {
+     "script": "MaokaiRMis",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [3000, 3000, 3000, 3000, 3000, 3000, 3000],
+     "castRadius": [50, 50, 50, 50, 50, 50, 50],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 30,
+     "missileSpeed": 50,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "AcceleratingMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": 120
+     }
+    },
+    "MaokaiRMisExtra": {
+     "script": "MaokaiRMisExtra",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [3000, 3000, 3000, 3000, 3000, 3000, 3000],
+     "castRadius": [50, 50, 50, 50, 50, 50, 50],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 30,
+     "missileSpeed": 50,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 85,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "AcceleratingMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": 150
+     }
+    },
+    "MaokaiRRoot": {
+     "script": "MaokaiRRoot",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "MaokaiRSoundMis": {
+     "script": "MaokaiRSoundMis",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [2200, 2200, 2200, 2200, 2200, 2200, 2200],
+     "castRadius": [50, 50, 50, 50, 50, 50, 50],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 30,
+     "missileSpeed": 150,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "AcceleratingMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": 120
+     }
+    },
+    "MaokaiRMoveSpeed": {
+     "script": "MaokaiRMoveSpeed",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "P": {
+   "root": "MaokaiPassive",
+   "ability": "MaokaiPassiveAbility",
+   "spells": {
+    "MaokaiPassive": {
+     "script": "MaokaiPassive",
+     "name": "Sap Magic",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "PassiveCooldownReduction": [4, 4, 4, 4, 4, 4, 4],
+      "PassiveHealthThreshold": [0.95, 0.95, 0.95, 0.95, 0.95, 0.95, 0.95],
+      "JungPassCooldownReduction": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5]
+     },
+     "calculations": {
+      "PassiveCooldown": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 30,
+         "mEndValue": 20,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "PassiveHealingTotal": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mStat": 12,
+         "mSubpart": {
+          "mLevel1Value": 0.04,
+          "mInitialBonusPerLevel": 0.002,
+          "mBreakpoints": [
+           {
+            "mLevel": 7,
+            "mBonusPerLevelAtAndAfter": 0.0065,
+            "__type": "Breakpoint"
+           }
+          ],
+          "__type": "ByCharLevelBreakpointsCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_MaokaiPassive_Tooltip",
+      "nameKey": "Spell_MaokaiPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "MaokaiPassiveAttack": {
+     "script": "MaokaiPassiveAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [200, 200, 200, 200, 200, 200, 200],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "castFrame": 25,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6314,
+     "mSpellTags": [""],
+     "mAnimationName": "Passive"
+    },
+    "MaokaiPassiveReady": {
+     "script": "MaokaiPassiveReady",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 57,
+ "roles": ["tank", "support"]
+}

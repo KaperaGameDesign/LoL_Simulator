@@ -1,0 +1,100 @@
+{
+  "source": "item:3050",
+  "effects": [
+    {
+      "name": "Ultimate haste",
+      "mode": "flat",
+      "stat": "ultimateHaste",
+      "value": {
+        "data": "UltimateHaste"
+      },
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Frostfire Tempest",
+      "on": "cast",
+      "when": [
+        {
+          "slot": "R"
+        },
+        {
+          "atLeast": [
+            {
+              "data": "StormRadius"
+            },
+            {
+              "var": "distance"
+            }
+          ]
+        }
+      ],
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "do": [
+        {
+          "dot": "tempest",
+          "perSecond": {
+            "data": "DamagePerSecond"
+          },
+          "duration": {
+            "data": "Duration"
+          },
+          "tick": 0.25,
+          "damageType": "magic"
+        },
+        {
+          "cc": "slow",
+          "duration": {
+            "data": "Duration"
+          }
+        },
+        {
+          "stacks": "tempestTime",
+          "add": 1,
+          "max": 1,
+          "duration": {
+            "data": "Duration"
+          },
+          "timeline": "buff",
+          "label": "Frostfire Tempest"
+        }
+      ],
+      "note": "the storm around you (radius 350) for 5 s from the R cast: 7.5 magic damage every 0.25 s and a 30% slow (📖 wiki); only when the target is within 350 at cast; the target stays slowed the whole storm",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Frostfire Tempest",
+      "value": {
+        "mul": [
+          {
+            "data": "DamagePerSecond"
+          },
+          {
+            "data": "Duration"
+          }
+        ]
+      },
+      "unit": "magic",
+      "note": "over 5 s, within 350"
+    },
+    {
+      "label": "Frostfire Tempest slow",
+      "value": {
+        "data": "SlowAmount"
+      },
+      "unit": "%"
+    },
+    {
+      "label": "Frostfire Tempest cooldown",
+      "value": {
+        "data": "Cooldown"
+      },
+      "unit": "s"
+    }
+  ]
+}

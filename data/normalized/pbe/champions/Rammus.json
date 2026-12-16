@@ -1,0 +1,695 @@
+{
+ "alias": "Rammus",
+ "name": "Rammus",
+ "stats": {
+  "hp": {
+   "base": 645,
+   "perLevel": 100
+  },
+  "hpRegen": {
+   "base": 1.6,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 65,
+   "perLevel": 2.75
+  },
+  "armor": {
+   "base": 35,
+   "perLevel": 4.5
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 310,
+   "perLevel": 33,
+   "regen": 1.57,
+   "regenPerLevel": 0.1
+  },
+  "moveSpeed": 335,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.7,
+   "ratio": 0.625,
+   "perLevelPercent": 2.215
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.070833,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "RammusBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.070833,
+    "mAttackName": "RammusCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "RammusCritAttack": {
+   "script": "RammusCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.311,
+   "castFrame": 11,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  },
+  "RammusBasicAttack2": {
+   "script": "RammusBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.311,
+   "castFrame": 11,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  },
+  "RammusBasicAttack": {
+   "script": "RammusBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.311,
+   "castFrame": 11,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "attack1"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "PowerBall",
+   "ability": "PowerBallAbility",
+   "spells": {
+    "PowerBall": {
+     "script": "PowerBall",
+     "name": "Powerball",
+     "cooldown": [12, 12, 10.5, 9, 7.5, 6, 6],
+     "cost": [0, 60, 60, 60, 60, 60, 60],
+     "castRange": [300, 300, 300, 300, 300, 300, 300],
+     "castRadius": [250, 250, 250, 250, 250, 250, 250],
+     "dataValues": {
+      "QBaseDamage": [40, 80, 120, 160, 200, 240, 280],
+      "MSMultiplier": [1, 1, 1, 1, 1, 1, 1],
+      "APRatio": [1, 1, 1, 1, 1, 1, 1],
+      "RollDuration": [6, 6, 6, 6, 6, 6, 6],
+      "StunDuration": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "KnockbackDistance": [125, 125, 125, 125, 125, 125, 125],
+      "HeightVariable": [25, 25, 25, 25, 25, 25, 25],
+      "SelfStunTiming": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "SlowPercent": [30, 40, 50, 60, 70, 80, 90],
+      "SlowDuration": [1, 1, 1, 1, 1, 1, 1],
+      "UnnamedEffectAmount4": []
+     },
+     "calculations": {
+      "PowerBallDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "QBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MinimumMoveSpeed": {
+       "mMultiplier": {
+        "mDataValue": "MSMultiplier",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mStartValue": 0.25,
+         "mEndValue": 0.391,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "MaximumMoveSpeed": {
+       "mMultiplier": {
+        "mDataValue": "RollDuration",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "MinimumMoveSpeed",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [1000, 1000, 1000, 1000, 1000, 1000, 1000]
+     ],
+     "tooltip": {
+      "key": "Spell_PowerBall_Tooltip",
+      "nameKey": "Spell_PowerBall_Name",
+      "costKey": null,
+      "levelUp": ["QBaseDamage", "SlowPercent", "Cooldown"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 10,
+     "mChannelDuration": [6, 6, 6, 6, 6, 6, 6],
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_KnockBack", "Trait_SignatureSpell", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "PowerBallCancel": {
+     "script": "PowerBallCancel",
+     "name": null,
+     "cooldown": [16, 16, 13.5, 11, 8.5, 6, 6],
+     "cost": [0, 60, 60, 60, 60, 60, 60],
+     "castRange": [300, 300, 300, 300, 300, 300, 300],
+     "castRadius": [250, 250, 250, 250, 250, 250, 250],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [100, 100, 135, 170, 205, 240, 275],
+      [40, 40, 50, 60, 70, 80, 90],
+      [1, 1, 1, 1, 1, 1, 1],
+      [6, 6, 6, 6, 6, 6, 6],
+      [125, 125, 125, 125, 125, 125, 125],
+      [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      [25, 25, 25, 25, 25, 25, 25],
+      [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      [50, 50, 50, 50, 50, 50, 50],
+      [1000, 1000, 1000, 1000, 1000, 1000, 1000]
+     ],
+     "tooltip": {
+      "key": "Spell_PowerBallCancel_Tooltip",
+      "nameKey": null,
+      "costKey": "Spell_Cost_Empty",
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 10,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell1"
+    }
+   }
+  },
+  "W": {
+   "root": "DefensiveBallCurl",
+   "ability": "DefensiveBallCurlAbility",
+   "spells": {
+    "DefensiveBallCurl": {
+     "script": "DefensiveBallCurl",
+     "name": "Defensive Ball Curl",
+     "cooldown": [7, 7, 7, 7, 7, 7, 7],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [300, 300, 300, 300, 300, 300, 300],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {
+      "BonusArmorPercent": [0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55],
+      "BonusMRPercent": [0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55],
+      "FlatBonusArmor": [20, 25, 30, 35, 40, 45, 50],
+      "FlatBonusMR": [15, 20, 25, 30, 35, 40, 45],
+      "BuffDuration": [7, 7, 7, 7, 7, 7, 7],
+      "DamageArmorRatio": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "DamageMRRatio": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "FlatDamageReturn": [15, 15, 15, 15, 15, 15, 15]
+     },
+     "calculations": {
+      "ReturnDamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "FlatDamageReturn",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 1,
+         "mDataValue": "DamageArmorRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 6,
+         "mDataValue": "DamageMRRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BonusArmorTooltip": {
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mDataValue": "FlatBonusArmor",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mSubparts": [
+           {
+            "mNumber": 1,
+            "__type": "NumberCalculationPart"
+           },
+           {
+            "mDataValue": "BonusArmorPercent",
+            "__type": "NamedDataValueCalculationPart"
+           }
+          ],
+          "__type": "SumOfSubPartsCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        },
+        {
+         "mStat": 1,
+         "mDataValue": "BonusArmorPercent",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BonusMRTooltip": {
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mDataValue": "FlatBonusMR",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mSubparts": [
+           {
+            "mNumber": 1,
+            "__type": "NumberCalculationPart"
+           },
+           {
+            "mDataValue": "BonusMRPercent",
+            "__type": "NamedDataValueCalculationPart"
+           }
+          ],
+          "__type": "SumOfSubPartsCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        },
+        {
+         "mStat": 6,
+         "mDataValue": "BonusMRPercent",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "RecastDamageTooltip": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "FlatDamageReturn",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 1,
+         "mDataValue": "DamageArmorRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 6,
+         "mDataValue": "DamageMRRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_DefensiveBallCurl_Tooltip",
+      "nameKey": "Spell_DefensiveBallCurl_Name",
+      "costKey": null,
+      "levelUp": ["FlatBonusArmor", "FlatBonusMR", "BonusArmorPercent", "BonusMRPercent"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 2,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_RecastOrReplaceSpell", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Idle1"
+    }
+   }
+  },
+  "E": {
+   "root": "PuncturingTaunt",
+   "ability": "PuncturingTauntAbility",
+   "spells": {
+    "PuncturingTaunt": {
+     "script": "PuncturingTaunt",
+     "name": "Frenzying Taunt",
+     "cooldown": [12, 12, 12, 12, 12, 12, 12],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [325, 325, 325, 325, 325, 325, 325],
+     "castRadius": [500, 500, 500, 500, 500, 500, 500],
+     "dataValues": {
+      "Duration": [1, 1.2, 1.4, 1.6, 1.8, 2, 2.2],
+      "MonsterDamage": [60, 80, 100, 120, 140, 160, 180],
+      "APRatio": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7]
+     },
+     "calculations": {
+      "MonsterDamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MonsterDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_PuncturingTaunt_Tooltip",
+      "nameKey": "Spell_PuncturingTaunt_Name",
+      "costKey": null,
+      "levelUp": ["Duration", "MonsterDamage"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0.5,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6146,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell"],
+     "mAnimationName": ""
+    },
+    "PuncturingTauntAttackSpeed": {
+     "script": "PuncturingTauntAttackSpeed",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "Tremors2",
+   "ability": "Tremors2Ability",
+   "spells": {
+    "Tremors2": {
+     "script": "Tremors2",
+     "name": "Soaring Slam",
+     "cooldown": [120, 120, 105, 90, 90, 90, 90],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [375, 375, 375, 375, 375, 375, 375],
+     "dataValues": {
+      "SlowDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "SlowAmount": [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8],
+      "TurretDamageModifier": [2, 2, 2, 2, 2, 2, 2],
+      "InitialDamage": [50, 150, 250, 350, 450, 550, 650],
+      "PulseBaseDamage": [],
+      "NumberOfPulses": [3, 3, 3, 3, 3, 3, 3],
+      "BuffDuration": [3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5],
+      "BaseCastRange": [800, 800, 800, 800, 800, 800, 800],
+      "TremorsAoERange": [400, 400, 400, 400, 400, 400, 400],
+      "TremorsKnockupRange": [200, 200, 200, 200, 200, 200, 200],
+      "KnockupDuration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "BonusDamageMultiplier": [],
+      "DashRangeGrowth": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "MaxRangeForDmgGrowth": [1700, 1700, 1700, 1700, 1700, 1700, 1700],
+      "DashSpeedGrowth": [1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1],
+      "MinDashSpeed": [900, 900, 900, 900, 900, 900, 900],
+      "MaxDashSpeed": [2000, 2000, 2000, 2000, 2000, 2000, 2000],
+      "APRatio": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6]
+     },
+     "calculations": {
+      "InitialDamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "InitialDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "PulseDamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "PulseBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TooltipMaxDamageCalc": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mDataValue": "BonusDamageMultiplier",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "InitialDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.6,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxSlow": {
+       "mMultiplier": {
+        "mDataValue": "NumberOfPulses",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mDataValue": "SlowAmount",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mNumber": 100,
+          "__type": "NumberCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_Tremors2_Tooltip",
+      "nameKey": "Spell_Tremors2_Name",
+      "costKey": null,
+      "levelUp": ["InitialDamage", "SlowAmount", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 3.15,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 75,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4106,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_MoveBlock", "Trait_ImmobilizingCCSpell", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_DoT", "Trait_Low_Damage", "Trait_AoE"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "Idle1"
+    },
+    "TremorsSlowVisual": {
+     "script": "TremorsSlowVisual",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "RammusRPassive": {
+     "script": "RammusRPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "RammusP",
+   "ability": "RammusPAbility",
+   "spells": {
+    "RammusP": {
+     "script": "RammusP",
+     "name": "Spiked Shell",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "ArmorRatio": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "MagicResistRatio": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "BaseDamage": [10, 10, 10, 10, 10, 10, 10]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mStat": 1,
+         "mDataValue": "ArmorRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 6,
+         "mDataValue": "MagicResistRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_RammusP_Tooltip",
+      "nameKey": "Spell_RammusP_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 33,
+ "roles": ["tank"]
+}

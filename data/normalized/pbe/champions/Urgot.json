@@ -1,0 +1,1003 @@
+{
+ "alias": "Urgot",
+ "name": "Urgot",
+ "stats": {
+  "hp": {
+   "base": 655,
+   "perLevel": 102
+  },
+  "hpRegen": {
+   "base": 1.5,
+   "perLevel": 0.14
+  },
+  "ad": {
+   "base": 63,
+   "perLevel": 4
+  },
+  "armor": {
+   "base": 36,
+   "perLevel": 5
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 340,
+   "perLevel": 45,
+   "regen": 1.45,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 330,
+  "attackRange": 350,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 3.75
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.15,
+   "mAttackProbability": 0.5,
+   "mAttackName": "UrgotBasicAttack"
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "UrgotBasicAttack2"
+   },
+   {
+    "mAttackProbability": 0,
+    "mAttackName": "UrgotBasicAttack3"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.15,
+    "mAttackName": "UrgotCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "UrgotCritAttack": {
+   "script": "UrgotCritAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [425, 425, 425, 425, 425, 425, 425],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 8,
+   "missileSpeed": 2500,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "UrgotBasicAttack": {
+   "script": "UrgotBasicAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [425, 425, 425, 425, 425, 425, 425],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 8,
+   "missileSpeed": 2500,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "UrgotBasicAttack3": {
+   "script": "UrgotBasicAttack3",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [425, 425, 425, 425, 425, 425, 425],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 8,
+   "missileSpeed": 2500,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "UrgotBasicAttack2": {
+   "script": "UrgotBasicAttack2",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [425, 425, 425, 425, 425, 425, 425],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 8,
+   "missileSpeed": 2500,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2500,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "UrgotQ",
+   "ability": "UrgotQAbility",
+   "spells": {
+    "UrgotQ": {
+     "script": "UrgotQ",
+     "name": "Corrosive Charge",
+     "cooldown": [10, 10, 9.5, 9, 8.5, 8, 7.5],
+     "cost": [0, 70, 70, 70, 70, 70, 70],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "SlowDuration": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+      "SlowAmount": [0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7],
+      "BaseDamage": [-20, 25, 70, 115, 160, 205, 250],
+      "ExplosionDelayPostMissile": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "DelayOnMissileLaunch": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "WHalterDuration": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "AoERadius": [210, 210, 210, 210, 210, 210, 210]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 0.7,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_UrgotQ_Tooltip",
+      "nameKey": "Spell_UrgotQ_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "BaseDamage", "SlowAmount"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 30,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Target_Area", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "UrgotQMissile": {
+     "script": "UrgotQMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastType": 1,
+     "mAffectsTypeFlags": 8192,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.2,
+      "width": null
+     }
+    },
+    "UrgotQMissileExtraSkin03": {
+     "script": "UrgotQMissileExtraSkin03",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastType": 1,
+     "mAffectsTypeFlags": 8192,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.2,
+      "width": null
+     }
+    },
+    "UrgotQMissileSkin03": {
+     "script": "UrgotQMissileSkin03",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastType": 1,
+     "mAffectsTypeFlags": 8192,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.2,
+      "width": null
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "UrgotW",
+   "ability": "UrgotWAbility",
+   "spells": {
+    "UrgotW": {
+     "script": "UrgotW",
+     "name": "Purge",
+     "cooldown": [12, 12, 9, 6, 3, 0, 0],
+     "cost": [0, 40, 30, 20, 10, 0, 0],
+     "castRange": [450, 450, 450, 450, 450, 450, 450],
+     "castRadius": [325, 325, 325, 325, 325, 325, 325],
+     "dataValues": {
+      "ADRatioTT": [0.165, 0.2, 0.235, 0.27, 0.305, 0.34, 0.375],
+      "OnHitDamageReduction": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "WAttacksPerSecond": [3, 3, 3, 3, 3, 3, 3],
+      "BaseDamage": [12, 12, 12, 12, 12, 12, 12],
+      "MinionMinimumDamage": [50, 50, 50, 50, 50, 50, 50],
+      "SlowResistance": [40, 40, 40, 40, 40, 40, 40],
+      "Duration": [4, 4, 4, 4, 4, 25000, 25000],
+      "MoveSpeedMod": [125, 125, 125, 125, 125, 125, 125],
+      "MoveSpeedDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "DamagePerShot": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "ADRatioTT",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "RangeCheck": {
+       "mFormulaParts": [
+        {
+         "mNumber": 450,
+         "__type": "NumberCalculationPart"
+        },
+        {
+         "mStat": 31,
+         "mStatFormula": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [30, 30, 60, 90, 120, 150, 180],
+      [40, 40, 40, 40, 40, 40, 40],
+      [4, 4, 4, 4, 4, 25000, 25000],
+      [],
+      [125, 125, 125, 125, 125, 125, 125],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [20, 20, 23.5, 27, 30.5, 34, 37.5],
+      [3, 3, 3, 3, 3, 3, 3],
+      [12, 12, 12, 12, 12, 12, 12],
+      [50, 50, 50, 50, 50, 50, 50]
+     ],
+     "tooltip": {
+      "key": "Spell_UrgotW_Tooltip",
+      "nameKey": "Spell_UrgotW_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "ADRatioTT", "Cost"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 8.5,
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 40,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_AoE", "Trait_RecastOrReplaceSpell"],
+     "mDoesntBreakChannels": true,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": ""
+    },
+    "UrgotWCancel": {
+     "script": "UrgotWCancel",
+     "name": "Cancel the Purge",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [325, 325, 325, 325, 325, 325, 325],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [40, 40, 60, 80, 100, 120, 120],
+      [25, 25, 25, 25, 25, 25, 25],
+      [4, 4, 4, 4, 4, 4, 4],
+      [550, 550, 550, 550, 550, 550, 550],
+      [30, 30, 30, 30, 30, 30, 30],
+      [4, 4, 4, 4, 4, 4, 4],
+      [120, 120, 140, 160, 180, 200, 200],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_UrgotWCancel_Tooltip",
+      "nameKey": "Spell_UrgotWCancel_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 8.5,
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 40,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_FreeRecast"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": ""
+    },
+    "UrgotWMissile": {
+     "script": "UrgotWMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "castFrame": 7.5,
+     "missileSpeed": 2500,
+     "mCastType": 1,
+     "mAffectsTypeFlags": 8191,
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2500,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "UrgotWMissile2Skin03": {
+     "script": "UrgotWMissile2Skin03",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [500, 500, 500, 500, 500, 500, 500],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 7.5,
+     "missileSpeed": 2500,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8191,
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2500,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "UrgotWMissileExtra": {
+     "script": "UrgotWMissileExtra",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [500, 500, 500, 500, 500, 500, 500],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 7.5,
+     "missileSpeed": 2500,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8191,
+     "mDoesntBreakChannels": true,
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2500,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "UrgotWMissileExtra2Skin03": {
+     "script": "UrgotWMissileExtra2Skin03",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [500, 500, 500, 500, 500, 500, 500],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 7.5,
+     "missileSpeed": 2500,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8191,
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2500,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "UrgotE",
+   "ability": "UrgotEAbility",
+   "spells": {
+    "UrgotE": {
+     "script": "UrgotE",
+     "name": "Disdain",
+     "cooldown": [16, 16, 15.5, 15, 14.5, 14, 13.5],
+     "cost": [0, 60, 70, 80, 90, 100, 110],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {
+      "EShieldDuration": [4, 4, 4, 4, 4, 4, 4],
+      "EShieldBaseHealth": [35, 55, 75, 95, 115, 135, 155],
+      "EShieldbADRatio": [1.5, 1.35, 1.35, 1.35, 1.35, 1.35, 1.35],
+      "EBaseDamage": [60, 90, 120, 150, 180, 210, 240],
+      "EShieldBonusHealthRatio": [0, 0.135, 0.135, 0.135, 0.135, 0.135, 0.135],
+      "StunDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "BaseDashSpeed": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+      "MinimumDashRange": [450, 450, 450, 450, 450, 450, 450],
+      "ThrowDistance": [100, 100, 100, 100, 100, 100, 100],
+      "WHalterDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5]
+     },
+     "calculations": {
+      "ETotalShieldHealth": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "EShieldBaseHealth",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "EShieldbADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mDataValue": "EShieldBonusHealthRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "EDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "EBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_UrgotE_Tooltip",
+      "nameKey": "Spell_UrgotE_Name",
+      "costKey": null,
+      "levelUp": ["EBaseDamage", "EShieldBaseHealth", "Cost", "Cooldown"]
+     },
+     "mCastTime": 0.45,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.5,
+     "missileSpeed": 1500,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_ImmobilizingCCSpell", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_KnockBack", "Trait_Shield", "Trait_Low_Damage"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "UrgotEDash": {
+     "script": "UrgotEDash",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [450, 450, 450, 450, 450, 450, 450],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 7.5,
+     "missileSpeed": 1500,
+     "mLineWidth": 100,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": ""
+    },
+    "UrgotEStun": {
+     "script": "UrgotEStun",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "UrgotR",
+   "ability": "UrgotRAbility",
+   "spells": {
+    "UrgotR": {
+     "script": "UrgotR",
+     "name": "Fear Beyond Death",
+     "cooldown": [100, 100, 85, 70, 70, 70, 70],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [2500, 2500, 2500, 2500, 2500, 2500, 2500],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "RBaseDamage": [100, 100, 225, 350, 475, 600, 725],
+      "RBonusADRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "RMoveSpeedMod": [75, 75, 75, 75, 75, 75, 75],
+      "RSlowDuration": [4, 4, 4, 4, 4, 4, 4],
+      "RSlowMultiplier": [1, 1, 1, 1, 1, 1, 1],
+      "RFearDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "RHealthThreshold": [25, 25, 25, 25, 25, 25, 25],
+      "RChannelTimeReel": [1, 1, 1, 1, 1, 1, 1],
+      "RFearRadius": [600, 600, 600, 600, 600, 600, 600]
+     },
+     "calculations": {
+      "RCalculatedDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "RBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "RBonusADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_UrgotR_Tooltip",
+      "nameKey": "Spell_UrgotR_Name",
+      "costKey": null,
+      "levelUp": ["RBaseDamage", "Cooldown"]
+     },
+     "mCastTime": 0.5,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 8.5,
+     "missileSpeed": 3200,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 2,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ImmobilizingCCAbility", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 3200,
+      "travelTime": null,
+      "width": 80
+     }
+    },
+    "UrgotRRecast": {
+     "script": "UrgotRRecast",
+     "name": "Mercy",
+     "cooldown": [5, 5, 5, 5, 5, 5, 5],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_UrgotRRecast_Tooltip",
+      "nameKey": "Spell_UrgotRRecast_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_FreeRecast"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "P": {
+   "root": "UrgotPassive",
+   "ability": "UrgotPassiveAbility",
+   "spells": {
+    "UrgotPassive": {
+     "script": "UrgotPassive",
+     "name": "Echoing Flames",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "LegWarningTime": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5]
+     },
+     "calculations": {
+      "PerLegCD": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 30,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": -10,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 9,
+           "mAdditionalBonusAtThisLevel": -10,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": -5,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mAdditionalBonusAtThisLevel": -2.5,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "ADDamage": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mSubpart": {
+          "mLevel1Value": 0.4,
+          "mBreakpoints": [
+           {
+            "mLevel": 6,
+            "mAdditionalBonusAtThisLevel": 0.12,
+            "__type": "Breakpoint"
+           },
+           {
+            "mLevel": 9,
+            "mAdditionalBonusAtThisLevel": 0.12,
+            "__type": "Breakpoint"
+           },
+           {
+            "mLevel": 11,
+            "mAdditionalBonusAtThisLevel": 0.12,
+            "__type": "Breakpoint"
+           },
+           {
+            "mLevel": 13,
+            "mAdditionalBonusAtThisLevel": 0.12,
+            "__type": "Breakpoint"
+           },
+           {
+            "mLevel": 15,
+            "mAdditionalBonusAtThisLevel": 0.12,
+            "__type": "Breakpoint"
+           },
+           {
+            "mLevel": 17,
+            "mAdditionalBonusAtThisLevel": 0.12,
+            "__type": "Breakpoint"
+           },
+           {
+            "mLevel": 19,
+            "mAdditionalBonusAtThisLevel": 0.12,
+            "__type": "Breakpoint"
+           },
+           {
+            "mLevel": 21,
+            "mBonusPerLevelAtAndAfter": 0.02,
+            "__type": "Breakpoint"
+           }
+          ],
+          "__type": "ByCharLevelBreakpointsCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "PercentHPRatio": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.02,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": 0.01,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 9,
+           "mAdditionalBonusAtThisLevel": 0.01,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": 0.01,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mAdditionalBonusAtThisLevel": 0.01,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 15,
+           "mAdditionalBonusAtThisLevel": 0.0075,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 17,
+           "mAdditionalBonusAtThisLevel": 0.0075,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 19,
+           "mAdditionalBonusAtThisLevel": 0.005,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "MonsterCap": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 100,
+         "mEndValue": 360,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TriggerRange": {
+       "mFormulaParts": [
+        {
+         "mNumber": 650,
+         "__type": "NumberCalculationPart"
+        },
+        {
+         "mStat": 31,
+         "mStatFormula": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "CastRange": {
+       "mFormulaParts": [
+        {
+         "mNumber": 700,
+         "__type": "NumberCalculationPart"
+        },
+        {
+         "mStat": 31,
+         "mStatFormula": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_UrgotPassive_Tooltip",
+      "nameKey": "Spell_UrgotPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 6,
+ "roles": ["fighter", "tank"]
+}

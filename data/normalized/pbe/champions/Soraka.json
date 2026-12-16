@@ -1,0 +1,587 @@
+{
+ "alias": "Soraka",
+ "name": "Soraka",
+ "stats": {
+  "hp": {
+   "base": 605,
+   "perLevel": 88
+  },
+  "hpRegen": {
+   "base": 0.5,
+   "perLevel": 0.1
+  },
+  "ad": {
+   "base": 50,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 32,
+   "perLevel": 5
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 425,
+   "perLevel": 40,
+   "regen": 2.3,
+   "regenPerLevel": 0.08
+  },
+  "moveSpeed": 325,
+  "attackRange": 550,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 2.14
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.113,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "SorakaBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.113,
+    "mAttackName": "SorakaCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "SorakaBasicAttack": {
+   "script": "SorakaBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.44375,
+   "castFrame": 8,
+   "missileSpeed": 1000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1000,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "SorakaCritAttack": {
+   "script": "SorakaCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.44375,
+   "castFrame": 6.5,
+   "missileSpeed": 1000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1000,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "Soraka_BasicAttack": {
+   "script": "Soraka_BasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.44375,
+   "castFrame": 6.5,
+   "missileSpeed": 1000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 512,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1000,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "SorakaBasicAttack2": {
+   "script": "SorakaBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.44375,
+   "castFrame": 9,
+   "missileSpeed": 1000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1000,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "SorakaQ",
+   "ability": "SorakaQAbility",
+   "spells": {
+    "SorakaQ": {
+     "script": "SorakaQ",
+     "name": "Starcall",
+     "cooldown": [9, 8, 7, 6, 5, 4, 3],
+     "cost": [0, 45, 50, 55, 60, 65, 65],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [230, 230, 230, 230, 230, 230, 230],
+     "dataValues": {
+      "BaseDamage": [50, 85, 120, 155, 190, 225, 260],
+      "BaseHoT": [45, 60, 75, 90, 105, 120, 135],
+      "HotDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "MoveSpeedSlow": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "SlowDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "MoveSpeedHaste": [0.175, 0.2, 0.225, 0.25, 0.275, 0.3, 0.325],
+      "MoveSpeedDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "HealAPRatio": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.35,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalHot": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseHot",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "HealAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SorakaQ_Tooltip",
+      "nameKey": "Spell_SorakaQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "BaseHoT", "MoveSpeedHaste", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 8.5,
+     "missileSpeed": 1750,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_ActiveHeal", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "SorakaQMissile": {
+     "script": "SorakaQMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 1100,
+     "mCastType": 1,
+     "mLineWidth": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23567,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1100,
+      "travelTime": null,
+      "width": 1
+     }
+    },
+    "SorakaQRegen": {
+     "script": "SorakaQRegen",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "SorakaQReturnMissile": {
+     "script": "SorakaQReturnMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [2500, 2500, 2500, 2500, 2500, 2500, 2500],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 1,
+     "missileSpeed": 1400,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7375,
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1400,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "SorakaW",
+   "ability": "SorakaWAbility",
+   "spells": {
+    "SorakaW": {
+     "script": "SorakaW",
+     "name": "Astral Infusion",
+     "cooldown": [6, 6, 5, 4, 3, 2, 2],
+     "cost": [0, 40, 45, 50, 55, 60, 60],
+     "castRange": [550, 550, 550, 550, 550, 550, 550],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseHeal": [70, 90, 110, 130, 150, 170, 190],
+      "PercentHealthCost": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "MinimumPercentHealth": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05],
+      "PercentHealthCostRefund": [0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05]
+     },
+     "calculations": {
+      "TotalHeal": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseHeal",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MinimumHealth": {
+       "mFormulaParts": [
+        {
+         "mStat": 12,
+         "mDataValue": "MinimumPercentHealth",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SorakaW_Tooltip",
+      "nameKey": "Spell_SorakaW_Name",
+      "costKey": "Spell_SorakaW_Cost",
+      "levelUp": ["BaseHeal", "Cooldown", "Cost", "PercentHealthCostRefund"]
+     },
+     "mCastTime": 0.25,
+     "spellTotalTime": 0.5,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 16385,
+     "mSpellTags": ["PositiveEffect_Boon", "Trait_ActiveHeal", "Trait_SignatureSpell"],
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "E": {
+   "root": "SorakaE",
+   "ability": "SorakaEAbility",
+   "spells": {
+    "SorakaE": {
+     "script": "SorakaE",
+     "name": "Equinox",
+     "cooldown": [20, 20, 19, 18, 17, 16, 16],
+     "cost": [0, 70, 75, 80, 85, 90, 90],
+     "castRange": [875, 875, 875, 875, 875, 875, 875],
+     "castRadius": [260, 260, 260, 260, 260, 260, 260],
+     "dataValues": {
+      "BaseDamage": [45, 70, 95, 120, 145, 170, 195],
+      "RootDuration": [0.75, 1, 1.25, 1.5, 1.75, 2, 2.25],
+      "RootDelay": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.4,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SorakaE_Tooltip",
+      "nameKey": "Spell_SorakaE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown", "RootDuration", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Ranged_Zone", "Trait_Target_Area", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "SorakaEPacify": {
+     "script": "SorakaEPacify",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "SorakaESnare": {
+     "script": "SorakaESnare",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "SorakaR",
+   "ability": "SorakaRAbility",
+   "spells": {
+    "SorakaR": {
+     "script": "SorakaR",
+     "name": "Wish",
+     "cooldown": [150, 150, 135, 120, 10, 10, 10],
+     "cost": [0, 100, 100, 100, 0, 0, 0],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "dataValues": {
+      "BaseHeal": [50, 150, 250, 350, 450, 550, 650],
+      "HealingAmpForLowHealthAllies": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "HealingCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseHeal",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "AmpedHealing": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mDataValue": "HealingAmpForLowHealthAllies",
+          "__type": "NamedDataValueCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mModifiedGameCalculation": "HealingCalc",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SorakaR_Tooltip",
+      "nameKey": "Spell_SorakaR_Name",
+      "costKey": null,
+      "levelUp": ["BaseHeal", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_Boon", "Trait_ActiveHeal", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "P": {
+   "root": "Consecration_Self",
+   "ability": "Consecration_SelfAbility",
+   "spells": {
+    "Consecration_Self": {
+     "script": "Consecration_Self",
+     "name": "Salvation",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [2500, 2500, 2500, 2500, 2500, 2500, 2500],
+     "castRadius": [],
+     "dataValues": {
+      "MovementSpeed": [0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9],
+      "HealthThreshold": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_Consecration_Self_Tooltip",
+      "nameKey": "Spell_Consecration_Self_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": 9446656,
+ "id": 16,
+ "roles": ["support", "mage"]
+}

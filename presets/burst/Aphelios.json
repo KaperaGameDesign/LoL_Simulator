@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Q AA R AA W Q AA",
+    "description": "Moonshot and the marked off-hand shot, Moonlight Vigil with Calibrum and its marked shot, then Phase into Onslaught.",
+    "timeline": [
+      {
+        "do": "Q"
+      },
+      {
+        "do": "AA"
+      },
+      {
+        "do": "R"
+      },
+      {
+        "do": "AA"
+      },
+      {
+        "do": "W"
+      },
+      {
+        "do": "Q"
+      },
+      {
+        "do": "AA"
+      }
+    ]
+  }
+]

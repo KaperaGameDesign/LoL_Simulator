@@ -1,0 +1,836 @@
+{
+ "alias": "Ornn",
+ "name": "Ornn",
+ "stats": {
+  "hp": {
+   "base": 660,
+   "perLevel": 109
+  },
+  "hpRegen": {
+   "base": 1.8,
+   "perLevel": 0.18
+  },
+  "ad": {
+   "base": 69,
+   "perLevel": 3.5
+  },
+  "armor": {
+   "base": 33,
+   "perLevel": 5.2
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 341,
+   "perLevel": 65,
+   "regen": 1.6,
+   "regenPerLevel": 0.12
+  },
+  "moveSpeed": 335,
+  "attackRange": 175,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 2
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.35,
+   "mAttackTotalTime": 1.6,
+   "mAttackProbability": 0.35,
+   "mAttackName": "OrnnBasicAttack"
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.35,
+    "mAttackName": "OrnnBasicAttack2"
+   },
+   {
+    "mAttackProbability": 0.3,
+    "mAttackName": "OrnnBasicAttack3"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackCastTime": 0.375,
+    "mAttackTotalTime": 1.6,
+    "mAttackName": "OrnnCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "OrnnBasicAttack": {
+   "script": "OrnnBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "mCastTime": 0.3667,
+   "spellCastTime": 0.35,
+   "castFrame": 8.5,
+   "missileSpeed": 0,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  },
+  "OrnnBasicAttack3": {
+   "script": "OrnnBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "mCastTime": 0.3667,
+   "spellCastTime": 0.35,
+   "castFrame": 8.5,
+   "missileSpeed": 0,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack3"
+  },
+  "OrnnBasicAttack2": {
+   "script": "OrnnBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "mCastTime": 0.3667,
+   "spellCastTime": 0.35,
+   "castFrame": 8.5,
+   "missileSpeed": 0,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  },
+  "OrnnCritAttack": {
+   "script": "OrnnCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.33335,
+   "castFrame": 11,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "OrnnQ",
+   "ability": "OrnnQAbility",
+   "spells": {
+    "OrnnQ": {
+     "script": "OrnnQ",
+     "name": "Volcanic Rupture",
+     "cooldown": [9, 9, 8.5, 8, 7.5, 7, 6.5],
+     "cost": [0, 45, 45, 45, 45, 45, 45],
+     "castRange": [750, 750, 750, 750, 750, 750, 750],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [-5, 20, 45, 70, 95, 120, 145],
+      "PillarDuration": [4, 4, 4, 4, 4, 4, 4],
+      "SlowAmount": [40, 40, 40, 40, 40, 40, 40],
+      "SlowDuration": [2, 2, 2, 2, 2, 2, 2]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 1.1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [20, 20, 45, 70, 95, 120, 145],
+      [1, 1, 1, 1, 1, 1, 1],
+      [4, 4, 4, 4, 4, 4, 4],
+      [],
+      [40, 40, 40, 40, 40, 40, 40],
+      [2, 2, 2, 2, 2, 2, 2],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_OrnnQ_Tooltip",
+      "nameKey": "Spell_OrnnQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "mCastTime": 0.3,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 4.545,
+     "missileSpeed": 1800,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 65,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_CreateTerrain", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1800,
+      "travelTime": null,
+      "width": 65
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "OrnnW",
+   "ability": "OrnnWAbility",
+   "spells": {
+    "OrnnW": {
+     "script": "OrnnW",
+     "name": "Bellows Breath",
+     "cooldown": [12.5, 12, 11.5, 11, 10.5, 10, 9.5],
+     "cost": [0, 45, 50, 55, 60, 65, 70],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "MinimumDamagePerTick": [6, 16, 26, 36, 46, 56, 66],
+      "NumberOfTicks": [5, 5, 5, 5, 5, 5, 5],
+      "BaseDamageTooltip": [50, 100, 150, 200, 250, 300, 350],
+      "BreathDuration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "RectangleWidth": [175, 175, 175, 175, 175, 175, 175],
+      "RectangleLength": [500, 500, 500, 500, 500, 500, 500],
+      "MovementSpeedReduction": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "FinalTickRectangleLength": [560, 560, 560, 560, 560, 560, 560],
+      "PercentHPPerTick": [0.022, 0.024, 0.026, 0.028, 0.03, 0.032, 0.034],
+      "MaxPercentHPPerTickTooltip": [11, 12, 13, 14, 15, 16, 17],
+      "MonsterDamagePerTickCap": [40, 52, 64, 76, 88, 100, 112],
+      "BrittleDuration": [3, 3, 3, 3, 3, 3, 3]
+     },
+     "calculations": {
+      "BrittlePercentMaxHPCalc": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 0.09,
+         "mEndValue": 0.17,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "TotalMinimumDamage": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mDataValue": "MinimumDamagePerTick",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mDataValue": "NumberOfTicks",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalMonsterDamageCap": {
+       "mMultiplier": {
+        "mDataValue": "NumberOfTicks",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mDataValue": "MonsterDamagePerTickCap",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_OrnnW_Tooltip",
+      "nameKey": "Spell_OrnnW_Name",
+      "costKey": null,
+      "levelUp": ["MaxPercentHPPerTickTooltip", "MinimumDamagePerTick", "MonsterDamagePerTickCap", "Cost", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "castConeDistance": 100,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_DoT", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": ""
+    },
+    "OrnnVulnerableDebuff": {
+     "script": "OrnnVulnerableDebuff",
+     "name": null,
+     "cooldown": [150, 150, 115, 80, 80, 80, 80],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [2500, 2500, 2500, 2500, 2500, 2500, 2500],
+      [125, 125, 175, 225, 275, 325, 375],
+      [1050, 1050, 1050, 1050, 1050, 1050, 1050],
+      [100, 100, 100, 100, 100, 100, 100],
+      [40, 40, 60, 80, 50, 50, 50],
+      [2, 2, 2, 2, 2, 2, 2],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.5,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "E": {
+   "root": "OrnnE",
+   "ability": "OrnnEAbility",
+   "spells": {
+    "OrnnE": {
+     "script": "OrnnE",
+     "name": "Searing Charge",
+     "cooldown": [14, 14, 13.5, 13, 12.5, 12, 12],
+     "cost": [0, 35, 40, 45, 50, 55, 60],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "BaseDamage": [35, 80, 125, 170, 215, 260, 305],
+      "KnockupDuration": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+      "DashRange": [650, 650, 650, 650, 650, 650, 650],
+      "ShockwaveRadius": [360, 360, 360, 360, 360, 360, 360],
+      "DashWallCheating": [150, 150, 150, 150, 150, 150, 150],
+      "DashSpeed": [1600, 1600, 1600, 1600, 1600, 1600, 1600],
+      "DashRadius": [175, 175, 175, 175, 175, 175, 175],
+      "ArmorRatio": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "MRRatio": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 1,
+         "mStatFormula": 2,
+         "mDataValue": "ArmorRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 6,
+         "mStatFormula": 2,
+         "mDataValue": "MRRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_OrnnE_Tooltip",
+      "nameKey": "Spell_OrnnE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown", "Cost"]
+     },
+     "mCastTime": 0.35,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_ImmobilizingCCSpell", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_SignatureSpell", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "R": {
+   "root": "OrnnR",
+   "ability": "OrnnRAbility",
+   "spells": {
+    "OrnnR": {
+     "script": "OrnnR",
+     "name": "Call of the Forge God",
+     "cooldown": [140, 140, 120, 100, 100, 100, 100],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "RCastRange": [2500, 2500, 2500, 2500, 2500, 2500, 2500],
+      "RBaseDamage": [75, 125, 175, 225, 275, 325, 375],
+      "RMissileMaxSpeed": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+      "RMissileAccelerationBase": [100, 100, 100, 100, 100, 100, 100],
+      "RSlowPercentBasePreMath": [30, 40, 50, 60, 70, 80, 90],
+      "RSlowDuration": [2, 2, 2, 2, 2, 2, 2],
+      "RRatio": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "BrittleDurationTOOLTIPONLY": [3, 3, 3, 3, 3, 3, 3],
+      "RStunDuration": [1, 1, 1, 1, 1, 1, 1],
+      "RStunReduction": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "RDamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "RBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "RRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MinStun": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mDataValue": "RStunDuration",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mDataValue": "RStunReduction",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_OrnnR_Tooltip",
+      "nameKey": "Spell_OrnnR_Name",
+      "costKey": null,
+      "levelUp": ["RBaseDamage", "RSlowPercentBasePreMath", "Cooldown"]
+     },
+     "mCastTime": 0.5,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ImmobilizingCCAbility", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "OrnnRCharge": {
+     "script": "OrnnRCharge",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 50, 70, 90, 110, 130, 0],
+      [80, 80, 105, 130, 155, 180, 0],
+      [1600, 1600, 1600, 1600, 1600, 1600, 1600],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9216,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_Ultimate", "Trait_ImmobilizingCCSpell", "Trait_FreeRecast"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": ""
+    },
+    "OrnnRWave": {
+     "script": "OrnnRWave",
+     "name": null,
+     "cooldown": [160, 160, 140, 120, 11, 10, 9],
+     "cost": [],
+     "castRange": [3500, 3500, 4250, 5000, 325, 325, 325],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [0, 1.2, 1.4, 1.6, 1.8, 2, 0],
+      [0, 15, 20, 25, 30, 35, 0],
+      [0, 26, 23, 20, 17, 14, 0],
+      [2, 2, 2, 2, 2, 2, 2],
+      [0, 80, 125, 170, 215, 260, 0],
+      [0, 40, 55, 70, 85, 100, 0],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.53,
+     "missileSpeed": 450,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 250,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate"],
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 450,
+      "travelTime": null,
+      "width": 250
+     }
+    },
+    "OrnnRWave2": {
+     "script": "OrnnRWave2",
+     "name": null,
+     "cooldown": [160, 160, 140, 120, 11, 10, 9],
+     "cost": [],
+     "castRange": [3500, 3500, 4250, 5000, 325, 325, 325],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [0, 1.2, 1.4, 1.6, 1.8, 2, 0],
+      [0, 15, 20, 25, 30, 35, 0],
+      [0, 26, 23, 20, 17, 14, 0],
+      [2, 2, 2, 2, 2, 2, 2],
+      [0, 80, 125, 170, 215, 260, 0],
+      [0, 40, 55, 70, 85, 100, 0],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.53,
+     "missileSpeed": 1650,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 200,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate"],
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1650,
+      "travelTime": null,
+      "width": 200
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "OrnnP",
+   "ability": "OrnnPAbility",
+   "spells": {
+    "OrnnP": {
+     "script": "OrnnP",
+     "name": "Living Forge",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "MasterworkLevel": [13, 13, 13, 13, 13, 13, 13],
+      "BaseStatAmp": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "AdditionalMythicStatAmp": [0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04],
+      "GameModeInteger": [1, 1, 1, 1, 1, 1, 1],
+      "UpgradeTotalGoldValue": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+      "UpgradeADEff": [35, 35, 35, 35, 35, 35, 35],
+      "UpgradeAPEff": [20, 20, 20, 20, 20, 20, 20],
+      "UpgradeHPEff": [2.66, 2.66, 2.66, 2.66, 2.66, 2.66, 2.66],
+      "UpgradeAREff": [20, 20, 20, 20, 20, 20, 20],
+      "UpgradeMREff": [18, 18, 18, 18, 18, 18, 18],
+      "UpgradeAHEff": [31.25, 31.25, 31.25, 31.25, 31.25, 31.25, 31.25],
+      "UpgradeASEff": [30, 30, 30, 30, 30, 30, 30]
+     },
+     "calculations": {
+      "{7325018d}": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 90,
+         "mEndValue": 10,
+         "mScalePastDefaultMaxLevel": false,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      [],
+      [80, 80, 130, 180, 230, 280, 0],
+      [0.03, 0.03, 0.035, 0.04, 0.045, 0.05, 0],
+      [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      [225, 225, 225, 225, 225, 225, 225],
+      [500, 500, 500, 500, 500, 500, 500],
+      [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [15, 15, 17.5, 20, 22.5, 25, 27.5]
+     ],
+     "tooltip": {
+      "key": "Spell_OrnnP_Tooltip",
+      "nameKey": "game_character_passiveName_Ornn",
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.5,
+     "mChannelDuration": [4, 4, 4, 4, 4, 4, 4],
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mAnimationName": "Forge"
+    },
+    "OrnnPAllyItemGive": {
+     "script": "OrnnPAllyItemGive",
+     "name": "Living Forge",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "MasterworkLevel": [13, 13, 13, 13, 13, 13, 13]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": "game_character_passiveName_Ornn",
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.5,
+     "mChannelDuration": [4, 4, 4, 4, 4, 4, 4],
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mAnimationName": "Forge"
+    },
+    "OrnnPAllyItemReady": {
+     "script": "OrnnPAllyItemReady",
+     "name": null,
+     "cooldown": [150, 150, 115, 80, 80, 80, 80],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [2500, 2500, 2500, 2500, 2500, 2500, 2500],
+      [125, 125, 175, 225, 275, 325, 375],
+      [1050, 1050, 1050, 1050, 1050, 1050, 1050],
+      [100, 100, 100, 100, 100, 100, 100],
+      [40, 40, 60, 80, 50, 50, 50],
+      [2, 2, 2, 2, 2, 2, 2],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.5,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "OrnnPGrantItem": {
+     "script": "OrnnPGrantItem",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [225, 225, 225, 225, 225, 225, 225],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 0,
+     "mCastType": 1,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23567,
+     "mDoesntBreakChannels": true,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.4,
+      "width": 120
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8414472,
+ "id": 516,
+ "roles": ["tank"]
+}

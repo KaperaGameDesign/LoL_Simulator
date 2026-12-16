@@ -1,0 +1,43 @@
+{
+  "source": "item:3877",
+  "procs": [
+    {
+      "name": "Spellblade (empowered)",
+      "on": "cast",
+      "when": [{"cooldownReady": "spellblade"}],
+      "do": [{"arm": "spellblade", "window": 10}],
+      "note": "window 10 s (✔ wiki, Practice Tool)",
+      "basis": "tooltip; Unique Spellblade: one Spellblade item per build (✔)"
+    },
+    {
+      "name": "Expose Weakness",
+      "on": "attack",
+      "when": [{"armed": "spellblade"}, {"cooldownReady": "spellblade"}],
+      "do": [{"stacks": "mark", "add": 1, "max": 1, "duration": {"data": "DebuffDuration"}, "onTarget": true}],
+      "note": "the empowered attack itself benefits (📖 wiki)",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Spellblade",
+      "on": "hit",
+      "when": [{"armed": "spellblade"}],
+      "cooldown": {"data": "SpellbladeCooldown"},
+      "cooldownKey": "spellblade",
+      "do": [
+        {"consume": "spellblade"},
+        {"damage": {"calc": "SpellbladeDamage"}, "damageType": "physical", "onHit": true}
+      ],
+      "basis": "tooltip"
+    }
+  ],
+  "amps": [
+    {
+      "name": "Bloodsong mark",
+      "value": {"ranged": [{"data": "MeleeDamageAmp"}, {"data": "RangedDamageAmp"}]},
+      "when": [{"stacksAtLeast": ["mark", 1]}],
+      "bucket": "multiplicative",
+      "note": "the target takes more damage: multiplies with other amplifiers (✔ Practice Tool: Lissandra W with Mandate 380, + Coup de Grace 410)",
+      "basis": "tooltip"
+    }
+  ]
+}

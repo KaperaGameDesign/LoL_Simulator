@@ -1,0 +1,11 @@
+{
+  "source": "item:1043",
+  "procs": [
+    {
+      "name": "Sting",
+      "on": "hit",
+      "do": [{"damage": {"data": "OnHitDamage"}, "damageType": "physical", "onHit": true}],
+      "basis": "tooltip"
+    }
+  ]
+}

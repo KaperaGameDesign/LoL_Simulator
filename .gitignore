@@ -1,0 +1,21 @@
+# Local snapshots and raw game files (re-download with scripts/fetch_data.py)
+archive/
+data/cdragon/
+images/ddragon/
+reports/pbe-*/data/
+
+# Private working material
+builds/
+reports/*/
+!reports/pbe/
+!reports/sim/
+!reports/pbe-*/
+sources/
+.claude/
+
+# Build output and caches
+site/
+node_modules/
+__pycache__/
+*.pyc
+*.log

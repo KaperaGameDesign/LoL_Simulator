@@ -1,0 +1,25 @@
+{
+  "source": "item:1054",
+  "procs": [
+    {
+      "name": "Enduring Focus",
+      "on": "hurt",
+      "do": [
+        {
+          "regen": {"mul": [{"calc": "TooltipRegenAmount"}, {"var": "hpMissing"}]},
+          "duration": {"data": "RegenDuration"}
+        }
+      ],
+      "basis": "tooltip; wiki Notes: by missing HP, refreshed by new champion damage",
+      "note": "PBE cap over 6 s. Estimated as linear in current missing HP. Repeated damage refreshes the duration (A68)."
+    }
+  ],
+  "values": [
+    {
+      "label": "heal over 6 s",
+      "range": [0, {"calc": "TooltipRegenAmount"}],
+      "unit": "heal",
+      "note": "by missing HP: 0 at full HP, the max near 0 HP; after damage from a champion"
+    }
+  ]
+}

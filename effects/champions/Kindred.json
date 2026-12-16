@@ -1,0 +1,36 @@
+{
+  "source": "champion:Kindred",
+  "spell": "P",
+  "controls": [
+    {"id": "marks", "label": "Marks of the Kindred", "type": "number", "default": 4, "uiDefault": 4, "max": 25},
+    {"id": "dance", "label": "Dance of Arrows", "type": "toggle", "internal": true, "combat": true, "combatMax": false, "default": false, "spell": "Q"}
+  ],
+  "effects": [
+    {
+      "name": "Mark of the Kindred: attack range",
+      "mode": "flat",
+      "stat": "attackRange",
+      "value": {"min": [250, {"mul": [{"data": "RangeIncrease"}, {"add": [{"data": "FirstTierMultiplier"}, {"floor": {"div": [{"add": [{"var": "marks"}, {"mul": [{"data": "InitialMarkThreshold"}, -1]}]}, {"data": "AdditionalMarkThreshold"}]}}]}]}]},
+      "when": {"atLeast": [{"var": "marks"}, {"data": "InitialMarkThreshold"}]},
+      "basis": "PBE Kindred P (75 at 4 Marks, 25 more per 3 Marks), wiki (cap 250)"
+    },
+    {
+      "name": "Dance of Arrows: attack speed",
+      "mode": "flat",
+      "stat": "attackSpeed",
+      "value": {"calc": "TotalQAttackSpeed"},
+      "when": "dance",
+      "spell": "Q",
+      "basis": "PBE Kindred Q, wiki"
+    },
+    {
+      "name": "Dance of Arrows: attack speed per Mark",
+      "mode": "flat",
+      "stat": "attackSpeed",
+      "value": {"mul": [{"data": "ASPerMark"}, {"var": "marks"}]},
+      "when": "dance",
+      "basis": "PBE Kindred P, wiki"
+    }
+  ],
+  "notModeled": ["Hunter's Vigor healing"]
+}

@@ -1,0 +1,20 @@
+{
+  "source": "item:2508",
+  "procs": [
+    {
+      "name": "Inflame",
+      "on": "damage",
+      "when": [{"damageClass": "ability"}],
+      "do": [
+        {
+          "dot": "inflame",
+          "perSecond": {"data": "BurnFlatDamagePerSecond"},
+          "duration": {"data": "BurnDuration"},
+          "tick": {"data": "TickFrequency"},
+          "damageType": "magic"
+        }
+      ],
+      "basis": "tooltip"
+    }
+  ]
+}

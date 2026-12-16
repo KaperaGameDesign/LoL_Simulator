@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-12",
+  "champion": "Ezreal",
+  "source": "Odczyty gracza na PBE. Numer buildu, poziom i ranga Q niepodane.",
+  "observations": {
+    "EZ1": {
+      "item": 3124,
+      "miss": { "passiveStacksGained": 0, "seethingStacksGained": 0 },
+      "hit": { "passiveStacksGained": 1, "seethingStacksGained": 1 },
+      "atMaxSeething": { "advancesPhantom": true, "phantomProcMagicDamage": [30, 30] }
+    },
+    "EZ2": { "item": 1043, "extraDamageOnQ": 15 }
+  },
+  "reconstruction": {
+    "notes": "Test izoluje itemy. Pudło oznacza sam cast bez trafienia. Przy pełnym Seething Strike sprawdzamy Q na początku i na końcu cyklu Phantom Hit. Nie zmierzono dokładnych czasów ani łącznego AS."
+  }
+}

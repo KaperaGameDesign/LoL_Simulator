@@ -1,0 +1,1173 @@
+{
+ "alias": "Akshan",
+ "name": "Akshan",
+ "stats": {
+  "hp": {
+   "base": 610,
+   "perLevel": 107
+  },
+  "hpRegen": {
+   "base": 0.75,
+   "perLevel": 0.13
+  },
+  "ad": {
+   "base": 52,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 26,
+   "perLevel": 4.7
+  },
+  "mr": {
+   "base": 33,
+   "perLevel": 1.1
+  },
+  "resource": {
+   "type": 0,
+   "base": 350,
+   "perLevel": 40,
+   "regen": 1.64,
+   "regenPerLevel": 0.14
+  },
+  "moveSpeed": 330,
+  "attackRange": 500,
+  "attackSpeed": {
+   "base": 0.638,
+   "ratio": 0.4,
+   "perLevelPercent": 4
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.2,
+   "mAttackTotalTime": 1.5,
+   "mAttackDelayCastOffsetPercentAttackSpeedRatio": 1,
+   "mAttackName": "AkshanBasicAttack"
+  },
+  "extra": [
+   {
+    "mAttackName": "AkshanBasicAttack2"
+   },
+   {
+    "mAttackName": "AkshanBasicAttack3"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackName": "AkshanCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "AkshanBasicAttack": {
+   "script": "AkshanBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [300, 300, 300, 300, 300, 300, 300],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 9,
+   "missileSpeed": 1600,
+   "mCastType": 1,
+   "mCantCancelWhileChanneling": true,
+   "mLineWidth": 60,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": 60
+   }
+  },
+  "AkshanCritAttack": {
+   "script": "AkshanCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 8.97,
+   "missileSpeed": 20,
+   "mCastType": 1,
+   "mCantCancelWhileChanneling": true,
+   "mLineWidth": 60,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": 60
+   }
+  },
+  "AkshanBasicAttack3": {
+   "script": "AkshanBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [300, 300, 300, 300, 300, 300, 300],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 9,
+   "missileSpeed": 1600,
+   "mCastType": 1,
+   "mCantCancelWhileChanneling": true,
+   "mLineWidth": 60,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "mAnimationName": "Attack3",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": 60
+   }
+  },
+  "AkshanBasicAttack2": {
+   "script": "AkshanBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [300, 300, 300, 300, 300, 300, 300],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 9,
+   "missileSpeed": 1600,
+   "mCastType": 1,
+   "mCantCancelWhileChanneling": true,
+   "mLineWidth": 60,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": 60
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "AkshanQ",
+   "ability": "AkshanQAbility",
+   "spells": {
+    "AkshanQ": {
+     "script": "AkshanQ",
+     "name": "Avengerang",
+     "cooldown": [9, 9, 8, 7, 6, 5, 5],
+     "cost": [0, 60, 65, 70, 75, 80, 80],
+     "castRange": [750, 750, 750, 750, 750, 750, 750],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [15, 45, 75, 105, 135, 165, 195],
+      "ADRatio": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      "SecondaryTargetDamage": [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+      "HasteDuration": [1, 1, 1, 1, 1, 1, 1],
+      "HasteValue": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "ExtensionDistance": [500, 500, 500, 500, 500, 500, 500],
+      "RevealDuration": [1, 1, 1, 1, 1, 1, 1],
+      "HasteAPRatio": [0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005]
+     },
+     "calculations": {
+      "FinalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalHaste": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "HasteValue",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "HasteAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AkshanQ_Tooltip",
+      "nameKey": "Spell_AkshanQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "SecondaryTargetDamage", "Cooldown", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Ranged_Piercing", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "AkshanQMissile": {
+     "script": "AkshanQMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "mAffectsTypeFlags": 6154,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "none",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1500,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "AkshanQMissileReturn": {
+     "script": "AkshanQMissileReturn",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "mAffectsTypeFlags": 14346,
+     "mCanMoveWhileChanneling": true,
+     "mAnimationName": "none",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2400,
+      "travelTime": null,
+      "width": 60
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "AkshanW",
+   "ability": "AkshanWAbility",
+   "spells": {
+    "AkshanW": {
+     "script": "AkshanW",
+     "name": "Going Rogue",
+     "cooldown": [10, 18, 14, 10, 6, 2, 10],
+     "cost": [0, 40, 30, 20, 10, 0, 30],
+     "castRange": [5000, 5000, 5000, 5000, 5000, 5000, 5000],
+     "castRadius": [],
+     "dataValues": {
+      "VengeanceDuration": [60, 60, 60, 60, 60, 60, 60],
+      "MSValue": [70, 80, 90, 100, 110, 120, 130],
+      "ShredValue": [12.5, 15, 17.5, 20, 22.5, 25, 27.5],
+      "DeathTimer": [1, 1, 1, 1, 1, 1, 1],
+      "PassiveSecondAutoRatio": [0.4, 0.46, 0.52, 0.58, 0.64, 0.7, 0.76],
+      "WallGracePeriod": [2, 2, 2, 2, 2, 2, 2],
+      "MissingManaRegen": [0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12],
+      "GoldReward": [100, 100, 100, 100, 100, 100, 100],
+      "RecentlyDamagedWindow": [3, 3, 3, 3, 3, 3, 3],
+      "VFXTrailSpeed": [3, 3, 3, 3, 3, 3, 3],
+      "PassiveWallRange": [175, 175, 175, 175, 175, 175, 175],
+      "StealthDetectionRange": [800, 800, 800, 800, 800, 800, 800],
+      "GameModeInteger": [1, 1, 1, 1, 1, 1, 1],
+      "ReviveHealthPercent": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "SecondAutoDamage": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mDataValue": "PassiveSecondAutoRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AkshanW_Tooltip",
+      "nameKey": "Spell_AkshanW_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "Cost", "MSValue"]
+     },
+     "mCastTime": 0.5,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_Camouflage"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Reload"
+    },
+    "AkshanWHuntPassive": {
+     "script": "AkshanWHuntPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "AkshanWWallPassive": {
+     "script": "AkshanWWallPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "AkshanE",
+   "ability": "AkshanEAbility",
+   "spells": {
+    "AkshanE": {
+     "script": "AkshanE",
+     "name": "Heroic Swing",
+     "cooldown": [8, 18, 16.5, 15, 13.5, 12, 8],
+     "cost": [0, 70, 70, 70, 70, 70, 70],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [3, 12, 21, 30, 39, 48, 57],
+      "ADRatio": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "AttackSpeedCoefficient": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "CritDamageMod": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "OnHitRatio": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "AttackFrequency": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "TimeToCastE2": [2, 2, 2, 2, 2, 2, 2],
+      "AnchorLifetime": [3, 3, 3, 3, 3, 3, 3],
+      "MinJumpbackDistance": [250, 250, 250, 250, 250, 250, 250],
+      "EdgeToEdgeCollisionRadius": [50, 50, 50, 50, 50, 50, 50],
+      "ResetCooldownToSet": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "DistanceShiftTowardsWall": [175, 175, 175, 175, 175, 175, 175],
+      "E3LockoutDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "SpinDuration": [25000, 25000, 25000, 25000, 25000, 25000, 25000]
+     },
+     "calculations": {
+      "DamageToDeal": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mStat": 4,
+          "mStatFormula": 2,
+          "mDataValue": "AttackSpeedCoefficient",
+          "__type": "StatByNamedDataValueCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "CriticalCalc": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mPart1": {
+           "mDataValue": "CritDamageMod",
+           "__type": "NamedDataValueCalculationPart"
+          },
+          "mPart2": {
+           "mSubparts": [
+            {
+             "mStat": 9,
+             "mCoefficient": 1,
+             "__type": "StatByCoefficientCalculationPart"
+            },
+            {
+             "mNumber": -1,
+             "__type": "NumberCalculationPart"
+            }
+           ],
+           "__type": "SumOfSubPartsCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mModifiedGameCalculation": "DamageToDeal",
+       "__type": "GameCalculationModified"
+      },
+      "{36ebd3cf}": {
+       "mFormulaParts": [
+        {
+         "mStat": 9,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AkshanE_Tooltip",
+      "nameKey": "Spell_AkshanE_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "BaseDamage"]
+     },
+     "mCastTime": 0.1,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_SignatureSpell"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "AkshanE2": {
+     "script": "AkshanE2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_FreeRecast"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     }
+    },
+    "AkshanE3": {
+     "script": "AkshanE3",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [350, 350, 350, 350, 350, 350, 350],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_FreeRecast"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     }
+    },
+    "AkshanEAttack": {
+     "script": "AkshanEAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [300, 300, 300, 300, 300, 300, 300],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 9,
+     "missileSpeed": 1600,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7407,
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 3000,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "AkshanEMissile": {
+     "script": "AkshanEMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [750, 750, 750, 750, 750, 750, 750],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastType": 3,
+     "mSpellTags": ["PositiveEffect_MoveBlock"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2500,
+      "travelTime": null,
+      "width": 40
+     }
+    },
+    "AkshanEPassive": {
+     "script": "AkshanEPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "AkshanEOrbitalClockwise": {
+     "script": "AkshanEOrbitalClockwise",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastType": 4,
+     "mAffectsTypeFlags": 7253,
+     "missile": {
+      "type": "CircleMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": 10
+     }
+    },
+    "AkshanEOrbitalCounterClockwise": {
+     "script": "AkshanEOrbitalCounterClockwise",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastType": 4,
+     "mAffectsTypeFlags": 7253,
+     "missile": {
+      "type": "CircleMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": 10
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "AkshanR",
+   "ability": "AkshanRAbility",
+   "spells": {
+    "AkshanR": {
+     "script": "AkshanR",
+     "name": "Comeuppance",
+     "cooldown": [100, 100, 85, 70, 70, 70, 70],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [2500, 2500, 2500, 2500, 2500, 2500, 2500],
+     "castRadius": [],
+     "dataValues": {
+      "BonusDamage": [15, 25, 35, 45, 55, 65, 75],
+      "ADRatio": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "CritDamageMod": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "MaxIncrease": [3, 3, 3, 3, 3, 3, 3],
+      "ChannelDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "GraceCooldown": [5, 5, 5, 5, 5, 5, 5],
+      "CastTimePerBullet": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "MinimumChannelDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "NumberOfBullets": [4, 5, 6, 7, 8, 9, 10],
+      "OnHitRatio": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+     },
+     "calculations": {
+      "MaxDamagePerBullet": {
+       "mMultiplier": {
+        "mDataValue": "MaxIncrease",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "DamagePerBulletWithCrit",
+       "__type": "GameCalculationModified"
+      },
+      "DamagePerBulletWithCrit": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mPart1": {
+           "mStat": 8,
+           "mDataValue": "CritDamageMod",
+           "__type": "StatByNamedDataValueCalculationPart"
+          },
+          "mPart2": {
+           "mSubparts": [
+            {
+             "mStat": 9,
+             "mCoefficient": 1,
+             "__type": "StatByCoefficientCalculationPart"
+            },
+            {
+             "mNumber": -1,
+             "__type": "NumberCalculationPart"
+            }
+           ],
+           "__type": "SumOfSubPartsCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "BonusDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AkshanR_Tooltip",
+      "nameKey": "Spell_AkshanR_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "NumberOfBullets", "BonusDamage"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mChannelDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 2,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_ChannelSpell", "Trait_Ranged_StopsFirstHit"],
+     "mCanMoveWhileChanneling": true,
+     "mAnimationName": ""
+    },
+    "AkshanRAmmo": {
+     "script": "AkshanRAmmo",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastType": 7,
+     "mAffectsTypeFlags": 7253,
+     "mDoesntBreakChannels": true,
+     "mCanMoveWhileChanneling": true,
+     "missile": {
+      "type": "SyncCircleMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": 40
+     }
+    },
+    "AkshanRCancel": {
+     "script": "AkshanRCancel",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [250, 250, 250, 250, 250, 250, 250],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_FreeRecast"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "AkshanRMissile": {
+     "script": "AkshanRMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 90, 130, 170, 215, 260, 300],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.125,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 20,
+     "missileSpeed": 3200,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 40,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6794,
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 3200,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "AkshanRPassive": {
+     "script": "AkshanRPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "AkshanPassive",
+   "ability": "AkshanPassiveAbility",
+   "spells": {
+    "AkshanPassive": {
+     "script": "AkshanPassive",
+     "name": "Dirty Fighting",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "MaxStacks": [3, 3, 3, 3, 3, 3, 3],
+      "DebuffDuration": [4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5],
+      "ShieldBADRatio": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "ShieldDuration": [2, 2, 2, 2, 2, 2, 2],
+      "SecondAutoADRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "HasteDuration": [1, 1, 1, 1, 1, 1, 1],
+      "SecondAutoFlexedAttackRange": [200, 200, 200, 200, 200, 200, 200],
+      "SecondAutoCritRatio": [1, 1, 1, 1, 1, 1, 1],
+      "APRatio": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6]
+     },
+     "calculations": {
+      "MS": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 20,
+         "mEndValue": 75,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalShieldAmount": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 40,
+         "mEndValue": 280,
+         "mScaleByStatProgressionMultiplier": true,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ShieldBADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "PassiveProcDamage": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 15,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": 25,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": 40,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": 70,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "SecondAutoDamage": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mDataValue": "SecondAutoADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "PassiveCooldown": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 16,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": -4,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": -4,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": -4,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ASModdedMS": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mStat": 4,
+          "mStatFormula": 2,
+          "mCoefficient": 1,
+          "__type": "StatByCoefficientCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mModifiedGameCalculation": "MS",
+       "__type": "GameCalculationModified"
+      },
+      "{82593567}": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mPart1": {
+           "mDataValue": "SecondAutoCritRatio",
+           "__type": "NamedDataValueCalculationPart"
+          },
+          "mPart2": {
+           "mSubparts": [
+            {
+             "mStat": 9,
+             "mCoefficient": 1,
+             "__type": "StatByCoefficientCalculationPart"
+            },
+            {
+             "mNumber": -1,
+             "__type": "NumberCalculationPart"
+            }
+           ],
+           "__type": "SumOfSubPartsCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mModifiedGameCalculation": "SecondAutoDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AkshanPassive_Tooltip",
+      "nameKey": "Spell_AkshanPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "AkshanPassiveAttack": {
+     "script": "AkshanPassiveAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 9,
+     "missileSpeed": 1600,
+     "mCastType": 1,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6826,
+     "mAnimationName": "attack2_from_attack1",
+     "mOverrideAttackTime": {
+      "mTotalAttackTimeSecs": {
+       "mFormulaParts": [
+        {
+         "mStat": 5,
+         "mCoefficient": 2,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "SetOverrideAttackDelay": false,
+      "__type": "OverrideAttackTimeData"
+     },
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 5000,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "AkshanPassiveShield": {
+     "script": "AkshanPassiveShield",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 166,
+ "roles": ["marksman", "assassin"]
+}

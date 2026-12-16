@@ -1,0 +1,645 @@
+{
+ "alias": "Kayn",
+ "name": "Kayn",
+ "stats": {
+  "hp": {
+   "base": 655,
+   "perLevel": 103
+  },
+  "hpRegen": {
+   "base": 1.6,
+   "perLevel": 0.15
+  },
+  "ad": {
+   "base": 68,
+   "perLevel": 3.3
+  },
+  "armor": {
+   "base": 38,
+   "perLevel": 4.5
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 410,
+   "perLevel": 50,
+   "regen": 2.3,
+   "regenPerLevel": 0.19
+  },
+  "moveSpeed": 340,
+  "attackRange": 175,
+  "attackSpeed": {
+   "base": 0.669,
+   "ratio": 0.669,
+   "perLevelPercent": 2.7
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.28,
+   "mAttackTotalTime": 1.495,
+   "mAttackDelayCastOffsetPercent": -0.1,
+   "mAttackProbability": 1
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0,
+    "mAttackName": "KaynBasicAttack2"
+   },
+   {
+    "mAttackProbability": 0,
+    "mAttackName": "KaynBasicAttack3"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackCastTime": 0.28,
+    "mAttackTotalTime": 1.8,
+    "mAttackDelayCastOffsetPercent": -0.11,
+    "mAttackName": "KaynCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "KaynBasicAttack3": {
+   "script": "KaynBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 11.5,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack3"
+  },
+  "KaynBasicAttack2": {
+   "script": "KaynBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 11.5,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  },
+  "KaynBasicAttack": {
+   "script": "KaynBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 11.5,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  },
+  "KaynCritAttack": {
+   "script": "KaynCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 13,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "KaynQ",
+   "ability": "KaynQAbility",
+   "spells": {
+    "KaynQ": {
+     "script": "KaynQ",
+     "name": "Reaping Slash",
+     "cooldown": [7.5, 7, 6.5, 6, 5.5, 5, 4.5],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "SlayerBaseMaxHPDamage": [6, 6, 6, 6, 6, 6, 6],
+      "SlayerMaxHPPer100BAD": [3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5],
+      "SlayerMaxHPPer100BADTOOLTIPONLY": [0.035, 0.035, 0.035, 0.035, 0.035, 0.035, 0.035],
+      "BonusADRatio": [0.85, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85],
+      "BaseDamage": [75, 75, 105, 135, 165, 195, 195],
+      "SlayTADRatio": [0.65, 0.65, 0.65, 0.65, 0.65, 0.65, 0.65],
+      "MaxDmgToMonsters": [175, 200, 250, 300, 350, 400, 0],
+      "FlatBonusDmgToMonsters": [40, 40, 40, 40, 40, 40, 40],
+      "AoERadius": [300, 300, 300, 300, 300, 300, 300]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "BonusADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "DarkinPercentDamage": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "SlayerBaseMaxHPDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "SlayerMaxHPPer100BADTOOLTIPONLY",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "DarkinFlatDamage": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mCoefficient": 0.65,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [75, 75, 105, 135, 165, 195, 195],
+      [0.65, 0.65, 0.65, 0.65, 0.65, 0.65, 0.65],
+      [5, 5, 5, 5, 5, 5, 5],
+      [3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5],
+      [175, 200, 250, 300, 350, 400, 0],
+      [40, 40, 40, 40, 40, 40, 40],
+      [300, 300, 300, 300, 300, 300, 300],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_KaynQ_Tooltip",
+      "nameKey": "Spell_KaynQ_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "BaseDamage"]
+     },
+     "mCastTime": 0.15,
+     "spellTotalTime": 0,
+     "castFrame": 7.5,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 100,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_SignatureSpell", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "attack2"
+    }
+   }
+  },
+  "W": {
+   "root": "KaynW",
+   "ability": "KaynWAbility",
+   "spells": {
+    "KaynW": {
+     "script": "KaynW",
+     "name": "Blade's Reach",
+     "cooldown": [13, 13, 12, 11, 10, 9, 9],
+     "cost": [0, 40, 45, 50, 55, 60, 65],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [85, 85, 130, 175, 220, 265, 265],
+      "KnockupDuration": [1, 1, 1, 1, 1, 1, 1],
+      "SlowIntensity": [-0.9, -0.9, -0.9, -0.9, -0.9, -0.9, -0.9],
+      "BoxWidth": [160, 160, 160, 160, 160, 160, 160],
+      "SlowDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "AssRange": [900, 900, 900, 900, 900, 900, 900]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1.1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [85, 85, 130, 175, 220, 265, 265],
+      [1, 1, 1, 1, 1, 1, 1],
+      [-0.9, -0.9, -0.9, -0.9, -0.9, -0.9, -0.9],
+      [160, 160, 160, 160, 160, 160, 160],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [900, 900, 900, 900, 900, 900, 900],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_KaynW_Tooltip",
+      "nameKey": "Spell_KaynW_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown", "Cost"]
+     },
+     "mCastTime": 0.55,
+     "castFrame": 16.5,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 175,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "AreaClamped"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "KaynAssW": {
+     "script": "KaynAssW",
+     "name": null,
+     "cooldown": [13, 13, 12, 11, 10, 9, 9],
+     "cost": [0, 40, 45, 50, 55, 60, 65],
+     "castRange": [900, 900, 900, 900, 900, 900, 900],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [90, 90, 135, 180, 225, 270, 315],
+      "KnockupDuration": [1, 1, 1, 1, 1, 1, 1],
+      "SlowAmount": [-0.6, -0.6, -0.6, -0.6, -0.6, -0.6, -0.6]
+     },
+     "calculations": {},
+     "effectAmount": [
+      [90, 90, 135, 180, 225, 270, 315],
+      [1, 1, 1, 1, 1, 1, 1],
+      [-0.6, -0.6, -0.6, -0.6, -0.6, -0.6, -0.6],
+      [],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.6,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 175,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "AreaClamped"
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "E": {
+   "root": "KaynE",
+   "ability": "KaynEAbility",
+   "spells": {
+    "KaynE": {
+     "script": "KaynE",
+     "name": "Shadow Step",
+     "cooldown": [21, 21, 19, 17, 15, 13, 11],
+     "cost": [0, 90, 90, 90, 90, 90, 90],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {
+      "AssassinCDReduction": [10, 10, 10, 10, 10, 10, 10],
+      "AssMS": [70, 70, 70, 70, 70, 70, 70],
+      "MS": [40, 40, 40, 40, 40, 40, 40],
+      "WallWalkDuration": [7, 7, 7.5, 8, 8.5, 9, 9.5],
+      "LingerTime": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "WarningParticleRange": [1250, 1250, 1250, 1250, 1250, 1250, 1250],
+      "MaxInCombatTime": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "HealAmount": [80, 90, 100, 110, 120, 130, 140],
+      "HealBADRatio": [0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45]
+     },
+     "calculations": {
+      "TotalHealing": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "HealAmount",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.45,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [40, 40, 40, 40, 40, 40, 40],
+      [7, 7, 7.5, 8, 8.5, 9, 9.5],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [1250, 1250, 1250, 1250, 1250, 1250, 1250],
+      [70, 70, 70, 70, 70, 70, 70],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [80, 90, 100, 110, 120, 130, 140],
+      [0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_KaynE_Tooltip",
+      "nameKey": "Spell_KaynE_Name",
+      "costKey": null,
+      "levelUp": ["WallWalkDuration", "HealAmount"]
+     },
+     "mCantCancelWhileWindingUp": true,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_ActiveHeal"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "KaynR",
+   "ability": "KaynRAbility",
+   "spells": {
+    "KaynR": {
+     "script": "KaynR",
+     "name": "Umbral Trespass",
+     "cooldown": [120, 120, 100, 80, 0, 0, 0],
+     "cost": [0, 100, 100, 100, 0, 0, 0],
+     "castRange": [550, 550, 550, 550, 550, 550, 550],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [50, 150, 250, 350, 450, 550, 650],
+      "MinimumInfestTime": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "InfestDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "JumpOutDistance": [300, 300, 300, 300, 300, 300, 300],
+      "SlayerMaxHPBaseDamage": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "SlayerMaxHPDamagerPer100AD": [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001],
+      "SlayerHealPercent": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "AssassinCastRange": [750, 750, 750, 750, 750, 750, 750],
+      "BaseCastRange": [550, 550, 550, 550, 550, 550, 550],
+      "AssassinJumpOutDistance": [500, 500, 500, 500, 500, 500, 500],
+      "AssCastRange": [750, 750, 750, 750, 750, 750, 750]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "SlayerDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "SlayerMaxHPBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "SlayerMaxHPDamagerPer100AD",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "HealValue": {
+       "mMultiplier": {
+        "mDataValue": "SlayerHealPercent",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "SlayerDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [
+      [],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [],
+      [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      [300, 300, 300, 300, 300, 300, 300],
+      [],
+      [],
+      [],
+      [750, 750, 750, 750, 750, 750, 750],
+      [550, 550, 550, 550, 550, 550, 550]
+     ],
+     "tooltip": {
+      "key": "Spell_KaynR_Tooltip",
+      "nameKey": "Spell_KaynR_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "mCastTime": 0.1,
+     "spellTotalTime": 0,
+     "castFrame": 7.5,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoRechargeTime": [12, 12, 11, 10, 9, 8, 1],
+     "mAffectsTypeFlags": 4106,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_MoveBlock", "Trait_Transformation", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_ActiveHeal", "Trait_AoE"]
+    },
+    "KaynRJumpOut": {
+     "script": "KaynRJumpOut",
+     "name": "Umbral Trespass",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [450, 450, 450, 450, 450, 450, 450],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_KaynRJumpOut_Tooltip",
+      "nameKey": "Spell_KaynR_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mChannelDuration": [2, 2, 2, 2, 2, 2, 2],
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "mSpellTags": ["Trait_FreeRecast", "Trait_PlayerSelectedDashDirection"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "KaynPassive",
+   "ability": "KaynPassiveAbility",
+   "spells": {
+    "KaynPassive": {
+     "script": "KaynPassive",
+     "name": "The Darkin Scythe",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "TransformationVariable": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "PAmpCooldownAss": [8, 8, 8, 8, 8, 8, 8],
+      "PAmpDurationAss": [3, 3, 3, 3, 3, 3, 3],
+      "PAmpPercentBaseAss": [18.823, 18.823, 18.823, 18.823, 18.823, 18.823, 18.823],
+      "PAmpPercentPerLvlAss": [1.1777, 1.1777, 1.1777, 1.1777, 1.1777, 1.1777, 1.1777],
+      "BonusHealRatio": [5e-05, 5e-05, 5e-05, 5e-05, 5e-05, 5e-05, 5e-05],
+      "SlayerHealing": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "PassiveSecondFormDelayTooltip": [4, 4, 4, 4, 4, 4, 4],
+      "KaynAssMinValue": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "KaynAssMaxValue": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4]
+     },
+     "calculations": {
+      "KaynSlayerHealing": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "SlayerHealing",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mDataValue": "BonusHealRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "KaynAssBonusDamage": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "StartDataValue": "KaynAssMinValue",
+         "EndDataValue": "KaynAssMaxValue",
+         "__type": "ByCharLevelInterpolationNamedPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [2, 2, 2, 2, 2, 2, 2],
+      [3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5],
+      [2, 2, 2, 2, 2, 2, 2],
+      [1, 1, 1, 1, 1, 1, 1],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      [],
+      [],
+      [20, 20, 20, 20, 20, 20, 20],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_KaynPassive_Tooltip",
+      "nameKey": "Spell_KaynPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 141,
+ "roles": ["fighter", "assassin"]
+}

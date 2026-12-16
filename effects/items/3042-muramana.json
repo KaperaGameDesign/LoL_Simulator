@@ -1,0 +1,65 @@
+{
+  "source": "item:3042",
+  "effects": [
+    {
+      "name": "Awe: AD from mana",
+      "mode": "convert",
+      "stat": "ad",
+      "value": {
+        "calc": "BonusADFromMana"
+      },
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Shock (attack)",
+      "on": "hit",
+      "do": [
+        {
+          "damage": {
+            "calc": "OnHitDamage"
+          },
+          "damageType": "physical",
+          "onHit": true
+        }
+      ],
+      "basis": "tooltip; formula",
+      "when": [
+        {
+          "notTag": "ActiveSpell"
+        }
+      ],
+      "note": "basic attacks, and abilities that apply on-hit without spell effects (📖 wiki: an ability with on-hit and spell effects in one damage instance gets only the ability Shock)"
+    },
+    {
+      "name": "Shock (ability)",
+      "on": "damage",
+      "when": [
+        {
+          "damageClass": "championAbility"
+        },
+        {
+          "oncePerCast": "shock"
+        }
+      ],
+      "do": [
+        {
+          "damage": {
+            "ranged": [
+              {
+                "calc": "MeleeItemCalcValue"
+              },
+              {
+                "calc": "RangedItemCalcValue"
+              }
+            ]
+          },
+          "damageType": "physical"
+        }
+      ],
+      "note": "once per cast (PerCastIDLockout 6.5 s); champion abilities only, item actives do not count (📖 wiki: Ability effects; ✔ Gunblade); from max mana (📖 wiki)",
+      "basis": "tooltip; formula"
+    }
+  ]
+}

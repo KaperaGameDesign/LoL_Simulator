@@ -1,0 +1,710 @@
+{
+ "alias": "Zaahen",
+ "name": "Zaahen",
+ "stats": {
+  "hp": {
+   "base": 640,
+   "perLevel": 119
+  },
+  "hpRegen": {
+   "base": 1.5,
+   "perLevel": 0.16
+  },
+  "ad": {
+   "base": 63,
+   "perLevel": 4.1
+  },
+  "armor": {
+   "base": 36,
+   "perLevel": 5
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 350,
+   "perLevel": 55,
+   "regen": 1.63,
+   "regenPerLevel": 0.15
+  },
+  "moveSpeed": 345,
+  "attackRange": 175,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 2.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.25,
+   "mAttackTotalTime": 1.6,
+   "mAttackName": "ZaahenBasicAttack"
+  },
+  "extra": [
+   {
+    "mAttackCastTime": 0.29,
+    "mAttackTotalTime": 1.55,
+    "mAttackName": "ZaahenBasicAttack2"
+   },
+   {
+    "mAttackCastTime": 0.29,
+    "mAttackTotalTime": 1.55,
+    "mAttackName": "ZaahenBasicAttack3"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackCastTime": 0.32,
+    "mAttackTotalTime": 1.55,
+    "mAttackName": "ZaahenCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "ZaahenBasicAttack": {
+   "script": "ZaahenBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 8.1,
+   "missileSpeed": 20,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "BasicAttack_1"
+  },
+  "ZaahenCritAttack": {
+   "script": "ZaahenCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 7.36,
+   "missileSpeed": 0,
+   "mCantCancelWhileWindingUp": true,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  },
+  "ZaahenBasicAttack3": {
+   "script": "ZaahenBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 8.1,
+   "missileSpeed": 20,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "BasicAttack_3"
+  },
+  "ZaahenBasicAttack2": {
+   "script": "ZaahenBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 8.1,
+   "missileSpeed": 20,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "BasicAttack_2"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "ZaahenQ",
+   "ability": "ZaahenQAbility",
+   "spells": {
+    "ZaahenQ": {
+     "script": "ZaahenQ",
+     "name": "The Darkin Glaive",
+     "cooldown": [8, 8, 7.5, 7, 6.5, 6, 6],
+     "cost": [0, 25, 25, 25, 25, 25, 25],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "Q1BaseDamage": [0, 15, 30, 45, 60, 75, 90],
+      "KnockUpDuration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "RecastWindow": [4, 4, 4, 4, 4, 4, 4],
+      "TimeBetweenAttacks": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "HealPercent": [0.04, 0.05, 0.06, 0.07, 0.08, 0.09, 0.1],
+      "MinionHealPercent": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "Q2BaseDamage": [0, 30, 60, 90, 120, 150, 180],
+      "QBonusRange": [25, 25, 25, 25, 25, 25, 25],
+      "QCoeff": [0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45],
+      "MonsterDamagePercent": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "InitialDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Q1BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "QCoeff",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "SecondHitDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Q2BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "QCoeff",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ZaahenQ_Tooltip",
+      "nameKey": "Spell_ZaahenQ_Name",
+      "costKey": null,
+      "levelUp": ["Q1BaseDamage", "Q2BaseDamage", "Cooldown", "HealPercent", "QCoeff"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 8700,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 14336,
+     "mSpellTags": ["Trait_AttackReset", "PositiveEffect_EmpowerAttack", "Trait_DamageAbility", "Trait_ActiveHeal", "Trait_RecastOrReplaceSpell", "Trait_Strike", "Trait_SignatureSpell"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": ""
+    },
+    "ZaahenQAttack": {
+     "script": "ZaahenQAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [20, 20, 20, 20, 20, 20, 20],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.35,
+     "castFrame": 8.1,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5327,
+     "mAnimationName": "Spell1_Attack1"
+    },
+    "ZaahenQ2Attack": {
+     "script": "ZaahenQ2Attack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [20, 20, 20, 20, 20, 20, 20],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.35,
+     "castFrame": 8.1,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5327,
+     "mSpellTags": ["Trait_FreeRecast"],
+     "mAnimationName": "Spell1_Attack2"
+    },
+    "ZaahenQ2": {
+     "script": "ZaahenQ2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 8700,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 14336,
+     "mSpellTags": ["Trait_AttackReset", "PositiveEffect_EmpowerAttack", "Trait_FreeRecast"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "W": {
+   "root": "ZaahenW",
+   "ability": "ZaahenWAbility",
+   "spells": {
+    "ZaahenW": {
+     "script": "ZaahenW",
+     "name": "Dreaded Return",
+     "cooldown": [14, 14, 13.5, 13, 12.5, 12, 11.5],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [850, 850, 850, 850, 850, 850, 850],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "InitialBaseDamage": [20, 40, 60, 80, 100, 120, 140],
+      "SecondaryBaseDamage": [10, 30, 50, 70, 90, 110, 130],
+      "MaximumPullDistance": [225, 225, 225, 225, 225, 225, 225],
+      "PullSpeed": [900, 900, 900, 900, 900, 900, 900]
+     },
+     "calculations": {
+      "InitialDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "InitialBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "SecondaryDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "SecondaryBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.3,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ZaahenW_Tooltip",
+      "nameKey": "Spell_ZaahenW_Name",
+      "costKey": null,
+      "levelUp": ["InitialBaseDamage", "SecondaryBaseDamage", "Cooldown"]
+     },
+     "mCastTime": 0.5,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1600,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 70,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_ImmobilizingCCSpell", "Trait_Melee_SmallWindup", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2900,
+      "travelTime": null,
+      "width": 70
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "ZaahenE",
+   "ability": "ZaahenEAbility",
+   "spells": {
+    "ZaahenE": {
+     "script": "ZaahenE",
+     "name": "Aureate Rush",
+     "cooldown": [10, 10, 9.5, 9, 8.5, 8, 8],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "Damage_Base": [20, 40, 60, 80, 100, 120, 140],
+      "DashDistance": [350, 350, 350, 350, 350, 350, 350],
+      "DashSpeed": [900, 900, 900, 900, 900, 900, 900],
+      "MaximumRadius": [375, 375, 375, 375, 375, 375, 375],
+      "MinimumRadius": [200, 200, 200, 200, 200, 200, 200],
+      "PercentHPDamage": [0.035, 0.04, 0.045, 0.05, 0.055, 0.06, 0.065],
+      "MonsterDamageCap": [400, 400, 400, 400, 400, 400, 400],
+      "MonsterDamageBonus": [50, 50, 50, 50, 50, 50, 50],
+      "SweetSpotDamageMod": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "DamageBonusBase": [30, 60, 90, 120, 150, 180, 210]
+     },
+     "calculations": {
+      "BaseDamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage_Base",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BonusDamageCalc": {
+       "mMultiplier": {
+        "mDataValue": "SweetSpotDamageMod",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "BaseDamageCalc",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ZaahenE_Tooltip",
+      "nameKey": "Spell_ZaahenE_Name",
+      "costKey": null,
+      "levelUp": ["Damage_Base", "DamageBonusBase", "Cooldown", "PercentHPDamage"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0.25,
+     "castFrame": 12,
+     "missileSpeed": 0,
+     "mLineWidth": 15,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 22543,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3"
+    }
+   }
+  },
+  "R": {
+   "root": "ZaahenR",
+   "ability": "ZaahenRAbility",
+   "spells": {
+    "ZaahenR": {
+     "script": "ZaahenR",
+     "name": "Grim Deliverance",
+     "cooldown": [110, 110, 95, 80, 65, 60, 20],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "DashMaxDistance": [600, 600, 600, 600, 600, 600, 600],
+      "DashMinDistance": [10, 10, 10, 10, 10, 10, 10],
+      "EndDamage": [100, 250, 400, 550, 700, 850, 1000],
+      "DashSpeed": [2800, 2800, 2800, 2800, 2800, 2800, 2800],
+      "HealPercent": [0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33],
+      "AoESize": [550, 550, 550, 550, 550, 550, 550],
+      "DamageReduction": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "ArmorPen": [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6],
+      "BonusADDamageRatio": [2, 2, 2, 2, 2, 2, 2]
+     },
+     "calculations": {
+      "DamageEndCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "EndDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "BonusADDamageRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ZaahenR_Tooltip",
+      "nameKey": "Spell_ZaahenR_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "EndDamage", "ArmorPen"]
+     },
+     "mCastTime": 0.5,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 8700,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 17431,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_MoveBlock", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_ActiveHeal", "Trait_Parry", "Trait_Melee_BigWindup", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4_Intro"
+    }
+   }
+  },
+  "P": {
+   "root": "ZaahenPassive",
+   "ability": "ZaahenPassiveAbility",
+   "spells": {
+    "ZaahenPassive": {
+     "script": "ZaahenPassive",
+     "name": "Cultivation of War",
+     "cooldown": [100, 100, 100, 100, 100, 100, 100],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "PercentBonusAD": [0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025],
+      "FallOffDuration": [5, 5, 5, 5, 5, 5, 5],
+      "RevivePercent": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "MaxStacks": [12, 12, 12, 12, 12, 12, 12],
+      "ReviveDuration": [4, 4, 4, 4, 4, 4, 4],
+      "NumberOfTicks": [32, 32, 32, 32, 32, 32, 32],
+      "MaxStacksMultiplier": [2, 2, 2, 2, 2, 2, 2],
+      "PBonusADMin": [0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015],
+      "PBonusADMax": [0.028, 0.028, 0.028, 0.028, 0.028, 0.028, 0.028],
+      "ReviveLevel1Value": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "ReviveBonusPerLevel": [],
+      "ReviveAdditionalBonusAtThisLevel": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "ReviveBonusPerLevelAtAndAfter": []
+     },
+     "calculations": {
+      "ReviveCooldownCalc": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 300,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": -60,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": -60,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": -60,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "RevivePercentCalc": {
+       "mFormulaParts": [
+        {
+         "{91d404a5}": "ReviveLevel1Value",
+         "{bbd778a2}": "ReviveBonusPerLevel",
+         "{9823b29a}": [
+          {
+           "level": 6,
+           "{ae9b464d}": "ReviveAdditionalBonusAtThisLevel",
+           "{b0d8b2ac}": "ReviveBonusPerLevelAtAndAfter",
+           "__type": "{0333530c}"
+          },
+          {
+           "level": 11,
+           "{ae9b464d}": "ReviveAdditionalBonusAtThisLevel",
+           "{b0d8b2ac}": "ReviveBonusPerLevelAtAndAfter",
+           "__type": "{0333530c}"
+          },
+          {
+           "level": 16,
+           "{ae9b464d}": "ReviveAdditionalBonusAtThisLevel",
+           "{b0d8b2ac}": "ReviveBonusPerLevelAtAndAfter",
+           "__type": "{0333530c}"
+          }
+         ],
+         "__type": "{4ce08984}"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "PercentBonusADCalc": {
+       "mFormulaParts": [
+        {
+         "StartDataValue": "PBonusADMin",
+         "EndDataValue": "PBonusADMax",
+         "__type": "ByCharLevelInterpolationNamedPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ZaahenP_Tooltip",
+      "nameKey": "Spell_ZaahenP_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mAnimationName": ""
+    },
+    "ZaahenPassiveReviveReady": {
+     "script": "ZaahenPassiveReviveReady",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ZaahenPassiveRevive": {
+     "script": "ZaahenPassiveRevive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ZaahenPassiveReviveCooldown": {
+     "script": "ZaahenPassiveReviveCooldown",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ZaahenPassiveResourceTimer": {
+     "script": "ZaahenPassiveResourceTimer",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8414472,
+ "id": 904,
+ "roles": ["fighter"]
+}

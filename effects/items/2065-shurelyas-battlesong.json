@@ -1,0 +1,68 @@
+{
+  "source": "item:2065",
+  "controls": [
+    {
+      "id": "speech",
+      "combat": true,
+      "type": "toggle",
+      "label": "Inspiring Speech",
+      "default": false
+    }
+  ],
+  "effects": [
+    {
+      "name": "Inspiring Speech: move speed",
+      "mode": "flat",
+      "stat": "moveSpeedPercent",
+      "value": {
+        "data": "ActiveMoveSpeed"
+      },
+      "when": "speech",
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Inspiring Speech",
+      "on": "active",
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "do": [
+        {
+          "stacks": "speechTime",
+          "add": 1,
+          "max": 1,
+          "duration": {
+            "data": "BuffDuration"
+          },
+          "control": "speech",
+          "timeline": "buff",
+          "label": "Inspiring Speech"
+        },
+        {
+          "allyBuff": "Inspiring Speech (30% move speed)"
+        }
+      ],
+      "note": "no cast time: 30% move speed for 4 s for you and allies within 1000 (📖 wiki)",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Inspiring Speech",
+      "value": {
+        "data": "ActiveMoveSpeed"
+      },
+      "unit": "%",
+      "note": "move speed, 4 s, you and allies"
+    },
+    {
+      "label": "Inspiring Speech cooldown",
+      "value": {
+        "data": "Cooldown"
+      },
+      "unit": "s"
+    }
+  ]
+}

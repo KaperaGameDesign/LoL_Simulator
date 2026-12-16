@@ -1,0 +1,53 @@
+{
+  "source": "rune:8229",
+  "procs": [
+    {
+      "name": "Arcane Comet",
+      "on": "damage",
+      "when": [{"damageClass": "ability"}],
+      "cooldown": {"calc": "CooldownCalc"},
+      "cooldownKey": "rune:8229",
+      "do": [
+        {
+          "damage": {
+            "mul": [
+              {"calc": "DamageCalc"},
+              {
+                "add": [
+                  1,
+                  {
+                    "mul": [
+                      {"data": "MaxDamageAmp"},
+                      {
+                        "min": [
+                          1,
+                          {
+                            "div": [
+                              {
+                                "floor": {
+                                  "add": [
+                                    {"div": [{"var": "distance"}, {"div": [{"data": "MaxRange"}, 20]}]},
+                                    1e-09
+                                  ]
+                                }
+                              },
+                              20
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "damageType": "adaptive",
+          "delay": 0.825
+        }
+      ],
+      "note": "+5% for every full 37.5 units travelled, 100% at MaxRange 750 (📖 wiki); lands 0.825 s after the hit (📖 wiki, ✔ ~0.8 s in the Practice Tool); ability hits no longer shorten the cooldown (📖 wiki V26.09; the refund values left in the PBE data are not used; ✔ Practice Tool)",
+      "basis": "tooltip; data"
+    }
+  ]
+}

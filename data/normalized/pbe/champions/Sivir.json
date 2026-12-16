@@ -1,0 +1,692 @@
+{
+ "alias": "Sivir",
+ "name": "Sivir",
+ "stats": {
+  "hp": {
+   "base": 600,
+   "perLevel": 104
+  },
+  "hpRegen": {
+   "base": 0.65,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 60,
+   "perLevel": 2.5
+  },
+  "armor": {
+   "base": 30,
+   "perLevel": 4
+  },
+  "mr": {
+   "base": 33,
+   "perLevel": 1.1
+  },
+  "resource": {
+   "type": 0,
+   "base": 340,
+   "perLevel": 45,
+   "regen": 1.2,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 335,
+  "attackRange": 500,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 1.6
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.18,
+   "mAttackProbability": 1
+  },
+  "extra": [
+   {
+    "mAttackName": "SivirBasicAttack2"
+   },
+   {
+    "mAttackName": "SivirBasicAttack3"
+   },
+   {
+    "mAttackName": "SivirBasicAttack4"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.18,
+    "mAttackName": "SivirCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "SivirCritAttack": {
+   "script": "SivirCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [387.5, 387.5, 387.5, 387.5, 387.5, 387.5, 387.5],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 15,
+   "missileSpeed": 1750,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1750,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "SivirBasicAttack": {
+   "script": "SivirBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [387.5, 387.5, 387.5, 387.5, 387.5, 387.5, 387.5],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 15,
+   "missileSpeed": 1750,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1750,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "SivirBasicAttack2": {
+   "script": "SivirBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [387.5, 387.5, 387.5, 387.5, 387.5, 387.5, 387.5],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 15,
+   "missileSpeed": 1750,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1750,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "SivirQ",
+   "ability": "SivirQAbility",
+   "spells": {
+    "SivirQ": {
+     "script": "SivirQ",
+     "name": "Boomerang Blade",
+     "cooldown": [10, 10, 9.5, 9, 8.5, 8, 8],
+     "cost": [0, 55, 60, 65, 70, 75, 70],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {
+      "BaseDamage": [35, 60, 85, 110, 135, 160, 185],
+      "ADRatio": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      "FallOffRatio": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "FallOffMinimum": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "QAttackSpeedCastReductionPercent": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "QBaseCastTime": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "QAttackSpeedCastReductionMax": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "CritRatio": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "APRatio": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mPart1": {
+           "mStat": 8,
+           "mDataValue": "CritRatio",
+           "__type": "StatByNamedDataValueCalculationPart"
+          },
+          "mPart2": {
+           "mSubparts": [
+            {
+             "mStat": 9,
+             "mCoefficient": 1,
+             "__type": "StatByCoefficientCalculationPart"
+            },
+            {
+             "mNumber": -1,
+             "__type": "NumberCalculationPart"
+            }
+           ],
+           "__type": "SumOfSubPartsCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "PreCritDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.6,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "CritScaling": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mStat": 8,
+         "mDataValue": "CritRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SivirQ_Tooltip",
+      "nameKey": "Spell_SivirQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 12,
+     "missileSpeed": 1350,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 90,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Ranged_Piercing", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "SivirQMissile": {
+     "script": "SivirQMissile",
+     "name": null,
+     "cooldown": [9, 9, 9, 9, 9, 9, 9],
+     "cost": [],
+     "castRange": [1250, 1250, 1250, 1250, 1250, 1250, 1250],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [45, 100, 155, 210, 265, 320, 375],
+      [65, 80, 95, 110, 125, 140, 155],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1450,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 90,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1450,
+      "travelTime": null,
+      "width": 90
+     }
+    },
+    "SivirQMissileReturn": {
+     "script": "SivirQMissileReturn",
+     "name": null,
+     "cooldown": [11, 11, 11, 11, 11, 11, 11],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [275, 275, 275, 275, 275, 275, 275],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [35, 55, 75, 95, 115, 135, 155],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1200,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 14346,
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1200,
+      "travelTime": null,
+      "width": 100
+     }
+    },
+    "SivirQMissileReturnDead": {
+     "script": "SivirQMissileReturnDead",
+     "name": null,
+     "cooldown": [11, 11, 11, 11, 11, 11, 11],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [275, 275, 275, 275, 275, 275, 275],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [35, 55, 75, 95, 115, 135, 155],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1350,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1200,
+      "travelTime": null,
+      "width": 100
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "SivirW",
+   "ability": "SivirWAbility",
+   "spells": {
+    "SivirW": {
+     "script": "SivirW",
+     "name": "Ricochet",
+     "cooldown": [12, 12, 12, 12, 12, 12, 12],
+     "cost": [0, 60, 60, 60, 60, 60, 60],
+     "castRange": [20, 20, 20, 20, 20, 20, 20],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {
+      "BounceADRatio": [0.375, 0.4, 0.425, 0.45, 0.475, 0.5, 0.525],
+      "BounceAttacks": [3, 3, 3, 3, 3, 3, 3],
+      "BuffDuration": [4, 4, 4, 4, 4, 4, 4],
+      "MaxBounces": [8, 8, 8, 8, 8, 8, 8],
+      "RicochetAttackSpeed": [0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45],
+      "MinionDamageMod": [0.65, 0.65, 0.65, 0.65, 0.65, 0.65, 0.65]
+     },
+     "calculations": {
+      "BounceDamage": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mDataValue": "BounceADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "FirstTargetDamage": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalMaxDamage": {
+       "mFormulaParts": [
+        {
+         "mSubparts": [
+          {
+           "mStat": 2,
+           "mCoefficient": 1,
+           "__type": "StatByCoefficientCalculationPart"
+          },
+          {
+           "mPart1": {
+            "mDataValue": "MaxBounces",
+            "__type": "NamedDataValueCalculationPart"
+           },
+           "mPart2": {
+            "mStat": 2,
+            "mDataValue": "BounceADRatio",
+            "__type": "StatByNamedDataValueCalculationPart"
+           },
+           "__type": "ProductOfSubPartsCalculationPart"
+          }
+         ],
+         "__type": "SumOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SivirW_Tooltip",
+      "nameKey": "Spell_SivirW_Name",
+      "costKey": null,
+      "levelUp": ["RicochetAttackSpeed", "BounceADRatio"]
+     },
+     "castFrame": 15,
+     "missileSpeed": 1400,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_AttackReset", "Trait_DamageAbility", "Trait_AttackBuff_Duration", "Trait_Strike", "Trait_SignatureSpell", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "SivirE",
+   "ability": "SivirEAbility",
+   "spells": {
+    "SivirE": {
+     "script": "SivirE",
+     "name": "Spell Shield",
+     "cooldown": [25, 24, 22.5, 21, 19.5, 18, 10],
+     "cost": [],
+     "castRange": [20, 20, 20, 20, 20, 20, 20],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "HealRatio": [0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85],
+      "SpellShieldDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "HealAPRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "TotalHeal": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mDataValue": "HealRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "HealAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [55, 55, 55, 55, 55, 55, 55],
+      [60, 60, 60, 60, 60, 60, 60],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_SivirE_Tooltip",
+      "nameKey": "Spell_SivirE_Name",
+      "costKey": null,
+      "levelUp": ["HealRatio", "Cooldown"]
+     },
+     "spellTotalTime": 1.36,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_CCImmune"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "R": {
+   "root": "SivirR",
+   "ability": "SivirRAbility",
+   "spells": {
+    "SivirR": {
+     "script": "SivirR",
+     "name": "On The Hunt",
+     "cooldown": [10, 120, 100, 80, 90, 90, 10],
+     "cost": [0, 100, 100, 100, 0, 0, 0],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "dataValues": {
+      "HuntAttackSpeed": [0.04, 0.05, 0.06, 0.07, 0.08, 0.09, 0.1],
+      "MaxMS": [0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45],
+      "MinMS": [0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55],
+      "MaxMSDuration": [1, 2, 3, 4, 5, 6, 7],
+      "UltDuration": [6, 8, 10, 12, 14, 16, 18],
+      "AuraRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+      "BuffExtension": [6, 8, 10, 12, 14, 16, 18],
+      "DamagedMarkerDuration": [3, 3, 3, 3, 3, 3, 3],
+      "AttackCooldownRefund": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SivirR_Tooltip",
+      "nameKey": "game_spell_displayname_SivirR",
+      "costKey": null,
+      "levelUp": ["Cooldown", "MaxMS", "UltDuration"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_Boon", "Trait_AttackBuff_Duration", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "P": {
+   "root": "SivirPassive",
+   "ability": "SivirPassiveAbility",
+   "spells": {
+    "SivirPassive": {
+     "script": "SivirPassive",
+     "name": "Fleet of Foot",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "HasteDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5]
+     },
+     "calculations": {
+      "FlatMS": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 55,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": 5,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": 5,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": 5,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 18,
+           "mAdditionalBonusAtThisLevel": 5,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 24,
+           "mAdditionalBonusAtThisLevel": 5,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 30,
+           "mAdditionalBonusAtThisLevel": 5,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SivirPassive_Tooltip",
+      "nameKey": "Spell_SivirPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 15,
+ "roles": ["marksman"]
+}

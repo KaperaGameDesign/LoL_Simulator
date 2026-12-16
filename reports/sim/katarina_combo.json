@@ -1,0 +1,5503 @@
+{
+ "scenario": {
+  "name": "Katarina lvl 11: E, W, AA, Q, pick up the W dagger, E to the Q dagger, R on 2 targets",
+  "champion": "Katarina",
+  "level": 11,
+  "ranks": {
+   "Q": 5,
+   "W": 1,
+   "E": 3,
+   "R": 2
+  },
+  "items": [
+   3020,
+   3100,
+   4645
+  ],
+  "runes": [
+   8112,
+   8139,
+   8138,
+   8135,
+   5008,
+   5008,
+   5001
+  ],
+  "targets": [
+   {
+    "name": "carry",
+    "hp": 3000,
+    "armor": 70,
+    "mr": 50
+   },
+   {
+    "name": "support",
+    "hp": 2500,
+    "armor": 65,
+    "mr": 50
+   }
+  ],
+  "distance": 125,
+  "burst": "E W AA Q pickup E R",
+  "marginal": true
+ },
+ "result": {
+  "name": "Katarina lvl 11: E, W, AA, Q, pick up the W dagger, E to the Q dagger, R on 2 targets",
+  "dataVersion": "17.1.8460050+branch.main.content.beta",
+  "targetDamage": {
+   "all": 4312.867668101385,
+   "champions": 4312.867668101385,
+   "breakdown": [
+    {
+     "target": 0,
+     "damage": 2456.5807494022,
+     "sources": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R Death Lotus",
+       "damage": 1090.7414634146342,
+       "hits": 15
+      },
+      {
+       "key": "champion:Katarina:P",
+       "label": "Sinister Steel (dagger)",
+       "damage": 565.1031788617886,
+       "hits": 2
+      },
+      {
+       "key": "champion:Katarina:Q",
+       "label": "Q Bouncing Blade",
+       "damage": 253.0081300813008,
+       "hits": 1
+      },
+      {
+       "key": "champion:Katarina:E",
+       "label": "E Shunpo",
+       "damage": 213.7105691056911,
+       "hits": 2
+      },
+      {
+       "key": "rune:8112",
+       "label": "Electrocute",
+       "damage": 147.47967479674796,
+       "hits": 1
+      },
+      {
+       "key": "item:3100",
+       "label": "Lich Bane: Spellblade",
+       "damage": 135.90243902439025,
+       "hits": 1
+      },
+      {
+       "key": "champion:Katarina:AA",
+       "label": "AA",
+       "damage": 50.63529411764706,
+       "hits": 1
+      }
+     ]
+    },
+    {
+     "target": 1,
+     "damage": 1856.286918699187,
+     "sources": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R Death Lotus",
+       "damage": 1038.1756097560976,
+       "hits": 15
+      },
+      {
+       "key": "champion:Katarina:P",
+       "label": "Sinister Steel (dagger)",
+       "damage": 565.1031788617886,
+       "hits": 2
+      },
+      {
+       "key": "champion:Katarina:Q",
+       "label": "Q Bouncing Blade (bounce 1)",
+       "damage": 253.0081300813008,
+       "hits": 1
+      }
+     ]
+    }
+   ]
+  },
+  "totalDamage": 4312.867668101385,
+  "duration": 3.935416,
+  "measurementStart": 0,
+  "pendingStart": false,
+  "countedDamages": [
+   {
+    "t": 0,
+    "key": "champion:Katarina:E",
+    "label": "E Shunpo",
+    "type": "magic",
+    "raw": 131.43200000000002,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 106.85528455284555,
+    "parts": [
+     {
+      "key": "champion:Katarina:E",
+      "label": "E Shunpo",
+      "value": 106.85528455284555
+     }
+    ],
+    "tags": [
+     "ActiveSpell"
+    ],
+    "slot": "E",
+    "distance": 125,
+    "hpAfter": 2893.1447154471543,
+    "activation": 0,
+    "target": 0,
+    "instance": 1,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 0.280981,
+    "key": "champion:Katarina:AA",
+    "label": "AA",
+    "type": "physical",
+    "raw": 86.08,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.5882352941176471,
+    "final": 50.63529411764706,
+    "parts": [
+     {
+      "key": "champion:Katarina:AA",
+      "label": "AA",
+      "value": 50.63529411764706
+     }
+    ],
+    "tags": [
+     "BasicAttack"
+    ],
+    "launchDistance": 125,
+    "distance": 125,
+    "hpAfter": 2842.5094213295074,
+    "activation": 2,
+    "target": 0,
+    "instance": 3,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 0.280981,
+    "key": "item:3100",
+    "label": "Lich Bane: Spellblade",
+    "type": "magic",
+    "raw": 167.16000000000003,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 135.90243902439025,
+    "parts": [
+     {
+      "key": "item:3100",
+      "label": "Lich Bane: Spellblade",
+      "value": 135.90243902439025
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "distance": 125,
+    "hpAfter": 2706.606982305117,
+    "activation": 2,
+    "target": 0,
+    "instance": 3,
+    "cause": [
+     "item:3100"
+    ],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 0.609106,
+    "key": "champion:Katarina:Q",
+    "label": "Q Bouncing Blade",
+    "type": "magic",
+    "raw": 311.2,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 253.0081300813008,
+    "parts": [
+     {
+      "key": "champion:Katarina:Q",
+      "label": "Q Bouncing Blade",
+      "value": 253.0081300813008
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "Q",
+    "distance": 125,
+    "hpAfter": 2453.5988522238163,
+    "activation": 3,
+    "target": 0,
+    "instance": 4,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 0.759106,
+    "key": "champion:Katarina:Q",
+    "label": "Q Bouncing Blade (bounce 1)",
+    "type": "magic",
+    "raw": 311.2,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 253.0081300813008,
+    "parts": [
+     {
+      "key": "champion:Katarina:Q",
+      "label": "Q Bouncing Blade (bounce 1)",
+      "value": 253.0081300813008
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "Q",
+    "distance": 125,
+    "hpAfter": 2246.991869918699,
+    "activation": 3,
+    "target": 1,
+    "instance": 4,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 0.859106,
+    "key": "rune:8112",
+    "label": "Electrocute",
+    "type": "magic",
+    "raw": 181.4,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 147.47967479674796,
+    "parts": [
+     {
+      "key": "rune:8112",
+      "label": "Electrocute",
+      "value": 147.47967479674796
+     }
+    ],
+    "tags": [
+     "Proc"
+    ],
+    "distance": 125,
+    "hpAfter": 2306.1191774270683,
+    "activation": 3,
+    "target": 0,
+    "instance": 4,
+    "cause": [
+     "rune:8112"
+    ],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 1.4,
+    "key": "champion:Katarina:P",
+    "label": "Sinister Steel (dagger)",
+    "type": "magic",
+    "raw": 347.538455,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 282.5515894308943,
+    "parts": [
+     {
+      "key": "champion:Katarina:P",
+      "label": "Sinister Steel (dagger)",
+      "value": 282.5515894308943
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "P",
+    "distance": 125,
+    "hpAfter": 2023.567587996174,
+    "activation": 4,
+    "target": 0,
+    "instance": 5,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 1.4,
+    "key": "champion:Katarina:P",
+    "label": "Sinister Steel (dagger)",
+    "type": "magic",
+    "raw": 347.538455,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 282.5515894308943,
+    "parts": [
+     {
+      "key": "champion:Katarina:P",
+      "label": "Sinister Steel (dagger)",
+      "value": 282.5515894308943
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "P",
+    "distance": 125,
+    "hpAfter": 1964.440280487805,
+    "activation": 4,
+    "target": 1,
+    "instance": 5,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 1.4,
+    "key": "champion:Katarina:E",
+    "label": "E Shunpo",
+    "type": "magic",
+    "raw": 131.43200000000002,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 106.85528455284555,
+    "parts": [
+     {
+      "key": "champion:Katarina:E",
+      "label": "E Shunpo",
+      "value": 106.85528455284555
+     }
+    ],
+    "tags": [
+     "ActiveSpell"
+    ],
+    "slot": "E",
+    "distance": 125,
+    "hpAfter": 1916.7123034433284,
+    "activation": 5,
+    "target": 0,
+    "instance": 6,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 1.602083,
+    "key": "champion:Katarina:R",
+    "label": "R knife 1",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 1",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1851.0049863701577,
+    "activation": 6,
+    "target": 0,
+    "instance": 8,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 1.602083,
+    "key": "champion:Katarina:R",
+    "label": "R knife 1",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 1",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1898.732963414634,
+    "activation": 6,
+    "target": 1,
+    "instance": 8,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 1.609106,
+    "key": "champion:Katarina:P",
+    "label": "Sinister Steel (dagger)",
+    "type": "magic",
+    "raw": 347.538455,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 282.5515894308943,
+    "parts": [
+     {
+      "key": "champion:Katarina:P",
+      "label": "Sinister Steel (dagger)",
+      "value": 282.5515894308943
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "P",
+    "distance": 125,
+    "hpAfter": 1568.4533969392633,
+    "activation": 5,
+    "target": 0,
+    "instance": 9,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 1.609106,
+    "key": "champion:Katarina:P",
+    "label": "Sinister Steel (dagger)",
+    "type": "magic",
+    "raw": 347.538455,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 282.5515894308943,
+    "parts": [
+     {
+      "key": "champion:Katarina:P",
+      "label": "Sinister Steel (dagger)",
+      "value": 282.5515894308943
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "P",
+    "distance": 125,
+    "hpAfter": 1616.1813739837398,
+    "activation": 5,
+    "target": 1,
+    "instance": 9,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 1.76875,
+    "key": "champion:Katarina:R",
+    "label": "R knife 2",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 2",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1502.7460798660925,
+    "activation": 6,
+    "target": 0,
+    "instance": 10,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 1.76875,
+    "key": "champion:Katarina:R",
+    "label": "R knife 2",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 2",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1550.474056910569,
+    "activation": 6,
+    "target": 1,
+    "instance": 10,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 1.935416,
+    "key": "champion:Katarina:R",
+    "label": "R knife 3",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 3",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1437.0387627929217,
+    "activation": 6,
+    "target": 0,
+    "instance": 11,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 1.935416,
+    "key": "champion:Katarina:R",
+    "label": "R knife 3",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 3",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1484.7667398373983,
+    "activation": 6,
+    "target": 1,
+    "instance": 11,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 2.102083,
+    "key": "champion:Katarina:R",
+    "label": "R knife 4",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 4",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1371.331445719751,
+    "activation": 6,
+    "target": 0,
+    "instance": 12,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 2.102083,
+    "key": "champion:Katarina:R",
+    "label": "R knife 4",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 4",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1419.0594227642275,
+    "activation": 6,
+    "target": 1,
+    "instance": 12,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 2.26875,
+    "key": "champion:Katarina:R",
+    "label": "R knife 5",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 5",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1305.6241286465802,
+    "activation": 6,
+    "target": 0,
+    "instance": 13,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 2.26875,
+    "key": "champion:Katarina:R",
+    "label": "R knife 5",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 5",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1353.3521056910567,
+    "activation": 6,
+    "target": 1,
+    "instance": 13,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 2.435416,
+    "key": "champion:Katarina:R",
+    "label": "R knife 6",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 6",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1239.9168115734094,
+    "activation": 6,
+    "target": 0,
+    "instance": 14,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 2.435416,
+    "key": "champion:Katarina:R",
+    "label": "R knife 6",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 6",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1287.644788617886,
+    "activation": 6,
+    "target": 1,
+    "instance": 14,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 2.602083,
+    "key": "champion:Katarina:R",
+    "label": "R knife 7",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 7",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1174.2094945002386,
+    "activation": 6,
+    "target": 0,
+    "instance": 15,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 2.602083,
+    "key": "champion:Katarina:R",
+    "label": "R knife 7",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 7",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1221.9374715447152,
+    "activation": 6,
+    "target": 1,
+    "instance": 15,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 2.76875,
+    "key": "champion:Katarina:R",
+    "label": "R knife 8",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1.2,
+    "resistMult": 0.8130081300813008,
+    "final": 78.84878048780487,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 8",
+      "value": 65.70731707317073
+     },
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 13.141463414634146
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "amplifiers": [
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 0.2,
+      "bucket": "multiplicative"
+     }
+    ],
+    "distance": 125,
+    "hpAfter": 1095.3607140124338,
+    "activation": 6,
+    "target": 0,
+    "instance": 16,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 2.76875,
+    "key": "champion:Katarina:R",
+    "label": "R knife 8",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 8",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1156.2301544715444,
+    "activation": 6,
+    "target": 1,
+    "instance": 16,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 2.935416,
+    "key": "champion:Katarina:R",
+    "label": "R knife 9",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1.2,
+    "resistMult": 0.8130081300813008,
+    "final": 78.84878048780487,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 9",
+      "value": 65.70731707317073
+     },
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 13.141463414634146
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "amplifiers": [
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 0.2,
+      "bucket": "multiplicative"
+     }
+    ],
+    "distance": 125,
+    "hpAfter": 1016.5119335246291,
+    "activation": 6,
+    "target": 0,
+    "instance": 17,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 2.935416,
+    "key": "champion:Katarina:R",
+    "label": "R knife 9",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 9",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1090.5228373983737,
+    "activation": 6,
+    "target": 1,
+    "instance": 17,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 3.102083,
+    "key": "champion:Katarina:R",
+    "label": "R knife 10",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1.2,
+    "resistMult": 0.8130081300813008,
+    "final": 78.84878048780487,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 10",
+      "value": 65.70731707317073
+     },
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 13.141463414634146
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "amplifiers": [
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 0.2,
+      "bucket": "multiplicative"
+     }
+    ],
+    "distance": 125,
+    "hpAfter": 937.663153036824,
+    "activation": 6,
+    "target": 0,
+    "instance": 18,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 3.102083,
+    "key": "champion:Katarina:R",
+    "label": "R knife 10",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 10",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1024.815520325203,
+    "activation": 6,
+    "target": 1,
+    "instance": 18,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 3.26875,
+    "key": "champion:Katarina:R",
+    "label": "R knife 11",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1.2,
+    "resistMult": 0.8130081300813008,
+    "final": 78.84878048780487,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 11",
+      "value": 65.70731707317073
+     },
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 13.141463414634146
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "amplifiers": [
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 0.2,
+      "bucket": "multiplicative"
+     }
+    ],
+    "distance": 125,
+    "hpAfter": 858.814372549019,
+    "activation": 6,
+    "target": 0,
+    "instance": 19,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 3.26875,
+    "key": "champion:Katarina:R",
+    "label": "R knife 11",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 11",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 959.1082032520321,
+    "activation": 6,
+    "target": 1,
+    "instance": 19,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 3.435416,
+    "key": "champion:Katarina:R",
+    "label": "R knife 12",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1.2,
+    "resistMult": 0.8130081300813008,
+    "final": 78.84878048780487,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 12",
+      "value": 65.70731707317073
+     },
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 13.141463414634146
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "amplifiers": [
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 0.2,
+      "bucket": "multiplicative"
+     }
+    ],
+    "distance": 125,
+    "hpAfter": 779.965592061214,
+    "activation": 6,
+    "target": 0,
+    "instance": 20,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 3.435416,
+    "key": "champion:Katarina:R",
+    "label": "R knife 12",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1.2,
+    "resistMult": 0.8130081300813008,
+    "final": 78.84878048780487,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 12",
+      "value": 65.70731707317073
+     },
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 13.141463414634146
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "amplifiers": [
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 0.2,
+      "bucket": "multiplicative"
+     }
+    ],
+    "distance": 125,
+    "hpAfter": 880.2594227642273,
+    "activation": 6,
+    "target": 1,
+    "instance": 20,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 3.602083,
+    "key": "champion:Katarina:R",
+    "label": "R knife 13",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1.2,
+    "resistMult": 0.8130081300813008,
+    "final": 78.84878048780487,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 13",
+      "value": 65.70731707317073
+     },
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 13.141463414634146
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "amplifiers": [
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 0.2,
+      "bucket": "multiplicative"
+     }
+    ],
+    "distance": 125,
+    "hpAfter": 701.116811573409,
+    "activation": 6,
+    "target": 0,
+    "instance": 21,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 3.602083,
+    "key": "champion:Katarina:R",
+    "label": "R knife 13",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1.2,
+    "resistMult": 0.8130081300813008,
+    "final": 78.84878048780487,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 13",
+      "value": 65.70731707317073
+     },
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 13.141463414634146
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "amplifiers": [
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 0.2,
+      "bucket": "multiplicative"
+     }
+    ],
+    "distance": 125,
+    "hpAfter": 801.4106422764225,
+    "activation": 6,
+    "target": 1,
+    "instance": 21,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 3.76875,
+    "key": "champion:Katarina:R",
+    "label": "R knife 14",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1.2,
+    "resistMult": 0.8130081300813008,
+    "final": 78.84878048780487,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 14",
+      "value": 65.70731707317073
+     },
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 13.141463414634146
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "amplifiers": [
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 0.2,
+      "bucket": "multiplicative"
+     }
+    ],
+    "distance": 125,
+    "hpAfter": 622.268031085604,
+    "activation": 6,
+    "target": 0,
+    "instance": 22,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 3.76875,
+    "key": "champion:Katarina:R",
+    "label": "R knife 14",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1.2,
+    "resistMult": 0.8130081300813008,
+    "final": 78.84878048780487,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 14",
+      "value": 65.70731707317073
+     },
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 13.141463414634146
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "amplifiers": [
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 0.2,
+      "bucket": "multiplicative"
+     }
+    ],
+    "distance": 125,
+    "hpAfter": 722.5618617886178,
+    "activation": 6,
+    "target": 1,
+    "instance": 22,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 3.935416,
+    "key": "champion:Katarina:R",
+    "label": "R knife 15",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1.2,
+    "resistMult": 0.8130081300813008,
+    "final": 78.84878048780487,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 15",
+      "value": 65.70731707317073
+     },
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 13.141463414634146
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "amplifiers": [
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 0.2,
+      "bucket": "multiplicative"
+     }
+    ],
+    "distance": 125,
+    "hpAfter": 543.419250597799,
+    "activation": 6,
+    "target": 0,
+    "instance": 23,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 3.935416,
+    "key": "champion:Katarina:R",
+    "label": "R knife 15",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1.2,
+    "resistMult": 0.8130081300813008,
+    "final": 78.84878048780487,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 15",
+      "value": 65.70731707317073
+     },
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 13.141463414634146
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "amplifiers": [
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 0.2,
+      "bucket": "multiplicative"
+     }
+    ],
+    "distance": 125,
+    "hpAfter": 643.713081300813,
+    "activation": 6,
+    "target": 1,
+    "instance": 23,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   }
+  ],
+  "movement": {
+   "mode": "approach",
+   "reactionMs": 0,
+   "initial": 125,
+   "distance": 125,
+   "walked": 0,
+   "segments": [
+    {
+     "start": 0,
+     "end": 0,
+     "from": 125,
+     "to": 125,
+     "units": 0,
+     "kind": "blink"
+    },
+    {
+     "start": 1.4,
+     "end": 1.4,
+     "from": 125,
+     "to": 125,
+     "units": 0,
+     "kind": "blink"
+    }
+   ],
+   "energy": []
+  },
+  "combatStartAt": null,
+  "dps": 1095.9115041717025,
+  "byType": {
+   "physical": 50.63529411764706,
+   "magic": 4262.232373983738,
+   "true": 0
+  },
+  "targetHp": {
+   "max": 3000,
+   "left": 543.419250597799
+  },
+  "targets": [
+   {
+    "name": "carry",
+    "secondary": false,
+    "max": 3000,
+    "left": 543.419250597799,
+    "damage": 2456.580749402201
+   },
+   {
+    "name": "support",
+    "secondary": false,
+    "max": 2500,
+    "left": 643.713081300813,
+    "damage": 1856.286918699187
+   }
+  ],
+  "killedAt": null,
+  "mana": {
+   "start": 0,
+   "spent": 0,
+   "left": 0
+  },
+  "stats": {
+   "hp": 1729.7,
+   "ad": 86.08,
+   "ap": 228,
+   "attackSpeed": 0.81620623,
+   "basicAbilityHaste": 10,
+   "ultimateAbilityHaste": 10,
+   "magicPenFlat": 27
+  },
+  "bySource": [
+   {
+    "key": "champion:Katarina:R",
+    "label": "R Death Lotus",
+    "damage": 1971.2195121951227,
+    "share": 0.45705541275345807
+   },
+   {
+    "key": "champion:Katarina:P",
+    "label": "P Voracity",
+    "damage": 1130.2063577235772,
+    "share": 0.2620544947582678
+   },
+   {
+    "key": "champion:Katarina:Q",
+    "label": "Q Bouncing Blade",
+    "damage": 506.0162601626016,
+    "share": 0.11732710092293665
+   },
+   {
+    "key": "champion:Katarina:E",
+    "label": "E Shunpo",
+    "damage": 213.7105691056911,
+    "share": 0.04955184938465107
+   },
+   {
+    "key": "item:4645",
+    "label": "Shadowflame",
+    "damage": 157.69756097560975,
+    "share": 0.03656443302027663
+   },
+   {
+    "key": "rune:8112",
+    "label": "Electrocute",
+    "damage": 147.47967479674796,
+    "share": 0.034195270095470284
+   },
+   {
+    "key": "item:3100",
+    "label": "Lich Bane",
+    "damage": 135.90243902439025,
+    "share": 0.031510922542220585
+   },
+   {
+    "key": "champion:Katarina:AA",
+    "label": "Basic attacks",
+    "damage": 50.63529411764706,
+    "share": 0.011740516522719506
+   }
+  ],
+  "spans": [
+   {
+    "activation": 0,
+    "row": "E",
+    "name": "E Shunpo",
+    "free": 0,
+    "start": 0,
+    "distance": 125,
+    "busyEnd": 0.15,
+    "casts": [
+     {
+      "t": 0,
+      "text": "E Shunpo cast"
+     }
+    ]
+   },
+   {
+    "activation": 1,
+    "row": "W",
+    "name": "W Preparation",
+    "free": 0.15,
+    "start": 0.15,
+    "distance": 125,
+    "busyEnd": 0.15,
+    "casts": [
+     {
+      "t": 0.15,
+      "text": "W Preparation cast"
+     }
+    ]
+   },
+   {
+    "activation": 2,
+    "row": "AA",
+    "name": "AA",
+    "free": 0.15,
+    "start": 0.15,
+    "distance": 125,
+    "busyEnd": 0.28098077540147504,
+    "casts": []
+   },
+   {
+    "activation": 3,
+    "row": "Q",
+    "name": "Q Bouncing Blade",
+    "free": 0.28098077540147504,
+    "start": 0.280981,
+    "distance": 125,
+    "busyEnd": 0.5309809999999999,
+    "casts": [
+     {
+      "t": 0.530981,
+      "text": "Q Bouncing Blade cast"
+     }
+    ]
+   },
+   {
+    "activation": 4,
+    "row": "pickup",
+    "name": "pickup",
+    "free": 0.5309809999999999,
+    "start": 1.4,
+    "waited": "its moment",
+    "busyEnd": 1.4,
+    "casts": []
+   },
+   {
+    "activation": 5,
+    "row": "E",
+    "name": "E Shunpo",
+    "free": 1.4,
+    "start": 1.4,
+    "distance": 125,
+    "busyEnd": 1.5499999999999998,
+    "casts": [
+     {
+      "t": 1.4,
+      "text": "E Shunpo cast"
+     }
+    ]
+   },
+   {
+    "activation": 6,
+    "row": "R",
+    "name": "R Death Lotus (15 knives)",
+    "free": 1.5499999999999998,
+    "start": 1.5499999999999998,
+    "distance": 125,
+    "busyEnd": 4.05,
+    "casts": [
+     {
+      "t": 1.5499999999999998,
+      "text": "R Death Lotus cast"
+     }
+    ]
+   }
+  ],
+  "buffs": [
+   {
+    "source": "item:4645",
+    "label": "Shadowflame: Cinderbloom",
+    "start": 2.76875,
+    "end": 10.280981
+   }
+  ],
+  "forms": [],
+  "statSamples": [
+   {
+    "t": 0,
+    "stats": {
+     "ad": 86.08,
+     "ap": 228,
+     "armor": 73.243,
+     "mr": 49.989,
+     "hp": 1729.7,
+     "attackSpeed": 1.145,
+     "abilityHaste": 10,
+     "moveSpeed": 402.8,
+     "critChance": 0,
+     "lethality": 0,
+     "magicPenFlat": 27,
+     "magicPenPercent": 0,
+     "armorPenPercent": 0,
+     "attackRange": 125
+    }
+   },
+   {
+    "t": 0.280981,
+    "stats": {
+     "ad": 86.08,
+     "ap": 228,
+     "armor": 73.243,
+     "mr": 49.989,
+     "hp": 1729.7,
+     "attackSpeed": 0.816,
+     "abilityHaste": 10,
+     "moveSpeed": 402.8,
+     "critChance": 0,
+     "lethality": 0,
+     "magicPenFlat": 27,
+     "magicPenPercent": 0,
+     "armorPenPercent": 0,
+     "attackRange": 125
+    }
+   }
+  ],
+  "endState": {
+   "at": 4.05,
+   "wait": {
+    "AA": 0,
+    "Q": 2.844617363636363,
+    "W": 9.736363636363638,
+    "E": 0,
+    "R": 54.54545454545455,
+    "item:3020": 0,
+    "item:3100": 0,
+    "item:4645": 0
+   }
+  },
+  "marginal": [
+   {
+    "key": "item:4645",
+    "label": "Shadowflame",
+    "metric": "damage",
+    "without": 2824.242410059677,
+    "delta": 1488.6252580417083,
+    "share": 0.34515903862569297,
+    "heal": {
+     "metric": "heal",
+     "without": 46.75542961482353,
+     "delta": 5.5,
+     "share": 0.10525222049728955
+    }
+   },
+   {
+    "key": "item:3100",
+    "label": "Lich Bane",
+    "metric": "damage",
+    "without": 3153.4140095648063,
+    "delta": 1159.4536585365788,
+    "share": 0.2688358993975335,
+    "heal": {
+     "metric": "heal",
+     "without": 47.25542961482353,
+     "delta": 5.000000000000001,
+     "share": 0.0956838368157178
+    }
+   },
+   {
+    "key": "item:3020",
+    "label": "Sorcerer's Shoes",
+    "metric": "damage",
+    "without": 3874.1359015250578,
+    "delta": 438.73176657632706,
+    "share": 0.10172622958530653,
+    "heal": {
+     "metric": "heal",
+     "without": 52.25542961482353,
+     "delta": 0,
+     "share": 0
+    }
+   },
+   {
+    "key": "rune:8112",
+    "label": "Electrocute",
+    "metric": "damage",
+    "without": 4139.105066475368,
+    "delta": 173.76260162601625,
+    "share": 0.04028934226551639,
+    "heal": {
+     "metric": "heal",
+     "without": 52.25542961482352,
+     "delta": 5.8015181120056355e-15,
+     "share": 1.1102230246251565e-16
+    }
+   },
+   {
+    "key": "rune:5008",
+    "label": "Adaptive Force",
+    "metric": "damage",
+    "without": 4215.448155906266,
+    "delta": 97.41951219511871,
+    "share": 0.02258810603340511,
+    "heal": {
+     "metric": "heal",
+     "without": 51.805429614823524,
+     "delta": 0.4500000000000043,
+     "share": 0.008611545313414681
+    }
+   },
+   {
+    "key": "rune:8139",
+    "label": "Taste of Blood",
+    "metric": "damage",
+    "without": 4312.867668101385,
+    "delta": 0,
+    "share": 0,
+    "heal": {
+     "metric": "heal",
+     "without": 10.737782556,
+     "delta": 41.51764705882353,
+     "share": 0.794513553229807
+    }
+   },
+   {
+    "key": "rune:8138",
+    "label": "Eyeball Collection",
+    "metric": "damage",
+    "without": 4312.867668101385,
+    "delta": 0,
+    "share": 0,
+    "heal": {
+     "metric": "heal",
+     "without": 52.25542961482353,
+     "delta": 0,
+     "share": 0
+    }
+   },
+   {
+    "key": "rune:8135",
+    "label": "Treasure Hunter",
+    "metric": "damage",
+    "without": 4312.867668101385,
+    "delta": 0,
+    "share": 0,
+    "heal": {
+     "metric": "heal",
+     "without": 52.25542961482353,
+     "delta": 0,
+     "share": 0
+    }
+   },
+   {
+    "key": "rune:5001",
+    "label": "Health Scaling",
+    "metric": "damage",
+    "without": 4312.867668101385,
+    "delta": 0,
+    "share": 0,
+    "heal": {
+     "metric": "heal",
+     "without": 52.25542961482353,
+     "delta": 0,
+     "share": 0
+    }
+   }
+  ],
+  "totalHeal": 52.25542961482353,
+  "hps": 13.278247995846824,
+  "healBySource": [
+   {
+    "key": "rune:8139",
+    "label": "Taste of Blood",
+    "heal": 41.51764705882353,
+    "share": 0.7945135532298071,
+    "via": [
+     "own heal"
+    ],
+    "effective": 0
+   },
+   {
+    "key": "vamp:regen",
+    "label": "Base health regen",
+    "heal": 10.737782556,
+    "share": 0.20548644677019298,
+    "via": [
+     "regen"
+    ],
+    "effective": 0
+   }
+  ],
+  "heals": [
+   {
+    "t": 0,
+    "key": "rune:8139",
+    "label": "Taste of Blood",
+    "kind": "heal",
+    "final": 41.51764705882353,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "rune:8139",
+      "label": "Taste of Blood",
+      "value": 41.51764705882353,
+      "via": "own heal"
+     }
+    ],
+    "activation": 0
+   },
+   {
+    "t": 1.4,
+    "from": 0,
+    "key": "vamp:regen",
+    "label": "Health regen",
+    "kind": "regen",
+    "final": 3.8199000000000005,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "vamp:regen",
+      "label": "Base health regen",
+      "value": 3.8199000000000005,
+      "via": "regen"
+     }
+    ],
+    "activation": 4
+   },
+   {
+    "t": 2.435416,
+    "from": 1.4,
+    "key": "vamp:regen",
+    "label": "Health regen",
+    "kind": "regen",
+    "final": 2.8251325560000007,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "vamp:regen",
+      "label": "Base health regen",
+      "value": 2.8251325560000007,
+      "via": "regen"
+     }
+    ],
+    "activation": -1
+   },
+   {
+    "t": 3.435416,
+    "from": 2.435416,
+    "key": "vamp:regen",
+    "label": "Health regen",
+    "kind": "regen",
+    "final": 2.7285,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "vamp:regen",
+      "label": "Base health regen",
+      "value": 2.7285,
+      "via": "regen"
+     }
+    ],
+    "activation": -1
+   },
+   {
+    "t": 3.935416,
+    "from": 3.435416,
+    "key": "vamp:regen",
+    "label": "Health regen",
+    "kind": "regen",
+    "final": 1.3642500000000004,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "vamp:regen",
+      "label": "Base health regen",
+      "value": 1.3642500000000004,
+      "via": "regen"
+     }
+    ],
+    "activation": -1
+   }
+  ],
+  "self": {
+   "startHp": 1729.7,
+   "minHp": 1729.7,
+   "endHp": 1729.7,
+   "diedAt": null,
+   "damageTaken": 0,
+   "absorbed": 0,
+   "struck": 0,
+   "redirected": 0,
+   "attackReduced": 0,
+   "effectiveHeal": 0,
+   "overheal": 52.25542961482353,
+   "shieldsGiven": 0,
+   "shieldBySource": [],
+   "multipliers": {
+    "selfHeal": 1,
+    "selfShield": 1,
+    "allyHeal": 1,
+    "allyShield": 1
+   }
+  },
+  "ally": {
+   "heal": 0,
+   "shield": 0,
+   "hps": 0,
+   "bySource": [],
+   "effects": []
+  },
+  "shields": [],
+  "hpSamples": [
+   {
+    "t": 0,
+    "hp": 1729.7,
+    "max": 1729.7,
+    "shield": 0
+   }
+  ],
+  "damages": [
+   {
+    "t": 0,
+    "key": "champion:Katarina:E",
+    "label": "E Shunpo",
+    "type": "magic",
+    "raw": 131.43200000000002,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 106.85528455284555,
+    "parts": [
+     {
+      "key": "champion:Katarina:E",
+      "label": "E Shunpo",
+      "value": 106.85528455284555
+     }
+    ],
+    "tags": [
+     "ActiveSpell"
+    ],
+    "slot": "E",
+    "distance": 125,
+    "hpAfter": 2893.1447154471543,
+    "activation": 0,
+    "target": 0,
+    "instance": 1,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 0.280981,
+    "key": "champion:Katarina:AA",
+    "label": "AA",
+    "type": "physical",
+    "raw": 86.08,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.5882352941176471,
+    "final": 50.63529411764706,
+    "parts": [
+     {
+      "key": "champion:Katarina:AA",
+      "label": "AA",
+      "value": 50.63529411764706
+     }
+    ],
+    "tags": [
+     "BasicAttack"
+    ],
+    "launchDistance": 125,
+    "distance": 125,
+    "hpAfter": 2842.5094213295074,
+    "activation": 2,
+    "target": 0,
+    "instance": 3,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 0.280981,
+    "key": "item:3100",
+    "label": "Lich Bane: Spellblade",
+    "type": "magic",
+    "raw": 167.16000000000003,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 135.90243902439025,
+    "parts": [
+     {
+      "key": "item:3100",
+      "label": "Lich Bane: Spellblade",
+      "value": 135.90243902439025
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "distance": 125,
+    "hpAfter": 2706.606982305117,
+    "activation": 2,
+    "target": 0,
+    "instance": 3,
+    "cause": [
+     "item:3100"
+    ],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 0.609106,
+    "key": "champion:Katarina:Q",
+    "label": "Q Bouncing Blade",
+    "type": "magic",
+    "raw": 311.2,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 253.0081300813008,
+    "parts": [
+     {
+      "key": "champion:Katarina:Q",
+      "label": "Q Bouncing Blade",
+      "value": 253.0081300813008
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "Q",
+    "distance": 125,
+    "hpAfter": 2453.5988522238163,
+    "activation": 3,
+    "target": 0,
+    "instance": 4,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 0.759106,
+    "key": "champion:Katarina:Q",
+    "label": "Q Bouncing Blade (bounce 1)",
+    "type": "magic",
+    "raw": 311.2,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 253.0081300813008,
+    "parts": [
+     {
+      "key": "champion:Katarina:Q",
+      "label": "Q Bouncing Blade (bounce 1)",
+      "value": 253.0081300813008
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "Q",
+    "distance": 125,
+    "hpAfter": 2246.991869918699,
+    "activation": 3,
+    "target": 1,
+    "instance": 4,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 0.859106,
+    "key": "rune:8112",
+    "label": "Electrocute",
+    "type": "magic",
+    "raw": 181.4,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 147.47967479674796,
+    "parts": [
+     {
+      "key": "rune:8112",
+      "label": "Electrocute",
+      "value": 147.47967479674796
+     }
+    ],
+    "tags": [
+     "Proc"
+    ],
+    "distance": 125,
+    "hpAfter": 2306.1191774270683,
+    "activation": 3,
+    "target": 0,
+    "instance": 4,
+    "cause": [
+     "rune:8112"
+    ],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 1.4,
+    "key": "champion:Katarina:P",
+    "label": "Sinister Steel (dagger)",
+    "type": "magic",
+    "raw": 347.538455,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 282.5515894308943,
+    "parts": [
+     {
+      "key": "champion:Katarina:P",
+      "label": "Sinister Steel (dagger)",
+      "value": 282.5515894308943
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "P",
+    "distance": 125,
+    "hpAfter": 2023.567587996174,
+    "activation": 4,
+    "target": 0,
+    "instance": 5,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 1.4,
+    "key": "champion:Katarina:P",
+    "label": "Sinister Steel (dagger)",
+    "type": "magic",
+    "raw": 347.538455,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 282.5515894308943,
+    "parts": [
+     {
+      "key": "champion:Katarina:P",
+      "label": "Sinister Steel (dagger)",
+      "value": 282.5515894308943
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "P",
+    "distance": 125,
+    "hpAfter": 1964.440280487805,
+    "activation": 4,
+    "target": 1,
+    "instance": 5,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 1.4,
+    "key": "champion:Katarina:E",
+    "label": "E Shunpo",
+    "type": "magic",
+    "raw": 131.43200000000002,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 106.85528455284555,
+    "parts": [
+     {
+      "key": "champion:Katarina:E",
+      "label": "E Shunpo",
+      "value": 106.85528455284555
+     }
+    ],
+    "tags": [
+     "ActiveSpell"
+    ],
+    "slot": "E",
+    "distance": 125,
+    "hpAfter": 1916.7123034433284,
+    "activation": 5,
+    "target": 0,
+    "instance": 6,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 1.602083,
+    "key": "champion:Katarina:R",
+    "label": "R knife 1",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 1",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1851.0049863701577,
+    "activation": 6,
+    "target": 0,
+    "instance": 8,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 1.602083,
+    "key": "champion:Katarina:R",
+    "label": "R knife 1",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 1",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1898.732963414634,
+    "activation": 6,
+    "target": 1,
+    "instance": 8,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 1.609106,
+    "key": "champion:Katarina:P",
+    "label": "Sinister Steel (dagger)",
+    "type": "magic",
+    "raw": 347.538455,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 282.5515894308943,
+    "parts": [
+     {
+      "key": "champion:Katarina:P",
+      "label": "Sinister Steel (dagger)",
+      "value": 282.5515894308943
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "P",
+    "distance": 125,
+    "hpAfter": 1568.4533969392633,
+    "activation": 5,
+    "target": 0,
+    "instance": 9,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 1.609106,
+    "key": "champion:Katarina:P",
+    "label": "Sinister Steel (dagger)",
+    "type": "magic",
+    "raw": 347.538455,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 282.5515894308943,
+    "parts": [
+     {
+      "key": "champion:Katarina:P",
+      "label": "Sinister Steel (dagger)",
+      "value": 282.5515894308943
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "P",
+    "distance": 125,
+    "hpAfter": 1616.1813739837398,
+    "activation": 5,
+    "target": 1,
+    "instance": 9,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 1.76875,
+    "key": "champion:Katarina:R",
+    "label": "R knife 2",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 2",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1502.7460798660925,
+    "activation": 6,
+    "target": 0,
+    "instance": 10,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 1.76875,
+    "key": "champion:Katarina:R",
+    "label": "R knife 2",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 2",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1550.474056910569,
+    "activation": 6,
+    "target": 1,
+    "instance": 10,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 1.935416,
+    "key": "champion:Katarina:R",
+    "label": "R knife 3",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 3",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1437.0387627929217,
+    "activation": 6,
+    "target": 0,
+    "instance": 11,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 1.935416,
+    "key": "champion:Katarina:R",
+    "label": "R knife 3",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 3",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1484.7667398373983,
+    "activation": 6,
+    "target": 1,
+    "instance": 11,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 2.102083,
+    "key": "champion:Katarina:R",
+    "label": "R knife 4",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 4",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1371.331445719751,
+    "activation": 6,
+    "target": 0,
+    "instance": 12,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 2.102083,
+    "key": "champion:Katarina:R",
+    "label": "R knife 4",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 4",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1419.0594227642275,
+    "activation": 6,
+    "target": 1,
+    "instance": 12,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 2.26875,
+    "key": "champion:Katarina:R",
+    "label": "R knife 5",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 5",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1305.6241286465802,
+    "activation": 6,
+    "target": 0,
+    "instance": 13,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 2.26875,
+    "key": "champion:Katarina:R",
+    "label": "R knife 5",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 5",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1353.3521056910567,
+    "activation": 6,
+    "target": 1,
+    "instance": 13,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 2.435416,
+    "key": "champion:Katarina:R",
+    "label": "R knife 6",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 6",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1239.9168115734094,
+    "activation": 6,
+    "target": 0,
+    "instance": 14,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 2.435416,
+    "key": "champion:Katarina:R",
+    "label": "R knife 6",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 6",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1287.644788617886,
+    "activation": 6,
+    "target": 1,
+    "instance": 14,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 2.602083,
+    "key": "champion:Katarina:R",
+    "label": "R knife 7",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 7",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1174.2094945002386,
+    "activation": 6,
+    "target": 0,
+    "instance": 15,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 2.602083,
+    "key": "champion:Katarina:R",
+    "label": "R knife 7",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 7",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1221.9374715447152,
+    "activation": 6,
+    "target": 1,
+    "instance": 15,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 2.76875,
+    "key": "champion:Katarina:R",
+    "label": "R knife 8",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1.2,
+    "resistMult": 0.8130081300813008,
+    "final": 78.84878048780487,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 8",
+      "value": 65.70731707317073
+     },
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 13.141463414634146
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "amplifiers": [
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 0.2,
+      "bucket": "multiplicative"
+     }
+    ],
+    "distance": 125,
+    "hpAfter": 1095.3607140124338,
+    "activation": 6,
+    "target": 0,
+    "instance": 16,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 2.76875,
+    "key": "champion:Katarina:R",
+    "label": "R knife 8",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 8",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1156.2301544715444,
+    "activation": 6,
+    "target": 1,
+    "instance": 16,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 2.935416,
+    "key": "champion:Katarina:R",
+    "label": "R knife 9",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1.2,
+    "resistMult": 0.8130081300813008,
+    "final": 78.84878048780487,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 9",
+      "value": 65.70731707317073
+     },
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 13.141463414634146
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "amplifiers": [
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 0.2,
+      "bucket": "multiplicative"
+     }
+    ],
+    "distance": 125,
+    "hpAfter": 1016.5119335246291,
+    "activation": 6,
+    "target": 0,
+    "instance": 17,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 2.935416,
+    "key": "champion:Katarina:R",
+    "label": "R knife 9",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 9",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1090.5228373983737,
+    "activation": 6,
+    "target": 1,
+    "instance": 17,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 3.102083,
+    "key": "champion:Katarina:R",
+    "label": "R knife 10",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1.2,
+    "resistMult": 0.8130081300813008,
+    "final": 78.84878048780487,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 10",
+      "value": 65.70731707317073
+     },
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 13.141463414634146
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "amplifiers": [
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 0.2,
+      "bucket": "multiplicative"
+     }
+    ],
+    "distance": 125,
+    "hpAfter": 937.663153036824,
+    "activation": 6,
+    "target": 0,
+    "instance": 18,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 3.102083,
+    "key": "champion:Katarina:R",
+    "label": "R knife 10",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 10",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 1024.815520325203,
+    "activation": 6,
+    "target": 1,
+    "instance": 18,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 3.26875,
+    "key": "champion:Katarina:R",
+    "label": "R knife 11",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1.2,
+    "resistMult": 0.8130081300813008,
+    "final": 78.84878048780487,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 11",
+      "value": 65.70731707317073
+     },
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 13.141463414634146
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "amplifiers": [
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 0.2,
+      "bucket": "multiplicative"
+     }
+    ],
+    "distance": 125,
+    "hpAfter": 858.814372549019,
+    "activation": 6,
+    "target": 0,
+    "instance": 19,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 3.26875,
+    "key": "champion:Katarina:R",
+    "label": "R knife 11",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.8130081300813008,
+    "final": 65.70731707317073,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 11",
+      "value": 65.70731707317073
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "distance": 125,
+    "hpAfter": 959.1082032520321,
+    "activation": 6,
+    "target": 1,
+    "instance": 19,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 3.435416,
+    "key": "champion:Katarina:R",
+    "label": "R knife 12",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1.2,
+    "resistMult": 0.8130081300813008,
+    "final": 78.84878048780487,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 12",
+      "value": 65.70731707317073
+     },
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 13.141463414634146
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "amplifiers": [
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 0.2,
+      "bucket": "multiplicative"
+     }
+    ],
+    "distance": 125,
+    "hpAfter": 779.965592061214,
+    "activation": 6,
+    "target": 0,
+    "instance": 20,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 3.435416,
+    "key": "champion:Katarina:R",
+    "label": "R knife 12",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1.2,
+    "resistMult": 0.8130081300813008,
+    "final": 78.84878048780487,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 12",
+      "value": 65.70731707317073
+     },
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 13.141463414634146
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "amplifiers": [
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 0.2,
+      "bucket": "multiplicative"
+     }
+    ],
+    "distance": 125,
+    "hpAfter": 880.2594227642273,
+    "activation": 6,
+    "target": 1,
+    "instance": 20,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 3.602083,
+    "key": "champion:Katarina:R",
+    "label": "R knife 13",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1.2,
+    "resistMult": 0.8130081300813008,
+    "final": 78.84878048780487,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 13",
+      "value": 65.70731707317073
+     },
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 13.141463414634146
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "amplifiers": [
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 0.2,
+      "bucket": "multiplicative"
+     }
+    ],
+    "distance": 125,
+    "hpAfter": 701.116811573409,
+    "activation": 6,
+    "target": 0,
+    "instance": 21,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 3.602083,
+    "key": "champion:Katarina:R",
+    "label": "R knife 13",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1.2,
+    "resistMult": 0.8130081300813008,
+    "final": 78.84878048780487,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 13",
+      "value": 65.70731707317073
+     },
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 13.141463414634146
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "amplifiers": [
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 0.2,
+      "bucket": "multiplicative"
+     }
+    ],
+    "distance": 125,
+    "hpAfter": 801.4106422764225,
+    "activation": 6,
+    "target": 1,
+    "instance": 21,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 3.76875,
+    "key": "champion:Katarina:R",
+    "label": "R knife 14",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1.2,
+    "resistMult": 0.8130081300813008,
+    "final": 78.84878048780487,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 14",
+      "value": 65.70731707317073
+     },
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 13.141463414634146
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "amplifiers": [
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 0.2,
+      "bucket": "multiplicative"
+     }
+    ],
+    "distance": 125,
+    "hpAfter": 622.268031085604,
+    "activation": 6,
+    "target": 0,
+    "instance": 22,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 3.76875,
+    "key": "champion:Katarina:R",
+    "label": "R knife 14",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1.2,
+    "resistMult": 0.8130081300813008,
+    "final": 78.84878048780487,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 14",
+      "value": 65.70731707317073
+     },
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 13.141463414634146
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "amplifiers": [
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 0.2,
+      "bucket": "multiplicative"
+     }
+    ],
+    "distance": 125,
+    "hpAfter": 722.5618617886178,
+    "activation": 6,
+    "target": 1,
+    "instance": 22,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   },
+   {
+    "t": 3.935416,
+    "key": "champion:Katarina:R",
+    "label": "R knife 15",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1.2,
+    "resistMult": 0.8130081300813008,
+    "final": 78.84878048780487,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 15",
+      "value": 65.70731707317073
+     },
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 13.141463414634146
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "amplifiers": [
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 0.2,
+      "bucket": "multiplicative"
+     }
+    ],
+    "distance": 125,
+    "hpAfter": 543.419250597799,
+    "activation": 6,
+    "target": 0,
+    "instance": 23,
+    "cause": [],
+    "targetArmor": 70,
+    "targetMr": 50
+   },
+   {
+    "t": 3.935416,
+    "key": "champion:Katarina:R",
+    "label": "R knife 15",
+    "type": "magic",
+    "raw": 80.82,
+    "dealtMult": 1,
+    "receivedMult": 1.2,
+    "resistMult": 0.8130081300813008,
+    "final": 78.84878048780487,
+    "parts": [
+     {
+      "key": "champion:Katarina:R",
+      "label": "R knife 15",
+      "value": 65.70731707317073
+     },
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 13.141463414634146
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE",
+     "Periodic"
+    ],
+    "slot": "R",
+    "amplifiers": [
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 0.2,
+      "bucket": "multiplicative"
+     }
+    ],
+    "distance": 125,
+    "hpAfter": 643.713081300813,
+    "activation": 6,
+    "target": 1,
+    "instance": 23,
+    "cause": [],
+    "targetArmor": 65,
+    "targetMr": 50
+   }
+  ],
+  "log": [
+   {
+    "t": 0,
+    "kind": "action",
+    "text": "E Shunpo",
+    "activation": 0
+   },
+   {
+    "t": 0,
+    "kind": "note",
+    "text": "blink",
+    "activation": 0
+   },
+   {
+    "t": 0,
+    "kind": "damage",
+    "text": "E Shunpo",
+    "activation": 0,
+    "damage": {
+     "t": 0,
+     "key": "champion:Katarina:E",
+     "label": "E Shunpo",
+     "type": "magic",
+     "raw": 131.43200000000002,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.8130081300813008,
+     "final": 106.85528455284555,
+     "parts": [
+      {
+       "key": "champion:Katarina:E",
+       "label": "E Shunpo",
+       "value": 106.85528455284555
+      }
+     ],
+     "tags": [
+      "ActiveSpell"
+     ],
+     "slot": "E",
+     "distance": 125,
+     "hpAfter": 2893.1447154471543,
+     "activation": 0,
+     "target": 0,
+     "instance": 1,
+     "cause": [],
+     "targetArmor": 70,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 0,
+    "kind": "stack",
+    "text": "Electrocute: 1/3",
+    "activation": 0,
+    "source": "rune:8112"
+   },
+   {
+    "t": 0,
+    "kind": "proc",
+    "text": "Taste of Blood",
+    "activation": 0,
+    "source": "rune:8139",
+    "quiet": true
+   },
+   {
+    "t": 0,
+    "kind": "heal",
+    "text": "Taste of Blood",
+    "activation": 0,
+    "source": "rune:8139",
+    "amount": 41.51764705882353
+   },
+   {
+    "t": 0,
+    "kind": "cast",
+    "text": "E Shunpo cast",
+    "activation": 0
+   },
+   {
+    "t": 0,
+    "kind": "proc",
+    "text": "Lich Bane: Spellblade (empowered)",
+    "activation": 0,
+    "source": "item:3100"
+   },
+   {
+    "t": 0.15,
+    "kind": "action",
+    "text": "W Preparation",
+    "activation": 1
+   },
+   {
+    "t": 0.15,
+    "kind": "cast",
+    "text": "W Preparation cast",
+    "activation": 1
+   },
+   {
+    "t": 0.15,
+    "kind": "proc",
+    "text": "Lich Bane: Spellblade (empowered)",
+    "activation": 1,
+    "source": "item:3100"
+   },
+   {
+    "t": 0.15,
+    "kind": "action",
+    "text": "AA",
+    "activation": 2
+   },
+   {
+    "t": 0.280981,
+    "kind": "damage",
+    "text": "AA",
+    "activation": 2,
+    "damage": {
+     "t": 0.280981,
+     "key": "champion:Katarina:AA",
+     "label": "AA",
+     "type": "physical",
+     "raw": 86.08,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.5882352941176471,
+     "final": 50.63529411764706,
+     "parts": [
+      {
+       "key": "champion:Katarina:AA",
+       "label": "AA",
+       "value": 50.63529411764706
+      }
+     ],
+     "tags": [
+      "BasicAttack"
+     ],
+     "launchDistance": 125,
+     "distance": 125,
+     "hpAfter": 2842.5094213295074,
+     "activation": 2,
+     "target": 0,
+     "instance": 3,
+     "cause": [],
+     "targetArmor": 70,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 0.280981,
+    "kind": "stack",
+    "text": "Electrocute: 2/3",
+    "activation": 2,
+    "source": "rune:8112"
+   },
+   {
+    "t": 0.280981,
+    "kind": "proc",
+    "text": "Lich Bane: Spellblade",
+    "activation": 2,
+    "source": "item:3100"
+   },
+   {
+    "t": 0.280981,
+    "kind": "damage",
+    "text": "Lich Bane: Spellblade",
+    "activation": 2,
+    "damage": {
+     "t": 0.280981,
+     "key": "item:3100",
+     "label": "Lich Bane: Spellblade",
+     "type": "magic",
+     "raw": 167.16000000000003,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.8130081300813008,
+     "final": 135.90243902439025,
+     "parts": [
+      {
+       "key": "item:3100",
+       "label": "Lich Bane: Spellblade",
+       "value": 135.90243902439025
+      }
+     ],
+     "tags": [
+      "Proc",
+      "Item",
+      "OnHit"
+     ],
+     "distance": 125,
+     "hpAfter": 2706.606982305117,
+     "activation": 2,
+     "target": 0,
+     "instance": 3,
+     "cause": [
+      "item:3100"
+     ],
+     "targetArmor": 70,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 0.280981,
+    "kind": "action",
+    "text": "Q Bouncing Blade",
+    "activation": 3
+   },
+   {
+    "t": 0.530981,
+    "kind": "cast",
+    "text": "Q Bouncing Blade cast",
+    "activation": 3
+   },
+   {
+    "t": 0.609106,
+    "kind": "damage",
+    "text": "Q Bouncing Blade",
+    "activation": 3,
+    "damage": {
+     "t": 0.609106,
+     "key": "champion:Katarina:Q",
+     "label": "Q Bouncing Blade",
+     "type": "magic",
+     "raw": 311.2,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.8130081300813008,
+     "final": 253.0081300813008,
+     "parts": [
+      {
+       "key": "champion:Katarina:Q",
+       "label": "Q Bouncing Blade",
+       "value": 253.0081300813008
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE"
+     ],
+     "slot": "Q",
+     "distance": 125,
+     "hpAfter": 2453.5988522238163,
+     "activation": 3,
+     "target": 0,
+     "instance": 4,
+     "cause": [],
+     "targetArmor": 70,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 0.609106,
+    "kind": "proc",
+    "text": "Electrocute",
+    "activation": 3,
+    "source": "rune:8112",
+    "quiet": true
+   },
+   {
+    "t": 0.759106,
+    "kind": "damage",
+    "text": "Q Bouncing Blade (bounce 1)",
+    "activation": 3,
+    "damage": {
+     "t": 0.759106,
+     "key": "champion:Katarina:Q",
+     "label": "Q Bouncing Blade (bounce 1)",
+     "type": "magic",
+     "raw": 311.2,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.8130081300813008,
+     "final": 253.0081300813008,
+     "parts": [
+      {
+       "key": "champion:Katarina:Q",
+       "label": "Q Bouncing Blade (bounce 1)",
+       "value": 253.0081300813008
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE"
+     ],
+     "slot": "Q",
+     "distance": 125,
+     "hpAfter": 2246.991869918699,
+     "activation": 3,
+     "target": 1,
+     "instance": 4,
+     "cause": [],
+     "targetArmor": 65,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 0.859106,
+    "kind": "damage",
+    "text": "Electrocute",
+    "activation": 3,
+    "damage": {
+     "t": 0.859106,
+     "key": "rune:8112",
+     "label": "Electrocute",
+     "type": "magic",
+     "raw": 181.4,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.8130081300813008,
+     "final": 147.47967479674796,
+     "parts": [
+      {
+       "key": "rune:8112",
+       "label": "Electrocute",
+       "value": 147.47967479674796
+      }
+     ],
+     "tags": [
+      "Proc"
+     ],
+     "distance": 125,
+     "hpAfter": 2306.1191774270683,
+     "activation": 3,
+     "target": 0,
+     "instance": 4,
+     "cause": [
+      "rune:8112"
+     ],
+     "targetArmor": 70,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 1.4,
+    "kind": "heal",
+    "text": "Health regen",
+    "activation": 4,
+    "source": "vamp:regen",
+    "amount": 3.8199000000000005
+   },
+   {
+    "t": 1.4,
+    "kind": "cast",
+    "text": "dagger picked up (W)",
+    "activation": 4
+   },
+   {
+    "t": 1.4,
+    "kind": "damage",
+    "text": "Sinister Steel (dagger)",
+    "activation": 4,
+    "damage": {
+     "t": 1.4,
+     "key": "champion:Katarina:P",
+     "label": "Sinister Steel (dagger)",
+     "type": "magic",
+     "raw": 347.538455,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.8130081300813008,
+     "final": 282.5515894308943,
+     "parts": [
+      {
+       "key": "champion:Katarina:P",
+       "label": "Sinister Steel (dagger)",
+       "value": 282.5515894308943
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE"
+     ],
+     "slot": "P",
+     "distance": 125,
+     "hpAfter": 2023.567587996174,
+     "activation": 4,
+     "target": 0,
+     "instance": 5,
+     "cause": [],
+     "targetArmor": 70,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 1.4,
+    "kind": "damage",
+    "text": "Sinister Steel (dagger)",
+    "activation": 4,
+    "damage": {
+     "t": 1.4,
+     "key": "champion:Katarina:P",
+     "label": "Sinister Steel (dagger)",
+     "type": "magic",
+     "raw": 347.538455,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.8130081300813008,
+     "final": 282.5515894308943,
+     "parts": [
+      {
+       "key": "champion:Katarina:P",
+       "label": "Sinister Steel (dagger)",
+       "value": 282.5515894308943
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE"
+     ],
+     "slot": "P",
+     "distance": 125,
+     "hpAfter": 1964.440280487805,
+     "activation": 4,
+     "target": 1,
+     "instance": 5,
+     "cause": [],
+     "targetArmor": 65,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 1.4,
+    "kind": "action",
+    "text": "E Shunpo",
+    "activation": 5
+   },
+   {
+    "t": 1.4,
+    "kind": "note",
+    "text": "blink",
+    "activation": 5
+   },
+   {
+    "t": 1.4,
+    "kind": "damage",
+    "text": "E Shunpo",
+    "activation": 5,
+    "damage": {
+     "t": 1.4,
+     "key": "champion:Katarina:E",
+     "label": "E Shunpo",
+     "type": "magic",
+     "raw": 131.43200000000002,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.8130081300813008,
+     "final": 106.85528455284555,
+     "parts": [
+      {
+       "key": "champion:Katarina:E",
+       "label": "E Shunpo",
+       "value": 106.85528455284555
+      }
+     ],
+     "tags": [
+      "ActiveSpell"
+     ],
+     "slot": "E",
+     "distance": 125,
+     "hpAfter": 1916.7123034433284,
+     "activation": 5,
+     "target": 0,
+     "instance": 6,
+     "cause": [],
+     "targetArmor": 70,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 1.4,
+    "kind": "cast",
+    "text": "E Shunpo cast",
+    "activation": 5
+   },
+   {
+    "t": 1.5499999999999998,
+    "kind": "action",
+    "text": "R Death Lotus (15 knives)",
+    "activation": 6
+   },
+   {
+    "t": 1.5499999999999998,
+    "kind": "cast",
+    "text": "R Death Lotus cast",
+    "activation": 6
+   },
+   {
+    "t": 1.602083,
+    "kind": "damage",
+    "text": "R knife 1",
+    "activation": 6,
+    "damage": {
+     "t": 1.602083,
+     "key": "champion:Katarina:R",
+     "label": "R knife 1",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.8130081300813008,
+     "final": 65.70731707317073,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 1",
+       "value": 65.70731707317073
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "distance": 125,
+     "hpAfter": 1851.0049863701577,
+     "activation": 6,
+     "target": 0,
+     "instance": 8,
+     "cause": [],
+     "targetArmor": 70,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 1.602083,
+    "kind": "damage",
+    "text": "R knife 1",
+    "activation": 6,
+    "damage": {
+     "t": 1.602083,
+     "key": "champion:Katarina:R",
+     "label": "R knife 1",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.8130081300813008,
+     "final": 65.70731707317073,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 1",
+       "value": 65.70731707317073
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "distance": 125,
+     "hpAfter": 1898.732963414634,
+     "activation": 6,
+     "target": 1,
+     "instance": 8,
+     "cause": [],
+     "targetArmor": 65,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 1.609106,
+    "kind": "cast",
+    "text": "dagger picked up (Q)",
+    "activation": 5
+   },
+   {
+    "t": 1.609106,
+    "kind": "damage",
+    "text": "Sinister Steel (dagger)",
+    "activation": 5,
+    "damage": {
+     "t": 1.609106,
+     "key": "champion:Katarina:P",
+     "label": "Sinister Steel (dagger)",
+     "type": "magic",
+     "raw": 347.538455,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.8130081300813008,
+     "final": 282.5515894308943,
+     "parts": [
+      {
+       "key": "champion:Katarina:P",
+       "label": "Sinister Steel (dagger)",
+       "value": 282.5515894308943
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE"
+     ],
+     "slot": "P",
+     "distance": 125,
+     "hpAfter": 1568.4533969392633,
+     "activation": 5,
+     "target": 0,
+     "instance": 9,
+     "cause": [],
+     "targetArmor": 70,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 1.609106,
+    "kind": "damage",
+    "text": "Sinister Steel (dagger)",
+    "activation": 5,
+    "damage": {
+     "t": 1.609106,
+     "key": "champion:Katarina:P",
+     "label": "Sinister Steel (dagger)",
+     "type": "magic",
+     "raw": 347.538455,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.8130081300813008,
+     "final": 282.5515894308943,
+     "parts": [
+      {
+       "key": "champion:Katarina:P",
+       "label": "Sinister Steel (dagger)",
+       "value": 282.5515894308943
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE"
+     ],
+     "slot": "P",
+     "distance": 125,
+     "hpAfter": 1616.1813739837398,
+     "activation": 5,
+     "target": 1,
+     "instance": 9,
+     "cause": [],
+     "targetArmor": 65,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 1.76875,
+    "kind": "damage",
+    "text": "R knife 2",
+    "activation": 6,
+    "damage": {
+     "t": 1.76875,
+     "key": "champion:Katarina:R",
+     "label": "R knife 2",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.8130081300813008,
+     "final": 65.70731707317073,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 2",
+       "value": 65.70731707317073
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "distance": 125,
+     "hpAfter": 1502.7460798660925,
+     "activation": 6,
+     "target": 0,
+     "instance": 10,
+     "cause": [],
+     "targetArmor": 70,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 1.76875,
+    "kind": "damage",
+    "text": "R knife 2",
+    "activation": 6,
+    "damage": {
+     "t": 1.76875,
+     "key": "champion:Katarina:R",
+     "label": "R knife 2",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.8130081300813008,
+     "final": 65.70731707317073,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 2",
+       "value": 65.70731707317073
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "distance": 125,
+     "hpAfter": 1550.474056910569,
+     "activation": 6,
+     "target": 1,
+     "instance": 10,
+     "cause": [],
+     "targetArmor": 65,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 1.935416,
+    "kind": "damage",
+    "text": "R knife 3",
+    "activation": 6,
+    "damage": {
+     "t": 1.935416,
+     "key": "champion:Katarina:R",
+     "label": "R knife 3",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.8130081300813008,
+     "final": 65.70731707317073,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 3",
+       "value": 65.70731707317073
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "distance": 125,
+     "hpAfter": 1437.0387627929217,
+     "activation": 6,
+     "target": 0,
+     "instance": 11,
+     "cause": [],
+     "targetArmor": 70,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 1.935416,
+    "kind": "damage",
+    "text": "R knife 3",
+    "activation": 6,
+    "damage": {
+     "t": 1.935416,
+     "key": "champion:Katarina:R",
+     "label": "R knife 3",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.8130081300813008,
+     "final": 65.70731707317073,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 3",
+       "value": 65.70731707317073
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "distance": 125,
+     "hpAfter": 1484.7667398373983,
+     "activation": 6,
+     "target": 1,
+     "instance": 11,
+     "cause": [],
+     "targetArmor": 65,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 2.102083,
+    "kind": "damage",
+    "text": "R knife 4",
+    "activation": 6,
+    "damage": {
+     "t": 2.102083,
+     "key": "champion:Katarina:R",
+     "label": "R knife 4",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.8130081300813008,
+     "final": 65.70731707317073,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 4",
+       "value": 65.70731707317073
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "distance": 125,
+     "hpAfter": 1371.331445719751,
+     "activation": 6,
+     "target": 0,
+     "instance": 12,
+     "cause": [],
+     "targetArmor": 70,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 2.102083,
+    "kind": "damage",
+    "text": "R knife 4",
+    "activation": 6,
+    "damage": {
+     "t": 2.102083,
+     "key": "champion:Katarina:R",
+     "label": "R knife 4",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.8130081300813008,
+     "final": 65.70731707317073,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 4",
+       "value": 65.70731707317073
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "distance": 125,
+     "hpAfter": 1419.0594227642275,
+     "activation": 6,
+     "target": 1,
+     "instance": 12,
+     "cause": [],
+     "targetArmor": 65,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 2.26875,
+    "kind": "damage",
+    "text": "R knife 5",
+    "activation": 6,
+    "damage": {
+     "t": 2.26875,
+     "key": "champion:Katarina:R",
+     "label": "R knife 5",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.8130081300813008,
+     "final": 65.70731707317073,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 5",
+       "value": 65.70731707317073
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "distance": 125,
+     "hpAfter": 1305.6241286465802,
+     "activation": 6,
+     "target": 0,
+     "instance": 13,
+     "cause": [],
+     "targetArmor": 70,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 2.26875,
+    "kind": "damage",
+    "text": "R knife 5",
+    "activation": 6,
+    "damage": {
+     "t": 2.26875,
+     "key": "champion:Katarina:R",
+     "label": "R knife 5",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.8130081300813008,
+     "final": 65.70731707317073,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 5",
+       "value": 65.70731707317073
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "distance": 125,
+     "hpAfter": 1353.3521056910567,
+     "activation": 6,
+     "target": 1,
+     "instance": 13,
+     "cause": [],
+     "targetArmor": 65,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 2.435416,
+    "kind": "heal",
+    "text": "Health regen",
+    "activation": -1,
+    "source": "vamp:regen",
+    "amount": 2.8251325560000007
+   },
+   {
+    "t": 2.435416,
+    "kind": "damage",
+    "text": "R knife 6",
+    "activation": 6,
+    "damage": {
+     "t": 2.435416,
+     "key": "champion:Katarina:R",
+     "label": "R knife 6",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.8130081300813008,
+     "final": 65.70731707317073,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 6",
+       "value": 65.70731707317073
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "distance": 125,
+     "hpAfter": 1239.9168115734094,
+     "activation": 6,
+     "target": 0,
+     "instance": 14,
+     "cause": [],
+     "targetArmor": 70,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 2.435416,
+    "kind": "damage",
+    "text": "R knife 6",
+    "activation": 6,
+    "damage": {
+     "t": 2.435416,
+     "key": "champion:Katarina:R",
+     "label": "R knife 6",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.8130081300813008,
+     "final": 65.70731707317073,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 6",
+       "value": 65.70731707317073
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "distance": 125,
+     "hpAfter": 1287.644788617886,
+     "activation": 6,
+     "target": 1,
+     "instance": 14,
+     "cause": [],
+     "targetArmor": 65,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 2.602083,
+    "kind": "damage",
+    "text": "R knife 7",
+    "activation": 6,
+    "damage": {
+     "t": 2.602083,
+     "key": "champion:Katarina:R",
+     "label": "R knife 7",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.8130081300813008,
+     "final": 65.70731707317073,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 7",
+       "value": 65.70731707317073
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "distance": 125,
+     "hpAfter": 1174.2094945002386,
+     "activation": 6,
+     "target": 0,
+     "instance": 15,
+     "cause": [],
+     "targetArmor": 70,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 2.602083,
+    "kind": "damage",
+    "text": "R knife 7",
+    "activation": 6,
+    "damage": {
+     "t": 2.602083,
+     "key": "champion:Katarina:R",
+     "label": "R knife 7",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.8130081300813008,
+     "final": 65.70731707317073,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 7",
+       "value": 65.70731707317073
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "distance": 125,
+     "hpAfter": 1221.9374715447152,
+     "activation": 6,
+     "target": 1,
+     "instance": 15,
+     "cause": [],
+     "targetArmor": 65,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 2.76875,
+    "kind": "damage",
+    "text": "R knife 8",
+    "activation": 6,
+    "damage": {
+     "t": 2.76875,
+     "key": "champion:Katarina:R",
+     "label": "R knife 8",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1.2,
+     "resistMult": 0.8130081300813008,
+     "final": 78.84878048780487,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 8",
+       "value": 65.70731707317073
+      },
+      {
+       "key": "item:4645",
+       "label": "Shadowflame: Cinderbloom",
+       "value": 13.141463414634146
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "amplifiers": [
+      {
+       "key": "item:4645",
+       "label": "Shadowflame: Cinderbloom",
+       "value": 0.2,
+       "bucket": "multiplicative"
+      }
+     ],
+     "distance": 125,
+     "hpAfter": 1095.3607140124338,
+     "activation": 6,
+     "target": 0,
+     "instance": 16,
+     "cause": [],
+     "targetArmor": 70,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 2.76875,
+    "kind": "damage",
+    "text": "R knife 8",
+    "activation": 6,
+    "damage": {
+     "t": 2.76875,
+     "key": "champion:Katarina:R",
+     "label": "R knife 8",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.8130081300813008,
+     "final": 65.70731707317073,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 8",
+       "value": 65.70731707317073
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "distance": 125,
+     "hpAfter": 1156.2301544715444,
+     "activation": 6,
+     "target": 1,
+     "instance": 16,
+     "cause": [],
+     "targetArmor": 65,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 2.935416,
+    "kind": "damage",
+    "text": "R knife 9",
+    "activation": 6,
+    "damage": {
+     "t": 2.935416,
+     "key": "champion:Katarina:R",
+     "label": "R knife 9",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1.2,
+     "resistMult": 0.8130081300813008,
+     "final": 78.84878048780487,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 9",
+       "value": 65.70731707317073
+      },
+      {
+       "key": "item:4645",
+       "label": "Shadowflame: Cinderbloom",
+       "value": 13.141463414634146
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "amplifiers": [
+      {
+       "key": "item:4645",
+       "label": "Shadowflame: Cinderbloom",
+       "value": 0.2,
+       "bucket": "multiplicative"
+      }
+     ],
+     "distance": 125,
+     "hpAfter": 1016.5119335246291,
+     "activation": 6,
+     "target": 0,
+     "instance": 17,
+     "cause": [],
+     "targetArmor": 70,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 2.935416,
+    "kind": "damage",
+    "text": "R knife 9",
+    "activation": 6,
+    "damage": {
+     "t": 2.935416,
+     "key": "champion:Katarina:R",
+     "label": "R knife 9",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.8130081300813008,
+     "final": 65.70731707317073,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 9",
+       "value": 65.70731707317073
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "distance": 125,
+     "hpAfter": 1090.5228373983737,
+     "activation": 6,
+     "target": 1,
+     "instance": 17,
+     "cause": [],
+     "targetArmor": 65,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 3.102083,
+    "kind": "damage",
+    "text": "R knife 10",
+    "activation": 6,
+    "damage": {
+     "t": 3.102083,
+     "key": "champion:Katarina:R",
+     "label": "R knife 10",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1.2,
+     "resistMult": 0.8130081300813008,
+     "final": 78.84878048780487,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 10",
+       "value": 65.70731707317073
+      },
+      {
+       "key": "item:4645",
+       "label": "Shadowflame: Cinderbloom",
+       "value": 13.141463414634146
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "amplifiers": [
+      {
+       "key": "item:4645",
+       "label": "Shadowflame: Cinderbloom",
+       "value": 0.2,
+       "bucket": "multiplicative"
+      }
+     ],
+     "distance": 125,
+     "hpAfter": 937.663153036824,
+     "activation": 6,
+     "target": 0,
+     "instance": 18,
+     "cause": [],
+     "targetArmor": 70,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 3.102083,
+    "kind": "damage",
+    "text": "R knife 10",
+    "activation": 6,
+    "damage": {
+     "t": 3.102083,
+     "key": "champion:Katarina:R",
+     "label": "R knife 10",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.8130081300813008,
+     "final": 65.70731707317073,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 10",
+       "value": 65.70731707317073
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "distance": 125,
+     "hpAfter": 1024.815520325203,
+     "activation": 6,
+     "target": 1,
+     "instance": 18,
+     "cause": [],
+     "targetArmor": 65,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 3.26875,
+    "kind": "damage",
+    "text": "R knife 11",
+    "activation": 6,
+    "damage": {
+     "t": 3.26875,
+     "key": "champion:Katarina:R",
+     "label": "R knife 11",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1.2,
+     "resistMult": 0.8130081300813008,
+     "final": 78.84878048780487,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 11",
+       "value": 65.70731707317073
+      },
+      {
+       "key": "item:4645",
+       "label": "Shadowflame: Cinderbloom",
+       "value": 13.141463414634146
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "amplifiers": [
+      {
+       "key": "item:4645",
+       "label": "Shadowflame: Cinderbloom",
+       "value": 0.2,
+       "bucket": "multiplicative"
+      }
+     ],
+     "distance": 125,
+     "hpAfter": 858.814372549019,
+     "activation": 6,
+     "target": 0,
+     "instance": 19,
+     "cause": [],
+     "targetArmor": 70,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 3.26875,
+    "kind": "damage",
+    "text": "R knife 11",
+    "activation": 6,
+    "damage": {
+     "t": 3.26875,
+     "key": "champion:Katarina:R",
+     "label": "R knife 11",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.8130081300813008,
+     "final": 65.70731707317073,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 11",
+       "value": 65.70731707317073
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "distance": 125,
+     "hpAfter": 959.1082032520321,
+     "activation": 6,
+     "target": 1,
+     "instance": 19,
+     "cause": [],
+     "targetArmor": 65,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 3.435416,
+    "kind": "heal",
+    "text": "Health regen",
+    "activation": -1,
+    "source": "vamp:regen",
+    "amount": 2.7285
+   },
+   {
+    "t": 3.435416,
+    "kind": "damage",
+    "text": "R knife 12",
+    "activation": 6,
+    "damage": {
+     "t": 3.435416,
+     "key": "champion:Katarina:R",
+     "label": "R knife 12",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1.2,
+     "resistMult": 0.8130081300813008,
+     "final": 78.84878048780487,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 12",
+       "value": 65.70731707317073
+      },
+      {
+       "key": "item:4645",
+       "label": "Shadowflame: Cinderbloom",
+       "value": 13.141463414634146
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "amplifiers": [
+      {
+       "key": "item:4645",
+       "label": "Shadowflame: Cinderbloom",
+       "value": 0.2,
+       "bucket": "multiplicative"
+      }
+     ],
+     "distance": 125,
+     "hpAfter": 779.965592061214,
+     "activation": 6,
+     "target": 0,
+     "instance": 20,
+     "cause": [],
+     "targetArmor": 70,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 3.435416,
+    "kind": "damage",
+    "text": "R knife 12",
+    "activation": 6,
+    "damage": {
+     "t": 3.435416,
+     "key": "champion:Katarina:R",
+     "label": "R knife 12",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1.2,
+     "resistMult": 0.8130081300813008,
+     "final": 78.84878048780487,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 12",
+       "value": 65.70731707317073
+      },
+      {
+       "key": "item:4645",
+       "label": "Shadowflame: Cinderbloom",
+       "value": 13.141463414634146
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "amplifiers": [
+      {
+       "key": "item:4645",
+       "label": "Shadowflame: Cinderbloom",
+       "value": 0.2,
+       "bucket": "multiplicative"
+      }
+     ],
+     "distance": 125,
+     "hpAfter": 880.2594227642273,
+     "activation": 6,
+     "target": 1,
+     "instance": 20,
+     "cause": [],
+     "targetArmor": 65,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 3.602083,
+    "kind": "damage",
+    "text": "R knife 13",
+    "activation": 6,
+    "damage": {
+     "t": 3.602083,
+     "key": "champion:Katarina:R",
+     "label": "R knife 13",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1.2,
+     "resistMult": 0.8130081300813008,
+     "final": 78.84878048780487,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 13",
+       "value": 65.70731707317073
+      },
+      {
+       "key": "item:4645",
+       "label": "Shadowflame: Cinderbloom",
+       "value": 13.141463414634146
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "amplifiers": [
+      {
+       "key": "item:4645",
+       "label": "Shadowflame: Cinderbloom",
+       "value": 0.2,
+       "bucket": "multiplicative"
+      }
+     ],
+     "distance": 125,
+     "hpAfter": 701.116811573409,
+     "activation": 6,
+     "target": 0,
+     "instance": 21,
+     "cause": [],
+     "targetArmor": 70,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 3.602083,
+    "kind": "damage",
+    "text": "R knife 13",
+    "activation": 6,
+    "damage": {
+     "t": 3.602083,
+     "key": "champion:Katarina:R",
+     "label": "R knife 13",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1.2,
+     "resistMult": 0.8130081300813008,
+     "final": 78.84878048780487,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 13",
+       "value": 65.70731707317073
+      },
+      {
+       "key": "item:4645",
+       "label": "Shadowflame: Cinderbloom",
+       "value": 13.141463414634146
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "amplifiers": [
+      {
+       "key": "item:4645",
+       "label": "Shadowflame: Cinderbloom",
+       "value": 0.2,
+       "bucket": "multiplicative"
+      }
+     ],
+     "distance": 125,
+     "hpAfter": 801.4106422764225,
+     "activation": 6,
+     "target": 1,
+     "instance": 21,
+     "cause": [],
+     "targetArmor": 65,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 3.76875,
+    "kind": "damage",
+    "text": "R knife 14",
+    "activation": 6,
+    "damage": {
+     "t": 3.76875,
+     "key": "champion:Katarina:R",
+     "label": "R knife 14",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1.2,
+     "resistMult": 0.8130081300813008,
+     "final": 78.84878048780487,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 14",
+       "value": 65.70731707317073
+      },
+      {
+       "key": "item:4645",
+       "label": "Shadowflame: Cinderbloom",
+       "value": 13.141463414634146
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "amplifiers": [
+      {
+       "key": "item:4645",
+       "label": "Shadowflame: Cinderbloom",
+       "value": 0.2,
+       "bucket": "multiplicative"
+      }
+     ],
+     "distance": 125,
+     "hpAfter": 622.268031085604,
+     "activation": 6,
+     "target": 0,
+     "instance": 22,
+     "cause": [],
+     "targetArmor": 70,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 3.76875,
+    "kind": "damage",
+    "text": "R knife 14",
+    "activation": 6,
+    "damage": {
+     "t": 3.76875,
+     "key": "champion:Katarina:R",
+     "label": "R knife 14",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1.2,
+     "resistMult": 0.8130081300813008,
+     "final": 78.84878048780487,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 14",
+       "value": 65.70731707317073
+      },
+      {
+       "key": "item:4645",
+       "label": "Shadowflame: Cinderbloom",
+       "value": 13.141463414634146
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "amplifiers": [
+      {
+       "key": "item:4645",
+       "label": "Shadowflame: Cinderbloom",
+       "value": 0.2,
+       "bucket": "multiplicative"
+      }
+     ],
+     "distance": 125,
+     "hpAfter": 722.5618617886178,
+     "activation": 6,
+     "target": 1,
+     "instance": 22,
+     "cause": [],
+     "targetArmor": 65,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 3.935416,
+    "kind": "damage",
+    "text": "R knife 15",
+    "activation": 6,
+    "damage": {
+     "t": 3.935416,
+     "key": "champion:Katarina:R",
+     "label": "R knife 15",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1.2,
+     "resistMult": 0.8130081300813008,
+     "final": 78.84878048780487,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 15",
+       "value": 65.70731707317073
+      },
+      {
+       "key": "item:4645",
+       "label": "Shadowflame: Cinderbloom",
+       "value": 13.141463414634146
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "amplifiers": [
+      {
+       "key": "item:4645",
+       "label": "Shadowflame: Cinderbloom",
+       "value": 0.2,
+       "bucket": "multiplicative"
+      }
+     ],
+     "distance": 125,
+     "hpAfter": 543.419250597799,
+     "activation": 6,
+     "target": 0,
+     "instance": 23,
+     "cause": [],
+     "targetArmor": 70,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 3.935416,
+    "kind": "damage",
+    "text": "R knife 15",
+    "activation": 6,
+    "damage": {
+     "t": 3.935416,
+     "key": "champion:Katarina:R",
+     "label": "R knife 15",
+     "type": "magic",
+     "raw": 80.82,
+     "dealtMult": 1,
+     "receivedMult": 1.2,
+     "resistMult": 0.8130081300813008,
+     "final": 78.84878048780487,
+     "parts": [
+      {
+       "key": "champion:Katarina:R",
+       "label": "R knife 15",
+       "value": 65.70731707317073
+      },
+      {
+       "key": "item:4645",
+       "label": "Shadowflame: Cinderbloom",
+       "value": 13.141463414634146
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE",
+      "Periodic"
+     ],
+     "slot": "R",
+     "amplifiers": [
+      {
+       "key": "item:4645",
+       "label": "Shadowflame: Cinderbloom",
+       "value": 0.2,
+       "bucket": "multiplicative"
+      }
+     ],
+     "distance": 125,
+     "hpAfter": 643.713081300813,
+     "activation": 6,
+     "target": 1,
+     "instance": 23,
+     "cause": [],
+     "targetArmor": 65,
+     "targetMr": 50
+    }
+   },
+   {
+    "t": 10,
+    "kind": "heal",
+    "text": "Health regen",
+    "activation": -1,
+    "source": "vamp:regen",
+    "amount": 17.911467444000003
+   },
+   {
+    "t": 10.280981,
+    "kind": "heal",
+    "text": "Health regen",
+    "activation": -1,
+    "source": "vamp:regen",
+    "amount": 0.7666566585000016
+   }
+  ],
+  "warnings": [],
+  "notModeled": [
+   "Q dagger assumed near the target and selectable from first impact. Moving before landing cancels automatic pickup. Small steps and exact dagger positions are not simulated.",
+   "the longer windup after a dagger pickup (~0.035 s, K8)",
+   "W movement speed, R Grievous Wounds",
+   "Katarina: dagger damage, E cooldown reduction on pickup: in the combat kit (engine/src/combat/kits/Katarina.ts)"
+  ]
+ }
+}

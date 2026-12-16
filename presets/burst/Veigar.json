@@ -1,0 +1,23 @@
+[
+  {
+    "name": "E W Q R AA",
+    "description": "Event Horizon for the stun, Dark Matter and Baleful Strike into it, then Primordial Burst.",
+    "timeline": [
+      {
+        "do": "E"
+      },
+      {
+        "do": "W"
+      },
+      {
+        "do": "Q"
+      },
+      {
+        "do": "R"
+      },
+      {
+        "do": "AA"
+      }
+    ]
+  }
+]

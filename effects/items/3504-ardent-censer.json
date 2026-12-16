@@ -1,0 +1,91 @@
+{
+  "source": "item:3504",
+  "controls": [
+    {
+      "id": "sanctify",
+      "combat": true,
+      "type": "toggle",
+      "label": "Sanctify",
+      "default": false
+    }
+  ],
+  "effects": [
+    {
+      "name": "Sanctify: attack speed",
+      "mode": "flat",
+      "stat": "attackSpeed",
+      "value": {
+        "data": "AttackSpeedMin"
+      },
+      "when": "sanctify",
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Sanctify",
+      "on": "allyHealed",
+      "do": [
+        {
+          "stacks": "sanctifyTime",
+          "add": 1,
+          "max": 1,
+          "duration": {
+            "data": "Duration"
+          },
+          "control": "sanctify",
+          "timeline": "buff",
+          "label": "Sanctify"
+        },
+        {
+          "allyBuff": "Sanctify (25% attack speed, 20 magic on-hit)"
+        }
+      ],
+      "note": "healing or shielding an ally (not yourself): 25% attack speed and 20 magic damage on-hit for you and that ally, 6 s (📖 wiki); heals and shields of items count too (modeled by analogy with A80); your abilities count with the fight's checkbox",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Sanctify: on-hit",
+      "on": "hit",
+      "when": [
+        {
+          "tag": "BasicAttack"
+        },
+        {
+          "stacksAtLeast": [
+            "sanctifyTime",
+            1
+          ]
+        }
+      ],
+      "do": [
+        {
+          "damage": {
+            "data": "OnHitMin"
+          },
+          "damageType": "magic",
+          "onHit": true
+        }
+      ],
+      "note": "proc damage on basic attacks (📖 wiki)",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Sanctify",
+      "value": {
+        "data": "AttackSpeedMin"
+      },
+      "unit": "%",
+      "note": "attack speed for you and the ally, 6 s"
+    },
+    {
+      "label": "Sanctify on-hit",
+      "value": {
+        "data": "OnHitMin"
+      },
+      "unit": "magic"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-13",
+  "source": "Pomiary i potwierdzenia gracza na PBE. Czasy Gravescourge szacowane na podstawie zegara gry.",
+  "observations": {
+    "A74": { "sameAsRavenous": [3077, 6698, 6631] },
+    "A75": {
+      "shieldHasTimer": false,
+      "omnivamp": 0.1,
+      "baseline": { "approxAD": 195, "approxAttacksToCap": 5 },
+      "withLifeSteal": { "ad": 189, "lifeSteal": 0.4, "almostCappedAfter": 1 }
+    },
+    "A76": {
+      "champion": "Briar", "maxHp": 835, "baseMS": 340,
+      "hits": [
+        { "hp": 459, "magic": 34, "ms": 381 },
+        { "hp": 69, "magic": 45, "ms": 391 },
+        { "hp": 541, "magic": 30, "ms": 377 }
+      ]
+    },
+    "A78": {
+      "baseSpeed": 600, "targetSpeed": 370, "slowedSpeed": 241, "castTime": 0,
+      "estimates": [
+        { "distance": 10, "slowSeconds": [0.3, 0.5] },
+        { "distance": 550, "slowSeconds": [1] },
+        { "distance": 1600, "slowSeconds": [3] },
+        { "distance": 3200, "slowSeconds": [6] }
+      ],
+      "missAtFullFlashes": 9
+    },
+    "A79": {
+      "champion": "Briar", "maxHpDuringLifeline": 1335, "source": "turret",
+      "hp": [224, 231, 239, 246, 253, 261, 268, 275, 283, 290, 297, 304, 312, 319, 326, 333, 340, 348, 355, 362]
+    },
+    "A80": { "rapidsForBoth": [3190, 3107] },
+    "A81": { "diademHealsHolder": false },
+    "A82": { "heliaAmplifiedByHSP": true },
+    "A83": { "bubblesPerProc": 2, "rechargeSeconds": 8 }
+  },
+  "reconstruction": {
+    "A75": "Przykładowe buildy na poziomie 1. Jedna wróżka, 100 tarczy, pełne HP, pojedynczy cel bez armora, bez krytów. W drugim wariancie 39,85% life steal.",
+    "A76": "Poziom 1, shard +10 HP, Wit's End, cel z 0 MR. Dopasowanie liniowe od 100% do 30% HP. Zakres powyżej 65% HP jest ekstrapolacją.",
+    "A79": "Poziom 1, shard +10 HP, Protoplasm Harness i brak bonusowych resistów. Odtwarzamy HP po trafieniu bez modelowania wieży. Widać 19 przyrostów po 5 bazowego leczenia. Model przyjmuje odstępy 0,25 s w otwartym przedziale 0–5 s. Nie zmierzono czasu ani ewentualnego ticka równoczesnego z trafieniem.",
+    "A78": "Dystans do nieruchomego celu w chwili aktywacji. Model pomija promień kontaktu. Przyjmujemy wygaśnięcie po 6 s i spowolnienie 1–4 s według danych gry. Czasy odczytane w przybliżeniu nie służą do wyznaczania dokładnego wzoru."
+  }
+}

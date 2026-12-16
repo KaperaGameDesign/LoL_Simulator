@@ -1,0 +1,697 @@
+{
+ "alias": "Riven",
+ "name": "Riven",
+ "stats": {
+  "hp": {
+   "base": 630,
+   "perLevel": 100
+  },
+  "hpRegen": {
+   "base": 1.7,
+   "perLevel": 0.1
+  },
+  "ad": {
+   "base": 64,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 33,
+   "perLevel": 4.7
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.15
+  },
+  "resource": {
+   "type": null,
+   "base": 0,
+   "perLevel": 0,
+   "regen": 0,
+   "regenPerLevel": 0
+  },
+  "moveSpeed": 340,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 3.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.133333,
+   "mAttackProbability": 0.34
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.33,
+    "mAttackName": "RivenBasicAttack2"
+   },
+   {
+    "mAttackProbability": 0.33,
+    "mAttackName": "RivenBasicAttack3"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.133333,
+    "mAttackName": "RivenCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "RivenBasicAttack3": {
+   "script": "RivenBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "mCastTime": 0.3333,
+   "spellCastTime": 0.3161,
+   "castFrame": 10,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack3"
+  },
+  "RivenBasicAttack2": {
+   "script": "RivenBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "mCastTime": 0.3333,
+   "spellCastTime": 0.3161,
+   "castFrame": 10,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  },
+  "RivenCritAttack": {
+   "script": "RivenCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "mCastTime": 0.3333,
+   "spellCastTime": 0.3161,
+   "castFrame": 10,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  },
+  "RivenBasicAttack": {
+   "script": "RivenBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "mCastTime": 0.3333,
+   "spellCastTime": 0.3161,
+   "castFrame": 10,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "RivenTriCleave",
+   "ability": "RivenTriCleaveAbility",
+   "spells": {
+    "RivenTriCleave": {
+     "script": "RivenTriCleave",
+     "name": "Broken Wings",
+     "cooldown": [13, 13, 13, 13, 13, 13, 13],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {
+      "BaseDamage": [15, 45, 75, 105, 135, 165, 195],
+      "ADRatio": [0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85]
+     },
+     "calculations": {
+      "FirstSlashDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [45, 45, 75, 105, 135, 165, 165],
+      [5, 30, 55, 80, 105, 130, 155],
+      [75, 150, 225, 300, 375, 450, 525],
+      [2, 2, 2, 2, 2, 2, 2],
+      [65, 65, 70, 75, 80, 85, 85],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_RivenTriCleave_Tooltip",
+      "nameKey": "Spell_RivenTriCleave_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["BaseDamage", "ADRatio"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_ImmobilizingCCSpell", "Trait_AttackReset", "Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Melee_SmallWindup", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "RivenTriCleaveBuffer": {
+     "script": "RivenTriCleaveBuffer",
+     "name": null,
+     "cooldown": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [0, 5, 20, 35, 50, 65, 80],
+      [0, 20, 40, 60, 80, 100, 120],
+      [75, 150, 225, 300, 375, 450, 525],
+      [45, 90, 135, 180, 225, 270, 315],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15375,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "RivenTriCleaveBufferB": {
+     "script": "RivenTriCleaveBufferB",
+     "name": null,
+     "cooldown": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [0, 5, 20, 35, 50, 65, 80],
+      [0, 20, 40, 60, 80, 100, 120],
+      [75, 150, 225, 300, 375, 450, 525],
+      [45, 90, 135, 180, 225, 270, 315],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15375,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "RivenTriCleaveBuff": {
+     "script": "RivenTriCleaveBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "RivenTriCleaveDamage": {
+     "script": "RivenTriCleaveDamage",
+     "name": null,
+     "cooldown": [13, 13, 13, 13, 13, 13, 13],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [10, 30, 50, 70, 90, 110, 130],
+      [10, 30, 50, 70, 90, 110, 130],
+      [75, 150, 225, 300, 375, 450, 525],
+      [45, 90, 135, 180, 225, 270, 315],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15375,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    }
+   }
+  },
+  "W": {
+   "root": "RivenMartyr",
+   "ability": "RivenMartyrAbility",
+   "spells": {
+    "RivenMartyr": {
+     "script": "RivenMartyr",
+     "name": "Ki Burst",
+     "cooldown": [12, 11, 10, 9, 8, 7, 7],
+     "cost": [],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [250, 250, 250, 250, 250, 250, 250],
+     "dataValues": {
+      "StunDuration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "BaseDamage": [30, 65, 95, 125, 155, 185, 215]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [30, 65, 95, 125, 155, 185, 215],
+      [10, 40, 70, 100, 130, 160, 190],
+      [3, 3, 3, 3, 3, 3, 3],
+      [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_RivenMartyr_Tooltip",
+      "nameKey": "Spell_RivenMartyr_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "mCastTime": 0.2667,
+     "castFrame": 8,
+     "missileSpeed": 1500,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "E": {
+   "root": "RivenFeint",
+   "ability": "RivenFeintAbility",
+   "spells": {
+    "RivenFeint": {
+     "script": "RivenFeint",
+     "name": "Valor",
+     "cooldown": [10, 10, 9, 8, 7, 6, 6],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "dataValues": {
+      "ShieldAmount": [45, 70, 95, 120, 145, 170, 195],
+      "BaseShieldAmount": [50, 70, 95, 120, 145, 170, 235],
+      "ShieldDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5]
+     },
+     "calculations": {
+      "TotalShield": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "ShieldAmount",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1.1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [50, 70, 95, 120, 145, 170, 235],
+      [50, 70, 95, 120, 145, 170, 235],
+      [4, 4, 4, 4, 4, 4, 4],
+      [800, 800, 800, 800, 800, 800, 800],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_RivenFeint_Tooltip",
+      "nameKey": "Spell_RivenFeint_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["ShieldAmount", "Cooldown"]
+     },
+     "spellTotalTime": 1.4,
+     "castFrame": 3.04,
+     "missileSpeed": 1450,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_PlayerSelectedDashDirection", "Trait_Shield"],
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     },
+     "mAnimationName": "Spell3"
+    }
+   }
+  },
+  "R": {
+   "root": "RivenFengShuiEngine",
+   "ability": "RivenFengShuiEngineAbility",
+   "spells": {
+    "RivenFengShuiEngine": {
+     "script": "RivenFengShuiEngine",
+     "name": "Blade of the Exile",
+     "cooldown": [10, 120, 90, 60, 60, 10, 10],
+     "cost": [],
+     "castRange": [200, 200, 200, 200, 200, 200, 200],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {
+      "MinBase": [50, 100, 150, 200, 250, 300, 350],
+      "MaxBase": [150, 300, 450, 600, 750, 900, 1050],
+      "Duration": [15, 15, 15, 15, 15, 15, 15],
+      "PercentBonusAD": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "TooltipAttackRange": [75, 75, 75, 75, 75, 75, 75]
+     },
+     "calculations": {
+      "MinDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MinBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.55,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MaxBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1.65,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BonusAD": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mDataValue": "PercentBonusAD",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [100, 100, 150, 200, 200, 200, 200],
+      [300, 300, 450, 600, 600, 600, 600],
+      [0, 20, 20, 20, 0, 0, 0],
+      [0, 15, 15, 15, 0, 0, 0],
+      [25, 25, 25, 25, 25, 25, 25],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_RivenFengShuiEngine_Tooltip",
+      "nameKey": "Spell_RivenFengShuiEngineAbility_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["MinBase", "MaxBase", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_AttackBuff_Duration", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4a"
+    },
+    "RivenIzunaBlade": {
+     "script": "RivenIzunaBlade",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 100, 150, 200, 200, 200, 250],
+      [150, 300, 450, 600, 600, 600, 750],
+      [25, 40, 55, 70, 0, 0, 15],
+      [15, 15, 15, 15, 0, 0, 0],
+      [90, 75, 60, 45, 0, 0, 0],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellTotalTime": 1.4,
+     "castFrame": 7.5,
+     "missileSpeed": 1450,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mLineWidth": 200,
+     "castConeDistance": 1025,
+     "mAffectsTypeFlags": 23759,
+     "mSpellTags": ["Trait_Ultimate"],
+     "mTargetingTypeData": {
+      "__type": "Cone"
+     },
+     "mAnimationName": "Spell4b"
+    }
+   }
+  },
+  "P": {
+   "root": "RivenPassive",
+   "ability": "RivenPassiveAbility",
+   "spells": {
+    "RivenPassive": {
+     "script": "RivenPassive",
+     "name": "Runic Blade",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "Charges": [3, 3, 3, 3, 3, 3, 3],
+      "TowerRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "MonsterBonusDamage": [50, 50, 50, 50, 50, 50, 50]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mSubpart": {
+          "mStartValue": 0.3,
+          "mEndValue": 0.45,
+          "__type": "ByCharLevelInterpolationCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_RivenPassive_Tooltip",
+      "nameKey": "Spell_RivenPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "RivenPassiveAABoost": {
+     "script": "RivenPassiveAABoost",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 92,
+ "roles": ["fighter", "assassin"]
+}

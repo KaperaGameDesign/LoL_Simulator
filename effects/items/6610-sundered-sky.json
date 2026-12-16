@@ -1,0 +1,88 @@
+{
+  "source": "item:6610",
+  "procs": [
+    {
+      "name": "Lightshield Strike",
+      "on": "hit",
+      "when": [
+        {
+          "repeat": false
+        }
+      ],
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "cooldownKey": "item:6610:strike",
+      "do": [
+        {
+          "heal": {
+            "add": [
+              {
+                "calc": "HealADSplit"
+              },
+              {
+                "mul": [
+                  {
+                    "data": "MissingHealthHeal"
+                  },
+                  {
+                    "var": "missingHp"
+                  },
+                  {
+                    "ranged": [
+                      1,
+                      {
+                        "data": "RangedHealMod"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "note": "starts the cooldown on that target (10 s per target: tooltip, 📖 wiki) and heals 90% base AD + 4% missing HP (ranged 50%); the attack itself is changed by the amplifier",
+      "basis": "tooltip",
+      "cooldownPerTarget": true
+    }
+  ],
+  "amps": [
+    {
+      "name": "Lightshield Strike",
+      "value": {
+        "add": [
+          {
+            "div": [
+              {
+                "mul": [
+                  {
+                    "data": "CritModifier"
+                  },
+                  {
+                    "stat": "critDamage"
+                  }
+                ]
+              },
+              {
+                "var": "critMult"
+              }
+            ]
+          },
+          -1
+        ]
+      },
+      "when": [
+        {
+          "damageClass": "basic"
+        },
+        {
+          "cooldownReadyOnTarget": "item:6610:strike"
+        }
+      ],
+      "bucket": "multiplicative",
+      "note": "the attack always crits for 80% of crit damage, even at 100% crit chance (✔ Practice Tool: 111 AD → 177; 170 AD at 100% → 272; with IE 251 → 462); replaces the average crit of the attack",
+      "basis": "tooltip; Practice Tool"
+    }
+  ]
+}

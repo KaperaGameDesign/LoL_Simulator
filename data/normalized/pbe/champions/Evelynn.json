@@ -1,0 +1,933 @@
+{
+ "alias": "Evelynn",
+ "name": "Evelynn",
+ "stats": {
+  "hp": {
+   "base": 642,
+   "perLevel": 98
+  },
+  "hpRegen": {
+   "base": 1.7,
+   "perLevel": 0.15
+  },
+  "ad": {
+   "base": 61,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 37,
+   "perLevel": 4.7
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 315,
+   "perLevel": 42,
+   "regen": 1.622,
+   "regenPerLevel": 0.12
+  },
+  "moveSpeed": 335,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.667,
+   "ratio": 0.667,
+   "perLevelPercent": 2.1
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.23,
+   "mAttackTotalTime": 1.5,
+   "mAttackProbability": 0.4,
+   "mAttackName": "EvelynnBasicAttack"
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.1,
+    "mAttackName": "EvelynnBasicAttack2"
+   },
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "EvelynnBasicAttack3"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackName": "EvelynnCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "EvelynnBasicAttack3": {
+   "script": "EvelynnBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 9,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Attack3"
+  },
+  "EvelynnBasicAttack2": {
+   "script": "EvelynnBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 9,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Attack2"
+  },
+  "EvelynnBasicAttack": {
+   "script": "EvelynnBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 9,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234
+  },
+  "EvelynnCritAttack": {
+   "script": "EvelynnCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 9,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Crit"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "EvelynnQ",
+   "ability": "EvelynnQAbility",
+   "spells": {
+    "EvelynnQ": {
+     "script": "EvelynnQ",
+     "name": "Hate Spike",
+     "cooldown": [4, 4, 4, 4, 4, 4, 4],
+     "cost": [0, 40, 45, 50, 55, 60, 65],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [],
+     "dataValues": {
+      "TOOLTIP_ONLY_VARS": [],
+      "MissileBaseDamage": [25, 30, 35, 40, 45, 50, 55],
+      "BonusDamageBase": [5, 15, 25, 35, 45, 55, 65],
+      "CooldownRefund": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "HateSpikeBaseDamage": [20, 25, 30, 35, 40, 45, 50],
+      "BonusDamageAPRatio": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "HateSpikeAPRatio": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "QStackCount": [3, 3, 3, 3, 3, 3, 3],
+      "MonsterPercentRefund": [],
+      "FakeCD": [4, 4, 4, 4, 4, 4, 4]
+     },
+     "calculations": {
+      "MissileDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "HateSpikeBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "HateSpikeAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalBonusDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BonusDamageBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "BonusDamageAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [30, 30, 30, 30, 30, 30, 30],
+      [60, 60, 60, 60, 60, 60, 60],
+      [0, 15, 25, 35, 45, 55, 65],
+      [20, 25, 30, 35, 40, 45, 50],
+      [6, 6, 6, 6, 6, 6, 6],
+      [30, 30, 30, 30, 30, 30, 30],
+      [50, 50, 50, 50, 50, 50, 50],
+      [4, 4, 4, 4, 4, 4, 4],
+      [-0.25, -0.25, -0.25, -0.25, -0.25, -0.25, -0.25]
+     ],
+     "tooltip": {
+      "key": "Spell_EvelynnQ_Tooltip",
+      "nameKey": "Spell_EvelynnQ_Name",
+      "costKey": null,
+      "levelUp": ["HateSpikeBaseDamage", "BonusDamageBase", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 2400,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_SignatureSpell", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2400,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "EvelynnQ2": {
+     "script": "EvelynnQ2",
+     "name": null,
+     "cooldown": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+     "cost": [],
+     "castRange": [550, 550, 550, 550, 550, 550, 550],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [],
+      [30, 30, 30, 30, 30, 30, 30],
+      [60, 60, 60, 60, 60, 60, 60],
+      [0, 10, 20, 30, 40, 50, 60],
+      [20, 25, 30, 35, 40, 45, 50],
+      [],
+      [],
+      [],
+      [4, 4, 4, 4, 4, 4, 4],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 6346,
+     "mSpellTags": ["Trait_FreeRecast"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "EvelynnQDebuff": {
+     "script": "EvelynnQDebuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "EvelynnQDebuffCircleMissile": {
+     "script": "EvelynnQDebuffCircleMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [2500, 2500, 2500, 2500, 2500, 2500, 2500],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastType": 4,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 7183,
+     "missile": {
+      "type": "CircleMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "EvelynnQLineMissile": {
+     "script": "EvelynnQLineMissile",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [680, 680, 680, 680, 680, 680, 680],
+     "castRadius": [220, 220, 220, 220, 220, 220, 220],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [20, 65, 110, 155, 200, 245, 290],
+      [20, 24, 28, 32, 36, 40, 44],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 1,
+     "missileSpeed": 3000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 90,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "AcceleratingMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": 90
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "EvelynnW",
+   "ability": "EvelynnWAbility",
+   "spells": {
+    "EvelynnW": {
+     "script": "EvelynnW",
+     "name": "Allure",
+     "cooldown": [15, 15, 14, 13, 12, 11, 11],
+     "cost": [0, 60, 70, 80, 90, 100, 110],
+     "castRange": [1200, 1200, 1300, 1400, 1500, 1600, 1200],
+     "castRadius": [],
+     "dataValues": {
+      "TOOLTIP_ONLY_VARS": [],
+      "CharmDuration": [1, 1.25, 1.5, 1.75, 2, 2.25, 2.5],
+      "MonsterCharm": [2.75, 3, 3.25, 3.5, 3.75, 4, 4.25],
+      "MRShred": [0.325, 0.35, 0.375, 0.4, 0.425, 0.45, 0.475],
+      "ShredDuration": [4, 4, 4, 4, 4, 4, 4],
+      "MonsterDamage": [200, 250, 300, 350, 400, 450, 500],
+      "SlowAmount": [0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45],
+      "SlowDuration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "MonsterExtraCharm": [2, 2, 2, 2, 2, 2, 2],
+      "SlowDuringCharm": [-0.45, -0.45, -0.45, -0.45, -0.45, -0.45, -0.45],
+      "ActualCD": [16, 15, 14, 13, 12, 11, 10],
+      "BuffDuration": [5, 5, 5, 5, 5, 5, 5],
+      "NonCharmSlowDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5]
+     },
+     "calculations": {
+      "MonsterDamageTotalTOOLTIP": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MonsterDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.6,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [2, 2, 2, 2, 2, 2, 2],
+      [0.75, 1.25, 1.5, 1.75, 2, 2.25, 2.5],
+      [-0.45, -0.45, -0.45, -0.45, -0.45, -0.45, -0.45],
+      [16, 15, 14, 13, 12, 11, 10],
+      [5, 5, 5, 5, 5, 5, 5],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [200, 250, 300, 350, 400, 450, 500],
+      [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      [0.325, 0.35, 0.375, 0.4, 0.425, 0.45, 0.475],
+      [4, 4, 4, 4, 4, 4, 4]
+     ],
+     "tooltip": {
+      "key": "Spell_EvelynnW_Tooltip",
+      "nameKey": "Spell_EvelynnW_Name",
+      "costKey": null,
+      "levelUp": ["CharmDuration", "MonsterCharm", "MRShred", "MonsterDamage", "Cooldown", "CastRange"]
+     },
+     "mCastTime": 0.15,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 2400,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell"],
+     "mAnimationName": "Spell2"
+    },
+    "EvelynnWApplyMark": {
+     "script": "EvelynnWApplyMark",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1200, 1200, 1300, 1400, 1500, 1600, 1200],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.15,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 2400,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 2050,
+     "mSpellTags": [""],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "EvelynnWMissile": {
+     "script": "EvelynnWMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "missileSpeed": 5000,
+     "mCastType": 1,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 2050,
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 5000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "EvelynnWShred": {
+     "script": "EvelynnWShred",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "EvelynnE",
+   "ability": "EvelynnEAbility",
+   "spells": {
+    "EvelynnE": {
+     "script": "EvelynnE",
+     "name": "Whiplash",
+     "cooldown": [8, 8, 8, 8, 8, 8, 8],
+     "cost": [0, 40, 45, 50, 55, 60, 60],
+     "castRange": [210, 210, 210, 210, 210, 210, 210],
+     "castRadius": [],
+     "dataValues": {
+      "TOOLTIP_ONLY": [],
+      "BaseDamage": [30, 60, 90, 120, 150, 180, 210],
+      "EmpoweredDamage": [40, 80, 120, 160, 200, 240, 280],
+      "BasePercentHealth": [3, 3, 3, 3, 3, 3, 3],
+      "EmpoweredPercentHealth": [4, 4, 4, 4, 4, 4, 4],
+      "MonsterCap": [450, 450, 450, 450, 450, 450, 450],
+      "SpeedAmount": [0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55],
+      "SpeedDuration": [2, 2, 2, 2, 2, 2, 2],
+      "MoveSpeed": [0.3, 0.3, 0.35, 0.4, 0.45, 0.5, 0.5],
+      "MSDuration": [2, 2, 2, 2, 2, 2, 2],
+      "MonsterDamageCamp": [450, 450, 450, 450, 450, 450, 450]
+     },
+     "calculations": {
+      "PercentHealthBaseTOOLTIP": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "BasePercentHealth",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.015,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "PercentHealthEmpoweredTOOLTIP": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "EmpoweredPercentHealth",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.025,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [],
+      [0.3, 0.3, 0.35, 0.4, 0.45, 0.5, 0.5],
+      [2, 2, 2, 2, 2, 2, 2],
+      [3, 3, 3, 3, 3, 3, 3],
+      [4, 4, 4, 4, 4, 4, 4],
+      [450, 450, 450, 450, 450, 450, 450],
+      [0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05],
+      [2, 2, 2, 2, 2, 2, 2],
+      [1.25, 1.3, 1.35, 1.4, 1.45, 1.5, 1.55]
+     ],
+     "tooltip": {
+      "key": "Spell_EvelynnE_Tooltip",
+      "nameKey": "Spell_EvelynnE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "EmpoweredDamage", "SpeedAmount", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "castFrame": 7.5,
+     "missileSpeed": 902,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 200,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Strike"],
+     "mAnimationName": "Spell3"
+    },
+    "EvelynnE2": {
+     "script": "EvelynnE2",
+     "name": "Whiplash <font color='#FFFFFF'><i>Empowered</i></font>",
+     "cooldown": [8, 8, 8, 8, 8, 8, 8],
+     "cost": [0, 40, 45, 50, 55, 60, 0],
+     "castRange": [210, 210, 210, 210, 210, 210, 210],
+     "castRadius": [],
+     "dataValues": {
+      "MoveSpeed": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+     },
+     "calculations": {},
+     "effectAmount": [
+      [40, 55, 70, 85, 100, 115, 130],
+      [50, 75, 100, 125, 150, 175, 200],
+      [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      [2, 2, 2, 2, 2, 2, 2],
+      [3, 3, 3, 3, 3, 3, 3],
+      [4, 4, 4, 4, 4, 4, 4],
+      [450, 450, 450, 450, 450, 450, 450],
+      [0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05],
+      [2, 2, 2, 2, 2, 2, 2],
+      [1.25, 1.3, 1.35, 0.14, 1.45, 1.5, 1.55]
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": "Spell_EvelynnE2_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.15,
+     "spellCastTime": -2,
+     "spellTotalTime": -8,
+     "castFrame": 1,
+     "missileSpeed": 902,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 200,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": [""],
+     "mAnimationName": ""
+    },
+    "EvelynnE2Dash": {
+     "script": "EvelynnE2Dash",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 10],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 400],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [800, 800, 800, 800, 800, 800, 800],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": -2,
+     "spellTotalTime": -8,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6826,
+     "mAnimationName": ""
+    },
+    "EvelynnEHaste": {
+     "script": "EvelynnEHaste",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "EvelynnR",
+   "ability": "EvelynnRAbility",
+   "spells": {
+    "EvelynnR": {
+     "script": "EvelynnR",
+     "name": "Last Caress",
+     "cooldown": [120, 120, 100, 80, 70, 80, 80],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [350, 350, 350, 350, 350, 350, 350],
+     "dataValues": {
+      "CritMultiplier": [2.4, 2.4, 2.4, 2.4, 2.4, 2.4, 2.4],
+      "PassiveReset": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+      "BaseDamage": [0, 125, 250, 375, 500, 650, 775],
+      "CritBonus": [1.4, 1.4, 1.4, 1.4, 1.4, 1.4, 1.4],
+      "CritTreshold": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.75,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "CritDamage": {
+       "mMultiplier": {
+        "mDataValue": "CritMultiplier",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "Damage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [
+      [0, 125, 250, 375, 500, 650, 775],
+      [1.4, 1.4, 1.4, 1.4, 1.4, 1.4, 1.4],
+      [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      [150, 150, 225, 300, 300, 300, 300],
+      [3, 3, 3, 3, 3, 3, 3],
+      [5, 5, 4, 3, 3, 3, 3],
+      [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      [700, 700, 700, 700, 700, 700, 700],
+      [30, 30, 45, 60, 60, 60, 60],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_EvelynnR_Tooltip",
+      "nameKey": "Spell_EvelynnR_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "BaseDamage", "Cooldown"]
+     },
+     "mCastTime": 0.35,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1300,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_Teleport", "Trait_DamageAbility", "Trait_Untargetable", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "EvelynnRThresholdTracker": {
+     "script": "EvelynnRThresholdTracker",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "EvelynnRTrail": {
+     "script": "EvelynnRTrail",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.4327,
+     "castFrame": 9.5,
+     "missileSpeed": 2500,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 16384,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.2,
+      "width": null
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "EvelynnPassive",
+   "ability": "EvelynnPassiveAbility",
+   "spells": {
+    "EvelynnPassive": {
+     "script": "EvelynnPassive",
+     "name": "Demon Shade",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {
+      "TOOLTIP_ONLY_VARS": [],
+      "DemonShadeTimer": [4, 4, 4, 4, 4, 4, 4],
+      "StealthDropTimer": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5]
+     },
+     "calculations": {
+      "HealingThresholdTOOLTIP": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 250,
+         "mInitialBonusPerLevel": 20,
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        },
+        {
+         "mCoefficient": 2.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "HealPerSecondTOOLTIP": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mStartValue": 15,
+         "mEndValue": 150,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_EvelynnPassive_Tooltip",
+      "nameKey": "game_character_passiveName_Evelynn",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "EvelynnPassiveDelay": {
+     "script": "EvelynnPassiveDelay",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "EvelynnPassiveDemonCloak": {
+     "script": "EvelynnPassiveDemonCloak",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 28,
+ "roles": ["assassin", "mage"]
+}

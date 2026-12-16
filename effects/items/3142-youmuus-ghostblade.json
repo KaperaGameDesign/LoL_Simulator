@@ -1,0 +1,107 @@
+{
+  "source": "item:3142",
+  "controls": [
+    {
+      "id": "wraith",
+      "combat": true,
+      "type": "toggle",
+      "label": "Wraith Step active",
+      "default": false
+    }
+  ],
+  "effects": [
+    {
+      "name": "Wraith Step: move speed",
+      "mode": "flat",
+      "stat": "moveSpeedPercent",
+      "value": {
+        "div": [
+          {
+            "ranged": [
+              {
+                "data": "MeleeItemCalcValueB"
+              },
+              {
+                "data": "RangedItemCalcValueB"
+              }
+            ]
+          },
+          100
+        ]
+      },
+      "when": "wraith",
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Wraith Step",
+      "on": "active",
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "do": [
+        {
+          "stacks": "wraith",
+          "add": 1,
+          "max": 1,
+          "duration": {
+            "calc": "Duration"
+          },
+          "control": "wraith",
+          "timeline": "buff",
+          "label": "Wraith Step"
+        }
+      ],
+      "note": "no cast time (📖 wiki); 20% melee / 15% ranged move speed and ghosting for 6 s / 4 s",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Wraith Step move speed",
+      "value": {
+        "div": [
+          {
+            "ranged": [
+              {
+                "data": "MeleeItemCalcValueB"
+              },
+              {
+                "data": "RangedItemCalcValueB"
+              }
+            ]
+          },
+          100
+        ]
+      },
+      "unit": "%",
+      "note": "active, for the duration below"
+    },
+    {
+      "label": "Wraith Step duration",
+      "value": {
+        "calc": "Duration"
+      },
+      "unit": "s"
+    },
+    {
+      "label": "Wraith Step cooldown",
+      "value": {
+        "data": "Cooldown"
+      },
+      "unit": "s"
+    },
+    {
+      "label": "Haunt",
+      "value": {
+        "calc": "OOCMS"
+      },
+      "unit": "MS",
+      "note": "out of combat only (not in fights)"
+    }
+  ],
+  "notModeled": [
+    "Haunt (out of combat move speed)"
+  ]
+}

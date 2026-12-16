@@ -1,0 +1,1137 @@
+{
+ "alias": "Pantheon",
+ "name": "Pantheon",
+ "stats": {
+  "hp": {
+   "base": 650,
+   "perLevel": 109
+  },
+  "hpRegen": {
+   "base": 1.2,
+   "perLevel": 0.13
+  },
+  "ad": {
+   "base": 64,
+   "perLevel": 3.3
+  },
+  "armor": {
+   "base": 40,
+   "perLevel": 4.95
+  },
+  "mr": {
+   "base": 28,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 317,
+   "perLevel": 31,
+   "regen": 1.47,
+   "regenPerLevel": 0.09
+  },
+  "moveSpeed": 345,
+  "attackRange": 175,
+  "attackSpeed": {
+   "base": 0.658,
+   "ratio": 0.658,
+   "perLevelPercent": 2.95
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.109687,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "PantheonBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.146875,
+    "mAttackName": "PantheonCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "PantheonCritAttack": {
+   "script": "PantheonCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 7.36,
+   "missileSpeed": 0,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  },
+  "PantheonBasicAttack3": {
+   "script": "PantheonBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 7.8,
+   "missileSpeed": 0,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack3"
+  },
+  "PantheonBasicAttack2": {
+   "script": "PantheonBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 7.8,
+   "missileSpeed": 0,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  },
+  "PantheonBasicAttack": {
+   "script": "PantheonBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 8.97,
+   "missileSpeed": 20,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "PantheonQ",
+   "ability": "PantheonQAbility",
+   "spells": {
+    "PantheonQ": {
+     "script": "PantheonQ",
+     "name": "Comet Spear",
+     "cooldown": [11, 11, 10.25, 9.5, 8.75, 8, 8],
+     "cost": [0, 25, 25, 25, 25, 25, 25],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "HoldDamage": [40, 70, 100, 130, 160, 190, 220],
+      "TapDamage": [40, 70, 100, 130, 160, 190, 220],
+      "CritHealthThreshold": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "HoldRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+      "DamageFalloff": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "TapCooldownRefund": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "HoldExecuteDamage": [40, 85, 130, 175, 220, 265, 310],
+      "SelfSlow": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "MinTimeHoldCast": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "MinionDamageMod": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      "ExecuteBaseDamage": [80, 155, 230, 305, 380, 455, 530],
+      "MonsterDamageMod": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8]
+     },
+     "calculations": {
+      "HoldDamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "HoldDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1.15,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TapDamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "TapDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1.15,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "EmpoweredDamageCalc": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 20,
+         "mEndValue": 240,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1.15,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{6fc04dc0}": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "HoldExecuteDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1.15,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ExecuteDamageCalcModified": {
+       "mFormulaParts": [
+        {
+         "mSubparts": [
+          {
+           "mDataValue": "HoldDamage",
+           "__type": "NamedDataValueCalculationPart"
+          },
+          {
+           "mDataValue": "HoldExecuteDamage",
+           "__type": "NamedDataValueCalculationPart"
+          }
+         ],
+         "__type": "SumOfSubPartsCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 2.3,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_PantheonQ_Tooltip",
+      "nameKey": "Spell_PantheonQWrapper_Name",
+      "costKey": null,
+      "levelUp": ["TapDamage", "ExecuteBaseDamage", "Cooldown"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 4,
+     "mChannelDuration": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_ChannelSpell", "Trait_SignatureSpell", "Trait_Target_Directional", "Trait_Melee_SmallWindup", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "PantheonQMissile": {
+     "script": "PantheonQMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [85, 100, 115, 130, 145, 160, 175],
+      [75, 75, 115, 155, 195, 235, 275],
+      [],
+      [0, 65, 100, 135, 170, 205, 240],
+      [],
+      [150, 150, 150, 150, 150, 150, 150],
+      [30, 30, 30, 30, 30, 30, 30],
+      [18, 18, 18, 18, 18, 18, 18],
+      [275, 275, 275, 275, 275, 275, 275],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0.35,
+     "castFrame": 16.530001,
+     "missileSpeed": 1500,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1_longhit",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2700,
+      "travelTime": null,
+      "width": 55
+     }
+    },
+    "PantheonQTap": {
+     "script": "PantheonQTap",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "spell1_hit"
+    }
+   }
+  },
+  "W": {
+   "root": "PantheonW",
+   "ability": "PantheonWAbility",
+   "spells": {
+    "PantheonW": {
+     "script": "PantheonW",
+     "name": "Shield Vault",
+     "cooldown": [13, 13, 12, 11, 10, 9, 9],
+     "cost": [0, 55, 55, 55, 55, 55, 55],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [25, 0, 0, 0, 0, 0, 0],
+      "StunDuration": [1, 1, 1, 1, 1, 1, 1],
+      "BuffDuration": [4, 4, 4, 4, 4, 4, 4],
+      "EmpoweredNumHits": [3, 3, 3, 3, 3, 3, 3],
+      "EmpoweredDamageMult": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "MaxHealthDamage": [0.055, 0.06, 0.065, 0.07, 0.075, 0.08, 0.085],
+      "MonsterDamageCap": [150, 150, 150, 150, 150, 150, 150],
+      "MonsterDamageMin": [60, 60, 60, 60, 60, 60, 60],
+      "MaxHealthPer100AP": [0.00015, 0.00015, 0.00015, 0.00015, 0.00015, 0.00015, 0.00015]
+     },
+     "calculations": {
+      "DamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{1b016817}": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mSubpart": {
+          "mStartValue": 0.4,
+          "mEndValue": 0.55,
+          "__type": "ByCharLevelInterpolationCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "EmpoweredDamageMultCalcModified": {
+       "mMultiplier": {
+        "mNumber": 3,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "{1b016817}",
+       "__type": "GameCalculationModified"
+      },
+      "MaxHealthDamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MaxHealthDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mCoefficient": 4e-05,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mDataValue": "MaxHealthPer100AP",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_PantheonW_Tooltip",
+      "nameKey": "Spell_PantheonW_Name",
+      "costKey": null,
+      "levelUp": ["MaxHealthDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.125,
+     "spellTotalTime": 0.4,
+     "castFrame": 15.8,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Strike"],
+     "mAnimationName": ""
+    },
+    "PantheonWEmpoweredAttack": {
+     "script": "PantheonWEmpoweredAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.375,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 22,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 24255,
+     "mAnimationName": ""
+    },
+    "PantheonWEmpowerment": {
+     "script": "PantheonWEmpowerment",
+     "name": null,
+     "cooldown": [9, 9, 9, 9, 9, 9, 9],
+     "cost": [0, 80, 100, 120, 140, 160, 180],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 20.16,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "E": {
+   "root": "PantheonE",
+   "ability": "PantheonEAbility",
+   "spells": {
+    "PantheonE": {
+     "script": "PantheonE",
+     "name": "Aegis Assault",
+     "cooldown": [22, 22, 21, 20, 19, 18, 18],
+     "cost": [0, 80, 80, 80, 80, 80, 80],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "ShieldDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "SelfSlowAmount": [],
+      "AttacksPerSecond": [4, 4, 4, 4, 4, 4, 4],
+      "ShieldBaseDamage": [5, 55, 105, 155, 205, 255, 305],
+      "SpearStrikesRadius": [525, 525, 525, 525, 525, 525, 525],
+      "ShieldSwipeRadius": [375, 375, 375, 375, 375, 375, 375],
+      "MinionDamageReduction": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "RecastLockout": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "SpeedDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "SpeedAmount": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "ResistsDuration": [4, 4, 4, 4, 4, 4, 4]
+     },
+     "calculations": {
+      "DamageCalc": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ShieldDamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "ShieldBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{e62bc5e9}": {
+       "mMultiplier": {
+        "mNumber": 0.167,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "DamageCalc",
+       "__type": "GameCalculationModified"
+      },
+      "EmpoweredDamageCalc": {
+       "mMultiplier": {
+        "mNumber": 1.67,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "DamageCalc",
+       "__type": "GameCalculationModified"
+      },
+      "HealCalc": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 40,
+         "mInitialBonusPerLevel": 5,
+         "mBreakpoints": [
+          {
+           "mLevel": 9,
+           "mBonusPerLevelAtAndAfter": 10,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 15,
+           "mBonusPerLevelAtAndAfter": 20,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ResistsCalc": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 5,
+         "mEndValue": 30,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mCoefficient": 0.025,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_PantheonE_Tooltip",
+      "nameKey": "Spell_PantheonE_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "ShieldBaseDamage"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 15.8,
+     "mChannelDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_DoT", "Trait_Parry", "Trait_Immune", "Trait_Low_Damage", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell3_CAST"
+    },
+    "PantheonE2": {
+     "script": "PantheonE2",
+     "name": null,
+     "cooldown": [18, 18, 16, 14, 12, 10, 10],
+     "cost": [],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 15.8,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mSpellTags": ["Trait_FreeRecast"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": ""
+    },
+    "PantheonEShieldSlam": {
+     "script": "PantheonEShieldSlam",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["SpecialCase_CastWhileTeleporting", "Trait_FreeRecast"],
+     "mDoesntBreakChannels": true,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3_hit"
+    },
+    "PantheonESpeed": {
+     "script": "PantheonESpeed",
+     "name": null,
+     "cooldown": [9, 9, 9, 9, 9, 9, 9],
+     "cost": [0, 80, 100, 120, 140, 160, 180],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 20.16,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "R": {
+   "root": "PantheonR",
+   "ability": "PantheonRAbility",
+   "spells": {
+    "PantheonR": {
+     "script": "PantheonR",
+     "name": "Grand Starfall",
+     "cooldown": [180, 180, 165, 150, 0, 0, 0],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [5500, 5500, 5500, 5500, 5500, 5500, 5500],
+     "castRadius": [750, 750, 750, 750, 750, 750, 750],
+     "dataValues": {
+      "BaseDamage": [100, 300, 500, 700, 900, 1100, 1300],
+      "EdgeDamageReduction": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "Radius": [450, 450, 450, 450, 450, 450, 450],
+      "SweetSpotRadius": [125, 125, 125, 125, 125, 125, 125],
+      "CancelCooldown": [30, 30, 30, 30, 30, 30, 30],
+      "SpearSlow": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "SpearSlowDuration": [2, 2, 2, 2, 2, 2, 2],
+      "ArmorPenetration": [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6],
+      "APRatio": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "DamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MinDamage": {
+       "mMultiplier": {
+        "mDataValue": "EdgeDamageReduction",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "DamageCalc",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_PantheonRJump_Tooltip",
+      "nameKey": "Spell_PantheonRJump_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown", "ArmorPenetration"]
+     },
+     "mCastTime": 0.1,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 10,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 14346,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_Teleport", "Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "AreaClamped"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "PantheonRFall": {
+     "script": "PantheonRFall",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 10, 10, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [700, 700, 700, 700, 700, 700, 700],
+     "dataValues": {
+      "BaseDamage": []
+     },
+     "calculations": {},
+     "effectAmount": [
+      [100, 400, 700, 1000, 0, 0, 300],
+      [5500, 5500, 5500, 5500, 0, 0, 0],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 1,
+     "castFrame": 15,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 14346,
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Ult_B"
+    },
+    "PantheonRJump": {
+     "script": "PantheonRJump",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "PantheonRMissile": {
+     "script": "PantheonRMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [2000, 2000, 2000, 2000, 2000, 2000, 2000],
+     "castRadius": [750, 750, 750, 750, 750, 750, 750],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 10,
+     "missileSpeed": 20,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 14346,
+     "mSpellTags": ["Trait_ChannelSpell"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Jump",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 5000,
+      "travelTime": null,
+      "width": 250
+     }
+    },
+    "PantheonRMissile2": {
+     "script": "PantheonRMissile2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1350, 1350, 1350, 1350, 1350, 1350, 1350],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 10,
+     "missileSpeed": 20,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 14346,
+     "mSpellTags": ["Trait_ChannelSpell"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Jump",
+     "missile": {
+      "type": "AcceleratingMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": 450
+     }
+    },
+    "PantheonRMissile3": {
+     "script": "PantheonRMissile3",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [3350, 3350, 3350, 3350, 3350, 3350, 3350],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 10,
+     "missileSpeed": 20,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 14346,
+     "mSpellTags": ["Trait_ChannelSpell"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 14000,
+      "travelTime": null,
+      "width": 55
+     }
+    },
+    "PantheonRArmorPen": {
+     "script": "PantheonRArmorPen",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "PantheonRSlow": {
+     "script": "PantheonRSlow",
+     "name": null,
+     "cooldown": [9, 9, 9, 9, 9, 9, 9],
+     "cost": [0, 80, 100, 120, 140, 160, 180],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 20.16,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "P": {
+   "root": "PantheonPassive",
+   "ability": "PantheonPassiveAbility",
+   "spells": {
+    "PantheonPassive": {
+     "script": "PantheonPassive",
+     "name": "Mortal Will",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {
+      "ActionsToEmpower": [5, 5, 5, 5, 5, 5, 5],
+      "PhalanxDuration": [3, 3, 3, 3, 3, 3, 3],
+      "QDamageAmp": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "QDamageAmpMelee": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      "OutOfCombatTimer": [15, 15, 15, 15, 15, 15, 15],
+      "QExtraAttacks": [1, 1, 1, 1, 1, 1, 1],
+      "CritThreshold": [-1, -1, -1, -1, -1, -1, -1]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_PantheonPassive_Tooltip",
+      "nameKey": "Spell_PantheonPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "PantheonPassiveCounter": {
+     "script": "PantheonPassiveCounter",
+     "name": null,
+     "cooldown": [9, 9, 9, 9, 9, 9, 9],
+     "cost": [0, 80, 100, 120, 140, 160, 180],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [25, 80, 135, 190, 245, 300, 355],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 20.16,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "PantheonPassiveReady": {
+     "script": "PantheonPassiveReady",
+     "name": null,
+     "cooldown": [9, 9, 9, 9, 9, 9, 9],
+     "cost": [0, 80, 100, 120, 140, 160, 180],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [25, 80, 135, 190, 245, 300, 355],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 20.16,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 80,
+ "roles": ["fighter", "assassin"]
+}

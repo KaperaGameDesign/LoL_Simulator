@@ -1,0 +1,41 @@
+{
+  "source": "item:3151",
+  "controls": [
+    {"id": "takedowns", "label": "Accursed Demise: prior takedowns", "type": "number", "default": 0, "uiDefault": 0}
+  ],
+  "procs": [
+    {
+      "name": "Wraithcaller",
+      "on": "active",
+      "cooldown": {"data": "Cooldown"},
+      "do": [
+        {
+          "cc": "slow",
+          "delay": {"div": [{"var": "distance"}, {"add": [{"data": "SpookyGhostMSBase"}, {"mul": [{"data": "TakedownSpookyGhostMS"}, {"var": "takedowns"}]}]}]},
+          "lifetime": {"data": "SpookyGhostLifetime"},
+          "duration": {"add": [
+            {"data": "SpookyGhostDebuffDurationMin"},
+            {"mul": [
+              {"add": [{"data": "SpookyGhostDebuffDurationMax"}, {"mul": [-1, {"data": "SpookyGhostDebuffDurationMin"}]}]},
+              {"min": [1, {"div": [
+                {"var": "distance"},
+                {"data": "SpookyGhostDebuffMaxTravelDistance"}
+              ]}]}
+            ]}
+          ]}
+        }
+      ],
+      "note": "Instant cast. Mistwraiths chase for up to 6 s at 600 MS plus 5 per prior takedown. Estimated slow duration scales linearly from 1 to 4 s over 3000 units of travel.",
+      "basis": "PBE data and A78. Stationary target, distance measured at activation."
+    }
+  ],
+  "values": [
+    {"label": "Mistwraith slow", "value": {"data": "SpookyGhostSlowAmount"}, "unit": "%", "note": "1–4 s on arrival, based on distance traveled"},
+    {"label": "Distance for maximum slow duration", "value": {"data": "SpookyGhostDebuffMaxTravelDistance"}, "unit": "units"},
+    {"label": "Mistwraith speed", "value": {"add": [{"data": "SpookyGhostMSBase"}, {"mul": [{"data": "TakedownSpookyGhostMS"}, {"var": "takedowns"}]}]}, "unit": "MS"},
+    {"label": "Mistwraith lifetime", "value": {"data": "SpookyGhostLifetime"}, "unit": "s"},
+    {"label": "Mistwraith travel limit", "value": {"mul": [{"data": "SpookyGhostLifetime"}, {"add": [{"data": "SpookyGhostMSBase"}, {"mul": [{"data": "TakedownSpookyGhostMS"}, {"var": "takedowns"}]}]}]}, "unit": "units", "note": "must reach the target before this distance"},
+    {"label": "Wraithcaller cooldown", "value": {"data": "Cooldown"}, "unit": "s"}
+  ],
+  "notModeled": ["additional Mistwraiths on other targets", "reveal"]
+}

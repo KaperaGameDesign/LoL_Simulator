@@ -1,0 +1,47 @@
+{
+  "source": "item:3870",
+  "procs": [
+    {
+      "name": "Dream Bubbles",
+      "on": "allyHealed",
+      "cooldown": {
+        "data": "RechargeTime"
+      },
+      "do": [
+        {
+          "allyBuff": "Dream Bubbles (blue + purple)"
+        }
+      ],
+      "note": "healing or shielding an ally (not yourself) gives them a blue and a purple bubble for 3 s: their next damaging attack or ability deals bonus magic damage, the next damage they take is lower (📖 wiki); both bubbles are spent together, one pair recharges after 8 s (PBE A83). Assumed ready at fight start; heals of items count too (modeled by analogy with A80); the ally deals and takes no damage in the simulation, so only the count shows",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Purple bubble",
+      "value": {
+        "calc": "ProcDmg"
+      },
+      "unit": "magic",
+      "note": "the ally's next damaging attack or ability"
+    },
+    {
+      "label": "Blue bubble",
+      "value": {
+        "calc": "FlatDR"
+      },
+      "unit": "damage",
+      "note": "less on the next damage the ally takes"
+    },
+    {
+      "label": "Dream Bubbles recharge",
+      "value": {
+        "data": "RechargeTime"
+      },
+      "unit": "s"
+    }
+  ],
+  "notModeled": [
+    "the bubbles' damage and damage reduction (the ally deals and takes no damage)"
+  ]
+}

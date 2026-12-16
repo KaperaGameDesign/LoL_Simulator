@@ -1,0 +1,32 @@
+[
+  {
+    "name": "R W AA AA AA E AA AA",
+    "description": "Transcend, Arc of Ruin, spreading attacks and Untouchable Shadow for an attack reset.",
+    "timeline": [
+      {
+        "do": "R"
+      },
+      {
+        "do": "W"
+      },
+      {
+        "do": "AA"
+      },
+      {
+        "do": "AA"
+      },
+      {
+        "do": "AA"
+      },
+      {
+        "do": "E"
+      },
+      {
+        "do": "AA"
+      },
+      {
+        "do": "AA"
+      }
+    ]
+  }
+]

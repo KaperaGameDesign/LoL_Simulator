@@ -1,0 +1,113 @@
+{
+  "source": "rune:8021",
+  "controls": [
+    {
+      "id": "charged",
+      "combat": true,
+      "type": "toggle",
+      "label": "Energized when the fight starts",
+      "default": true
+    },
+    {"id": "haste", "combat": true, "type": "toggle", "label": "Fleet Footwork move speed", "default": false}
+  ],
+  "effects": [
+    {"name": "Fleet Footwork: move speed", "mode": "flat", "stat": "moveSpeedPercent", "value": {"calc": "MoveSpeedCalc"}, "when": "haste", "basis": "tooltip"}
+  ],
+  "procs": [
+    {
+      "name": "Energize (fight start)",
+      "on": "start",
+      "when": [
+        {
+          "atLeast": [
+            {
+              "var": "charged"
+            },
+            1
+          ]
+        }
+      ],
+      "do": [
+        {
+          "script": "energize"
+        }
+      ],
+      "basis": "wiki (Energized); the fight starts charged"
+    },
+    {
+      "name": "Energize",
+      "on": "attack",
+      "do": [
+        {
+          "script": "energize"
+        }
+      ],
+      "basis": "wiki (Fleet Footwork: 6 per attack)"
+    },
+    {
+      "name": "Energize (hit)",
+      "on": "hit",
+      "do": [
+        {
+          "script": "energize"
+        }
+      ],
+      "basis": "engine"
+    },
+    {
+      "name": "Fleet Footwork",
+      "on": "energized",
+      "do": [
+        {
+          "heal": {
+            "calc": "HealAmount"
+          }
+        },
+        {
+          "stacks": "haste",
+          "control": "haste",
+          "add": 1,
+          "max": 1,
+          "duration": {
+            "data": "MSDuration"
+          },
+          "timeline": "buff",
+          "label": "Fleet Footwork: move speed"
+        }
+      ],
+      "note": "✔ A63 Fleet and Statikk proc together on stationary attacks 1, 9 and 17. Only heal and move speed in the PBE data (ranged 60% heal, 75% move speed in the formulas).",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "heal",
+      "value": {
+        "calc": "HealAmount"
+      },
+      "unit": "heal"
+    },
+    {
+      "label": "heal vs minions",
+      "value": {
+        "mul": [
+          {
+            "calc": "HealAmount"
+          },
+          {
+            "data": "MinionHealMod"
+          }
+        ]
+      },
+      "unit": "heal"
+    },
+    {
+      "label": "move speed",
+      "value": {
+        "calc": "MoveSpeedCalc"
+      },
+      "unit": "%",
+      "note": "for 1 s"
+    }
+  ]
+}

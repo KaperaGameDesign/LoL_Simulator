@@ -1,0 +1,17 @@
+{
+  "source": "sources/screenshots/2026-12-09_practice_g1_g3/ (Practice Tool PBE)",
+  "date": "2026-12-09",
+  "patch": "PBE 27.1 (17.1.8460050)",
+  "test": "G1 control: + Recurve Bow, the AS panel shows bonus 55.823% and ratio 0.658",
+  "champion": "Katarina",
+  "level": 6,
+  "shards": [5007, 5001, 5001],
+  "itemsOwned": [1038, 3006, 1043],
+  "championStats": [
+    { "stat": "attackSpeed", "expected": 1.025, "tolerance": 0.0005, "shown": "Attacks per second: 1.025, Bonus AS 55.823%" }
+  ],
+  "spells": [
+    { "slot": "R", "rank": 1, "calc": "ADDamageCalc", "expected": 17.5648, "tolerance": 0.0004, "shown": "18 = (43.912% bonus AD), 40 bonus AD" },
+    { "slot": "R", "rank": 1, "calc": "TotalADDamageCalc", "expected": 263.4692, "tolerance": 0.004, "shown": "263 = (658.673% bonus AD)" }
+  ]
+}

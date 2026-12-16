@@ -1,0 +1,474 @@
+{
+ "alias": "Morgana",
+ "name": "Morgana",
+ "stats": {
+  "hp": {
+   "base": 630,
+   "perLevel": 104
+  },
+  "hpRegen": {
+   "base": 1.1,
+   "perLevel": 0.08
+  },
+  "ad": {
+   "base": 56,
+   "perLevel": 3.5
+  },
+  "armor": {
+   "base": 25,
+   "perLevel": 4.2
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 340,
+   "perLevel": 60,
+   "regen": 2.2,
+   "regenPerLevel": 0.08
+  },
+  "moveSpeed": 335,
+  "attackRange": 450,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 1.53
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.16,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "MorganaBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.16,
+    "mAttackName": "MorganaCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "MorganaBasicAttack2": {
+   "script": "MorganaBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [300, 300, 300, 300, 300, 300, 300],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.42715,
+   "castFrame": 7,
+   "missileSpeed": 1600,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1600,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "MorganaCritAttack": {
+   "script": "MorganaCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [300, 300, 300, 300, 300, 300, 300],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.427161,
+   "castFrame": 8,
+   "missileSpeed": 1600,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1600,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "MorganaBasicAttack": {
+   "script": "MorganaBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [300, 300, 300, 300, 300, 300, 300],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.42715,
+   "castFrame": 7,
+   "missileSpeed": 1600,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1600,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "MorganaQ",
+   "ability": "MorganaQAbility",
+   "spells": {
+    "MorganaQ": {
+     "script": "MorganaQ",
+     "name": "Dark Binding",
+     "cooldown": [],
+     "cost": [0, 50, 55, 60, 65, 70, 75],
+     "castRange": [1300, 1300, 1300, 1300, 1300, 1300, 1300],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "Damage": [25, 80, 135, 190, 245, 300, 355],
+      "RootDuration": [1.75, 2, 2.25, 2.5, 2.75, 3, 3.25]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.9,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_MorganaQ_Tooltip",
+      "nameKey": "Spell_MorganaQ_Name",
+      "costKey": null,
+      "levelUp": ["Damage", "RootDuration", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 4.545,
+     "missileSpeed": 1200,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 70,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_SignatureSpell"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1200,
+      "travelTime": null,
+      "width": 70
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "MorganaW",
+   "ability": "MorganaWAbility",
+   "spells": {
+    "MorganaW": {
+     "script": "MorganaW",
+     "name": "Tormented Shadow",
+     "cooldown": [12, 12, 12, 12, 12, 12, 12],
+     "cost": [0, 70, 80, 90, 100, 110, 120],
+     "castRange": [900, 900, 900, 900, 900, 900, 900],
+     "castRadius": [280, 280, 280, 280, 280, 280, 280],
+     "dataValues": {
+      "BaseDamage": [5, 18, 31, 44, 57, 70, 83],
+      "BaseAPRatio": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "TickRate": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "MissingHealthAmpPercent": [1, 1, 1, 1, 1, 1, 1],
+      "WDuration": [5, 5, 5, 5, 5, 5, 5],
+      "CDRefundPercent": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05],
+      "MonsterMod": [170, 170, 170, 170, 170, 170, 170]
+     },
+     "calculations": {
+      "TotalMinDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "BaseApRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalMaxDamage": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mDataValue": "MissingHealthAmpPercent",
+          "__type": "NamedDataValueCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalMinDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_MorganaW_Tooltip",
+      "nameKey": "Spell_MorganaW_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 20.16,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_DoT", "Trait_Target_Area", "Trait_Ranged_Zone", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "E": {
+   "root": "MorganaE",
+   "ability": "MorganaEAbility",
+   "spells": {
+    "MorganaE": {
+     "script": "MorganaE",
+     "name": "Black Shield",
+     "cooldown": [26, 26, 23.5, 21, 18.5, 16, 16],
+     "cost": [0, 80, 80, 80, 80, 80, 80],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "ShieldStrength": [45, 100, 155, 210, 265, 320, 375],
+      "ShieldDuration": [5, 5, 5, 5, 5, 5, 5]
+     },
+     "calculations": {
+      "TotalShieldStrength": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "ShieldStrength",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.7,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_MorganaE_Tooltip",
+      "nameKey": "Spell_MorganaE_Name",
+      "costKey": null,
+      "levelUp": ["ShieldStrength", "Cooldown"]
+     },
+     "spellCastTime": 0.51525,
+     "spellTotalTime": 1.2666,
+     "castFrame": 20.16,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1,
+     "mSpellTags": ["PositiveEffect_Boon", "Trait_Shield", "Trait_CCImmune"],
+     "mAnimationName": "Spell3"
+    }
+   }
+  },
+  "R": {
+   "root": "MorganaR",
+   "ability": "MorganaRAbility",
+   "spells": {
+    "MorganaR": {
+     "script": "MorganaR",
+     "name": "Soul Shackles",
+     "cooldown": [10, 120, 110, 100, 10, 10, 10],
+     "cost": [0, 100, 100, 100, 0, 0, 0],
+     "castRange": [625, 625, 625, 625, 625, 625, 625],
+     "castRadius": [625, 625, 625, 625, 625, 625, 625],
+     "dataValues": {
+      "Damage": [125, 200, 275, 350, 425, 500, 575],
+      "ChainDuration": [3, 3, 3, 3, 3, 3, 3],
+      "StunDuration": [1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75],
+      "SlowPercent": [20, 20, 20, 20, 20, 20, 20],
+      "HastePercent": [0, 20, 40, 60, 80, 100, 120]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.8,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_MorganaR_Tooltip",
+      "nameKey": "Spell_MorganaR_Name",
+      "costKey": null,
+      "levelUp": ["Damage", "HastePercent", "StunDuration", "Cooldown"]
+     },
+     "spellCastTime": 0.35,
+     "spellTotalTime": 1.4,
+     "castFrame": 28,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "MorganaRDebuff": {
+     "script": "MorganaRDebuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "MorganaRVFXMis": {
+     "script": "MorganaRVFXMis",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 600,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4106,
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.5,
+      "width": null
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "MorganaPassive",
+   "ability": "MorganaPassiveAbility",
+   "spells": {
+    "MorganaPassive": {
+     "script": "MorganaPassive",
+     "name": "Soul Siphon",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "HealPercent": [18, 18, 18, 18, 18, 18, 18]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_MorganaPassive_Tooltip",
+      "nameKey": "Spell_MorganaPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 25,
+ "roles": ["support", "mage"]
+}

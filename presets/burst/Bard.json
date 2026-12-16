@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Q AA W AA",
+    "description": "Bind, attack with a Meep, take a shrine and attack again.",
+    "timeline": [
+      {
+        "do": "Q"
+      },
+      {
+        "do": "AA"
+      },
+      {
+        "do": "W"
+      },
+      {
+        "do": "AA"
+      }
+    ]
+  }
+]

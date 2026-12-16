@@ -1,0 +1,814 @@
+{
+ "alias": "Lulu",
+ "name": "Lulu",
+ "stats": {
+  "hp": {
+   "base": 565,
+   "perLevel": 92
+  },
+  "hpRegen": {
+   "base": 1.2,
+   "perLevel": 0.12
+  },
+  "ad": {
+   "base": 47,
+   "perLevel": 2.6
+  },
+  "armor": {
+   "base": 26,
+   "perLevel": 4.6
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 350,
+   "perLevel": 55,
+   "regen": 2.2,
+   "regenPerLevel": 0.12
+  },
+  "moveSpeed": 330,
+  "attackRange": 550,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 2.25
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.1125,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackName": "LuluBasicAttack2"
+   },
+   {
+    "mAttackProbability": 0.5
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.1125,
+    "mAttackName": "LuluCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "LuluBasicAttack2": {
+   "script": "LuluBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.42815,
+   "castFrame": 7.5,
+   "missileSpeed": 1450,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1450,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "LuluCritAttack": {
+   "script": "LuluCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.42815,
+   "castFrame": 7.5,
+   "missileSpeed": 1600,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1600,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "LuluBasicAttack": {
+   "script": "LuluBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.42815,
+   "castFrame": 7.5,
+   "missileSpeed": 1450,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1450,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "LuluQ",
+   "ability": "LuluQAbility",
+   "spells": {
+    "LuluQ": {
+     "script": "LuluQ",
+     "name": "Glitterlance",
+     "cooldown": [7, 7, 7, 7, 7, 7, 7],
+     "cost": [0, 50, 55, 60, 65, 70, 75],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "MinionMod": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      "DoubleHitBonus": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "APRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "BaseDamage": [25, 60, 95, 130, 165, 200, 235],
+      "SlowAmount": [-0.8, -0.8, -0.8, -0.8, -0.8, -0.8, -0.8],
+      "SlowDuration": [2, 2, 2, 2, 2, 2, 2],
+      "SlowDecayTicks": [8, 8, 8, 8, 8, 8, 8]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BonusMissileDamage": {
+       "mMultiplier": {
+        "mDataValue": "DoubleHitBonus",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_LuluQ_Tooltip",
+      "nameKey": "Spell_LuluQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1400,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Ranged_Piercing", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "LuluQMissile": {
+     "script": "LuluQMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [950, 950, 950, 950, 950, 950, 950],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [75, 250, 425, 600, 0, 0, 175],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 16.16,
+     "missileSpeed": 1450,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1450,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "LuluQMissileTwo": {
+     "script": "LuluQMissileTwo",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [950, 950, 950, 950, 950, 950, 950],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [75, 250, 425, 600, 0, 0, 175],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 16.16,
+     "missileSpeed": 1450,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1450,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "LuluQSlow": {
+     "script": "LuluQSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "LuluW",
+   "ability": "LuluWAbility",
+   "spells": {
+    "LuluW": {
+     "script": "LuluW",
+     "name": "Whimsy",
+     "cooldown": [18, 18, 18, 18, 18, 18, 18],
+     "cost": [0, 65, 65, 65, 65, 65, 65],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [],
+     "dataValues": {
+      "BaseMS": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "CCDuration": [1, 1.2, 1.4, 1.6, 1.8, 2, 2.2],
+      "SlowAmount": [-60, -60, -60, -60, -60, -60, -60],
+      "MSDuration": [2.75, 3, 3.25, 3.5, 3.75, 4, 4.25],
+      "AmountToMultiplyCoefficient2ByForPurposesOfCalculatingMovementSpeed": [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01],
+      "ASBonus": [0.2, 0.2, 0.225, 0.25, 0.275, 0.3, 0.3]
+     },
+     "calculations": {
+      "TotalMS": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseMS",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.0005,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      [],
+      [1, 1.2, 1.4, 1.6, 1.8, 2, 2.2],
+      [-60, -60, -60, -60, -60, -60, -60],
+      [2.75, 3, 3.25, 3.5, 3.75, 4, 4.25],
+      [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01],
+      [0.2, 0.2, 0.225, 0.25, 0.275, 0.3, 0.3],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_LuluW_Tooltip",
+      "nameKey": "Spell_LuluW_Name",
+      "costKey": null,
+      "levelUp": ["MSDuration", "ASBonus", "CCDuration"]
+     },
+     "spellCastTime": 0.175,
+     "spellTotalTime": 0.7,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5135,
+     "mSpellTags": ["PositiveEffect_Boon", "Trait_ImmobilizingCCSpell", "Trait_AttackBuff_Duration", "Trait_SignatureSpell"],
+     "mAnimationName": "Spell2"
+    },
+    "LuluWBuff": {
+     "script": "LuluWBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "LuluWDebuff": {
+     "script": "LuluWDebuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "LuluWTwo": {
+     "script": "LuluWTwo",
+     "name": null,
+     "cooldown": [17, 16, 15, 14, 13, 12, 12],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [171.899994, 171.899994, 171.899994, 171.899994, 171.899994, 171.899994, 171.899994],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [15, 15, 15, 15, 15, 15, 15],
+      [25, 30, 35, 40, 45, 50, 55],
+      [1, 1.25, 1.5, 1.75, 2, 2.25, 2.5],
+      [40, 40, 40, 40, 40, 40, 40],
+      [12, 15, 18, 21, 24, 27, 30],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.2419,
+     "spellCastTime": 0.175,
+     "spellTotalTime": 0.7,
+     "castFrame": 7.5,
+     "missileSpeed": 2250,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5135,
+     "mAnimationName": "Spell2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2250,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "LuluE",
+   "ability": "LuluEAbility",
+   "spells": {
+    "LuluE": {
+     "script": "LuluE",
+     "name": "Help, Pix!",
+     "cooldown": [10, 10, 9.5, 9, 8.5, 8, 7.5],
+     "cost": [0, 60, 65, 70, 75, 80, 85],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [171.899994, 171.899994, 171.899994, 171.899994, 171.899994, 171.899994, 171.899994],
+     "dataValues": {
+      "BaseDamage": [30, 70, 110, 150, 190, 230, 270],
+      "DamageAPRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "BaseShield": [30, 70, 110, 150, 190, 230, 270],
+      "ShieldAPRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "ShieldDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "PixOnAllyDuration": [6, 6, 6, 6, 6, 6, 6],
+      "PixOnEnemyDuration": [4, 4, 4, 4, 4, 4, 4]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "DamageAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalShield": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseShield",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "ShieldAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [6, 6, 6, 6, 6, 6, 6],
+      [],
+      [50, 50, 50, 50, 50, 50, 50],
+      [],
+      [25, 25, 25, 25, 25, 25, 25],
+      [4, 4, 4, 4, 4, 4, 4],
+      [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_LuluE_Tooltip",
+      "nameKey": "Spell_LuluE_Name",
+      "costKey": null,
+      "levelUp": ["BaseShield", "BaseDamage", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0.175,
+     "spellTotalTime": 0.7,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mSpellTags": ["PositiveEffect_Boon", "Trait_DamageAbility", "Trait_Shield", "Trait_Low_Damage"],
+     "mAnimationName": "Spell3"
+    },
+    "LuluEBurn": {
+     "script": "LuluEBurn",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "LuluEShield": {
+     "script": "LuluEShield",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "LuluR",
+   "ability": "LuluRAbility",
+   "spells": {
+    "LuluR": {
+     "script": "LuluR",
+     "name": "Wild Growth",
+     "cooldown": [130, 120, 100, 80, 60, 40, 20],
+     "cost": [0, 100, 100, 100, 100, 100, 0],
+     "castRange": [900, 900, 900, 900, 900, 900, 900],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BonusHealth": [125, 275, 425, 575, 725, 875, 1025],
+      "SlowPercent": [15, 30, 45, 60, 75, 90, 105],
+      "BuffDuration": [7, 7, 7, 7, 7, 7, 7],
+      "AoERadius": [400, 400, 400, 400, 400, 400, 400],
+      "KnockbackDuration": [1, 1, 1, 1, 1, 1, 1],
+      "KnockbackDistance": [275, 275, 275, 275, 275, 275, 275]
+     },
+     "calculations": {
+      "TotalBonusHealth": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BonusHealth",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.55,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_LuluR_Tooltip",
+      "nameKey": "Spell_LuluR_Name",
+      "costKey": null,
+      "levelUp": ["BonusHealth", "SlowPercent", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_Boon", "Trait_ImmobilizingCCSpell", "Trait_AttackBuff_Duration", "Trait_AoE"],
+     "mAnimationName": "Spell4"
+    },
+    "LuluRSlow": {
+     "script": "LuluRSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "LuluPassive",
+   "ability": "LuluPassiveAbility",
+   "spells": {
+    "LuluPassive": {
+     "script": "LuluPassive",
+     "name": "Pix, Faerie Companion",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "NumberOfBolts": [3, 3, 3, 3, 3, 3, 3],
+      "APRatioPerHit": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 5,
+         "mEndValue": 39,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mDataValue": "APRatioPerHit",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "CombinedDamage": {
+       "mMultiplier": {
+        "mDataValue": "NumberOfBolts",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_LuluPassive_Tooltip",
+      "nameKey": "Spell_LuluPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "LuluPassiveMissile": {
+     "script": "LuluPassiveMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [30, 90, 150, 245, 315, 440, 565],
+      [2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.251,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 3,
+     "missileSpeed": 900,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 30,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6159,
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "AcceleratingMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": 30
+     }
+    },
+    "LuluPassiveMissileController": {
+     "script": "LuluPassiveMissileController",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [350, 350, 350, 350, 350, 350, 350],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [30, 90, 150, 245, 315, 440, 565],
+      [2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 3,
+     "missileSpeed": 1000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7375,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1000,
+      "travelTime": null,
+      "width": 1
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 117,
+ "roles": ["support", "mage"]
+}

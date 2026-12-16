@@ -1,0 +1,936 @@
+{
+ "alias": "Nunu",
+ "name": "Nunu & Willump",
+ "stats": {
+  "hp": {
+   "base": 610,
+   "perLevel": 90
+  },
+  "hpRegen": {
+   "base": 0,
+   "perLevel": 0.16
+  },
+  "ad": {
+   "base": 61,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 29,
+   "perLevel": 4.2
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 280,
+   "perLevel": 42,
+   "regen": 1.4,
+   "regenPerLevel": 0.1
+  },
+  "moveSpeed": 345,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 2.25
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.106414,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "NunuBasicAttack2"
+   },
+   {
+    "mAttackProbability": 0,
+    "mAttackName": "NunuBloodBoilAttack1"
+   },
+   {
+    "mAttackProbability": 0,
+    "mAttackName": "NunuBloodBoilAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.106414,
+    "mAttackProbability": 1,
+    "mAttackName": "NunuCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "NunuCritAttack": {
+   "script": "NunuCritAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [265, 265, 265, 265, 265, 265, 265],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.291,
+   "castFrame": 14.57,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  },
+  "NunuBasicAttack": {
+   "script": "NunuBasicAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [265, 265, 265, 265, 265, 265, 265],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.291,
+   "castFrame": 14.57,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  },
+  "NunuBasicAttack2": {
+   "script": "NunuBasicAttack2",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [265, 265, 265, 265, 265, 265, 265],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.291,
+   "castFrame": 14.57,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "NunuQ",
+   "ability": "NunuQAbility",
+   "spells": {
+    "NunuQ": {
+     "script": "NunuQ",
+     "name": "Consume",
+     "cooldown": [13, 13, 12, 11, 10, 9, 8],
+     "cost": [0, 60, 60, 60, 60, 60, 60],
+     "castRange": [125, 125, 125, 125, 125, 125, 125],
+     "castRadius": [],
+     "dataValues": {
+      "MonsterMinionDamage": [200, 400, 600, 800, 1000, 1200, 1400],
+      "BaseHealing": [35, 65, 95, 125, 155, 185, 215],
+      "ChampionDamage": [20, 60, 100, 140, 180, 220, 260],
+      "PercentageOfBonusHP": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "ChampionHealingScalar": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "LowHealthThreshhold": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "LowHealthHealingScalar": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "BonusMaxHPDamage": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05],
+      "ChampDamageAPRatio": [0.65, 0.65, 0.65, 0.65, 0.65, 0.65, 0.65],
+      "MonsterHealingAPRatio": [0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9]
+     },
+     "calculations": {
+      "MonsterHealing": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseHealing",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mDataValue": "PercentageOfBonusHP",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "MonsterHealingAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalChampionDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "ChampionDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mDataValue": "BonusMaxHPDamage",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "ChampDamageAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ChampionHealing": {
+       "mMultiplier": {
+        "mDataValue": "ChampionHealingScalar",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "MonsterHealing",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_NunuQ_Tooltip",
+      "nameKey": "Spell_NunuQ_Name",
+      "costKey": "Spell_NunuQ_Cost",
+      "levelUp": ["MonsterMinionDamage", "ChampionDamage", "BaseHealing", "Cooldown"]
+     },
+     "mCastTime": 0.3,
+     "spellCastTime": 0.4,
+     "spellTotalTime": 0.5,
+     "castFrame": 10,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility"],
+     "mAnimationName": ""
+    }
+   }
+  },
+  "W": {
+   "root": "NunuW",
+   "ability": "NunuWAbility",
+   "spells": {
+    "NunuW": {
+     "script": "NunuW",
+     "name": "Biggest Snowball Ever!",
+     "cooldown": [14, 14, 14, 14, 14, 14, 14],
+     "cost": [0, 50, 55, 60, 65, 70, 70],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [500, 500, 500, 500, 500, 500, 500],
+     "dataValues": {
+      "MonsterCollisionRadiusScalar": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+      "MonsterImpactRadiusScalar": [1.75, 1.75, 1.75, 1.75, 1.75, 1.75, 1.75],
+      "InitialCastRadiusScalar": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "WalkDistanceAfterThrow": [0, 350, 350, 350, 350, 350, 350],
+      "TurnRateMultiplier1": [1.75, 1.75, 1.75, 1.75, 1.75, 1.75, 1.75],
+      "TurnRateMultiplier2": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "TurnRateMultiplier3": [3.25, 3.25, 3.25, 3.25, 3.25, 3.25, 3.25],
+      "TurnRateMultTime1": [1, 1, 1, 1, 1, 1, 1],
+      "TurnRateMultTime2": [2, 2, 2, 2, 2, 2, 2],
+      "TurnRateMultTime3": [3, 3, 3, 3, 3, 3, 3],
+      "BaseDamage": [135, 180, 225, 270, 315, 360, 405],
+      "MaxDamageTime": [5, 5, 5, 5, 5, 5, 5],
+      "MaxDamageScalar": [1, 1, 1, 1, 1, 1, 1],
+      "MaxDuration": [10, 10, 10, 10, 10, 10, 10],
+      "BaseKnockupDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "AdditionalKnockupOverTime": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "AdditionalStunDurationOverTime": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "NoImpactDamageScalar": [0.333, 0.333, 0.333, 0.333, 0.333, 0.333, 0.333],
+      "MaximumSnowballRollDistance": [1750, 1750, 1750, 1750, 1750, 1750, 1750],
+      "MinimumSnowballRollDistance": [750, 750, 750, 750, 750, 750, 750],
+      "SlowAmount": [-0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5],
+      "SlowDuration": [1, 1, 1, 1, 1, 1, 1],
+      "MinimumSnowballRadius": [75, 75, 75, 75, 75, 75, 75],
+      "MaximumSnowballRadius": [200, 200, 200, 200, 200, 200, 200],
+      "AdditionalStartingSpeed": [75, 75, 75, 75, 75, 75, 75],
+      "AdditionalSpeedPerLevel": [10, 10, 10, 10, 10, 10, 10],
+      "AdditionalSpeedCapPerLevel": [10, 10, 10, 10, 10, 10, 10],
+      "MinimumSnowballMissileSpeed": [350, 350, 350, 350, 350, 350, 350],
+      "LargeSnowballTime": [5, 5, 5, 5, 5, 5, 5],
+      "MediumSnowballTime": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "LargeSnowballMissileWidth": [200, 200, 200, 200, 200, 200, 200],
+      "MediumSnowballMissileWidth": [137.5, 137.5, 137.5, 137.5, 137.5, 137.5, 137.5],
+      "SmallSnowballMissileWidth": [75, 75, 75, 75, 75, 75, 75],
+      "MaximumAPRatio": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5]
+     },
+     "calculations": {
+      "MaximumSnowballDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "MaximumAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "NoImpactSnowballDamage": {
+       "mMultiplier": {
+        "mDataValue": "NoImpactDamageScalar",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "MaximumSnowballDamage",
+       "__type": "GameCalculationModified"
+      },
+      "MaximumStunDuration": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseKnockupDuration",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "AdditionalStunDurationOverTime",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mPrecision": 2,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_NunuW_Tooltip",
+      "nameKey": "Spell_NunuW_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cost"]
+     },
+     "spellCastTime": 0.125,
+     "spellTotalTime": 0.5,
+     "castFrame": 7.5,
+     "mChannelDuration": [10, 10, 10, 10, 10, 10, 10],
+     "missileSpeed": 1500,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_ChannelSpell", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_SignatureSpell", "Trait_Ranged_StopsFirstHit", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4_In"
+    },
+    "NunuW_Recast": {
+     "script": "NunuW_Recast",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [625, 625, 925, 1275, 1275, 1275, 1275],
+      [-0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5],
+      [],
+      [],
+      [],
+      [-0.95, -0.95, -0.95, -0.95, -0.95, -0.95, -0.95],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "missileSpeed": 1850,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mLineWidth": 80,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 14346,
+     "mSpellTags": ["Trait_ChannelSpell", "Trait_FreeRecast"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "NunuWCircleMissile2": {
+     "script": "NunuWCircleMissile2",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [2500, 2500, 2500, 2500, 2500, 2500, 2500],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "missileSpeed": 0,
+     "mCastType": 7,
+     "mAffectsTypeFlags": 14346,
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     },
+     "missile": {
+      "type": "SyncCircleMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "NunuWKnockup": {
+     "script": "NunuWKnockup",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "NunuWSnowballMissile": {
+     "script": "NunuWSnowballMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [9999, 9999, 9999, 9999, 9999, 9999, 9999],
+     "castRadius": [150, 150, 150, 150, 150, 150, 150],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [30, 90, 150, 245, 315, 440, 565],
+      [2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.251,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.53,
+     "missileSpeed": 50,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 137.5,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 50,
+      "travelTime": null,
+      "width": 137.5
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "NunuE",
+   "ability": "NunuEAbility",
+   "spells": {
+    "NunuE": {
+     "script": "NunuE",
+     "name": "Snowball Barrage",
+     "cooldown": [14, 14, 13, 12, 11, 10, 10],
+     "cost": [0, 50, 55, 60, 65, 70, 70],
+     "castRange": [5000, 5000, 5000, 5000, 5000, 5000, 5000],
+     "castRadius": [450, 450, 450, 450, 450, 450, 450],
+     "dataValues": {
+      "BaseDamage": [7.5, 15, 22.5, 30, 37.5, 45, 52.5],
+      "SlowAmount": [-0.25, -0.3, -0.35, -0.4, -0.45, -0.5, -0.55],
+      "SlowDuration": [1, 1, 1, 1, 1, 1, 1],
+      "RootDamage": [10, 20, 30, 40, 50, 60, 70],
+      "TotalSpellDuration": [3, 3, 3, 3, 3, 3, 3],
+      "DelayBetweenSnowballs": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "SplashConeLength": [225, 225, 225, 225, 225, 225, 225],
+      "SplashConeAngle": [22.5, 22.5, 22.5, 22.5, 22.5, 22.5, 22.5]
+     },
+     "calculations": {
+      "TotalSnowballDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.12,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalRootDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "RootDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.8,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "RootDuration": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 0.5,
+         "mEndValue": 1.5,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_NunuE_Tooltip",
+      "nameKey": "Spell_NunuE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "SlowAmount", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "missileSpeed": 1850,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mLineWidth": 80,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": ""
+    },
+    "NunuERoot": {
+     "script": "NunuERoot",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "NunuESnowballBurstFire": {
+     "script": "NunuESnowballBurstFire",
+     "name": "Snowball Barrage",
+     "cooldown": [0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9],
+     "cost": [],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "MaxBursts": [3, 3, 3, 3, 3, 3, 3]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_NunuESnowballBurstFire_Tooltip",
+      "nameKey": "Spell_NunuE_Name",
+      "costKey": null,
+      "levelUp": ["Cost", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "missileSpeed": 1850,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mLineWidth": 80,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_FreeRecast"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "NunuESnowballFightBuff": {
+     "script": "NunuESnowballFightBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "NunuESnowballMissile": {
+     "script": "NunuESnowballMissile",
+     "name": null,
+     "cooldown": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+     "cost": [],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [30, 90, 150, 245, 315, 440, 565],
+      [2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "missileSpeed": 2000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 40,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": 40
+     }
+    },
+    "NunuEStackMarker": {
+     "script": "NunuEStackMarker",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "NunuR",
+   "ability": "NunuRAbility",
+   "spells": {
+    "NunuR": {
+     "script": "NunuR",
+     "name": "Absolute Zero",
+     "cooldown": [110, 110, 100, 90, 90, 90, 90],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [500, 500, 500, 500, 500, 500, 500],
+     "dataValues": {
+      "BaseDamage": [400, 750, 1100, 1450, 1800, 2150, 2500],
+      "SlowStartAmount": [-0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5],
+      "MaxSlowAmount": [-0.95, -0.95, -0.95, -0.95, -0.95, -0.95, -0.95],
+      "ChannelDuration": [3, 3, 3, 3, 3, 3, 3],
+      "SlowDuration": [3, 3, 3, 3, 3, 3, 3],
+      "MaxShieldDuration": [6, 6, 6, 6, 6, 6, 6],
+      "ShieldDecayDuration": [3, 3, 3, 3, 3, 3, 3],
+      "BaseShieldAmount": [55, 65, 75, 85, 95, 105, 115],
+      "ShieldBonusHealthPercent": [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8]
+     },
+     "calculations": {
+      "TotalShieldAmount": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseShieldAmount",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mDataValue": "ShieldBonusHealthPercent",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 1.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaximumDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 3,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MinDamage": {
+       "mMultiplier": {
+        "mNumber": 0.5,
+        "__type": "NumberCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "MaximumDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_NunuR_Tooltip",
+      "nameKey": "Spell_NunuR_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "BaseShieldAmount", "Cooldown"]
+     },
+     "mCastTime": 0.01,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "mChannelDuration": [3, 3, 3, 3, 3, 3, 3],
+     "missileSpeed": 828.5,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ChannelSpell", "Trait_DamageAbility", "Trait_Shield", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": ""
+    },
+    "NunuR_Recast": {
+     "script": "NunuR_Recast",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [625, 625, 925, 1275, 1275, 1275, 1275],
+      [-0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5],
+      [],
+      [],
+      [],
+      [-0.95, -0.95, -0.95, -0.95, -0.95, -0.95, -0.95],
+      [],
+      [3, 3, 3, 3, 3, 3, 3],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "missileSpeed": 1850,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mLineWidth": 80,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 14346,
+     "mSpellTags": ["Trait_ChannelSpell", "Trait_FreeRecast"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "NunuRShield": {
+     "script": "NunuRShield",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "NunuPassive",
+   "ability": "NunuPassiveAbility",
+   "spells": {
+    "NunuPassive": {
+     "script": "NunuPassive",
+     "name": "Call of the Freljord",
+     "cooldown": [20, 20, 20, 20, 20, 20, 20],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [20, 20, 20, 20, 20, 20, 20],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "MonsterRadius": [700, 700, 700, 700, 700, 700, 700],
+      "LargeRadius": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+      "BloodBoilBaseDuration": [4, 4, 4, 4, 4, 4, 4],
+      "ADRatioForAOE": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "ASIncrease": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "MSIncrease": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+     },
+     "calculations": {
+      "CleaveDamage": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mDataValue": "ADRatioForAOE",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_NunuPassive_Tooltip",
+      "nameKey": "Spell_NunuPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.38125,
+     "spellTotalTime": 1.54,
+     "castFrame": 20.209999,
+     "missileSpeed": 347.799988,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8193,
+     "mSpellTags": ["PositiveEffect_Boon"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "NunuPBloodBoil": {
+     "script": "NunuPBloodBoil",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "NunuPBloodBoilMissile": {
+     "script": "NunuPBloodBoilMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 1,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7375,
+     "mDoesntBreakChannels": true,
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1250,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 20,
+ "roles": ["tank", "mage"]
+}

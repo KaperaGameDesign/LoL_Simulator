@@ -1,0 +1,1052 @@
+{
+ "alias": "Smolder",
+ "name": "Smolder",
+ "stats": {
+  "hp": {
+   "base": 575,
+   "perLevel": 100
+  },
+  "hpRegen": {
+   "base": 0.75,
+   "perLevel": 0.12
+  },
+  "ad": {
+   "base": 58,
+   "perLevel": 2.3
+  },
+  "armor": {
+   "base": 24,
+   "perLevel": 4
+  },
+  "mr": {
+   "base": 33,
+   "perLevel": 1.1
+  },
+  "resource": {
+   "type": 0,
+   "base": 300,
+   "perLevel": 40,
+   "regen": 1.7,
+   "regenPerLevel": 0.14
+  },
+  "moveSpeed": 330,
+  "attackRange": 550,
+  "attackSpeed": {
+   "base": 0.638,
+   "ratio": 0.638,
+   "perLevelPercent": 4
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.25,
+   "mAttackTotalTime": 1.567,
+   "mAttackName": "SmolderBasicAttack"
+  },
+  "extra": [
+   {
+    "mAttackName": "SmolderBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackCastTime": 0.25,
+    "mAttackTotalTime": 1.567,
+    "mAttackName": "SmolderCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "SmolderBasicAttack3": {
+   "script": "SmolderBasicAttack3",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [2000, 2000, 2000, 2000, 2000, 2000, 2000],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 7,
+   "missileSpeed": 1800,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1600,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "SmolderBasicAttack2": {
+   "script": "SmolderBasicAttack2",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [2000, 2000, 2000, 2000, 2000, 2000, 2000],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 7,
+   "missileSpeed": 1800,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1600,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "SmolderBasicAttack": {
+   "script": "SmolderBasicAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [2000, 2000, 2000, 2000, 2000, 2000, 2000],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.346,
+   "castFrame": 7,
+   "missileSpeed": 1800,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7407,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1600,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "SmolderCritAttack": {
+   "script": "SmolderCritAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [2000, 2000, 2000, 2000, 2000, 2000, 2000],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 7,
+   "missileSpeed": 1800,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5359,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1600,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "SmolderQ",
+   "ability": "SmolderQAbility",
+   "spells": {
+    "SmolderQ": {
+     "script": "SmolderQ",
+     "name": "Super Scorcher Breath",
+     "cooldown": [5.5, 5.5, 5, 4.5, 4, 3.5, 3.5],
+     "cost": [0, 25, 25, 25, 25, 25, 25],
+     "castRange": [550, 550, 550, 550, 550, 550, 550],
+     "castRadius": [550, 550, 550, 550, 550, 550, 550],
+     "dataValues": {
+      "BaseDamage": [50, 60, 70, 80, 90, 100, 110],
+      "ADRatio": [1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3],
+      "StackTier1": [25, 25, 25, 25, 25, 25, 25],
+      "StackTier2": [125, 125, 125, 125, 125, 125, 125],
+      "StackTier3": [225, 225, 225, 225, 225, 225, 225],
+      "Tier1_ExplosionRadius": [285, 285, 285, 285, 285, 285, 285],
+      "Tier2_BlowbackDistance": [500, 500, 500, 500, 500, 500, 500],
+      "Tier2_BlowbackAmountBase": [2, 2, 2, 2, 2, 2, 2],
+      "Tier2_BlowbackExplosionRadius": [150, 150, 150, 150, 150, 150, 150],
+      "Tier2_BlowbackSpreadAngle": [15, 15, 15, 15, 15, 15, 15],
+      "Tier3_TrueDamagePercent": [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01],
+      "Tier3_MonsterCap": [300, 300, 300, 300, 300, 300, 300],
+      "CritRatio": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "LifestealMod": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "Tier3_ExecuteThresholdStart": [6.5, 6.5, 6.5, 6.5, 6.5, 6.5, 6.5],
+      "Tier3_DotLength": [3, 3, 3, 3, 3, 3, 3],
+      "Tier2_BlowbackPercentageDamage": [50, 50, 50, 50, 50, 50, 50],
+      "minionmod": [1, 1, 1, 1, 1, 1, 1],
+      "Tier3_Burn_Stack_Mult": [5e-05, 5e-05, 5e-05, 5e-05, 5e-05, 5e-05, 5e-05],
+      "ManaRestore": [15, 15, 15, 15, 15, 15, 15]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mPart1": {
+           "mStat": 8,
+           "mDataValue": "CritRatio",
+           "__type": "StatByNamedDataValueCalculationPart"
+          },
+          "mPart2": {
+           "mSubparts": [
+            {
+             "mNumber": -1,
+             "__type": "NumberCalculationPart"
+            },
+            {
+             "mStat": 9,
+             "mCoefficient": 1,
+             "__type": "StatByCoefficientCalculationPart"
+            }
+           ],
+           "__type": "SumOfSubPartsCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Tier2_NumberOfBlowback": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Tier2_BlowbackAmountBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mBuffName": "{32bcea5d}",
+         "mIconKey": "%i:Smolder%",
+         "mCoefficient": 0.008,
+         "__type": "BuffCounterByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Tier3_ExecuteThreshold": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mDataValue": "Tier3_ExecuteThresholdStart",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "Tier3_Burn": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.00025,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mBuffName": "{32bcea5d}",
+         "mIconKey": "%i:Smolder%",
+         "mDataValue": "Tier3_Burn_Stack_Mult",
+         "__type": "BuffCounterByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SmolderQ_Tooltip2",
+      "nameKey": "Spell_SmolderQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 8.7,
+     "missileSpeed": 2200,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_MultiTargetAttack", "Trait_DamageAbility", "Trait_DoT", "Trait_Strike", "Trait_SignatureSpell", "Trait_Ranged_Piercing", "Trait_AoE"],
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1800,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "SmolderQ2BlowbackMissileA": {
+     "script": "SmolderQ2BlowbackMissileA",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [2500, 2500, 2500, 2500, 2500, 2500, 2500],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 8.7,
+     "missileSpeed": 900,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 22538,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeSplineMovement",
+      "speed": null,
+      "travelTime": 0.25,
+      "width": 25
+     }
+    },
+    "SmolderQ2BlowbackMissileB": {
+     "script": "SmolderQ2BlowbackMissileB",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [2500, 2500, 2500, 2500, 2500, 2500, 2500],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 8.7,
+     "missileSpeed": 900,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 22538,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeSplineMovement",
+      "speed": null,
+      "travelTime": 0.36,
+      "width": 25
+     }
+    },
+    "SmolderQ2BlowbackMissileC": {
+     "script": "SmolderQ2BlowbackMissileC",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [2500, 2500, 2500, 2500, 2500, 2500, 2500],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 8.7,
+     "missileSpeed": 900,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 22538,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeSplineMovement",
+      "speed": null,
+      "travelTime": 0.21,
+      "width": 25
+     }
+    },
+    "SmolderQ3Burn": {
+     "script": "SmolderQ3Burn",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "SmolderQPassive": {
+     "script": "SmolderQPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "SmolderQUpgradeTracker": {
+     "script": "SmolderQUpgradeTracker",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "SmolderW",
+   "ability": "SmolderWAbility",
+   "spells": {
+    "SmolderW": {
+     "script": "SmolderW",
+     "name": "Achooo!",
+     "cooldown": [14, 14, 13, 12, 11, 10, 10],
+     "cost": [0, 50, 55, 60, 65, 70, 70],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [50, 60, 70, 80, 90, 100, 110],
+      "HitADRatio": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "ExplosionBaseDamage": [0, 25, 50, 75, 100, 125, 150],
+      "ExplosionRadius": [385, 385, 385, 385, 385, 385, 385],
+      "SlowAmount": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "SlowDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "ExplosionDamageMult": [1, 1, 1, 1, 1, 1, 1],
+      "ExplosionDamageMultihitPenalty": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "MinionMod": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "InitialDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "HitADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ExplosionDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "ExplosionBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 0.8,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SmolderW_Tooltip",
+      "nameKey": "Spell_SmolderW_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "ExplosionBaseDamage", "Cooldown", "Cost"]
+     },
+     "mCastTime": 0.35,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 1.98,
+     "missileSpeed": 0,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mApplyAttackEffect": true,
+     "mLineWidth": 75,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Ranged_Piercing", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell2",
+     "missile": {
+      "type": "DecelToLocationMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": 115
+     }
+    },
+    "SmolderWSlow": {
+     "script": "SmolderWSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "SmolderE",
+   "ability": "SmolderEAbility",
+   "spells": {
+    "SmolderE": {
+     "script": "SmolderE",
+     "name": "Flap, Flap, Flap",
+     "cooldown": [24, 24, 22, 20, 18, 16, 16],
+     "cost": [0, 65, 65, 65, 65, 65, 65],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [175, 175, 175, 175, 175, 175, 175],
+     "dataValues": {
+      "Duration": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+      "MoveSpeed": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "NumOfAttacksBase": [5, 5, 5, 5, 5, 5, 5],
+      "BaseDamage": [5, 10, 15, 20, 25, 30, 35],
+      "ADRatio": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "Range": [700, 700, 700, 700, 700, 700, 700],
+      "NumAttackStackRatio": [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01]
+     },
+     "calculations": {
+      "TotalNumberOfAttacks": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "NumOfAttacksBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mBuffName": "{32bcea5d}",
+         "mIconKey": "%i:Smolder%",
+         "mDataValue": "NumAttackStackRatio",
+         "__type": "BuffCounterByNamedDataValueCalculationPart"
+        }
+       ],
+       "mPrecision": 2,
+       "__type": "GameCalculation"
+      },
+      "DamagePerHit": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SmolderE_Tooltip",
+      "nameKey": "Spell_SmolderE_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "BaseDamage"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0,
+     "castFrame": 1.98,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15375,
+     "mSpellTags": ["Trait_ChannelSpell", "Trait_DamageAbility", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": ""
+    },
+    "SmolderEAttack": {
+     "script": "SmolderEAttack",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [1600, 1600, 1600, 1600, 1600, 1600, 1600],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.34615,
+     "castFrame": 7,
+     "missileSpeed": 1800,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7375,
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "SmolderR",
+   "ability": "SmolderRAbility",
+   "spells": {
+    "SmolderR": {
+     "script": "SmolderR",
+     "name": "MMOOOMMMM!",
+     "cooldown": [120, 120, 110, 100, 100, 100, 100],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [4200, 4200, 4200, 4200, 4200, 4200, 4200],
+     "castRadius": [240, 240, 240, 240, 240, 240, 240],
+     "dataValues": {
+      "BaseDamage": [50, 150, 250, 350, 450, 550, 650],
+      "ADRatio": [1, 1, 1, 1, 1, 1, 1],
+      "MomDistBehindOffset": [600, 600, 600, 600, 600, 600, 600],
+      "SlowDuration": [2, 2, 2, 2, 2, 2, 2],
+      "SlowAmount": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "MomSpawnDelay": [1, 1, 1, 1, 1, 1, 1],
+      "SweetspotPercentageIncrease": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "MomHeal": [25, 100, 175, 250, 325, 400, 475],
+      "SoundDistanceBehindSmolder": [100, 100, 100, 100, 100, 100, 100],
+      "SoundDistanceBehindSmolderSelfOnly": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+      "LingeringSimmerSoundAmount": [3, 3, 3, 3, 3, 3, 3],
+      "LingeringSimmerSoundOffset": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+      "LingeringSimmerSoundDebug": [],
+      "MissileLandingSound": [500, 500, 500, 500, 500, 500, 500],
+      "VFXNorthAngleReplacement": [90, 90, 90, 90, 90, 90, 90],
+      "LingeringSimmerSoundDelay": [1, 1, 1, 1, 1, 1, 1],
+      "MinionMod": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TooltipOnly_TotalSweetspotDamage": {
+       "mMultiplier": {
+        "mDataValue": "SweetspotPercentageIncrease",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      },
+      "MomHealCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MomHeal",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.75,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 0.75,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SmolderR_Tooltip",
+      "nameKey": "Spell_SmolderR_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "MomHeal", "Cooldown"]
+     },
+     "mCastTime": 0.75,
+     "spellCastTime": 0.75,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 14474,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_ActiveHeal", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "SmolderRMomMissile": {
+     "script": "SmolderRMomMissile",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [4250, 4250, 4250, 4250, 4250, 4250, 4250],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 14346,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1700,
+      "travelTime": null,
+      "width": 300
+     }
+    },
+    "SmolderRMomMissileSweetspot": {
+     "script": "SmolderRMomMissileSweetspot",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [4250, 4250, 4250, 4250, 4250, 4250, 4250],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1700,
+      "travelTime": null,
+      "width": 125
+     }
+    },
+    "SmolderRSlow": {
+     "script": "SmolderRSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "SmolderP",
+   "ability": "SmolderPAbility",
+   "spells": {
+    "SmolderP": {
+     "script": "SmolderP",
+     "name": "Dragon Practice",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "QCritRatio": [1.4, 1.4, 1.4, 1.4, 1.4, 1.4, 1.4],
+      "QDamagePerStack": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "WDamagePerStack": [0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55],
+      "EDamagePerStack": [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08],
+      "EStacksPerAttackTooltip": [100, 100, 100, 100, 100, 100, 100]
+     },
+     "calculations": {
+      "Passive_QDamageIncrease": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mPart1": {
+           "mStat": 8,
+           "mDataValue": "QCritRatio",
+           "__type": "StatByNamedDataValueCalculationPart"
+          },
+          "mPart2": {
+           "mSubparts": [
+            {
+             "mNumber": -1,
+             "__type": "NumberCalculationPart"
+            },
+            {
+             "mStat": 9,
+             "mCoefficient": 1,
+             "__type": "StatByCoefficientCalculationPart"
+            }
+           ],
+           "__type": "SumOfSubPartsCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mBuffName": "{32bcea5d}",
+         "mIconKey": "%i:Smolder%",
+         "mDataValue": "QDamagePerStack",
+         "__type": "BuffCounterByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Passive_WDamageIncrease": {
+       "mFormulaParts": [
+        {
+         "mBuffName": "{32bcea5d}",
+         "mIconKey": "%i:Smolder%",
+         "mDataValue": "WDamagePerStack",
+         "__type": "BuffCounterByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TooltipOnly_QStacks": {
+       "mExpandedTooltipCalculationDisplay": 2,
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mBuffName": "{32bcea5d}",
+         "mIconKey": "%i:Smolder%",
+         "mDataValue": "QDamagePerStack",
+         "__type": "BuffCounterByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "TooltipOnly_QCritMultiplier": {
+       "mExpandedTooltipCalculationDisplay": 2,
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mBuffName": "{098531db}",
+         "mIconKey": "%i:scaleCrit%",
+         "mDataValue": "QCritRatio",
+         "__type": "BuffCounterByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "EBonusDamage": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mPart1": {
+           "mStat": 8,
+           "mCoefficient": 0.75,
+           "__type": "StatByCoefficientCalculationPart"
+          },
+          "mPart2": {
+           "mSubparts": [
+            {
+             "mNumber": -1,
+             "__type": "NumberCalculationPart"
+            },
+            {
+             "mStat": 9,
+             "mCoefficient": 1,
+             "__type": "StatByCoefficientCalculationPart"
+            }
+           ],
+           "__type": "SumOfSubPartsCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mBuffName": "{32bcea5d}",
+         "mIconKey": "%i:Smolder%",
+         "mDataValue": "EDamagePerStack",
+         "__type": "BuffCounterByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SmolderP_Tooltip",
+      "nameKey": "Spell_SmolderP_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mAnimationName": ""
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 901,
+ "roles": ["marksman", "mage"]
+}

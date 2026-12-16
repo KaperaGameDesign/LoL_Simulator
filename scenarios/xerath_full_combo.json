@@ -1,0 +1,29 @@
+{
+  "name": "Xerath lvl 11: E, W (center), Q, R (all shots)",
+  "champion": "Xerath",
+  "level": 11,
+  "ranks": {
+    "Q": 5,
+    "W": 3,
+    "E": 1,
+    "R": 2
+  },
+  "items": [
+    3020,
+    4645,
+    3089
+  ],
+  "runes": [
+    5008,
+    5008,
+    5001
+  ],
+  "target": {
+    "hp": 3500,
+    "armor": 80,
+    "mr": 60
+  },
+  "distance": 1000,
+  "burst": "E W Q R",
+  "marginal": true
+}

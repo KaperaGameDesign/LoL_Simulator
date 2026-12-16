@@ -1,0 +1,44 @@
+{
+  "source": "champion:Camille",
+  "spell": "E",
+  "controls": [
+    {
+      "id": "as",
+      "label": "Wall Dive",
+      "type": "number",
+      "internal": true,
+      "combat": true,
+      "combatMax": false,
+      "default": 0,
+      "max": 1
+    },
+    {
+      "id": "speed",
+      "label": "Precision Protocol",
+      "type": "number",
+      "internal": true,
+      "combat": true,
+      "combatMax": false,
+      "default": 0,
+      "max": 1
+    }
+  ],
+  "effects": [
+    {
+      "name": "Wall Dive",
+      "stat": "attackSpeed",
+      "value": {
+        "var": "as"
+      },
+      "basis": "PBE Camille"
+    },
+    {
+      "name": "Precision Protocol",
+      "stat": "moveSpeedPercent",
+      "value": {
+        "var": "speed"
+      },
+      "basis": "PBE Camille"
+    }
+  ]
+}

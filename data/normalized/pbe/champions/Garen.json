@@ -1,0 +1,696 @@
+{
+ "alias": "Garen",
+ "name": "Garen",
+ "stats": {
+  "hp": {
+   "base": 690,
+   "perLevel": 98
+  },
+  "hpRegen": {
+   "base": 1.6,
+   "perLevel": 0.1
+  },
+  "ad": {
+   "base": 69,
+   "perLevel": 4.5
+  },
+  "armor": {
+   "base": 38,
+   "perLevel": 4.2
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 1.55
+  },
+  "resource": {
+   "type": null,
+   "base": 0,
+   "perLevel": 0,
+   "regen": 0,
+   "regenPerLevel": 0
+  },
+  "moveSpeed": 340,
+  "attackRange": 175,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 3.65
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.12,
+   "mAttackDelayCastOffsetPercentAttackSpeedRatio": 0.5,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "GarenBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercentAttackSpeedRatio": 0.5,
+    "mAttackName": "GarenCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "GarenCritAttack": {
+   "script": "GarenCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 8,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  },
+  "GarenBasicAttack": {
+   "script": "GarenBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 10,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  },
+  "GarenBasicAttack3": {
+   "script": "GarenBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 10,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack3"
+  },
+  "GarenBasicAttack2": {
+   "script": "GarenBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 10,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "GarenQ",
+   "ability": "GarenQAbility",
+   "spells": {
+    "GarenQ": {
+     "script": "GarenQ",
+     "name": "Decisive Strike",
+     "cooldown": [8, 8, 8, 8, 8, 8, 8],
+     "cost": [],
+     "castRange": [300, 300, 300, 300, 300, 300, 300],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [0, 30, 60, 90, 120, 150, 180],
+      "SilenceDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "MovementSpeedDuration": [0.85, 1.4, 1.95, 2.5, 3.05, 3.6, 4.15],
+      "MovementSpeedAmount": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "AttackWindow": [4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5],
+      "tADRatio": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "tADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GarenQ_Tooltip",
+      "nameKey": "Spell_GarenQ_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["BaseDamage", "MovementSpeedDuration"]
+     },
+     "spellCastTime": 0.52175,
+     "spellTotalTime": 1.5334,
+     "castFrame": 5.265,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 14984,
+     "mSpellTags": ["Trait_AttackReset", "Trait_DamageAbility", "SpecialCase_DelayedCooldown", "Trait_Strike", "PositiveEffect_EmpowerAttack"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "GarenQAttack": {
+     "script": "GarenQAttack",
+     "name": null,
+     "cooldown": [1, 1, 1, 1, 1, 1, 1],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [20, 40, 60, 80, 100, 120, 140],
+      [1, 1.5, 2, 2.5, 3, 3.5, 4],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.39,
+     "spellTotalTime": 1.56,
+     "castFrame": 10,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6826,
+     "mAnimationName": "Spell1",
+     "mOverrideAttackTime": {
+      "mTotalAttackTimeSecs": {
+       "mFormulaParts": [
+        {
+         "mNumber": 1.7,
+         "__type": "NumberCalculationPart"
+        },
+        {
+         "mStat": 4,
+         "mStatFormula": 2,
+         "mCoefficient": -0.2,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "mCastTimePercent": 0.2,
+      "__type": "OverrideAttackTimeData"
+     }
+    },
+    "GarenQBuff": {
+     "script": "GarenQBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "GarenQHaste": {
+     "script": "GarenQHaste",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "GarenW",
+   "ability": "GarenWAbility",
+   "spells": {
+    "GarenW": {
+     "script": "GarenW",
+     "name": "Courage",
+     "cooldown": [22, 22, 19.5, 17, 14.5, 12, 12],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {
+      "BuffCounterPerKill": [1, 1, 1, 1, 1, 1, 1],
+      "ResistGainOnKill": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "ResistGainOnKillTooltip": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "ResistMax": [30, 30, 30, 30, 30, 30, 30],
+      "DRPercent": [0.21, 0.25, 0.29, 0.33, 0.37, 0.41, 0.45],
+      "DRDuration": [4, 4, 4, 4, 4, 4, 4],
+      "UpfrontTenacity": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "UpfrontDuration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "LargeMonsterStacks": [1, 1, 1, 1, 1, 1, 1],
+      "EpicMonsterStacks": [1, 1, 1, 1, 1, 1, 1],
+      "ShieldHealthRatio": [0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18],
+      "BaseShield": [45, 65, 85, 105, 125, 145, 165],
+      "NormalResistKillValue": []
+     },
+     "calculations": {
+      "TotalShield": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseShield",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mDataValue": "ShieldHealthRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ResistsForTooltip": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mBuffName": "{9e10ce18}",
+         "mDataValue": "ResistGainOnKill",
+         "__type": "BuffCounterByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GarenW_Tooltip",
+      "nameKey": "Spell_GarenW_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["BaseShield", "DRPercent", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 16.094999,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mSpellTags": ["Trait_Shield", "Trait_Parry", "Trait_AttackBuff_Duration"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "GarenWPassive": {
+     "script": "GarenWPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "GarenE",
+   "ability": "GarenEAbility",
+   "spells": {
+    "GarenE": {
+     "script": "GarenE",
+     "name": "Judgment",
+     "cooldown": [9, 9, 8.25, 7.5, 6.75, 6, 6],
+     "cost": [],
+     "castRange": [660, 660, 660, 660, 660, 660, 660],
+     "castRadius": [35, 35, 35, 35, 35, 35, 35],
+     "dataValues": {
+      "NumTicks": [7, 7, 7, 7, 7, 7, 7],
+      "ASPerTick": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "BaseDamagePerTick": [1, 4, 7, 10, 13, 16, 19],
+      "ADRatioPerTick": [0.36, 0.38, 0.4, 0.42, 0.44, 0.46, 0.48],
+      "ShredDuration": [6, 6, 6, 6, 6, 6, 6],
+      "StacksToShred": [6, 6, 6, 6, 6, 6, 6],
+      "Duration": [3, 3, 3, 3, 3, 3, 3],
+      "ShredAmount": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "NearestEnemyBonus": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "CritMod": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamagePerTick",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "ADRatioPerTick",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mCoefficient": 0.025,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "CriticalDamage": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mPart1": {
+           "mDataValue": "CritMod",
+           "__type": "NamedDataValueCalculationPart"
+          },
+          "mPart2": {
+           "mSubparts": [
+            {
+             "mStat": 9,
+             "mCoefficient": 1,
+             "__type": "StatByCoefficientCalculationPart"
+            },
+            {
+             "mNumber": -1,
+             "__type": "NumberCalculationPart"
+            }
+           ],
+           "__type": "SumOfSubPartsCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      },
+      "NumberOfStrikes": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "NumTicks",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GarenE_Tooltip",
+      "nameKey": "Spell_GarenE_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["BaseDamagePerTick", "ADRatioPerTick", "Cooldown"]
+     },
+     "castFrame": 9.75,
+     "missileSpeed": 700,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 160,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_DoT", "Trait_SignatureSpell", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": ""
+    },
+    "GarenECancel": {
+     "script": "GarenECancel",
+     "name": "Cancel Judgement",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GarenECancel_Tooltip",
+      "nameKey": "Spell_GarenECancel_Name",
+      "costKey": "Spell_GarenECancel_Cost",
+      "levelUp": []
+     },
+     "castFrame": 0.66,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "GarenEShred": {
+     "script": "GarenEShred",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "GarenEStackBuff": {
+     "script": "GarenEStackBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "GarenR",
+   "ability": "GarenRAbility",
+   "spells": {
+    "GarenR": {
+     "script": "GarenR",
+     "name": "Demacian Justice",
+     "cooldown": [120, 120, 100, 80, 120, 120, 120],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "BaseDamage": [50, 125, 200, 275, 350, 425, 500],
+      "ExecuteDamage": [0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5],
+      "RevealDuration": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GarenR_Tooltip",
+      "nameKey": "Spell_GarenR_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["Cooldown", "BaseDamage", "ExecuteDamage"]
+     },
+     "spellCastTime": 0.435,
+     "spellTotalTime": 1.74,
+     "castFrame": 18.5,
+     "missileSpeed": 900,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4106,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility"],
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "P": {
+   "root": "GarenPassive",
+   "ability": "GarenPassiveAbility",
+   "spells": {
+    "GarenPassive": {
+     "script": "GarenPassive",
+     "name": "Perseverance",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "DamageTimer": [8, 8, 8, 8, 8, 8, 8]
+     },
+     "calculations": {
+      "RegenCalc": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 1.5,
+         "mInitialBonusPerLevel": 0.2,
+         "mBreakpoints": [
+          {
+           "mLevel": 7,
+           "mBonusPerLevelAtAndAfter": 0.8,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 14,
+           "mBonusPerLevelAtAndAfter": 0.4,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GarenPassive_Tooltip",
+      "nameKey": "Spell_GarenPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "GarenPassiveCooldown": {
+     "script": "GarenPassiveCooldown",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "GarenPassiveHeal": {
+     "script": "GarenPassiveHeal",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 86,
+ "roles": ["fighter", "tank"]
+}

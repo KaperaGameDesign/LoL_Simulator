@@ -1,0 +1,33 @@
+{
+  "source": "rune:8005",
+  "procs": [
+    {
+      "name": "Press the Attack",
+      "on": "hit",
+      "when": [
+        {
+          "every": 3,
+          "id": "attacks",
+          "window": {"data": "TimeBetweenHits"},
+          "from": "last",
+          "perTarget": true
+        }
+      ],
+      "cooldown": {"data": "Cooldown"},
+      "do": [
+        {"damage": {"byLevel": [{"data": "MinDamage"}, {"data": "MaxDamage"}]}, "damageType": "adaptive"},
+        {"stacks": "exposed", "add": 1, "max": 1, "duration": 3600, "onTarget": true}
+      ],
+      "note": "the amplification lasts until combat ends: the whole simulated fight (✔ Practice Tool; with several champions in a row it would have to stack again); each hit restarts the 4 s timer and repeated on-hits (Rageblade) count (📖 wiki)",
+      "basis": "tooltip"
+    }
+  ],
+  "amps": [
+    {
+      "name": "Exposed",
+      "value": {"data": "BonusPercentDamage"},
+      "when": [{"stacksAtLeast": ["exposed", 1]}],
+      "basis": "tooltip"
+    }
+  ]
+}

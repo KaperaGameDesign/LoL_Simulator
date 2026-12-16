@@ -1,0 +1,15 @@
+{
+  "source":"champion:Akali", "spell":"W",
+  "controls":[
+    {"id":"kama","label":"Swinging Kama","type":"toggle","internal":true,"combat":true,"combatMax":false,"default":false},
+    {"id":"haste","label":"Passive speed","type":"number","internal":true,"combat":true,"combatMax":false,"default":0,"max":1},
+    {"id":"shroud","label":"Twilight Shroud","type":"toggle","internal":true,"combat":true,"combatMax":false,"default":false},
+    {"id":"speed","label":"Shroud speed","type":"number","internal":true,"combat":true,"combatMax":false,"default":0,"max":1}
+  ],
+  "effects":[
+    {"name":"Swinging Kama","stat":"attackRange","value":125,"when":"kama","basis":"League Wiki Akali passive"},
+    {"name":"Assassin's Mark","stat":"moveSpeedPercent","value":{"var":"haste"},"basis":"PBE P"},
+    {"name":"Twilight Shroud","stat":"energy","value":{"data":"EnergyRestore"},"when":"shroud","basis":"PBE W"},
+    {"name":"Twilight Shroud","stat":"moveSpeedPercent","value":{"var":"speed"},"basis":"PBE W"}
+  ]
+}

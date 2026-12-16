@@ -1,0 +1,187 @@
+{
+  "source": "item:6699",
+  "controls": [
+    {
+      "id": "charged",
+      "combat": true,
+      "type": "toggle",
+      "label": "Energized when the fight starts",
+      "default": true
+    },
+    {
+      "id": "energized",
+      "combat": true,
+      "type": "toggle",
+      "label": "After an energized attack (4 s)",
+      "default": false
+    }
+  ],
+  "effects": [
+    {
+      "name": "Lethality after an energized attack",
+      "mode": "flat",
+      "stat": "lethality",
+      "value": {
+        "ranged": [
+          {
+            "data": "LethalityBonusModMelee"
+          },
+          {
+            "data": "LethalityBonusModRanged"
+          }
+        ]
+      },
+      "when": "energized",
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Energize (fight start)",
+      "on": "start",
+      "when": [
+        {
+          "atLeast": [
+            {
+              "var": "charged"
+            },
+            1
+          ]
+        }
+      ],
+      "do": [
+        {
+          "script": "energize"
+        }
+      ],
+      "basis": "wiki (Energized); the fight starts charged (✔ Practice Tool)"
+    },
+    {
+      "name": "Energize",
+      "on": "attack",
+      "do": [
+        {
+          "script": "energize"
+        }
+      ],
+      "basis": "wiki (Energized) (✔ Practice Tool)"
+    },
+    {
+      "name": "Energize (hit)",
+      "on": "hit",
+      "do": [
+        {
+          "script": "energize"
+        }
+      ],
+      "note": "announces the Energized attack to all Energized items",
+      "basis": "engine"
+    },
+    {
+      "name": "Firmament",
+      "on": "attack",
+      "when": [
+        {
+          "repeat": false
+        },
+        {
+          "marked": "energized"
+        }
+      ],
+      "do": [
+        {
+          "stacks": "energized",
+          "add": 1,
+          "max": 1,
+          "duration": {
+            "data": "LethalityBonusDuration"
+          },
+          "control": "energized"
+        },
+        {
+          "damage": {
+            "mul": [
+              {
+                "ranged": [
+                  {
+                    "data": "PercentCurrentHPMelee"
+                  },
+                  {
+                    "data": "PercentCurrentHPRanged"
+                  }
+                ]
+              },
+              0.01,
+              {
+                "var": "targetHp"
+              }
+            ]
+          },
+          "damageType": "physical"
+        }
+      ],
+      "basis": "tooltip",
+      "note": "the lethality comes first, then Firmament lands before the attack's own damage (📖 wiki): modelled at the attack launch, so the Energized attack itself gets the lethality"
+    },
+    {
+      "name": "Galvanize (charge)",
+      "on": "beforeDamage",
+      "when": [
+        {
+          "damageClass": "ability"
+        }
+      ],
+      "do": [
+        {
+          "script": "energize",
+          "galvanize": true
+        }
+      ],
+      "note": "an ability hit uses up Energized before its own damage lands (📖 wiki: Firmament's lethality and damage come first), so the hit gets the lethality; every Energized item reacts (✔ Practice Tool, Statikk included)",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Galvanize",
+      "on": "energized",
+      "when": [
+        {
+          "damageClass": "ability"
+        }
+      ],
+      "do": [
+        {
+          "stacks": "energized",
+          "add": 1,
+          "max": 1,
+          "duration": {
+            "data": "LethalityBonusDuration"
+          },
+          "control": "energized"
+        },
+        {
+          "damage": {
+            "mul": [
+              {
+                "ranged": [
+                  {
+                    "data": "PercentCurrentHPMelee"
+                  },
+                  {
+                    "data": "PercentCurrentHPRanged"
+                  }
+                ]
+              },
+              0.01,
+              {
+                "var": "targetHp"
+              }
+            ]
+          },
+          "damageType": "physical"
+        }
+      ],
+      "note": "Firmament on the ability hit; the lethality comes first (📖 wiki); %current HP before the hit",
+      "basis": "tooltip"
+    }
+  ]
+}

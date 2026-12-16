@@ -1,0 +1,57 @@
+{
+  "source": "item:2510",
+  "procs": [
+    {
+      "name": "Spellblade (empowered)",
+      "on": "cast",
+      "when": [
+        {
+          "cooldownReady": "spellblade"
+        }
+      ],
+      "do": [
+        {
+          "arm": "spellblade",
+          "window": 10
+        }
+      ],
+      "note": "window 10 s (✔ wiki, Practice Tool)",
+      "basis": "tooltip; Unique Spellblade: one Spellblade item per build (✔)"
+    },
+    {
+      "name": "Spellblade",
+      "on": "hit",
+      "when": [
+        {
+          "armed": "spellblade"
+        }
+      ],
+      "cooldown": {
+        "data": "SpellbladeCooldown"
+      },
+      "cooldownKey": "spellblade",
+      "do": [
+        {
+          "consume": "spellblade"
+        },
+        {
+          "damage": {
+            "calc": "SpellbladeDamage"
+          },
+          "damageType": "magic",
+          "onHit": true
+        },
+        {
+          "heal": {
+            "calc": "SpellbladeHealing"
+          }
+        },
+        {
+          "script": "repeatOnHit",
+          "delay": 0.2
+        }
+      ],
+      "basis": "tooltip (applies on-hit effects an additional time, 0.2 s after the hit: 📖 wiki)"
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "source": "item:3121",
+  "effects": [
+    {
+      "name": "Awe: HP from mana",
+      "mode": "convert",
+      "stat": "hp",
+      "value": {
+        "calc": "BonusHPFromMana"
+      },
+      "basis": "tooltip"
+    }
+  ],
+  "controls": [
+    {
+      "id": "crowd",
+      "combat": true,
+      "assume": true,
+      "type": "toggle",
+      "label": "More than one enemy nearby (+80% shield)",
+      "default": false
+    }
+  ],
+  "procs": [
+    {
+      "name": "Everlasting",
+      "on": "cc",
+      "when": [
+        {
+          "or": [
+            [
+              {
+                "cc": "immobilize"
+              }
+            ],
+            [
+              {
+                "cc": "slow"
+              },
+              {
+                "ranged": false
+              }
+            ]
+          ]
+        }
+      ],
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "do": [
+        {
+          "shield": {
+            "mul": [
+              {
+                "add": [
+                  {
+                    "calc": "ShieldBase"
+                  },
+                  {
+                    "mul": [
+                      {
+                        "data": "CurrentManaShieldRatio"
+                      },
+                      {
+                        "var": "mana"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "add": [
+                  1,
+                  {
+                    "mul": [
+                      {
+                        "data": "Multiplier"
+                      },
+                      {
+                        "var": "crowd"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "duration": {
+            "data": "ShieldDuration"
+          }
+        }
+      ],
+      "note": "immobilizing a champion (or slowing one, melee only) gives a shield of 100 + 4.5% current mana for 3 s, 8 s cooldown; +80% with more than one enemy champion within 1200 (📖 wiki); heal and shield power adds to it",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Everlasting shield",
+      "value": {
+        "mul": [
+          {
+            "add": [
+              {
+                "calc": "ShieldBase"
+              },
+              {
+                "mul": [
+                  {
+                    "data": "CurrentManaShieldRatio"
+                  },
+                  {
+                    "stat": "mana"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "add": [
+              1,
+              {
+                "mul": [
+                  {
+                    "data": "Multiplier"
+                  },
+                  {
+                    "var": "crowd"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "add": [
+              1,
+              {
+                "stat": "healShieldPower"
+              }
+            ]
+          }
+        ]
+      },
+      "unit": "shield",
+      "note": "at full mana; immobilize (or slow, melee) a champion; 8 s cooldown"
+    }
+  ]
+}

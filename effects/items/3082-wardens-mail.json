@@ -1,0 +1,25 @@
+{
+  "source": "item:3082",
+  "effects": [
+    {
+      "name": "Rock Solid",
+      "mode": "flat",
+      "stat": "attackBlock",
+      "value": {
+        "data": "BlockBase"
+      },
+      "note": "each attack of the target: 15 less after resistances, at most 20% of it (📖 wiki); only in survivability with the target's attacks on",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Rock Solid",
+      "value": {
+        "data": "BlockBase"
+      },
+      "unit": "damage",
+      "note": "less per attack, at most 20% of it"
+    }
+  ]
+}

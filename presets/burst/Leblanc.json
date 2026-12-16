@@ -1,0 +1,7 @@
+[
+  {
+    "name":"Q R W E AA",
+    "description":"Mimic repeats Sigil of Malice, Distortion detonates both marks.",
+    "timeline":[{"do":"Q"},{"do":"R"},{"do":"W"},{"do":"E"},{"do":"AA"}]
+  }
+]

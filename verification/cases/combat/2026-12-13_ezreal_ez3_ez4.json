@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-13",
+  "champion": "Ezreal",
+  "source": "Odczyty gracza na PBE. Kolejność zdarzeń bez pomiarów klatkowych.",
+  "observations": {
+    "EZ3": { "stacksOnAttach": 1, "extraStacksOnDetonation": 0 },
+    "EZ4": { "immediateEAtMaxWRangeDetonates": true }
+  },
+  "reconstruction": {
+    "EZ3": "AA detonuje znak bez własnego stacka pasywki.",
+    "EZ4": "Jeden cel. Maksymalny zasięg W z danych PBE i pełny blink do przodu. Sprawdzamy też zasięg AA i dystanse pośrednie. Nie znamy rzeczywistego odstępu między trafieniami."
+  }
+}

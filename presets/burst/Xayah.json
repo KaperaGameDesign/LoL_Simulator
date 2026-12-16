@@ -1,0 +1,26 @@
+[
+  {
+    "name": "W Q AA AA R E",
+    "description": "Deadly Plumage, Double Daggers and two feather attacks, Featherstorm, then Bladecaller pulls all nine feathers back.",
+    "timeline": [
+      {
+        "do": "W"
+      },
+      {
+        "do": "Q"
+      },
+      {
+        "do": "AA"
+      },
+      {
+        "do": "AA"
+      },
+      {
+        "do": "R"
+      },
+      {
+        "do": "E"
+      }
+    ]
+  }
+]

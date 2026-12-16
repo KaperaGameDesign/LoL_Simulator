@@ -1,0 +1,763 @@
+{
+ "alias": "FiddleSticks",
+ "name": "Fiddlesticks",
+ "stats": {
+  "hp": {
+   "base": 650,
+   "perLevel": 106
+  },
+  "hpRegen": {
+   "base": 1.1,
+   "perLevel": 0.12
+  },
+  "ad": {
+   "base": 55,
+   "perLevel": 2.65
+  },
+  "armor": {
+   "base": 34,
+   "perLevel": 4.7
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 500,
+   "perLevel": 28,
+   "regen": 1.6,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 335,
+  "attackRange": 480,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 2.11
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackProbability": 0.5,
+   "mAttackName": "FiddleSticksBasicAttack"
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "FiddleSticksBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.070833,
+    "mAttackName": "FiddleSticksCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "FiddleSticksCritAttack": {
+   "script": "FiddleSticksCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [500, 500, 500, 500, 500, 500, 500],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3734,
+   "castFrame": 11,
+   "missileSpeed": 1750,
+   "mCastType": 1,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1750,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "FiddleSticksBasicAttackMelee2": {
+   "script": "FiddleSticksBasicAttackMelee2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [500, 500, 500, 500, 500, 500, 500],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3734,
+   "castFrame": 10,
+   "missileSpeed": 1750,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Melee_Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1750,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "FiddleSticksBasicAttack": {
+   "script": "FiddleSticksBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [500, 500, 500, 500, 500, 500, 500],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3734,
+   "castFrame": 11,
+   "missileSpeed": 1750,
+   "mCastType": 1,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1750,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "FiddleSticksBasicAttackMelee": {
+   "script": "FiddleSticksBasicAttackMelee",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [500, 500, 500, 500, 500, 500, 500],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3734,
+   "castFrame": 11,
+   "missileSpeed": 1750,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Melee_Attack1",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1750,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "FiddleSticksBasicAttack2": {
+   "script": "FiddleSticksBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [500, 500, 500, 500, 500, 500, 500],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3734,
+   "castFrame": 10,
+   "missileSpeed": 1750,
+   "mCastType": 1,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1750,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "FiddleSticksQ",
+   "ability": "FiddleSticksQAbility",
+   "spells": {
+    "FiddleSticksQ": {
+     "script": "FiddleSticksQ",
+     "name": "Terrify",
+     "cooldown": [16, 15, 14.5, 14, 13.5, 13, 12.5],
+     "cost": [0, 65, 65, 65, 65, 65, 65],
+     "castRange": [575, 575, 575, 575, 575, 575, 575],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "MaxHealthDamage": [0.035, 0.04, 0.045, 0.05, 0.055, 0.06, 0.065],
+      "FearDuration": [1, 1.2, 1.4, 1.6, 1.8, 2, 2.2],
+      "MinimumDamage": [20, 40, 60, 80, 100, 120, 140]
+     },
+     "calculations": {
+      "TotalPercentHealthDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MaxHealthDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.0003,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "TotalPercentHealthDamageFeared": {
+       "mMultiplier": {
+        "mNumber": 2,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalPercentHealthDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_FiddleSticksQ_Tooltip",
+      "nameKey": "Spell_FiddleSticksQ_Name",
+      "costKey": null,
+      "levelUp": ["FearDuration", "Cooldown", "MaxHealthDamage"]
+     },
+     "spellCastTime": 0.35,
+     "spellTotalTime": 0,
+     "castFrame": 19,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Low_Damage"],
+     "mAnimationName": "Spell1"
+    },
+    "FiddleSticksQMissileFear": {
+     "script": "FiddleSticksQMissileFear",
+     "name": null,
+     "cooldown": [11, 10, 9, 8, 7, 6, 6],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 3000,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6794,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.35,
+      "width": null
+     }
+    },
+    "FiddleSticksQMissileNoFear": {
+     "script": "FiddleSticksQMissileNoFear",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1050, 1050, 1050, 1050, 1050, 1050, 1050],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [75, 250, 425, 600, 0, 0, 175],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 15,
+     "missileSpeed": 1900,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 70,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.35,
+      "width": 150
+     }
+    },
+    "FiddleSticksQPassive": {
+     "script": "FiddleSticksQPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "FiddleSticksTerrifyBuff": {
+     "script": "FiddleSticksTerrifyBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "FiddleSticksW",
+   "ability": "FiddleSticksWAbility",
+   "spells": {
+    "FiddleSticksW": {
+     "script": "FiddleSticksW",
+     "name": "Bountiful Harvest",
+     "cooldown": [10, 10, 9.5, 9, 8.5, 8, 8],
+     "cost": [0, 60, 65, 70, 75, 80, 85],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "DamagePerSecond": [30, 60, 90, 120, 150, 180, 210],
+      "TicksPerSecond": [4, 4, 4, 4, 4, 4, 4],
+      "VampPercentage": [17.5, 25, 32.5, 40, 47.5, 55, 62.5],
+      "DrainDuration": [2, 2, 2, 2, 2, 2, 2],
+      "DrainLeashRange": [725, 725, 725, 725, 725, 725, 725],
+      "PercentMultiplier": [0.095, 0.12, 0.145, 0.17, 0.195, 0.22, 0.245],
+      "PercentForTooltip": [9.5, 12, 14.5, 17, 19.5, 22, 24.5],
+      "MonsterDamageMod": [1.35, 1.35, 1.35, 1.35, 1.35, 1.35, 1.35],
+      "MonsterHealingMod": [0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45],
+      "MinionDamageMod": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "MinionHealingMod": [15, 15, 15, 15, 15, 15, 15],
+      "MonsterMaxDamage": [400, 400, 400, 400, 400, 400, 400]
+     },
+     "calculations": {
+      "DrainDamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "DamagePerSecond",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.45,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_FiddleSticksW_Tooltip",
+      "nameKey": "Spell_FiddleSticksW_Name",
+      "costKey": null,
+      "levelUp": ["DamagePerSecond", "PercentForTooltip", "VampPercentage", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 20.24,
+     "mChannelDuration": [2, 2, 2, 2, 2, 2, 2],
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8193,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_ActiveHeal", "Trait_DoT", "Trait_SignatureSpell", "Trait_ChannelSpell", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "FiddleSticksWCosmeticMissileBig": {
+     "script": "FiddleSticksWCosmeticMissileBig",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1050, 1050, 1050, 1050, 1050, 1050, 1050],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [75, 250, 425, 600, 0, 0, 175],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 15,
+     "missileSpeed": 1900,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 70,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.25,
+      "width": 150
+     }
+    },
+    "FiddleSticksWCosmeticMissileSmall": {
+     "script": "FiddleSticksWCosmeticMissileSmall",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1050, 1050, 1050, 1050, 1050, 1050, 1050],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [75, 250, 425, 600, 0, 0, 175],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 15,
+     "missileSpeed": 1900,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 70,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.25,
+      "width": 150
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "FiddleSticksE",
+   "ability": "FiddleSticksEAbility",
+   "spells": {
+    "FiddleSticksE": {
+     "script": "FiddleSticksE",
+     "name": "Reap",
+     "cooldown": [10, 10, 9, 8, 7, 6, 5],
+     "cost": [0, 40, 45, 50, 55, 60, 65],
+     "castRange": [850, 850, 850, 850, 850, 850, 850],
+     "castRadius": [500, 500, 500, 500, 500, 500, 500],
+     "dataValues": {
+      "BaseDamage": [35, 70, 105, 140, 175, 210, 245],
+      "SlowAmount": [-0.25, -0.3, -0.35, -0.4, -0.45, -0.5, -0.55],
+      "EmpoweredSlowAmount": [-0.45, -0.5, -0.55, -0.6, -0.65, -0.7, -0.75],
+      "CastRange": [850, 850, 850, 850, 850, 850, 850],
+      "SilenceDuration": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_FiddleSticksE_Tooltip",
+      "nameKey": "Spell_FiddleSticksE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "SlowAmount", "Cooldown", "Cost"]
+     },
+     "mCastTime": 0.4,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 6.4,
+     "missileSpeed": 1800,
+     "mCantCancelWhileWindingUp": true,
+     "mMaxAmmo": [-1, -1, -1, -1, -13, -1, -1],
+     "mAmmoUsed": [-1, -1, -1, -1, -1, -1, -1],
+     "mLineWidth": 70,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1800,
+      "travelTime": null,
+      "width": 70
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "FiddleSticksR",
+   "ability": "FiddleSticksRAbility",
+   "spells": {
+    "FiddleSticksR": {
+     "script": "FiddleSticksR",
+     "name": "Crowstorm",
+     "cooldown": [140, 140, 110, 80, 80, 80, 80],
+     "cost": [0, 100, 100, 100, 0, 0, 0],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [600, 600, 600, 600, 600, 600, 600],
+     "dataValues": {
+      "DamagePerSecond": [50, 150, 250, 350, 450, 550, 650],
+      "APRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "Duration": [5, 5, 5, 5, 5, 5, 5],
+      "ChannelTime": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5]
+     },
+     "calculations": {
+      "DamageDone": {
+       "mMultiplier": {
+        "mNumber": 0.25,
+        "__type": "NumberCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "DamagePerSecond",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalDamage": {
+       "mMultiplier": {
+        "mDataValue": "Duration",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "{d0d3db7f}",
+       "__type": "GameCalculationModified"
+      },
+      "APRatioFullDuration": {
+       "mMultiplier": {
+        "mDataValue": "Duration",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "APRatioTick": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{d0d3db7f}": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "DamagePerSecond",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [125, 125, 225, 325, 0, 0, 0],
+      [5, 5, 5, 5, 5, 5, 5],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_FiddleSticksR_Tooltip",
+      "nameKey": "Spell_FiddleSticksR_Name",
+      "costKey": null,
+      "levelUp": ["DamagePerSecond", "Cooldown"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 1.25,
+     "castFrame": 10,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5135,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_Teleport", "Trait_ChannelSpell", "Trait_DamageAbility", "Trait_DoT", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "P": {
+   "root": "FiddleSticksPassive",
+   "ability": "FiddleSticksPassiveAbility",
+   "spells": {
+    "FiddleSticksPassive": {
+     "script": "FiddleSticksPassive",
+     "name": "A Harmless Scarecrow",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_FiddleSticksPassive_Tooltip",
+      "nameKey": "Spell_FiddleSticksPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "FiddleSticksPassiveAnimationFreeze": {
+     "script": "FiddleSticksPassiveAnimationFreeze",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 9,
+ "roles": ["mage", "support"]
+}

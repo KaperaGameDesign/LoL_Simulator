@@ -1,0 +1,41 @@
+{
+  "source": "item:3174",
+  "procs": [
+    {
+      "name": "Noxian Endurance",
+      "on": "hurt",
+      "when": [
+        {
+          "damageType": "physical"
+        }
+      ],
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "do": [
+        {
+          "shield": {
+            "calc": "ShieldAmountCalc"
+          },
+          "duration": {
+            "data": "ShieldDuration"
+          },
+          "against": "physical"
+        }
+      ],
+      "basis": "tooltip"
+    }
+  ],
+  "effects": [
+    {
+      "name": "Plating",
+      "mode": "flat",
+      "stat": "attackDamageReduction",
+      "value": {
+        "data": "DamageReduction"
+      },
+      "note": "10% less damage from attacks, after resistances; only in survivability with the target's attacks on",
+      "basis": "tooltip"
+    }
+  ]
+}

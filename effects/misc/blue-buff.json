@@ -1,0 +1,37 @@
+{
+  "source": "misc:blue",
+  "name": "Crest of Insight",
+  "data": {"HasteLevel1": 10, "HasteStep": 5, "StepLevel1": 6, "StepLevel2": 11, "ManaPercentPerSecond": 0.01, "ManaFlatPerSecond": 5},
+  "effects": [
+    {
+      "name": "Ability haste",
+      "stat": "abilityHaste",
+      "value": {"add": [
+        {"data": "HasteLevel1"},
+        {"mul": [{"data": "HasteStep"}, {"add": [
+          {"min": [1, {"floor": {"div": [{"var": "level"}, {"data": "StepLevel1"}]}}]},
+          {"min": [1, {"floor": {"div": [{"var": "level"}, {"data": "StepLevel2"}]}}]}
+        ]}]}
+      ]},
+      "note": "10 / 15 / 20 at levels 1 / 6 / 11 (26.14)",
+      "basis": "wiki"
+    },
+    {
+      "name": "Mana regen",
+      "mode": "convert",
+      "stat": "manaRegen",
+      "value": {"add": [{"mul": [{"data": "ManaPercentPerSecond"}, {"stat": "mana"}]}, {"data": "ManaFlatPerSecond"}]},
+      "when": {"atLeast": [{"stat": "mana"}, 1]},
+      "note": "5% max mana + 25 per 5 s (0.5% + 2.5 every 0.5 s)",
+      "basis": "wiki"
+    },
+    {
+      "name": "Energy regen",
+      "mode": "convert",
+      "stat": "energyRegen",
+      "value": {"add": [{"mul": [{"data": "ManaPercentPerSecond"}, {"stat": "energy"}]}, {"data": "ManaFlatPerSecond"}]},
+      "when": {"atLeast": [{"stat": "energy"}, 1]},
+      "basis": "https://wiki.leagueoflegends.com/en-us/Crest_of_Insight"
+    }
+  ]
+}

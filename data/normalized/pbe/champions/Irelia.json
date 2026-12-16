@@ -1,0 +1,798 @@
+{
+ "alias": "Irelia",
+ "name": "Irelia",
+ "stats": {
+  "hp": {
+   "base": 630,
+   "perLevel": 115
+  },
+  "hpRegen": {
+   "base": 0.7,
+   "perLevel": 0.17
+  },
+  "ad": {
+   "base": 65,
+   "perLevel": 3.5
+  },
+  "armor": {
+   "base": 36,
+   "perLevel": 5
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 2.15
+  },
+  "resource": {
+   "type": 0,
+   "base": 350,
+   "perLevel": 50,
+   "regen": 1.6,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 335,
+  "attackRange": 200,
+  "attackSpeed": {
+   "base": 0.656,
+   "ratio": 0.656,
+   "perLevelPercent": 2.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.3,
+   "mAttackTotalTime": 1.525,
+   "mAttackProbability": 1,
+   "mAttackName": "IreliaBasicAttack"
+  },
+  "extra": [],
+  "crit": [
+   {
+    "mAttackCastTime": 0.3,
+    "mAttackTotalTime": 1.525,
+    "mAttackName": "IreliaCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "IreliaCritAttack": {
+   "script": "IreliaCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3,
+   "spellTotalTime": 1.5,
+   "castFrame": 9,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 512,
+   "mAnimationName": "Crit"
+  },
+  "IreliaBasicAttack": {
+   "script": "IreliaBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 10,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234
+  },
+  "IreliaBasicAttack2": {
+   "script": "IreliaBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 10,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Attack2"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "IreliaQ",
+   "ability": "IreliaQAbility",
+   "spells": {
+    "IreliaQ": {
+     "script": "IreliaQ",
+     "name": "Bladesurge",
+     "cooldown": [10, 10, 9, 8, 7, 6, 5],
+     "cost": [0, 15, 15, 15, 15, 15, 15],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [-15, 5, 25, 45, 65, 85, 105],
+      "DashSpeedBonus": [0, 1400, 1400, 1400, 1400, 1400, 1400],
+      "HealTADCoefficient": [0.08, 0.09, 0.1, 0.11, 0.12, 0.13, 0.14]
+     },
+     "calculations": {
+      "ChampionDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 0.8,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MinionDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mLevel1Value": 50,
+         "mInitialBonusPerLevel": 11,
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 0.8,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "HealAmount": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mDataValue": "HealTADCoefficient",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_IreliaQ_Tooltip",
+      "nameKey": "Spell_IreliaQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown", "HealTADCoefficient"]
+     },
+     "castFrame": 7,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_DamageAbility", "Trait_ActiveHeal", "Trait_Strike", "Trait_SignatureSpell"],
+     "mAnimationName": ""
+    }
+   }
+  },
+  "W": {
+   "root": "IreliaW",
+   "ability": "IreliaWAbility",
+   "spells": {
+    "IreliaW": {
+     "script": "IreliaW",
+     "name": "Defiant Dance",
+     "cooldown": [20, 20, 18, 16, 14, 12, 10],
+     "cost": [0, 70, 75, 80, 85, 90, 90],
+     "castRange": [775, 775, 775, 775, 775, 775, 775],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {
+      "BasePhysicalDR": [0, 50, 50, 50, 50, 50, 50],
+      "MaxDuration": [0, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "MinDamage": [0, 10, 20, 30, 40, 50, 60],
+      "MaxDamage": [0, 30, 60, 90, 120, 150, 180],
+      "MaxBonusRatio": [0, 2, 2, 2, 2, 2, 2],
+      "ChargeTimeForMax": [0, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "MRReductionAmount": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "FinalPhysicalDR": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mStartValue": 40,
+         "mEndValue": 70,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mCoefficient": 0.08,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MinDamageCalc": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "MinDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 0.4,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxDamageCalc": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "MaxDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 1.2,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 1.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "FinalMagicDR": {
+       "mMultiplier": {
+        "mDataValue": "MRReductionAmount",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "FinalPhysicalDR",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_IreliaW_Tooltip",
+      "nameKey": "Spell_IreliaW_Name",
+      "costKey": null,
+      "levelUp": ["MinDamage", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0,
+     "castFrame": 7,
+     "mChannelDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_Parry", "Trait_Target_Directional", "Trait_Melee_SmallWindup", "Trait_Low_Damage", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": ""
+    },
+    "IreliaW2": {
+     "script": "IreliaW2",
+     "name": null,
+     "cooldown": [3, 3, 3, 3, 3, 3, 3],
+     "cost": [],
+     "castRange": [775, 775, 775, 775, 775, 775, 775],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0.5,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 120,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell2_02",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.05,
+      "width": 120
+     }
+    },
+    "IreliaWDefense": {
+     "script": "IreliaWDefense",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "IreliaE",
+   "ability": "IreliaEAbility",
+   "spells": {
+    "IreliaE": {
+     "script": "IreliaE",
+     "name": "Flawless Duet",
+     "cooldown": [16, 16, 14.5, 13, 11.5, 10, 10],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [30, 70, 110, 150, 190, 230, 270],
+      "StunDuration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "RevTime": [0, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "BuffDuration": [0, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5],
+      "CDBetweenCast": [0, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "MaxRange": [0, 775, 775, 775, 775, 775, 775],
+      "MinRange": [0, 50, 50, 50, 50, 50, 50],
+      "MarkDuration": [0, 5, 5, 5, 5, 5, 5],
+      "APRatio": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_IreliaE_Tooltip",
+      "nameKey": "Spell_IreliaE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "IreliaE2": {
+     "script": "IreliaE2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.125,
+     "spellTotalTime": 0,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_FreeRecast"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "IreliaEMissile": {
+     "script": "IreliaEMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 2000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 90,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.25,
+      "width": 90
+     }
+    },
+    "IreliaEParticleMissile": {
+     "script": "IreliaEParticleMissile",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "missileSpeed": 2000,
+     "mCastType": 3,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.6,
+      "width": null
+     }
+    },
+    "IreliaESecondary": {
+     "script": "IreliaESecondary",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 70,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.1,
+      "width": 70
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "IreliaR",
+   "ability": "IreliaRAbility",
+   "spells": {
+    "IreliaR": {
+     "script": "IreliaR",
+     "name": "Vanguard's Edge",
+     "cooldown": [125, 125, 105, 85, 0, 0, 0],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [],
+     "dataValues": {
+      "BaseMissileDamage": [50, 125, 200, 275, 350, 425, 500],
+      "BaseZoneDamage": [50, 125, 200, 275, 350, 425, 500],
+      "CCDuration": [0, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "SlowAmount": [0, 90, 90, 90, 90, 90, 90],
+      "MarkDuration": [0, 5, 5, 5, 5, 5, 5],
+      "ZoneDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "CooldownAmount": [0, 0.5, 1, 1.5, 2, 2.5, 3],
+      "APRatio": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "MissileDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseMissileDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ZoneDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseZoneDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_IreliaR_Tooltip",
+      "nameKey": "Spell_IreliaR_Name",
+      "costKey": null,
+      "levelUp": ["BaseMissileDamage", "BaseZoneDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.4,
+     "spellTotalTime": 1,
+     "castFrame": 7,
+     "missileSpeed": 2000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoRechargeTime": [-1, -1, -1, -1, -1, -1, -1],
+     "mLineWidth": 160,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": 160
+     }
+    },
+    "IreliaR2": {
+     "script": "IreliaR2",
+     "name": null,
+     "cooldown": [5, 5, 5, 5, 5, 5, 5],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "castFrame": 7,
+     "missileSpeed": 0,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 150,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.25,
+      "width": 150
+     }
+    },
+    "IreliaRDisarm": {
+     "script": "IreliaRDisarm",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "IreliaPassive",
+   "ability": "IreliaPassiveAbility",
+   "spells": {
+    "IreliaPassive": {
+     "script": "IreliaPassive",
+     "name": "Ionian Fervor",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "BuffDuration": [6, 6, 6, 6, 6, 6, 6],
+      "MaxStacks": [4, 4, 4, 4, 4, 4, 4],
+      "OnHitStructureMod": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "OnHitBaseDamage": [10, 10, 10, 10, 10, 10, 10],
+      "OnHitPerLevel": [3, 3, 3, 3, 3, 3, 3]
+     },
+     "calculations": {
+      "SingleStackAS": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mStartValue": 10,
+         "mEndValue": 25,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "OnHitBonus": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "{91d404a5}": "OnHitBaseDamage",
+         "{b2cd0eb0}": "OnHitPerLevel",
+         "__type": "{b22609db}"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.2,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_IreliaPassive_Tooltip",
+      "nameKey": "Spell_IreliaPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "castConeDistance": 0,
+     "mAnimationName": ""
+    },
+    "IreliaPassiveStacks": {
+     "script": "IreliaPassiveStacks",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "IreliaPassiveStacksMax": {
+     "script": "IreliaPassiveStacksMax",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 39,
+ "roles": ["fighter", "assassin"]
+}

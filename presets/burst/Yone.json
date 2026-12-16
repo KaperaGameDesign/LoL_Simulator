@@ -1,0 +1,29 @@
+[
+  {
+    "name": "E Q AA W R AA E",
+    "description": "Soul Unbound, Mortal Steel, Spirit Cleave and Fate Sealed in spirit form, then the return for the stored true damage.",
+    "timeline": [
+      {
+        "do": "E"
+      },
+      {
+        "do": "Q"
+      },
+      {
+        "do": "AA"
+      },
+      {
+        "do": "W"
+      },
+      {
+        "do": "R"
+      },
+      {
+        "do": "AA"
+      },
+      {
+        "do": "E"
+      }
+    ]
+  }
+]

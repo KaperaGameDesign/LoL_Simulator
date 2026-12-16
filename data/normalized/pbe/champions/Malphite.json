@@ -1,0 +1,718 @@
+{
+ "alias": "Malphite",
+ "name": "Malphite",
+ "stats": {
+  "hp": {
+   "base": 665,
+   "perLevel": 104
+  },
+  "hpRegen": {
+   "base": 1.4,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 62,
+   "perLevel": 4
+  },
+  "armor": {
+   "base": 40,
+   "perLevel": 4.95
+  },
+  "mr": {
+   "base": 28,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 280,
+   "perLevel": 60,
+   "regen": 1.46,
+   "regenPerLevel": 0.11
+  },
+  "moveSpeed": 335,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.736,
+   "ratio": 0.638,
+   "perLevelPercent": 3.4
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.050319,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "MalphiteBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.050319,
+    "mAttackName": "MalphiteCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "MalphiteBasicAttack2": {
+   "script": "MalphiteBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4236,
+   "castFrame": 11.57,
+   "missileSpeed": 1000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 512,
+   "mAnimationName": "Attack2"
+  },
+  "MalphiteBasicAttack": {
+   "script": "MalphiteBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4236,
+   "castFrame": 11.745,
+   "missileSpeed": 1000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 512
+  },
+  "MalphiteCritAttack": {
+   "script": "MalphiteCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4236,
+   "castFrame": 12.15,
+   "missileSpeed": 1000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 512,
+   "mAnimationName": "Crit"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "SeismicShard",
+   "ability": "SeismicShardAbility",
+   "spells": {
+    "SeismicShard": {
+     "script": "SeismicShard",
+     "name": "Seismic Shard",
+     "cooldown": [8, 8, 8, 8, 8, 8, 8],
+     "cost": [0, 70, 75, 80, 85, 90, 95],
+     "castRange": [625, 625, 625, 625, 625, 625, 625],
+     "castRadius": [780, 780, 780, 780, 780, 780, 780],
+     "dataValues": {
+      "SpeedSteal": [20, 20, 25, 30, 35, 40, 45],
+      "SlowDuration": [3, 3, 3, 3, 3, 3, 3],
+      "BaseDamage": [20, 70, 120, 170, 220, 270, 320]
+     },
+     "calculations": {
+      "QDamageCalc": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.6,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [20, 70, 120, 170, 220, 270, 320],
+      [20, 20, 25, 30, 35, 40, 45],
+      [3, 3, 3, 3, 3, 3, 3],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_SeismicShard_Tooltip",
+      "nameKey": "Spell_SeismicShard_Name",
+      "costKey": null,
+      "levelUp": ["Cost", "BaseDamage", "SpeedSteal"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 10,
+     "missileSpeed": 1200,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell"],
+     "mAnimationName": "Spell2",
+     "missile": {
+      "type": "AcceleratingMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "SeismicShardBuff": {
+     "script": "SeismicShardBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "Obduracy",
+   "ability": "ObduracyAbility",
+   "spells": {
+    "Obduracy": {
+     "script": "Obduracy",
+     "name": "Thunderclap",
+     "cooldown": [10, 10, 9.5, 9, 8.5, 8, 8],
+     "cost": [0, 30, 35, 40, 45, 50, 55],
+     "castRange": [],
+     "castRadius": [350, 350, 350, 350, 350, 350, 350],
+     "dataValues": {
+      "ThunderclapBuffDuration": [5, 5, 5, 5, 5, 5, 5],
+      "ThunderclapBaseDamage": [20, 30, 40, 50, 60, 70, 80],
+      "ThunderclapSlowDamage": [2, 2, 2, 2, 2, 2, 2],
+      "ThunderclapSplashAP": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "ThunderclapSplashArmor": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "ThunderclapBaseDamageAPRatio": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "ThunderclapBaseDamageArmorRatio": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "ThunderclapSplashDamage": [5, 15, 25, 35, 45, 55, 65],
+      "BonusArmorPassive": [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35],
+      "BonusArmorPassiveMultiplier": [3, 3, 3, 3, 3, 3, 3],
+      "ThunderClapSplashRange": [400, 400, 400, 400, 400, 400, 400],
+      "MonsterDamageMod": [1.8, 1.8, 1.8, 1.8, 1.8, 1.8, 1.8]
+     },
+     "calculations": {
+      "TotalBonusDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "ThunderclapBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "ThunderclapBaseDamageAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 1,
+         "mDataValue": "ThunderclapBaseDamageArmorRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{185669f9}": {
+       "mMultiplier": {
+        "mDataValue": "ThunderclapSlowDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 0,
+       "mModifiedGameCalculation": "TotalBonusDamage",
+       "__type": "GameCalculationModified"
+      },
+      "ThunderclapSplash": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "ThunderclapSplashDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "ThunderclapSplashAP",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 1,
+         "mDataValue": "ThunderclapSplashArmor",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{71941255}": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mDataValue": "BonusArmorPassive",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mDataValue": "BonusArmorPassiveMultiplier",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_Obduracy_Tooltip",
+      "nameKey": "Spell_Obduracy_Name",
+      "costKey": null,
+      "levelUp": ["Cost", "BonusArmorPassive", "ThunderclapBaseDamage", "ThunderclapSplashDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 13.32,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15983,
+     "mSpellTags": ["Trait_AttackReset", "Trait_DamageAbility", "Trait_AttackBuff_Duration", "Trait_Strike", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "ObduracyAttack": {
+     "script": "ObduracyAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.4236,
+     "castFrame": 11.745,
+     "missileSpeed": 1000,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAnimationName": "Spell1_Attack"
+    },
+    "MalphiteThunderclap": {
+     "script": "MalphiteThunderclap",
+     "name": null,
+     "cooldown": [16, 16, 16, 16, 16, 16, 16],
+     "cost": [0, 50, 55, 60, 65, 70, 75],
+     "castRange": [],
+     "castRadius": [350, 350, 350, 350, 350, 350, 350],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [22, 30, 38, 46, 54, 62, 70],
+      [15, 20, 25, 30, 35, 40, 45],
+      [6, 6, 6, 6, 6, 6, 6],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 13.32,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15375,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "MalphiteObduracyEffect": {
+     "script": "MalphiteObduracyEffect",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "MalphiteCleave": {
+     "script": "MalphiteCleave",
+     "name": null,
+     "cooldown": [16, 16, 16, 16, 16, 16, 16],
+     "cost": [0, 50, 55, 60, 65, 70, 75],
+     "castRange": [],
+     "castRadius": [350, 350, 350, 350, 350, 350, 350],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [22, 30, 38, 46, 54, 62, 70],
+      [15, 20, 25, 30, 35, 40, 45],
+      [6, 6, 6, 6, 6, 6, 6],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 13.32,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15375,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell1"
+    }
+   }
+  },
+  "E": {
+   "root": "Landslide",
+   "ability": "LandslideAbility",
+   "spells": {
+    "Landslide": {
+     "script": "Landslide",
+     "name": "Ground Slam",
+     "cooldown": [7, 7, 7, 7, 7, 7, 7],
+     "cost": [0, 50, 55, 60, 65, 70, 75],
+     "castRange": [],
+     "castRadius": [400, 400, 400, 400, 400, 400, 400],
+     "dataValues": {
+      "BaseDamage": [25, 60, 95, 130, 165, 200, 235],
+      "ASReduction": [25, 30, 35, 40, 45, 50, 55],
+      "Duration": [3, 3, 3, 3, 3, 3, 3]
+     },
+     "calculations": {
+      "EDamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 1,
+         "mCoefficient": 0.4,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 0.6,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_Landslide_Tooltip",
+      "nameKey": "Spell_Landslide_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "ASReduction", "Cost"]
+     },
+     "mCastTime": 0.2419,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 14346,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "LandslideDebuff": {
+     "script": "LandslideDebuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "UFSlash",
+   "ability": "UFSlashAbility",
+   "spells": {
+    "UFSlash": {
+     "script": "UFSlash",
+     "name": "Unstoppable Force",
+     "cooldown": [130, 130, 115, 100, 100, 100, 100],
+     "cost": [0, 100, 100, 100, 0, 0, 0],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [270, 270, 270, 270, 270, 270, 270],
+     "dataValues": {
+      "BaseDamage": [100, 200, 300, 400, 500, 600, 700],
+      "KnockupDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.9,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [0, 1.5, 1.75, 2, 0, 0, 0],
+      [0, 200, 300, 400, 0, 0, 0],
+      [0, 1.5, 1.5, 1.5, 0, 0, 0],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_UFSlash_Tooltip",
+      "nameKey": "Spell_UFSlash_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "BaseDamage"]
+     },
+     "castFrame": 9.75,
+     "missileSpeed": 700,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 160,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_MoveBlock", "Trait_ChannelSpell", "Trait_ImmobilizingCCSpell", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "UnstoppableForceStun": {
+     "script": "UnstoppableForceStun",
+     "name": null,
+     "cooldown": [75, 75, 75, 75, 75, 75, 75],
+     "cost": [0, 100, 100, 100, 0, 0, 0],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [1.5, 2, 2.5, 3, 3.5, 4, 4.5],
+      [0, 50, 100, 150, 450, 550, 600],
+      [125, 200, 275, 350, 425, 500, 575],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 9.75,
+     "missileSpeed": 700,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 160,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "P": {
+   "root": "MalphiteShield",
+   "ability": "MalphiteShieldAbility",
+   "spells": {
+    "MalphiteShield": {
+     "script": "MalphiteShield",
+     "name": "Granite Shield",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {
+      "PassiveCooldown": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 8,
+         "mBreakpoints": [
+          {
+           "mLevel": 7,
+           "mAdditionalBonusAtThisLevel": -1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mAdditionalBonusAtThisLevel": -1,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalShield": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mStat": 12,
+         "mCoefficient": 0.1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "game_character_passiveTooltip_Malphite",
+      "nameKey": "game_character_passiveName_Malphite",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "Malphite_Shield_Cooldown": {
+     "script": "Malphite_Shield_Cooldown",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "MalphiteArmorSizeScale": {
+     "script": "MalphiteArmorSizeScale",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 54,
+ "roles": ["tank", "mage"]
+}

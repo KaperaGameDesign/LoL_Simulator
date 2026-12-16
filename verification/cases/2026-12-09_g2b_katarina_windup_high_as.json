@@ -1,0 +1,17 @@
+{
+  "source": "144 FPS recording, user measurement (3 attacks)",
+  "date": "2026-12-09",
+  "patch": "PBE 27.1 (17.1.8460050)",
+  "test": "G2b: windup scales fully with AS (modifier 1): 0.15 / 1.552 = 0.0967 s",
+  "champion": "Katarina",
+  "level": 6,
+  "shards": [5007, 5001, 5001],
+  "itemsOwned": [3006, 1043, 1043, 3046],
+  "notes": "Measurements: 0.104, 0.0972, 0.0972 s (15, 14, 14 frames). Without scaling it would be 0.228 s.",
+  "championStats": [
+    { "stat": "attackSpeed", "expected": 1.552, "tolerance": 0.0005, "shown": "HUD 1.552" }
+  ],
+  "attackTiming": [
+    { "windup": 0.0972, "tolerance": 0.007, "shown": "median 0.0972 s (14 frames)" }
+  ]
+}

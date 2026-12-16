@@ -1,0 +1,676 @@
+{
+ "alias": "Warwick",
+ "name": "Warwick",
+ "stats": {
+  "hp": {
+   "base": 620,
+   "perLevel": 99
+  },
+  "hpRegen": {
+   "base": 0.8,
+   "perLevel": 0.15
+  },
+  "ad": {
+   "base": 65,
+   "perLevel": 2.5
+  },
+  "armor": {
+   "base": 33,
+   "perLevel": 4.4
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 280,
+   "perLevel": 35,
+   "regen": 1.49,
+   "regenPerLevel": 0.12
+  },
+  "moveSpeed": 335,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.638,
+   "ratio": 0.638,
+   "perLevelPercent": 2
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.125,
+   "mAttackProbability": 1,
+   "mAttackName": "WarwickBasicAttack"
+  },
+  "extra": [
+   {
+    "mAttackName": "WarwickBasicAttack2"
+   },
+   {
+    "mAttackProbability": 0,
+    "mAttackName": "WarwickBasicAttack3"
+   },
+   {
+    "mAttackName": "WarwickBasicAttackPassive1"
+   },
+   {
+    "mAttackName": "WarwickBasicAttackPassive2"
+   },
+   {
+    "mAttackName": "WarwickBasicAttackPassive3"
+   },
+   {
+    "mAttackName": "WarwickBasicAttack4"
+   },
+   {
+    "mAttackName": "WarwickBasicAttackPassive4"
+   },
+   {}
+  ],
+  "crit": [
+   {
+    "mAttackName": "WarwickBasicAttack"
+   },
+   {
+    "mAttackName": "WarwickBasicAttack2"
+   },
+   {
+    "mAttackName": "WarwickBasicAttack3"
+   },
+   {
+    "mAttackName": "WarwickBasicAttackPassive1"
+   },
+   {
+    "mAttackName": "WarwickBasicAttackPassive2"
+   },
+   {
+    "mAttackName": "WarwickBasicAttackPassive3"
+   },
+   {
+    "mAttackName": "WarwickBasicAttack4"
+   },
+   {
+    "mAttackName": "WarwickBasicAttackPassive4"
+   }
+  ]
+ },
+ "attackSpells": {
+  "WarwickBasicAttack": {
+   "script": "WarwickBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack1Base"
+  },
+  "WarwickCritAttack": {
+   "script": "WarwickCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  },
+  "WarwickBasicAttack3": {
+   "script": "WarwickBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack3"
+  },
+  "WarwickBasicAttack2": {
+   "script": "WarwickBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  },
+  "WarwickBasicAttack4": {
+   "script": "WarwickBasicAttack4",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack4"
+  },
+  "WarwickBasicAttackPassive4": {
+   "script": "WarwickBasicAttackPassive4",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack4Passive"
+  },
+  "WarwickBasicAttackPassive1": {
+   "script": "WarwickBasicAttackPassive1",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack1Passive"
+  },
+  "WarwickBasicAttackPassive2": {
+   "script": "WarwickBasicAttackPassive2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2Passive"
+  },
+  "WarwickBasicAttackPassive3": {
+   "script": "WarwickBasicAttackPassive3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack3Passive"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "WarwickQ",
+   "ability": "WarwickQAbility",
+   "spells": {
+    "WarwickQ": {
+     "script": "WarwickQ",
+     "name": "Jaws of the Beast",
+     "cooldown": [8, 8, 7.5, 7, 6.5, 6, 6],
+     "cost": [0, 80, 85, 90, 95, 100, 100],
+     "castRange": [365, 365, 365, 365, 365, 365, 365],
+     "castRadius": [600, 600, 600, 600, 600, 600, 600],
+     "dataValues": {
+      "TargetPercentHPDamage": [5, 6, 7, 8, 9, 10, 11],
+      "ADRatio": [1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2],
+      "BiteZoneLength": [450, 450, 450, 450, 450, 450, 450],
+      "HPDamageCap": [135, 150, 165, 180, 195, 210, 225],
+      "APRatio": [1, 1, 1, 1, 1, 1, 1],
+      "LifestealPercent": [12.5, 25, 37.5, 50, 62.5, 75, 87.5],
+      "CheatLength": [200, 200, 200, 200, 200, 200, 200],
+      "CheatLengthMoveBlock": [300, 300, 300, 300, 300, 300, 300],
+      "QCastRangeOverride": [425, 425, 425, 425, 425, 425, 425]
+     },
+     "calculations": {
+      "BaseBiteDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_WarwickQ_Tooltip",
+      "nameKey": "Spell_WarwickQ_Name",
+      "costKey": null,
+      "levelUp": ["LifestealPercent", "TargetPercentHPDamage", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.5,
+     "mChannelDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+     "missileSpeed": 1500,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 55,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ChannelSpell", "Trait_DamageAbility", "Trait_Strike", "Trait_SignatureSpell"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     },
+     "mAnimationName": "Spell1"
+    }
+   }
+  },
+  "W": {
+   "root": "WarwickW",
+   "ability": "WarwickWAbility",
+   "spells": {
+    "WarwickW": {
+     "script": "WarwickW",
+     "name": "Blood Hunt",
+     "cooldown": [80, 80, 70, 60, 50, 40, 40],
+     "cost": [0, 55, 55, 55, 55, 55, 55],
+     "castRange": [3000, 3000, 3000, 3000, 3000, 3000, 3000],
+     "castRadius": [2200, 2200, 2200, 2200, 2200, 2200, 2200],
+     "dataValues": {
+      "PassiveASBonus": [60, 70, 80, 90, 100, 110, 120],
+      "Duration": [8, 8, 8, 8, 8, 8, 8],
+      "MoveSpeedBonus": [10, 15, 20, 25, 30, 35, 40],
+      "PassiveMSBonus": [27.5, 35, 42.5, 50, 57.5, 65, 72.5],
+      "NoTargetCDReduction": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      "PassiveASDuration": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+      "FirstHPThreshold": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "SecondHPThreshold": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "MSBonus": [27.5, 35, 42.5, 50, 57.5, 65, 72.5],
+      "ASBonus": [60, 70, 80, 90, 100, 110, 120]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_WarwickW_Tooltip",
+      "nameKey": "Spell_WarwickW_Name",
+      "costKey": null,
+      "levelUp": ["PassiveMSBonus", "PassiveASBonus", "Cooldown"]
+     },
+     "mCastTime": 0.5,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 13.6,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoRechargeTime": [3, 3, 3, 3, 3, 3, 3],
+     "mMaxAmmo": [2, 2, 2, 2, 2, 2, 2],
+     "castConeDistance": 100,
+     "mSpellTags": ["Trait_AttackBuff_Duration"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "WarwickWPassiveAS": {
+     "script": "WarwickWPassiveAS",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [25550, 25550, 25550, 25550, 25550, 25550, 25550],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 20.16,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183
+    },
+    "WarwickWActive": {
+     "script": "WarwickWActive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "WarwickWActiveHit": {
+     "script": "WarwickWActiveHit",
+     "name": null,
+     "cooldown": [1, 1, 1, 1, 1, 1, 1],
+     "cost": [],
+     "castRange": [25550, 25550, 25550, 25550, 25550, 25550, 25550],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.51525,
+     "spellTotalTime": 1.2666,
+     "castFrame": 20.16,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mDoesntBreakChannels": true,
+     "mAnimationName": "None"
+    },
+    "WarwickWActiveMiss": {
+     "script": "WarwickWActiveMiss",
+     "name": null,
+     "cooldown": [1, 1, 1, 1, 1, 1, 1],
+     "cost": [],
+     "castRange": [25550, 25550, 25550, 25550, 25550, 25550, 25550],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.51525,
+     "spellTotalTime": 1.2666,
+     "castFrame": 20.16,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mDoesntBreakChannels": true,
+     "mAnimationName": "None"
+    }
+   }
+  },
+  "E": {
+   "root": "WarwickE",
+   "ability": "WarwickEAbility",
+   "spells": {
+    "WarwickE": {
+     "script": "WarwickE",
+     "name": "Primal Howl",
+     "cooldown": [16, 15, 14, 13, 12, 11, 11],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [375, 375, 375, 375, 375, 375, 375],
+     "castRadius": [],
+     "dataValues": {
+      "DRAmount": [30, 35, 40, 45, 50, 55, 60],
+      "DRDuration": [2.75, 2.75, 2.75, 2.75, 2.75, 2.75, 2.75],
+      "RecastDelay": [1, 1, 1, 1, 1, 1, 1],
+      "FearDuration": [1, 1, 1, 1, 1, 1, 1],
+      "DRDurationTooltipOnly": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_WarwickE_Tooltip",
+      "nameKey": "Spell_WarwickE_Name",
+      "costKey": null,
+      "levelUp": ["DRAmount", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "missileSpeed": 1600,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 90,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 14346,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_RecastOrReplaceSpell", "Trait_Parry", "Trait_AttackBuff_Duration", "Trait_AoE"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "None",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": 90
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "WarwickR",
+   "ability": "WarwickRAbility",
+   "spells": {
+    "WarwickR": {
+     "script": "WarwickR",
+     "name": "Infinite Duress",
+     "cooldown": [110, 110, 90, 70, 70, 70, 70],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [675, 675, 675, 675, 675, 675, 675],
+     "dataValues": {
+      "RDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "RBaseDamage": [0, 175, 350, 525, 700, 875, 1050]
+     },
+     "calculations": {
+      "DamageCumulative": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "RBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1.67,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_WarwickR_Tooltip",
+      "nameKey": "Spell_WarwickR_Name",
+      "costKey": null,
+      "levelUp": ["RBaseDamage", "Cooldown"]
+     },
+     "mCastTime": 0.1,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 4.62,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4106,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_Ultimate", "Trait_ImmobilizingCCSpell", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_ActiveHeal"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "P": {
+   "root": "WarwickP",
+   "ability": "WarwickPAbility",
+   "spells": {
+    "WarwickP": {
+     "script": "WarwickP",
+     "name": "Eternal Hunger",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "HealingThreshold": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "EmpoweredHealingThreshold": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "HealingRatio": [1, 1, 1, 1, 1, 1, 1],
+      "EmpoweredHealingRatio": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "HealthRestoreSlushTime": [1.55, 1.55, 1.55, 1.55, 1.55, 1.55, 1.55],
+      "ADRatio": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "APRatio": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+     },
+     "calculations": {
+      "OnHitDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "DamageType": 1,
+       "mFormulaParts": [
+        {
+         "mStartValue": 6,
+         "mEndValue": 55,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_WarwickP_Tooltip",
+      "nameKey": "Spell_WarwickP_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 19,
+ "roles": ["fighter", "tank"]
+}

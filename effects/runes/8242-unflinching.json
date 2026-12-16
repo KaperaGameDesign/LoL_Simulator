@@ -1,0 +1,14 @@
+{
+  "source": "rune:8242",
+  "controls": [{"id": "cc", "combat": true, "type": "toggle", "label": "Under CC (and 2 s after)", "default": false, "assume": true}],
+  "effects": [
+    {
+      "name": "Unflinching",
+      "mode": "flat",
+      "stat": ["armor", "mr"],
+      "value": {"data": "ResistMin"},
+      "when": "cc",
+      "basis": "tooltip"
+    }
+  ]
+}

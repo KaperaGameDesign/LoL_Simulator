@@ -1,0 +1,40 @@
+{
+  "source": "item:4645",
+  "amps": [
+    {
+      "name": "Cinderbloom",
+      "value": {
+        "mul": [
+          {
+            "data": "SpellItemDamageAmp"
+          },
+          {
+            "add": [
+              {
+                "stat": "critDamage"
+              },
+              -1
+            ]
+          }
+        ]
+      },
+      "when": [
+        {
+          "damageType": [
+            "magic",
+            "true"
+          ]
+        },
+        {
+          "targetHpBelow": {
+            "data": "HealthThreshold"
+          }
+        }
+      ],
+      "bucket": "multiplicative",
+      "note": "a critical strike: multiplies on top of other amplifiers (✔ Practice Tool: Q 169 × 1.16 × 1.2 = 235); scales with crit damage: 20% at 200%, 26% with Infinity Edge (📖 wiki); DoTs get the same (DamageOverTimeAmp)",
+      "basis": "tooltip",
+      "timeline": "buff"
+    }
+  ]
+}

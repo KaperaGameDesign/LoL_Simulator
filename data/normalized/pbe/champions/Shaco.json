@@ -1,0 +1,699 @@
+{
+ "alias": "Shaco",
+ "name": "Shaco",
+ "stats": {
+  "hp": {
+   "base": 630,
+   "perLevel": 99
+  },
+  "hpRegen": {
+   "base": 1.7,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 63,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 30,
+   "perLevel": 4
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 297,
+   "perLevel": 40,
+   "regen": 1.2,
+   "regenPerLevel": 0.07
+  },
+  "moveSpeed": 345,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.694,
+   "ratio": 0.694,
+   "perLevelPercent": 3
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.078496,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "ShacoBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.078496,
+    "mAttackName": "ShacoCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "ShacoBasicAttack2": {
+   "script": "ShacoBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.41665,
+   "castFrame": 9.36,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  },
+  "ShacoBoxBasicAttack": {
+   "script": "ShacoBoxBasicAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [450, 450, 450, 450, 450, 450, 450],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 10,
+   "missileSpeed": 1500,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "ShacoCritAttack": {
+   "script": "ShacoCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.41665,
+   "castFrame": 9.315,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  },
+  "ShacoBasicAttack": {
+   "script": "ShacoBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.41665,
+   "castFrame": 9.25,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "Deceive",
+   "ability": "DeceiveAbility",
+   "spells": {
+    "Deceive": {
+     "script": "Deceive",
+     "name": "Deceive",
+     "cooldown": [13, 13, 12.5, 12, 11.5, 11, 11],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "BaseDamage": [15, 25, 35, 45, 55, 65, 75],
+      "StealthDuration": [2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75],
+      "CDRefund": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "ExtraAATime": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "PseudoCastTime": [0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125],
+      "BonusADRatio": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "NonCritBackstabMod": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "BonusADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "QCritDamageMod": {
+       "mFormulaParts": [
+        {
+         "mSubparts": [
+          {
+           "mNumber": 1,
+           "__type": "NumberCalculationPart"
+          },
+          {
+           "mPart1": {
+            "mDataValue": "NonCritBackstabMod",
+            "__type": "NamedDataValueCalculationPart"
+           },
+           "mPart2": {
+            "mSubparts": [
+             {
+              "mStat": 9,
+              "mCoefficient": 1,
+              "__type": "StatByCoefficientCalculationPart"
+             },
+             {
+              "mNumber": -1,
+              "__type": "NumberCalculationPart"
+             }
+            ],
+            "__type": "SumOfSubPartsCalculationPart"
+           },
+           "__type": "ProductOfSubPartsCalculationPart"
+          }
+         ],
+         "__type": "SumOfSubPartsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ShacoQ_Tooltip",
+      "nameKey": "Spell_ShacoQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "StealthDuration", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 2.3666,
+     "missileSpeed": 0,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mSpellTags": ["PositiveEffect_Teleport", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_Invisibility"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    }
+   }
+  },
+  "W": {
+   "root": "JackInTheBox",
+   "ability": "JackInTheBoxAbility",
+   "spells": {
+    "JackInTheBox": {
+     "script": "JackInTheBox",
+     "name": "Jack In The Box",
+     "cooldown": [15, 15, 15, 15, 15, 15, 15],
+     "cost": [0, 70, 65, 60, 55, 50, 50],
+     "castRange": [500, 500, 500, 500, 500, 500, 500],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {
+      "AoEBaseDamage": [5, 10, 15, 20, 25, 30, 35],
+      "WAoEAPRatio": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "STBaseDamage": [10, 25, 40, 55, 70, 85, 100],
+      "WSingleTargetAPRatio": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "MonsterBonusDamage": [5, 20, 35, 50, 65, 80, 95],
+      "FearDuration": [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75],
+      "MinionFearDuration": [2, 2, 2, 2, 2, 2, 2],
+      "BoxDuration": [40, 40, 40, 40, 40, 40, 40],
+      "ArmTime": [2, 2, 2, 2, 2, 2, 2],
+      "MaxTraps": [25000, 25000, 25000, 25000, 25000, 25000, 25000]
+     },
+     "calculations": {
+      "AoEDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "AoEBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "WAoEAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "STDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "STBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "WSingleTargetAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TrapDuration": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BoxDuration",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_JackInTheBox_Tooltip",
+      "nameKey": "Spell_JackInTheBox_Name",
+      "costKey": null,
+      "levelUp": ["AoEBaseDamage", "STBaseDamage", "MonsterBonusDamage", "FearDuration", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 17.5,
+     "missileSpeed": 1450,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7375,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Trap", "Trait_Target_Area", "Trait_Ranged_Zone", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "E": {
+   "root": "TwoShivPoison",
+   "ability": "TwoShivPoisonAbility",
+   "spells": {
+    "TwoShivPoison": {
+     "script": "TwoShivPoison",
+     "name": "Two-Shiv Poison",
+     "cooldown": [8, 8, 8, 8, 8, 8, 8],
+     "cost": [0, 75, 75, 75, 75, 75, 75],
+     "castRange": [625, 625, 625, 625, 625, 625, 625],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [45, 70, 95, 120, 145, 170, 195],
+      "ExecuteDamagePercent": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "ExecuteHealthThreshold": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "SlowAmount": [-0.175, -0.2, -0.225, -0.25, -0.275, -0.3, -0.325],
+      "SlowDurationPassive": [2, 2, 2, 2, 2, 2, 2],
+      "SlowDurationActive": [3, 3, 3, 3, 3, 3, 3],
+      "APRatio": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "BonusADRatio": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "BonusADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalExecuteDamage": {
+       "mMultiplier": {
+        "mDataValue": "ExecuteDamagePercent",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TwoShivPoison_Tooltip",
+      "nameKey": "Spell_TwoShivPoison_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "SlowAmount"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 9,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell"],
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1500,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "HallucinateFull",
+   "ability": "HallucinateFullAbility",
+   "spells": {
+    "HallucinateFull": {
+     "script": "HallucinateFull",
+     "name": "Hallucinate",
+     "cooldown": [100, 100, 90, 80, 10, 10, 10],
+     "cost": [0, 100, 100, 100, 75, 75, 0],
+     "castRange": [200, 200, 200, 200, 200, 200, 200],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "TeleportRange": [150, 150, 150, 150, 150, 150, 150],
+      "STBaseDamage": [0, 25, 50, 75, 100, 125, 150],
+      "AoEBaseDamage": [0, 10, 20, 30, 40, 50, 60],
+      "CloneAADamagePercent": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "CloneIncomingDamagePercent": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "BoxFearDuration": [1, 1, 1, 1, 1, 1, 1],
+      "ExplosionBaseDamage": [75, 150, 225, 300, 375, 450, 525],
+      "BoxArmTime": [2, 2, 2, 2, 2, 2, 2],
+      "BoxLifetime": [6, 6, 6, 6, 6, 6, 6],
+      "CloneLifetime": [18, 18, 18, 18, 18, 18, 18]
+     },
+     "calculations": {
+      "STDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "STBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.15,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "AoEDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "AoEBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ExplosionTotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "ExplosionBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.7,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [],
+      [],
+      [],
+      [6, 6, 6, 6, 6, 6, 6],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_HallucinateFull_Tooltip",
+      "nameKey": "Spell_HallucinateFull_Name",
+      "costKey": null,
+      "levelUp": ["ExplosionBaseDamage", "STBaseDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 56.700001,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ChannelSpell", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_ProjectileDestruction", "Trait_Pet", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "Hallucinate": {
+     "script": "Hallucinate",
+     "name": null,
+     "cooldown": [110, 100, 90, 80, 10, 10, 10],
+     "cost": [0, 75, 75, 75, 75, 75, 75],
+     "castRange": [500, 500, 500, 500, 500, 500, 500],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [100, 200, 300, 400, 0, 0, 100],
+      [50, 50, 50, 50, 0, 0, 0],
+      [105, 90, 75, 60, 0, 0, 0],
+      [2, 2, 2, 2, 2, 2, 2],
+      [],
+      [75, 75, 75, 75, 75, 75, 75],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 0.66,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "HallucinateGuide": {
+     "script": "HallucinateGuide",
+     "name": "Command: Hallucinate",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [20000, 20000, 20000, 20000, 20000, 20000, 20000],
+     "castRadius": [250.300003, 250.300003, 250.300003, 250.300003, 250.300003, 250.300003, 250.300003],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [75, 150, 225, 300, 0, 0, 0],
+      [50, 50, 50, 50, 0, 0, 0],
+      [15, 15, 15, 15, 15, 0, 0],
+      [2, 2, 2, 2, 2, 2, 2],
+      [5, 5, 5, 5, 5, 5, 5],
+      [0, 25, 50, 75, 75, 75, 100],
+      [1, 1, 1, 1, 1, 1, 1],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_HallucinateGuide_Tooltip",
+      "nameKey": "Spell_HallucinateGuide_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 20.799999,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ChannelSpell"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "P": {
+   "root": "ShacoPassive",
+   "ability": "ShacoPassiveAbility",
+   "spells": {
+    "ShacoPassive": {
+     "script": "ShacoPassive",
+     "name": "Backstab",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "PerUnitCD": [3, 3, 3, 3, 3, 3, 3],
+      "MonsterCritMod": [2, 2, 2, 2, 2, 2, 2],
+      "APRatio": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "CloneMult": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "ShivSlowAmount": [-0.4, -0.4, -0.4, -0.4, -0.4, -0.4, -0.4],
+      "ShredDuration": [4, 4, 4, 4, 4, 4, 4],
+      "ShivExecuteDamagePercent": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "AttackBonusADRatio": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2]
+     },
+     "calculations": {
+      "MonsterDamageTooltip": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mSubpart": {
+          "mSubparts": [
+           {
+            "mDataValue": "MonsterCritMod",
+            "__type": "NamedDataValueCalculationPart"
+           },
+           {
+            "mStat": 9,
+            "mStatFormula": 2,
+            "mCoefficient": 1,
+            "__type": "StatByCoefficientCalculationPart"
+           }
+          ],
+          "__type": "SumOfSubPartsCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BasicAttackDamage": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 20,
+         "mEndValue": 35,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "AttackBonusADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ShivDamage": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 15,
+         "mEndValue": 30,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.1,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 0.1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ShivDamageExecute": {
+       "mMultiplier": {
+        "mDataValue": "ShivExecuteDamagePercent",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "ShivDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ShacoPassive_Tooltip",
+      "nameKey": "Spell_ShacoPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 35,
+ "roles": ["assassin"]
+}

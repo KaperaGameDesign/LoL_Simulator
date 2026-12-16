@@ -1,0 +1,28 @@
+{
+  "source": "item:3190",
+  "procs": [
+    {
+      "name": "Devotion",
+      "on": "active",
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "do": [
+        {
+          "shield": {
+            "calc": "ShieldAmount"
+          },
+          "duration": {
+            "data": "ShieldDuration"
+          },
+          "decay": true,
+          "target": "both"
+        }
+      ],
+      "basis": "tooltip"
+    }
+  ],
+  "notModeled": [
+    "weaker shield on allies shielded by another Locket in the last 20 s"
+  ]
+}

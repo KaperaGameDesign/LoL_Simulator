@@ -1,0 +1,1094 @@
+{
+ "alias": "Khazix",
+ "name": "Kha'Zix",
+ "stats": {
+  "hp": {
+   "base": 643,
+   "perLevel": 99
+  },
+  "hpRegen": {
+   "base": 1.5,
+   "perLevel": 0.15
+  },
+  "ad": {
+   "base": 60,
+   "perLevel": 3.1
+  },
+  "armor": {
+   "base": 32,
+   "perLevel": 4.2
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 327,
+   "perLevel": 40,
+   "regen": 1.518,
+   "regenPerLevel": 0.1
+  },
+  "moveSpeed": 345,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.668,
+   "ratio": 0.668,
+   "perLevelPercent": 2.7
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.099465,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "KhazixBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.099465,
+    "mAttackName": "KhazixCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "KhazixCritAttack": {
+   "script": "KhazixCritAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 9,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  },
+  "KhazixBasicAttack": {
+   "script": "KhazixBasicAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 9,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  },
+  "KhazixBasicAttack2": {
+   "script": "KhazixBasicAttack2",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 9,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "KhazixQ",
+   "ability": "KhazixQAbility",
+   "spells": {
+    "KhazixQ": {
+     "script": "KhazixQ",
+     "name": "Taste Their Fear",
+     "cooldown": [4, 4, 4, 4, 4, 4, 4],
+     "cost": [0, 20, 20, 20, 20, 20, 20],
+     "castRange": [325, 325, 325, 325, 325, 325, 325],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "EvolutionIsolationCDRPercentage": [45, 45, 45, 45, 45, 45, 45],
+      "BonusADRatio": [1.05, 1.05, 1.05, 1.05, 1.05, 1.05, 1.05]
+     },
+     "calculations": {
+      "{ba2719ef}": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mNumber": 1,
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{8b6fe763}": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "IsEvolved": {
+       "tooltipOnly": true,
+       "mDefaultGameCalculation": "{8b6fe763}",
+       "mConditionalGameCalculation": "{ba2719ef}",
+       "mConditionalCalculationRequirements": {
+        "mBuffName": "{99a499bd}",
+        "__type": "HasBuffCastRequirement"
+       },
+       "__type": "GameCalculationConditional"
+      },
+      "BaseDamage": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mEffectIndex": 1,
+         "__type": "EffectValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "BonusADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "IsoDamage": {
+       "mMultiplier": {
+        "mNumber": 2.1,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "BaseDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [
+      [80, 80, 105, 130, 155, 180, 180],
+      [110, 110, 110, 110, 110, 110, 110],
+      [50, 50, 50, 50, 50, 50, 50],
+      [45, 45, 45, 45, 45, 45, 45],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_KhazixQ_Tooltip",
+      "nameKey": "Spell_KhazixQ_Name",
+      "costKey": null,
+      "levelUp": ["Effect%dAmount"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Strike"],
+     "mAnimationName": "Spell1"
+    },
+    "KhazixQDR": {
+     "script": "KhazixQDR",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "KhazixQLong": {
+     "script": "KhazixQLong",
+     "name": "Evolved Taste Their Fear",
+     "cooldown": [4, 4, 4, 4, 4, 4, 4],
+     "cost": [0, 20, 20, 20, 20, 20, 20],
+     "castRange": [375, 375, 375, 375, 375, 375, 375],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [60, 60, 85, 110, 135, 160, 185],
+      [110, 110, 110, 110, 110, 110, 110],
+      [50, 50, 50, 50, 50, 50, 50],
+      [45, 45, 45, 45, 45, 45, 45],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": "Spell_KhazixQLong_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mAnimationName": "Spell1_evo"
+    },
+    "KhazixQEvo": {
+     "script": "KhazixQEvo",
+     "name": "Evolve Reaper Claws",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 50, 50, 50, 50, 50, 50],
+      [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      [1, 1, 1, 1, 1, 1, 1],
+      [4, 4, 4, 4, 4, 4, 4],
+      [12, 24, 36, 48, 60, 72, 84],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": "game_spell_displayname_KhazixQEvo",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 2,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 60,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8192,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Evo2Q"
+    },
+    "KhazixQPassiveIsolation": {
+     "script": "KhazixQPassiveIsolation",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "KhazixW",
+   "ability": "KhazixWAbility",
+   "spells": {
+    "KhazixW": {
+     "script": "KhazixW",
+     "name": "Void Spike",
+     "cooldown": [9, 9, 9, 9, 9, 9, 9],
+     "cost": [0, 55, 60, 65, 70, 75, 80],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [550, 550, 550, 550, 550, 550, 550],
+     "dataValues": {
+      "BaseHeal": [35, 55, 75, 95, 115, 135, 155],
+      "HealAPRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "SlowPercentage": [40, 40, 40, 40, 40, 40, 40],
+      "SlowDuration": [2.25, 2.25, 2.25, 2.25, 2.25, 2.25, 2.25],
+      "IsolatedSlowPercentage": [60, 60, 60, 60, 60, 60, 60],
+      "IsolatedSlowDuration": [2.25, 2.25, 2.25, 2.25, 2.25, 2.25, 2.25]
+     },
+     "calculations": {
+      "{ba2719ef}": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mNumber": 1,
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{8b6fe763}": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "IsEvolved": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "tooltipOnly": true,
+       "mDefaultGameCalculation": "{8b6fe763}",
+       "mConditionalGameCalculation": "{ba2719ef}",
+       "mConditionalCalculationRequirements": {
+        "mBuffName": "{ff849683}",
+        "__type": "HasBuffCastRequirement"
+       },
+       "__type": "GameCalculationConditional"
+      },
+      "BaseDamage": {
+       "mFormulaParts": [
+        {
+         "mEffectIndex": 1,
+         "__type": "EffectValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "HealAmount": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseHeal",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "HealAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [75, 75, 105, 135, 165, 195, 195],
+      [35, 55, 75, 95, 115, 135, 155],
+      [40, 40, 40, 40, 40, 40, 40],
+      [2.25, 2.25, 2.25, 2.25, 2.25, 2.25, 2.25],
+      [],
+      [2.25, 2.25, 2.25, 2.25, 2.25, 2.25, 2.25],
+      [60, 60, 60, 60, 60, 60, 60],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_KhazixW_Tooltip",
+      "nameKey": "Spell_KhazixW_Name",
+      "costKey": null,
+      "levelUp": ["Effect%dAmount", "BaseHeal", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 828.5,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_ActiveHeal", "Trait_Ranged_StopsFirstHit", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "KhazixWEvo": {
+     "script": "KhazixWEvo",
+     "name": "Evolve Spike Racks",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": "game_spell_displayname_KhazixWEvo",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 2,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 60,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8192,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Evo2W"
+    },
+    "KhazixWEvoSlow": {
+     "script": "KhazixWEvoSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "KhazixWLong": {
+     "script": "KhazixWLong",
+     "name": null,
+     "cooldown": [9, 9, 9, 9, 9, 9, 9],
+     "cost": [0, 55, 60, 65, 70, 75, 80],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [55, 85, 115, 145, 175, 205, 235],
+      [35, 60, 85, 110, 135, 160, 185],
+      [40, 40, 40, 40, 40, 40, 40],
+      [2.25, 2.25, 2.25, 2.25, 2.25, 2.25, 2.25],
+      [],
+      [2.25, 2.25, 2.25, 2.25, 2.25, 2.25, 2.25],
+      [80, 80, 80, 80, 80, 80, 80],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 828.5,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 900,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Cone"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "KhazixWMissile": {
+     "script": "KhazixWMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1025, 1025, 1025, 1025, 1025, 1025, 1025],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [25, 30, 35, 40, 45, 50, 55],
+      [12, 15, 18, 21, 23, 25, 28],
+      [5, 20, 35, 50, 65, 80, 95],
+      [25, 75, 125, 175, 225, 250, 300],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.175,
+     "spellTotalTime": 0.6,
+     "castFrame": 7.5,
+     "missileSpeed": 1700,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 70,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1700,
+      "travelTime": null,
+      "width": 70
+     }
+    },
+    "KhazixWSight": {
+     "script": "KhazixWSight",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "KhazixE",
+   "ability": "KhazixEAbility",
+   "spells": {
+    "KhazixE": {
+     "script": "KhazixE",
+     "name": "Leap",
+     "cooldown": [22, 20, 18, 16, 14, 12, 12],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {
+      "EvolvedLeapRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+      "BaseDamage": [30, 65, 100, 135, 170, 205, 240],
+      "ADRatio": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4]
+     },
+     "calculations": {
+      "{ba2719ef}": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mNumber": 1,
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{8b6fe763}": {
+       "mExpandedTooltipCalculationDisplay": 1,
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "IsEvolved": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "tooltipOnly": true,
+       "mDefaultGameCalculation": "{8b6fe763}",
+       "mConditionalGameCalculation": "{ba2719ef}",
+       "mConditionalCalculationRequirements": {
+        "mBuffName": "{0f374711}",
+        "__type": "HasBuffCastRequirement"
+       },
+       "__type": "GameCalculationConditional"
+      },
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mEffectIndex": 1,
+         "__type": "EffectValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.4,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [30, 65, 100, 135, 170, 205, 240],
+      [25, 30, 35, 40, 45, 50, 55],
+      [10, 10, 10, 10, 10, 10, 10],
+      [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_KhazixE_Tooltip",
+      "nameKey": "Spell_KhazixE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "KhazixELong": {
+     "script": "KhazixELong",
+     "name": "Evolved Leap",
+     "cooldown": [22, 20, 18, 16, 14, 12, 12],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [30, 65, 100, 135, 170, 205, 240],
+      [25, 30, 35, 40, 45, 50, 55],
+      [8, 8, 8, 8, 8, 8, 8],
+      [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": "Spell_KhazixELong_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_PlayerSelectedDashDirection"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "KhazixEEvo": {
+     "script": "KhazixEEvo",
+     "name": "Evolve Wings",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [40, 40, 40, 40, 40, 40, 40],
+      [8, 8, 8, 8, 8, 8, 8],
+      [15, 20, 25, 30, 35, 40, 45],
+      [18, 20, 22, 24, 26, 28, 30],
+      [12, 24, 36, 48, 60, 72, 84],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": "game_spell_displayname_KhazixEEvo",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 2,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 60,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": [""],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Evo2E"
+    },
+    "KhazixEInvisMissile": {
+     "script": "KhazixEInvisMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [75, 250, 425, 600, 0, 0, 175],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 16.16,
+     "missileSpeed": 1000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1000,
+      "travelTime": null,
+      "width": 120
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "KhazixR",
+   "ability": "KhazixRAbility",
+   "spells": {
+    "KhazixR": {
+     "script": "KhazixR",
+     "name": "Void Assault",
+     "cooldown": [100, 100, 85, 70, 70, 70, 70],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {
+      "StealthDuration": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+      "RecastWindow": [12, 12, 12, 12, 12, 12, 12],
+      "BonusMovementSpeedPercent": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "EvolutionsAvailable": [0, 1, 2, 3, 3, 3, 3],
+      "EvolvedStealthDuration": [2, 2, 2, 2, 2, 2, 2],
+      "RecastCD": [2, 2, 2, 2, 2, 2, 2],
+      "NumberOfCasts": [2, 2, 2, 2, 2, 2, 2],
+      "EvolvedNumberOfCasts": [3, 3, 3, 3, 3, 3, 3]
+     },
+     "calculations": {
+      "{ba2719ef}": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mNumber": 1,
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{8b6fe763}": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "IsEvolved": {
+       "mExpandedTooltipCalculationDisplay": 6,
+       "tooltipOnly": true,
+       "mDefaultGameCalculation": "{8b6fe763}",
+       "mConditionalGameCalculation": "{ba2719ef}",
+       "mConditionalCalculationRequirements": {
+        "mBuffName": "{7bcf22fa}",
+        "__type": "HasBuffCastRequirement"
+       },
+       "__type": "GameCalculationConditional"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_KhazixR_Tooltip",
+      "nameKey": "Spell_KhazixR_Name",
+      "costKey": null,
+      "levelUp": ["EvolutionsAvailable", "Cooldown"]
+     },
+     "castFrame": 7.5,
+     "missileSpeed": 2200,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_RecastOrReplaceSpell", "Trait_AttackBuff_Duration", "Trait_Invisibility"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "KhazixREvo": {
+     "script": "KhazixREvo",
+     "name": "Evolve Adaptive Cloaking",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [1, 1, 1, 1, 1, 1, 1],
+      [5, 5, 5, 5, 5, 5, 5],
+      [15, 20, 25, 30, 35, 40, 45],
+      [50, 50, 50, 50, 0, 0, 0],
+      [12, 24, 36, 48, 60, 72, 84],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": "game_spell_displayname_KhazixREvo",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 2,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 60,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8192,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Evo2R"
+    },
+    "KhazixREvoCharTextureBuff": {
+     "script": "KhazixREvoCharTextureBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "KhazixREvoStealth": {
+     "script": "KhazixREvoStealth",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "KhazixRPassiveEvoTracker": {
+     "script": "KhazixRPassiveEvoTracker",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "KhazixRStealth": {
+     "script": "KhazixRStealth",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "KhazixPassive",
+   "ability": "KhazixPassiveAbility",
+   "spells": {
+    "KhazixPassive": {
+     "script": "KhazixPassive",
+     "name": "Unseen Threat",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {
+      "SlowAmount": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "SlowDuration": [2, 2, 2, 2, 2, 2, 2],
+      "IsolationRange": [375, 375, 375, 375, 375, 375, 375],
+      "BonusADRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "values": [15, 22, 29, 36, 43, 50, 57, 64, 71, 78, 85, 92, 99, 106, 113, 120, 127, 134, 141, 148, 155, 162, 169, 176, 183, 190, 197, 204, 211, 218, 225],
+         "__type": "ByCharLevelFormulaCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "BonusADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_KhazixPassive_Tooltip",
+      "nameKey": "Spell_KhazixPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 13,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8192,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": ""
+    },
+    "KhazixPDamage": {
+     "script": "KhazixPDamage",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion | Special_Void",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 121,
+ "roles": ["assassin"]
+}

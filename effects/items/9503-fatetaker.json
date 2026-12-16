@@ -1,0 +1,40 @@
+{
+  "source": "item:9503",
+  "procs": [
+    {
+      "name": "Spectral Severance",
+      "on": "hit",
+      "when": [
+        {
+          "every": {
+            "data": "HitsToTriggerSlow"
+          },
+          "id": "hits",
+          "window": {
+            "data": "StackDuration"
+          }
+        }
+      ],
+      "do": [
+        {
+          "damage": {
+            "calc": "TotalDamage"
+          },
+          "damageType": "magic",
+          "onHit": true,
+          "drain": {
+            "calc": "HealingRatio"
+          }
+        },
+        {
+          "cc": "slow",
+          "duration": {
+            "data": "SlowDuration"
+          }
+        }
+      ],
+      "note": "counts on-hits in the order they land, Rageblade's extra on-hit included, unlike Kraken (✔ Practice Tool: 3rd, 6th, 8th, 10th attack, the extra on-hit of the 13th, 15th, 17th, 19th)",
+      "basis": "tooltip; items_runes.md (every on-hit counts, same effectiveness)"
+    }
+  ]
+}

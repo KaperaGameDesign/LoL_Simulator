@@ -1,0 +1,14 @@
+{
+  "source": "rune:8126",
+  "procs": [
+    {
+      "name": "Cheap Shot",
+      "on": "damage",
+      "when": [{"targetHasCC": "impair"}, {"damageClass": "nonProc"}],
+      "cooldown": {"data": "Cooldown"},
+      "do": [{"damage": {"calc": "DamageCalc"}, "damageType": "true"}],
+      "note": "only non-proc damage, so item procs and item DoTs never trigger it, item actives do (📖 wiki; ✔ Gunblade); valid CC: the impair group (immobilize, blind, disarm, ground, nearsight, polymorph, silence, slow; not cripple); damage on the same tick as CC from the same cast does not trigger it (📖 wiki; ✔ Practice Tool: Xerath E no, the next W yes)",
+      "basis": "tooltip"
+    }
+  ]
+}

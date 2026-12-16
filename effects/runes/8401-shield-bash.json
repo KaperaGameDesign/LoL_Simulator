@@ -1,0 +1,137 @@
+{
+  "source": "rune:8401",
+  "procs": [
+    {
+      "name": "Shield Bash (empowered)",
+      "on": "shielded",
+      "do": [
+        {
+          "arm": "shieldBash",
+          "window": {
+            "add": [
+              {
+                "var": "shieldDuration"
+              },
+              {
+                "data": "ProcDuration"
+              }
+            ]
+          },
+          "value": {
+            "max": [
+              {
+                "var": "shieldBash"
+              },
+              {
+                "var": "shieldGained"
+              }
+            ]
+          }
+        }
+      ],
+      "basis": "tooltip; wiki Notes: any new shield, the attack up to 2 s after the shield ends",
+      "note": "keeps the biggest shield of those still armed (wiki: a new shield replaces it only when bigger); the window counts the shield's full duration, also when damage breaks it sooner"
+    },
+    {
+      "name": "Shield Bash",
+      "on": "hit",
+      "when": [
+        {
+          "armed": "shieldBash"
+        }
+      ],
+      "do": [
+        {
+          "damage": {
+            "add": [
+              {
+                "byLevel": [
+                  {
+                    "data": "ProcBaseMin"
+                  },
+                  {
+                    "data": "ProcBaseMax"
+                  }
+                ]
+              },
+              {
+                "mul": [
+                  {
+                    "div": [
+                      {
+                        "data": "BonusHealthRatio"
+                      },
+                      100
+                    ]
+                  },
+                  {
+                    "stat": "hp",
+                    "part": "bonus"
+                  }
+                ]
+              },
+              {
+                "mul": [
+                  {
+                    "div": [
+                      {
+                        "data": "ShieldRatio"
+                      },
+                      100
+                    ]
+                  },
+                  {
+                    "var": "shieldBash"
+                  }
+                ]
+              }
+            ]
+          },
+          "damageType": "adaptive"
+        },
+        {
+          "consume": "shieldBash"
+        }
+      ],
+      "basis": "tooltip; proc damage, needs an enemy champion (wiki Notes)",
+      "note": "the damage is read before the empowerment is used up (its shield part)"
+    }
+  ],
+  "values": [
+    {
+      "label": "damage (without the shield part)",
+      "value": {
+        "add": [
+          {
+            "byLevel": [
+              {
+                "data": "ProcBaseMin"
+              },
+              {
+                "data": "ProcBaseMax"
+              }
+            ]
+          },
+          {
+            "mul": [
+              {
+                "div": [
+                  {
+                    "data": "BonusHealthRatio"
+                  },
+                  100
+                ]
+              },
+              {
+                "stat": "hp",
+                "part": "bonus"
+              }
+            ]
+          }
+        ]
+      },
+      "unit": "adaptive",
+      "note": "5–30 by level + 2.5% bonus HP, + 15% of the new shield; next attack on a champion after you gain a shield"
+    }
+  ]
+}

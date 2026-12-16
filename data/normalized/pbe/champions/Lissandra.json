@@ -1,0 +1,1052 @@
+{
+ "alias": "Lissandra",
+ "name": "Lissandra",
+ "stats": {
+  "hp": {
+   "base": 620,
+   "perLevel": 110
+  },
+  "hpRegen": {
+   "base": 1.4,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 55,
+   "perLevel": 2.7
+  },
+  "armor": {
+   "base": 22,
+   "perLevel": 4.2
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 475,
+   "perLevel": 30,
+   "regen": 1.6,
+   "regenPerLevel": 0.08
+  },
+  "moveSpeed": 325,
+  "attackRange": 550,
+  "attackSpeed": {
+   "base": 0.656,
+   "ratio": 0.625,
+   "perLevelPercent": 1.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.1125,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "LissandraBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackName": "LissandraCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "LissandraCritAttack": {
+   "script": "LissandraCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [625, 625, 625, 625, 625, 625, 625],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4327,
+   "castFrame": 9,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "LissandraBasicAttack2": {
+   "script": "LissandraBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [625, 625, 625, 625, 625, 625, 625],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4327,
+   "castFrame": 10,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2200,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "LissandraBasicAttack": {
+   "script": "LissandraBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [625, 625, 625, 625, 625, 625, 625],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4327,
+   "castFrame": 10,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2200,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "LissandraQ",
+   "ability": "LissandraQAbility",
+   "spells": {
+    "LissandraQ": {
+     "script": "LissandraQ",
+     "name": "Ice Shard",
+     "cooldown": [8, 7, 6, 5, 4, 3, 3],
+     "cost": [0, 55, 60, 65, 70, 75, 80],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "damage": [45, 80, 115, 150, 185, 220, 255],
+      "slowDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "slowPercentage": [-0.16, -0.2, -0.24, -0.28, -0.32, -0.36, -0.4],
+      "SlowDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "SlowPercentage": [-0.16, -0.2, -0.24, -0.28, -0.32, -0.36, -0.4]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.75,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [-0.16, -0.2, -0.24, -0.28, -0.32, -0.36, -0.4],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_LissandraQ_Tooltip",
+      "nameKey": "Spell_LissandraQ_Name",
+      "costKey": null,
+      "levelUp": ["damage", "SlowPercentage", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 1.98,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 75,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "LissandraQMissile": {
+     "script": "LissandraQMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [30, 90, 150, 245, 315, 440, 565],
+      [2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.251,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.53,
+     "missileSpeed": 2200,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 75,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2200,
+      "travelTime": null,
+      "width": 75
+     }
+    },
+    "LissandraQShards": {
+     "script": "LissandraQShards",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1650, 1650, 1650, 1650, 1650, 1650, 1650],
+     "castRadius": [175, 175, 175, 175, 175, 175, 175],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.3889,
+     "spellTotalTime": 1.3334,
+     "castFrame": 10,
+     "missileSpeed": 2200,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 90,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2200,
+      "travelTime": null,
+      "width": 90
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "LissandraW",
+   "ability": "LissandraWAbility",
+   "spells": {
+    "LissandraW": {
+     "script": "LissandraW",
+     "name": "Ring of Frost",
+     "cooldown": [10, 10, 9.5, 9, 8.5, 8, 8],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [450, 450, 450, 450, 450, 450, 450],
+     "castRadius": [275, 275, 275, 275, 275, 275, 275],
+     "dataValues": {
+      "BaseDamage": [30, 70, 105, 140, 175, 210, 245],
+      "SnareDuration": [1.25, 1.25, 1.35, 1.45, 1.55, 1.65, 1.65],
+      "TargetsToHit": [3, 3, 3, 3, 3, 3, 3],
+      "FreeCastCD": [8, 8, 8, 8, 8, 8, 8]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.7,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [30, 70, 105, 140, 175, 210, 245],
+      [1.25, 1.25, 1.35, 1.45, 1.55, 1.65, 1.65],
+      [3, 3, 3, 3, 3, 3, 3],
+      [8, 8, 8, 8, 8, 8, 8],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_LissandraW_Tooltip",
+      "nameKey": "Spell_LissandraW_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "SnareDuration", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 902,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 600,
+     "mAffectsTypeFlags": 1029,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "LissandraWFrozen": {
+     "script": "LissandraWFrozen",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [375, 375, 375, 375, 375, 375, 375],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 15.075,
+     "missileSpeed": 2300,
+     "mCastType": 3,
+     "mLineWidth": 250,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Attack2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2300,
+      "travelTime": null,
+      "width": 250
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "LissandraE",
+   "ability": "LissandraEAbility",
+   "spells": {
+    "LissandraE": {
+     "script": "LissandraE",
+     "name": "Glacial Path",
+     "cooldown": [27, 24, 21, 18, 15, 12, 12],
+     "cost": [0, 80, 85, 90, 95, 100, 105],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [25, 70, 105, 140, 175, 210, 245]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.6,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [25, 70, 105, 140, 175, 210, 245],
+      [15, 14, 13, 12, 11, 10, 9],
+      [20, 20, 20, 20, 20, 20, 20],
+      [1, 1, 1, 1, 1, 1, 1],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_LissandraE_Tooltip",
+      "nameKey": "Spell_LissandraE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 850,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 110,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_Teleport", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "LissandraEBuffer": {
+     "script": "LissandraEBuffer",
+     "name": null,
+     "cooldown": [15, 14, 13, 12, 11, 10, 10],
+     "cost": [0, 60, 70, 80, 90, 100, 110],
+     "castRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [35, 80, 125, 170, 215, 260, 305],
+      [15, 14, 13, 12, 11, 10, 9],
+      [20, 20, 20, 20, 20, 20, 20],
+      [1, 1, 1, 1, 1, 1, 1],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 850,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 110,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "LissandraEDamage": {
+     "script": "LissandraEDamage",
+     "name": null,
+     "cooldown": [13, 12, 11, 10, 9, 8, 8],
+     "cost": [],
+     "castRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 850,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 110,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 850,
+      "travelTime": null,
+      "width": 110
+     }
+    },
+    "LissandraEMissile": {
+     "script": "LissandraEMissile",
+     "name": null,
+     "cooldown": [13, 12, 11, 10, 9, 8, 8],
+     "cost": [],
+     "castRange": [1025, 1025, 1025, 1025, 1025, 1025, 1025],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1450,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 125,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1200,
+      "travelTime": null,
+      "width": 125
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "LissandraR",
+   "ability": "LissandraRAbility",
+   "spells": {
+    "LissandraR": {
+     "script": "LissandraR",
+     "name": "Frozen Tomb",
+     "cooldown": [10, 120, 100, 80, 10, 10, 10],
+     "cost": [0, 100, 100, 100, 0, 0, 0],
+     "castRange": [400, 550, 550, 550, 400, 400, 550],
+     "castRadius": [690, 690, 690, 690, 690, 690, 690],
+     "dataValues": {
+      "APRatio": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "BaseDamage": [50, 150, 250, 350, 450, 550, 650],
+      "SlowAmount": [-0.3, -0.45, -0.6, -0.75, -0.9, -1.05, -1.2],
+      "SlowDuration": [3, 3, 3, 3, 3, 3, 3],
+      "EnemyCastDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "SelfCastDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "SelfCastFlatHeal": [50, 100, 150, 200, 250, 300, 350],
+      "SelfCastMissingHPRatio": [1, 1, 1, 1, 1, 1, 1],
+      "SelfCastMissingHPPerAbove": [1, 1, 1, 1, 1, 1, 1],
+      "StartingAoESize": [292, 292, 292, 292, 292, 292, 292],
+      "PercentMissingHPRatio": [0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55]
+     },
+     "calculations": {
+      "CalculatedDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "HealAmount": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "SelfCastFlatHeal",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "PercentMissingHPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_LissandraR_Tooltip",
+      "nameKey": "Spell_LissandraR_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "SlowAmount", "SelfCastFlatHeal", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 2000,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 12298,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_ActiveHeal", "Trait_Untargetable", "Trait_Immune", "Trait_AoE"],
+     "mAnimationName": "Spell4_SELF"
+    },
+    "LissandraRDamage": {
+     "script": "LissandraRDamage",
+     "name": null,
+     "cooldown": [140, 120, 100, 80, 9, 8, 8],
+     "cost": [0, 100, 100, 100, 75, 80, 80],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 200, 350, 500, 175, 210, 360],
+      [30, 30, 30, 30, 30, 30, 30],
+      [3, 3, 3, 3, 3, 3, 3],
+      [1.25, 1.5, 1.75, 2, 2, 2, 2.25],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 2000,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 12298,
+     "mAnimationName": "Spell3"
+    },
+    "LissandraREnemy": {
+     "script": "LissandraREnemy",
+     "name": null,
+     "cooldown": [9, 9, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.375,
+     "spellTotalTime": 1.5,
+     "castFrame": 7.5,
+     "missileSpeed": 1800,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4106,
+     "mAnimationName": "Spell4"
+    },
+    "LissandraREnemy2": {
+     "script": "LissandraREnemy2",
+     "name": null,
+     "cooldown": [9, 9, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1800,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4106,
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.33,
+      "width": null
+     }
+    },
+    "LissandraRRemoval": {
+     "script": "LissandraRRemoval",
+     "name": null,
+     "cooldown": [115, 100, 85, 70, 9, 8, 8],
+     "cost": [],
+     "castRange": [1050, 1050, 1050, 1050, 1050, 1050, 1050],
+     "castRadius": [500, 500, 500, 500, 500, 500, 500],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 200, 350, 500, 175, 210, 360],
+      [20, 30, 40, 50, 45, 50, 60],
+      [3, 3, 3, 3, 3, 3, 3],
+      [1.25, 1.5, 1.75, 2, 2, 2, 2.25],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 3,
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell2down"
+    },
+    "LissandraRSelf": {
+     "script": "LissandraRSelf",
+     "name": null,
+     "cooldown": [115, 100, 85, 70, 9, 8, 8],
+     "cost": [0, 100, 100, 100, 75, 80, 80],
+     "castRange": [675, 675, 675, 675, 675, 675, 675],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 200, 350, 500, 175, 210, 360],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1800,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 14346,
+     "mAnimationName": "Spell4"
+    },
+    "LissandraRSlow": {
+     "script": "LissandraRSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [220, 220, 220, 220, 220, 220, 220],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [20, 65, 110, 155, 200, 245, 290],
+      [20, 24, 28, 32, 36, 40, 44],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 1,
+     "missileSpeed": 2000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": 80
+     }
+    },
+    "LissandraRSpellShieldCheck": {
+     "script": "LissandraRSpellShieldCheck",
+     "name": null,
+     "cooldown": [9, 9, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1800,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4106,
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.33,
+      "width": null
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "LissandraPassive",
+   "ability": "LissandraPassiveAbility",
+   "spells": {
+    "LissandraPassive": {
+     "script": "LissandraPassive",
+     "name": "Iceborn Subjugation",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "MoveSpeedMod": [-0.25, -0.25, -0.25, -0.25, -0.25, -0.25, -0.25],
+      "ExplosionDelay": [4, 4, 4, 4, 4, 4, 4],
+      "Range": [1350, 1350, 1350, 1350, 1350, 1350, 1350],
+      "Radius": [450, 450, 450, 450, 450, 450, 450]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 120,
+         "mInitialBonusPerLevel": 20,
+         "mBreakpoints": [
+          {
+           "mLevel": 13,
+           "mBonusPerLevelAtAndAfter": 30,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        },
+        {
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_LissandraPassive_Tooltip",
+      "nameKey": "Spell_LissandraPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "LissandraPassiveAttack": {
+     "script": "LissandraPassiveAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [625, 625, 625, 625, 625, 625, 625],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.4327,
+     "castFrame": 9,
+     "missileSpeed": 2000,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 24527,
+     "mAnimationName": "Crit",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 3500,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "LissandraPassiveBuff": {
+     "script": "LissandraPassiveBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "LissandraPassiveReady": {
+     "script": "LissandraPassiveReady",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "LissandraSlow": {
+     "script": "LissandraSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 127,
+ "roles": ["mage"]
+}

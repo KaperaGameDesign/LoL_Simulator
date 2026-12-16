@@ -1,0 +1,58 @@
+{
+  "source": "item:3100",
+  "controls": [
+    {
+      "id": "empowered", "combat": true,
+      "type": "toggle",
+      "label": "Spellblade empowered (+50% attack speed)",
+      "default": false
+    }
+  ],
+  "effects": [
+    {
+      "name": "Spellblade: attack speed",
+      "mode": "flat",
+      "stat": "attackSpeed",
+      "value": {"data": "SheenASBuff"},
+      "when": "empowered",
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Spellblade (empowered)",
+      "on": "cast",
+      "when": [{"cooldownReady": "spellblade"}],
+      "do": [
+        {"arm": "spellblade", "window": {"data": "SpellBladeDuration"}},
+        {
+          "stacks": "empowered",
+          "add": 1,
+          "max": 1,
+          "duration": {"data": "SpellBladeDuration"},
+          "control": "empowered"
+        }
+      ],
+      "basis": "tooltip; Unique Spellblade: one Spellblade item per build (✔)"
+    },
+    {
+      "name": "Spellblade",
+      "on": "hit",
+      "when": [{"armed": "spellblade"}],
+      "cooldown": {"data": "SpellbladeCooldown"},
+      "cooldownKey": "spellblade",
+      "do": [
+        {"consume": "spellblade"},
+        {"damage": {"calc": "SpellbladeDamage"}, "damageType": "magic", "onHit": true},
+        {
+          "stacks": "empowered",
+          "add": -1,
+          "max": 1,
+          "duration": {"data": "SpellBladeDuration"},
+          "control": "empowered"
+        }
+      ],
+      "basis": "tooltip; cooldown starts when the empowered attack hits (✔ Practice Tool)"
+    }
+  ]
+}

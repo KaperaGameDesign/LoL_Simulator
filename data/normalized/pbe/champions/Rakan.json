@@ -1,0 +1,895 @@
+{
+ "alias": "Rakan",
+ "name": "Rakan",
+ "stats": {
+  "hp": {
+   "base": 610,
+   "perLevel": 99
+  },
+  "hpRegen": {
+   "base": 0,
+   "perLevel": 0.1
+  },
+  "ad": {
+   "base": 62,
+   "perLevel": 3.5
+  },
+  "armor": {
+   "base": 30,
+   "perLevel": 4.9
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 315,
+   "perLevel": 50,
+   "regen": 1.75,
+   "regenPerLevel": 0.1
+  },
+  "moveSpeed": 335,
+  "attackRange": 300,
+  "attackSpeed": {
+   "base": 0.635,
+   "ratio": 0.635,
+   "perLevelPercent": 3
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.27,
+   "mAttackTotalTime": 1.575,
+   "mAttackProbability": 1
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0,
+    "mAttackName": "RakanBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackName": "RakanCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "RakanCritAttack": {
+   "script": "RakanCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.2,
+   "castFrame": 10,
+   "missileSpeed": 1000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 512,
+   "mAnimationName": "Crit"
+  },
+  "RakanBasicAttackShort": {
+   "script": "RakanBasicAttackShort",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.2,
+   "castFrame": 10,
+   "missileSpeed": 1000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 512,
+   "mAnimationName": "Melee_Attack1"
+  },
+  "RakanBasicAttackShort2": {
+   "script": "RakanBasicAttackShort2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.2,
+   "castFrame": 10,
+   "missileSpeed": 1000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 512,
+   "mAnimationName": "Melee_Attack2"
+  },
+  "RakanBasicAttack": {
+   "script": "RakanBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.2,
+   "castFrame": 10,
+   "missileSpeed": 1000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 512
+  },
+  "RakanBasicAttack2": {
+   "script": "RakanBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.2,
+   "castFrame": 10,
+   "missileSpeed": 1000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 512,
+   "mAnimationName": "Attack2"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "RakanQ",
+   "ability": "RakanQAbility",
+   "spells": {
+    "RakanQ": {
+     "script": "RakanQ",
+     "name": "Gleaming Quill",
+     "cooldown": [11, 11, 10, 9, 8, 7, 6],
+     "cost": [0, 45, 45, 45, 45, 45, 45],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [175, 175, 175, 175, 175, 175, 175],
+     "dataValues": {
+      "BaseDamage": [25, 70, 115, 160, 205, 250, 295],
+      "HealDelay": [3, 3, 3, 3, 3, 3, 3],
+      "BaseCDActual": [12, 11, 10, 9, 8, 7, 6],
+      "DamageAPRatio": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      "HealAPRatio": [0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "DamageAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalHeal": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 40,
+         "mEndValue": 210,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mDataValue": "HealAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{b88e1204}": {
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mDataValue": "BaseCDActual",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "__type": "CooldownMultiplierCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_RakanQ_Tooltip",
+      "nameKey": "Spell_RakanQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "missileSpeed": 1850,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mLineWidth": 65,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_Boon", "Trait_DamageAbility", "Trait_ActiveHeal", "Trait_Ranged_StopsFirstHit"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "RakanQMark": {
+     "script": "RakanQMark",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mSpellTags": ["PositiveEffect_Boon"]
+    },
+    "RakanQMis": {
+     "script": "RakanQMis",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [900, 900, 900, 900, 900, 900, 900],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [40, 60, 80, 100, 120, 140, 160],
+      [-0.05, -0.1, -0.15, -0.2, -0.25, -0.3, -0.35],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "missileSpeed": 1850,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 65,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1850,
+      "travelTime": null,
+      "width": 65
+     }
+    },
+    "RakanQReturnMis": {
+     "script": "RakanQReturnMis",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [40, 60, 80, 100, 120, 140, 160],
+      [-0.05, -0.1, -0.15, -0.2, -0.25, -0.3, -0.35],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "castFrame": 15,
+     "missileSpeed": 1850,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 1029,
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1850,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "RakanW",
+   "ability": "RakanWAbility",
+   "spells": {
+    "RakanW": {
+     "script": "RakanW",
+     "name": "Grand Entrance",
+     "cooldown": [14, 14, 13, 12, 11, 10, 10],
+     "cost": [0, 50, 60, 70, 80, 90, 100],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [275, 275, 275, 275, 275, 275, 275],
+     "dataValues": {
+      "BasicBootsSpeedBonus": [],
+      "CompletedBootsSpeedBonus": [],
+      "BaseDashSpeed": [1700, 1700, 1700, 1700, 1700, 1700, 1700],
+      "BaseDamage": [20, 70, 120, 170, 220, 270, 320],
+      "KnockupDuration": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.8,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [70, 70, 120, 170, 220, 270, 320],
+      [],
+      [1, 1, 1, 1, 1, 1, 1],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_RakanW_Tooltip",
+      "nameKey": "Spell_RakanW_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown", "BaseCost"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 1,
+     "castFrame": 5.17,
+     "missileSpeed": 0,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_ImmobilizingCCSpell", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Target_Area", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Idle1"
+    },
+    "RakanWCast": {
+     "script": "RakanWCast",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [285, 285, 285, 285, 285, 285, 285],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [20, 50, 80, 110, 140, 170, 200],
+      [2.25, 2.25, 2.25, 2.25, 2.25, 2.25, 2.25],
+      [5, 5, 5, 5, 5, 5, 5],
+      [60, 80, 100, 120, 140, 160, 180],
+      [150, 150, 150, 150, 150, 150, 150],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.35,
+     "spellCastTime": 0.35,
+     "spellTotalTime": 0.35,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Idle1"
+    },
+    "RakanWCharm": {
+     "script": "RakanWCharm",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "RakanE",
+   "ability": "RakanEAbility",
+   "spells": {
+    "RakanE": {
+     "script": "RakanE",
+     "name": "Battle Dance",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [0, 40, 45, 50, 55, 60, 65],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [175, 175, 175, 175, 175, 175, 175],
+     "dataValues": {
+      "BaseShield": [25, 50, 75, 100, 125, 150, 175],
+      "RecastWindow": [5, 5, 5, 5, 5, 5, 5],
+      "Duration": [3, 3, 3, 3, 3, 3, 3],
+      "Cooldown": [20, 20, 18, 16, 14, 12, 12],
+      "BonusDashSpeed": [1150, 1150, 1150, 1150, 1150, 1150, 1150],
+      "XayahBonusDashSpeed": [1250, 1250, 1250, 1250, 1250, 1250, 1250]
+     },
+     "calculations": {
+      "TotalShield": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseShield",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.7,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [5, 5, 5, 5, 5, 5, 5],
+      [3, 3, 3, 3, 3, 3, 3],
+      [20, 20, 18, 16, 14, 12, 12],
+      [40, 40, 45, 50, 55, 60, 110],
+      [700, 700, 700, 700, 700, 700, 700],
+      [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+      [1150, 1150, 1150, 1150, 1150, 1150, 1150],
+      [1250, 1250, 1250, 1250, 1250, 1250, 1250],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_RakanE_Tooltip",
+      "nameKey": "Spell_RakanE_Name",
+      "costKey": null,
+      "levelUp": ["BaseShield", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoRechargeTime": [22, 20, 18, 16, 14, 12, 12],
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mLineWidth": 50,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 16385,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "PositiveEffect_Boon", "Trait_RecastOrReplaceSpell", "Trait_Shield"],
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     },
+     "mAnimationName": "Idle1"
+    },
+    "RakanECast": {
+     "script": "RakanECast",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [40, 80, 120, 160, 200, 240, 280],
+      [5, 10, 15, 20, 25, 30, 35],
+      [3, 3, 3, 3, 3, 3, 3],
+      [18, 16, 14, 12, 10, 8, 6],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "mMaxAmmo": [0, 0, 0, 0, 0, 0, 0],
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mLineWidth": 50,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["PositiveEffect_MoveBlock"],
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     },
+     "mAnimationName": "React"
+    },
+    "RakanECastXaya": {
+     "script": "RakanECastXaya",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [40, 80, 120, 160, 200, 240, 280],
+      [5, 10, 15, 20, 25, 30, 35],
+      [3, 3, 3, 3, 3, 3, 3],
+      [18, 16, 14, 12, 10, 8, 6],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "mMaxAmmo": [0, 0, 0, 0, 0, 0, 0],
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mLineWidth": 50,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["PositiveEffect_MoveBlock"],
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     },
+     "mAnimationName": "React"
+    },
+    "RakanERecast": {
+     "script": "RakanERecast",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [175, 175, 175, 175, 175, 175, 175],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoRechargeTime": [22, 20, 18, 16, 14, 12, 12],
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mLineWidth": 50,
+     "mAffectsTypeFlags": 17413,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "PositiveEffect_Boon"],
+     "mAnimationName": "Idle1"
+    },
+    "RakanEShield": {
+     "script": "RakanEShield",
+     "name": null,
+     "cooldown": [13, 13, 13, 13, 13, 13, 13],
+     "cost": [0, 70, 80, 90, 100, 110, 120],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [35, 80, 125, 170, 215, 260, 305],
+      [2.5, 10, 17.5, 25, 32.5, 40, 47.5],
+      [5, 5, 5, 5, 5, 5, 5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 3.48,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 65,
+     "mAnimationName": "Spell3"
+    }
+   }
+  },
+  "R": {
+   "root": "RakanR",
+   "ability": "RakanRAbility",
+   "spells": {
+    "RakanR": {
+     "script": "RakanR",
+     "name": "The Quickness",
+     "cooldown": [130, 130, 110, 90, 0, 0, 0],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [150, 150, 150, 150, 150, 150, 150],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [100, 100, 200, 300, 0, 0, 0],
+      "Duration": [4, 4, 4, 4, 4, 4, 4],
+      "CharmDuration": [1, 1, 1.25, 1.5, 0, 0, 0],
+      "BuffExtensionDuration": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "InitialCastSpeed": [75, 75, 75, 75, 75, 75, 75],
+      "TouchSpeed": [150, 150, 150, 150, 150, 150, 150],
+      "TouchRadius": [150, 150, 150, 150, 150, 150, 150]
+     },
+     "calculations": {
+      "TotalDamageTooltip": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [100, 100, 200, 300, 0, 0, 0],
+      [4, 4, 4, 4, 4, 4, 4],
+      [1, 1, 1.25, 1.5, 0, 0, 0],
+      [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      [75, 75, 75, 75, 75, 75, 75],
+      [150, 150, 150, 150, 150, 150, 150],
+      [150, 150, 150, 150, 150, 150, 150],
+      [130, 130, 110, 90, 0, 0, 0],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_RakanR_Tooltip",
+      "nameKey": "Spell_RakanR_Name",
+      "costKey": null,
+      "levelUp": ["CharmDuration", "BaseDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "castFrame": 25,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": ""
+    },
+    "RakanRDebuff": {
+     "script": "RakanRDebuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "RakanPassive",
+   "ability": "RakanPassiveAbility",
+   "spells": {
+    "RakanPassive": {
+     "script": "RakanPassive",
+     "name": "Fey Feathers",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "HitCooldown": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "TotalShield": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 30,
+         "mEndValue": 225,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mCoefficient": 0.95,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ShieldCooldown": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 40,
+         "mInitialBonusPerLevel": -1.5,
+         "mBreakpoints": [
+          {
+           "mLevel": 19,
+           "mBonusPerLevelAtAndAfter": -0.875,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_RakanPassive_Tooltip",
+      "nameKey": "Spell_RakanPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "castConeDistance": 0,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "RakanPassiveReady": {
+     "script": "RakanPassiveReady",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "RakanPassiveShield": {
+     "script": "RakanPassiveShield",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 497,
+ "roles": ["support"]
+}

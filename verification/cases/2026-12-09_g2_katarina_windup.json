@@ -1,0 +1,15 @@
+{
+  "source": "OBS recording at 144 FPS, user measurement (3 single attacks on the dummy)",
+  "date": "2026-12-09",
+  "patch": "PBE 27.1 (17.1.8460050)",
+  "test": "G2: Katarina's windup = 0.3 + mAttackDelayCastOffsetPercent (−0.15) = 15% of attack time",
+  "champion": "Katarina",
+  "level": 1,
+  "notes": "Measurements: 0.243, 0.229, 0.229 s (35, 33, 33 frames). 15% hypothesis: 0.228 s; spellCastTime hypothesis (0.325 s) rejected. Tolerance = 2 frames at 144 FPS.",
+  "championStats": [
+    { "stat": "attackSpeed", "expected": 0.658, "tolerance": 0.0005 }
+  ],
+  "attackTiming": [
+    { "windup": 0.229, "tolerance": 0.014, "shown": "median 0.229 s of 3 measurements" }
+  ]
+}

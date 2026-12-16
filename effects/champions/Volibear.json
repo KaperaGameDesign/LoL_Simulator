@@ -1,0 +1,93 @@
+{
+  "source": "champion:Volibear",
+  "spell": "P",
+  "controls": [
+    {
+      "id": "stacks",
+      "label": "The Relentless Storm stacks",
+      "type": "number",
+      "combat": true,
+      "default": 0,
+      "uiDefault": 0,
+      "max": {
+        "data": "BounceCounterMax"
+      }
+    },
+    {
+      "id": "hp",
+      "label": "Stormbringer health",
+      "type": "number",
+      "internal": true,
+      "combat": true,
+      "combatMax": false,
+      "default": 0,
+      "max": 9999
+    },
+    {
+      "id": "range",
+      "label": "Stormbringer attack range",
+      "type": "number",
+      "internal": true,
+      "combat": true,
+      "combatMax": false,
+      "default": 0,
+      "max": 500
+    },
+    {
+      "id": "ms",
+      "label": "Thundering Smash",
+      "type": "number",
+      "internal": true,
+      "combat": true,
+      "combatMax": false,
+      "default": 0,
+      "max": 1
+    }
+  ],
+  "effects": [
+    {
+      "name": "The Relentless Storm: attack speed",
+      "mode": "flat",
+      "stat": "attackSpeed",
+      "value": {
+        "mul": [
+          {
+            "calc": "AttackSpeedCalc"
+          },
+          {
+            "var": "stacks"
+          }
+        ]
+      },
+      "basis": "PBE Volibear P, wiki"
+    },
+    {
+      "name": "Stormbringer: bonus health",
+      "mode": "flat",
+      "stat": "hp",
+      "value": {
+        "var": "hp"
+      },
+      "basis": "PBE Volibear R, wiki"
+    },
+    {
+      "name": "Stormbringer: attack range",
+      "mode": "flat",
+      "stat": "attackRange",
+      "value": {
+        "var": "range"
+      },
+      "basis": "PBE Volibear R, wiki"
+    },
+    {
+      "name": "Thundering Smash: movement speed",
+      "mode": "flat",
+      "stat": "moveSpeedPercent",
+      "value": {
+        "var": "ms"
+      },
+      "basis": "PBE Volibear Q, wiki"
+    }
+  ],
+  "notModeled": []
+}

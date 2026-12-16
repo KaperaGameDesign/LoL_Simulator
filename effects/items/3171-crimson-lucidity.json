@@ -1,0 +1,143 @@
+{
+  "source": "item:3171",
+  "controls": [
+    {
+      "id": "haste",
+      "combat": true,
+      "type": "toggle",
+      "label": "Noxian Haste active",
+      "default": false
+    }
+  ],
+  "effects": [
+    {
+      "name": "Ionian Insight",
+      "mode": "flat",
+      "stat": "summonerHaste",
+      "value": {
+        "data": "SummonerHaste"
+      },
+      "basis": "tooltip"
+    },
+    {
+      "name": "Noxian Haste",
+      "mode": "flat",
+      "stat": "moveSpeedPercent",
+      "value": {
+        "mul": [
+          {
+            "data": "MeleeMS"
+          },
+          {
+            "ranged": [
+              1,
+              {
+                "data": "RangedMSMultiplier"
+              }
+            ]
+          }
+        ]
+      },
+      "when": "haste",
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Noxian Haste",
+      "on": "damage",
+      "when": [
+        {
+          "damageClass": "championAbility"
+        },
+        {
+          "oncePerCast": "noxianHaste"
+        }
+      ],
+      "do": [
+        {
+          "stacks": "haste",
+          "add": 1,
+          "max": 1,
+          "duration": {
+            "data": "Duration"
+          },
+          "control": "haste",
+          "timeline": "buff",
+          "label": "Noxian Haste: move speed"
+        }
+      ],
+      "basis": "tooltip",
+      "note": "once per ability cast"
+    },
+    {
+      "name": "Noxian Haste (summoner spell)",
+      "on": "summoner",
+      "do": [
+        {
+          "stacks": "haste",
+          "add": 1,
+          "max": 1,
+          "duration": {
+            "data": "Duration"
+          },
+          "control": "haste",
+          "timeline": "buff",
+          "label": "Noxian Haste: move speed"
+        }
+      ],
+      "basis": "tooltip"
+    },
+    {
+      "name": "Noxian Haste (ally)",
+      "on": "allyHealed",
+      "do": [
+        {
+          "stacks": "haste",
+          "add": 1,
+          "max": 1,
+          "duration": {
+            "data": "Duration"
+          },
+          "control": "haste",
+          "timeline": "buff",
+          "label": "Noxian Haste: move speed"
+        }
+      ],
+      "basis": "tooltip",
+      "note": "healing, shielding or buffing an ally (📖 wiki); your abilities count with the fight's checkbox"
+    }
+  ],
+  "values": [
+    {
+      "label": "move speed",
+      "value": {
+        "mul": [
+          {
+            "data": "MeleeMS"
+          },
+          {
+            "ranged": [
+              1,
+              {
+                "data": "RangedMSMultiplier"
+              }
+            ]
+          }
+        ]
+      },
+      "unit": "%",
+      "note": "for 4 s after ability damage to a champion or a summoner spell"
+    },
+    {
+      "label": "summoner haste",
+      "value": {
+        "data": "SummonerHaste"
+      },
+      "unit": "summoner haste"
+    }
+  ],
+  "notModeled": [
+    "the trigger from helping allies with abilities (no allies in the engine)"
+  ]
+}

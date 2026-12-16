@@ -1,0 +1,20 @@
+{
+  "source": "rune:8139",
+  "procs": [
+    {
+      "name": "Taste of Blood",
+      "on": "damage",
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "do": [
+        {
+          "heal": {
+            "calc": "HealCalc"
+          }
+        }
+      ],
+      "basis": "tooltip"
+    }
+  ]
+}

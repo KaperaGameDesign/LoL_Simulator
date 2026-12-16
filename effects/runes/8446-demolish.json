@@ -1,0 +1,17 @@
+{
+  "source": "rune:8446",
+  "values": [
+    {
+      "label": "damage to a tower",
+      "value": {
+        "add": [
+          {"ranged": [{"data": "BaseDamageMelee"}, {"data": "BaseDamageRanged"}]},
+          {"mul": [{"ranged": [{"data": "HPRatioMelee"}, {"data": "HPRatioRanged"}]}, {"stat": "hp"}]}
+        ]
+      },
+      "unit": "physical",
+      "note": "every 3rd attack on a tower; towers are not in the simulation"
+    },
+    {"label": "cooldown", "value": {"data": "CooldownSeconds"}, "unit": "s"}
+  ]
+}

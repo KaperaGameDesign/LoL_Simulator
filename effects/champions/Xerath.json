@@ -1,0 +1,38 @@
+{
+  "source": "champion:Xerath",
+  "spell": "P",
+  "controls": [
+    {"id": "surgeUsed", "type": "toggle", "label": "Mana Surge on cooldown at the start", "combat": true, "assume": true, "default": false}
+  ],
+  "procs": [
+    {
+      "name": "Mana Surge (start)",
+      "on": "start",
+      "when": [{"atLeast": [{"var": "surgeUsed"}, 1]}],
+      "do": [{"claimCooldown": "Mana Surge", "for": 16}],
+      "mark": "none",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Mana Surge",
+      "on": "hit",
+      "when": [{"tag": "BasicAttack"}],
+      "cooldown": 16,
+      "static": true,
+      "do": [{"mana": {"calc": "ChampionManaRestoreTT"}}],
+      "note": "Every 16 s the next basic attack on a champion restores mana. Each champion kill shortens the remaining cooldown.",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Mana Surge kill refund",
+      "on": "takedown",
+      "do": [{"cooldownReduceBy": {"data": "CooldownKillRefund"}, "key": "champion:Xerath:Mana Surge"}],
+      "mark": "none",
+      "basis": "PBE CooldownKillRefund"
+    }
+  ],
+  "values": [
+    {"label": "Mana Surge", "value": {"calc": "ChampionManaRestoreTT"}, "unit": "mana", "note": "on a champion, every 16 s"}
+  ],
+  "notModeled": ["the smaller restore on minions, monsters and structures"]
+}

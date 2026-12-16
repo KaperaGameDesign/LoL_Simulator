@@ -1,0 +1,14 @@
+{
+  "source": "rune:8304",
+  "controls": [{"id": "boots", "type": "toggle", "label": "Free boots received", "default": false, "uiDefault": true}],
+  "effects": [
+    {
+      "name": "Magical Footwear",
+      "mode": "flat",
+      "stat": "moveSpeedFlat",
+      "value": {"data": "AdditionalMovementSpeed"},
+      "when": "boots",
+      "basis": "tooltip"
+    }
+  ]
+}

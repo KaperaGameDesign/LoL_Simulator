@@ -1,0 +1,881 @@
+{
+ "alias": "MasterYi",
+ "name": "Master Yi",
+ "stats": {
+  "hp": {
+   "base": 640,
+   "perLevel": 105
+  },
+  "hpRegen": {
+   "base": 1.5,
+   "perLevel": 0.13
+  },
+  "ad": {
+   "base": 65,
+   "perLevel": 2.5
+  },
+  "armor": {
+   "base": 33,
+   "perLevel": 5
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 251,
+   "perLevel": 42,
+   "regen": 1.45,
+   "regenPerLevel": 0.09
+  },
+  "moveSpeed": 355,
+  "attackRange": 175,
+  "attackSpeed": {
+   "base": 0.679,
+   "ratio": 0.679,
+   "perLevelPercent": 2.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.056,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "MasterYiBasicAttack2"
+   },
+   {
+    "mAttackName": "MasterYiBasicAttack"
+   },
+   {
+    "mAttackName": "MasterYiDoubleStrike"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.05625,
+    "mAttackName": "MasterYiCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "MasterYiBasicAttack2": {
+   "script": "MasterYiBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 8,
+   "missileSpeed": 0,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6826,
+   "mAnimationName": "Attack2"
+  },
+  "MasterYiBasicAttack": {
+   "script": "MasterYiBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 8,
+   "missileSpeed": 0,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6826
+  },
+  "MasterYiCritAttack": {
+   "script": "MasterYiCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 7,
+   "missileSpeed": 0,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6826,
+   "mAnimationName": "Crit"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "AlphaStrike",
+   "ability": "AlphaStrikeAbility",
+   "spells": {
+    "AlphaStrike": {
+     "script": "AlphaStrike",
+     "name": "Alpha Strike",
+     "cooldown": [20.5, 20, 19.5, 19, 18.5, 18, 17.5],
+     "cost": [0, 50, 55, 60, 65, 70, 75],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {
+      "SubsequentHitMultiplier": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "BaseDamage": [0, 20, 40, 60, 80, 100, 120],
+      "BonusMonsterDamage": [35, 60, 85, 110, 135, 160, 185],
+      "AttackDamageRatio": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "BonusCritDamageRatio": [1, 1, 1, 1, 1, 1, 1],
+      "BasicAttackCDR": [1, 1, 1, 1, 1, 1, 1],
+      "AlphaStrikeBounces": [4, 4, 4, 4, 4, 4, 4],
+      "BaseOnHitMultiplier": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "AttackDamageRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "SubesquentDamage": {
+       "mMultiplier": {
+        "mDataValue": "SubsequentHitMultiplier",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mSubparts": [
+          {
+           "mDataValue": "BaseDamage",
+           "__type": "NamedDataValueCalculationPart"
+          },
+          {
+           "mStat": 2,
+           "mDataValue": "AttackDamageRatio",
+           "__type": "StatByNamedDataValueCalculationPart"
+          }
+         ],
+         "__type": "SumOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "CritBonus": {
+       "mMultiplier": {
+        "mPart1": {
+         "mDataValue": "BonusCritDamageRatio",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        "mPart2": {
+         "mSubparts": [
+          {
+           "mStat": 9,
+           "mCoefficient": 1,
+           "__type": "StatByCoefficientCalculationPart"
+          },
+          {
+           "mNumber": -1,
+           "__type": "NumberCalculationPart"
+          }
+         ],
+         "__type": "SumOfSubPartsCalculationPart"
+        },
+        "__type": "ProductOfSubPartsCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      },
+      "{b0f66055}": {
+       "mMultiplier": {
+        "mPart1": {
+         "mDataValue": "BonusCritDamageRatio",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        "mPart2": {
+         "mSubparts": [
+          {
+           "mStat": 9,
+           "mCoefficient": 1,
+           "__type": "StatByCoefficientCalculationPart"
+          },
+          {
+           "mNumber": -1,
+           "__type": "NumberCalculationPart"
+          }
+         ],
+         "__type": "SumOfSubPartsCalculationPart"
+        },
+        "__type": "ProductOfSubPartsCalculationPart"
+       },
+       "mModifiedGameCalculation": "SubesquentDamage",
+       "__type": "GameCalculationModified"
+      },
+      "SingleTotalDamage": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mPart1": {
+           "mDataValue": "SubsequentHitMultiplier",
+           "__type": "NamedDataValueCalculationPart"
+          },
+          "mPart2": {
+           "mSubparts": [
+            {
+             "mNumber": -1,
+             "__type": "NumberCalculationPart"
+            },
+            {
+             "mDataValue": "AlphaStrikeBounces",
+             "__type": "NamedDataValueCalculationPart"
+            }
+           ],
+           "__type": "SumOfSubPartsCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      },
+      "SingleCritTotalDamage": {
+       "mMultiplier": {
+        "mPart1": {
+         "mDataValue": "BonusCritDamageRatio",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        "mPart2": {
+         "mStat": 9,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        "__type": "ProductOfSubPartsCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mSubparts": [
+           {
+            "mDataValue": "BaseDamage",
+            "__type": "NamedDataValueCalculationPart"
+           },
+           {
+            "mStat": 2,
+            "mDataValue": "AttackDamageRatio",
+            "__type": "StatByNamedDataValueCalculationPart"
+           }
+          ],
+          "__type": "SumOfSubPartsCalculationPart"
+         },
+         "mPart2": {
+          "mSubparts": [
+           {
+            "mNumber": 1,
+            "__type": "NumberCalculationPart"
+           },
+           {
+            "mPart1": {
+             "mDataValue": "SubsequentHitMultiplier",
+             "__type": "NamedDataValueCalculationPart"
+            },
+            "mPart2": {
+             "mSubparts": [
+              {
+               "mNumber": -1,
+               "__type": "NumberCalculationPart"
+              },
+              {
+               "mDataValue": "AlphaStrikeBounces",
+               "__type": "NamedDataValueCalculationPart"
+              }
+             ],
+             "__type": "SumOfSubPartsCalculationPart"
+            },
+            "__type": "ProductOfSubPartsCalculationPart"
+           }
+          ],
+          "__type": "SumOfSubPartsCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AlphaStrike_Tooltip",
+      "nameKey": "Spell_AlphaStrike_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "BonusMonsterDamage", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.935,
+     "missileSpeed": 4000,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_Teleport", "Trait_ChannelSpell", "Trait_DamageAbility", "Trait_Untargetable", "Trait_SignatureSpell", "Trait_AoE"]
+    },
+    "AlphaStrikeBounce": {
+     "script": "AlphaStrikeBounce",
+     "name": null,
+     "cooldown": [19.5, 18, 16.5, 15, 13.5, 12, 12],
+     "cost": [],
+     "castRange": [3000, 3000, 3000, 3000, 3000, 3000, 3000],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [0, 10, 45, 80, 115, 150, 185],
+      [50, 50, 50, 50, 50, 50, 50],
+      [50, 75, 100, 125, 150, 175, 200],
+      [1, 1, 1, 1, 1, 1, 1],
+      [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.1,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.935,
+     "missileSpeed": 4000,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.18,
+      "width": null
+     }
+    },
+    "AlphaStrikeMissile": {
+     "script": "AlphaStrikeMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [2000, 2000, 2000, 2000, 2000, 2000, 2000],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.1,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.935,
+     "missileSpeed": 4000,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_ChannelSpell"],
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.2,
+      "width": null
+     }
+    },
+    "AlphaStrikeMissileReturn": {
+     "script": "AlphaStrikeMissileReturn",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [2000, 2000, 2000, 2000, 2000, 2000, 2000],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.1,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.935,
+     "missileSpeed": 4000,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_ChannelSpell"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.15,
+      "width": null
+     }
+    },
+    "AlphaStrikeTeleport": {
+     "script": "AlphaStrikeTeleport",
+     "name": null,
+     "cooldown": [210, 210, 210, 210, 210, 210, 210],
+     "cost": [],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 10,
+     "missileSpeed": 0,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "Alpha_Strike": {
+     "script": "Alpha_Strike",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "Alpha_Striking": {
+     "script": "Alpha_Striking",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "AlphaStrikeCDR": {
+     "script": "AlphaStrikeCDR",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "Meditate",
+   "ability": "MeditateAbility",
+   "spells": {
+    "Meditate": {
+     "script": "Meditate",
+     "name": "Meditate",
+     "cooldown": [],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [20, 20, 20, 20, 20, 20, 20],
+     "castRadius": [550, 550, 550, 550, 550, 550, 550],
+     "dataValues": {
+      "BaseHeal": [40, 120, 200, 280, 360, 440, 520],
+      "HealDuration": [4, 4, 4, 4, 4, 4, 4],
+      "MaxMissingHealthPercent": [1, 1, 1, 1, 1, 1, 1],
+      "TickFrequency": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "DamageReduction": [0.425, 0.45, 0.475, 0.5, 0.525, 0.55, 0.575],
+      "DamageReductionTowerMod": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "BaseManaCost": [40, 40, 40, 40, 40, 40, 40],
+      "PercentManaCostPerSecond": [0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06],
+      "InitialExtraDR": [0.275, 0.25, 0.225, 0.2, 0.175, 0.15, 0.125],
+      "InitialExtraDRDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "DRLinger": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "TotalHeal": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseHeal",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "InitialDR": {
+       "mFormulaParts": [
+        {
+         "mSubparts": [
+          {
+           "mDataValue": "DamageReduction",
+           "__type": "NamedDataValueCalculationPart"
+          },
+          {
+           "mDataValue": "InitialExtraDR",
+           "__type": "NamedDataValueCalculationPart"
+          }
+         ],
+         "__type": "SumOfSubPartsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_Meditate_Tooltip",
+      "nameKey": "Spell_Meditate_Name",
+      "costKey": "Spell_MasterYi_W_Cost",
+      "levelUp": ["BaseHeal", "DamageReduction"]
+     },
+     "spellCastTime": 0,
+     "castFrame": 3.25,
+     "missileSpeed": 828.5,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_ChannelSpell", "Trait_AttackReset", "Trait_ActiveHeal", "Trait_Parry"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "E": {
+   "root": "WujuStyle",
+   "ability": "WujuStyleAbility",
+   "spells": {
+    "WujuStyle": {
+     "script": "WujuStyle",
+     "name": "Wuju Style",
+     "cooldown": [14, 14, 14, 14, 14, 14, 14],
+     "cost": [],
+     "castRange": [20, 20, 20, 20, 20, 20, 20],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [15, 20, 25, 30, 35, 40, 45],
+      "ADRatio": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "Duration": [5, 5, 5, 5, 5, 5, 5],
+      "LegacySwordVFXDuration": [3, 3, 3, 3, 3, 3, 3]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_WujuStyle_Tooltip",
+      "nameKey": "Spell_WujuStyle_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["BaseDamage"]
+     },
+     "spellCastTime": 0.38125,
+     "spellTotalTime": 1.54,
+     "castFrame": 20.209999,
+     "missileSpeed": 347.799988,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_DamageAbility", "PositiveEffect_EmpowerAttack", "Trait_AttackBuff_Duration", "Trait_Melee_SmallWindup"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "WujuStyleSuperCharged": {
+     "script": "WujuStyleSuperCharged",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "Highlander",
+   "ability": "HighlanderAbility",
+   "spells": {
+    "Highlander": {
+     "script": "Highlander",
+     "name": "Highlander",
+     "cooldown": [85, 85, 85, 85, 85, 85, 85],
+     "cost": [0, 100, 100, 100, 100, 100, 0],
+     "castRange": [1, 1, 1, 1, 1, 1, 1],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "RDuration": [7, 7, 7, 7, 7, 7, 7],
+      "RASBonus": [5, 25, 45, 65, 85, 105, 125],
+      "RMSBonus": [30, 40, 50, 60, 70, 80, 90],
+      "RKillAssistExtension": [7, 7, 7, 7, 7, 7, 7],
+      "RCooldownRefund": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_Highlander_Tooltip",
+      "nameKey": "Spell_Highlander_Name",
+      "costKey": null,
+      "levelUp": ["RASBonus", "RMSBonus"]
+     },
+     "spellCastTime": 0.4043,
+     "spellTotalTime": 1.2462,
+     "castFrame": 5.395,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_Ultimate", "Trait_AttackBuff_Duration"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": ""
+    },
+    "HighlanderSpellPassive": {
+     "script": "HighlanderSpellPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "MasterYiPassive",
+   "ability": "MasterYiPassiveAbility",
+   "spells": {
+    "MasterYiPassive": {
+     "script": "MasterYiPassive",
+     "name": "Double Strike",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "StackDuration": [4, 4, 4, 4, 4, 4, 4],
+      "AttackCount": [4, 4, 4, 4, 4, 4, 4]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Passive_MasterYiPassive_Tooltip",
+      "nameKey": "Passive_MasterYiPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "DoubleStrike": {
+     "script": "DoubleStrike",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "MasterYiDoubleStrike": {
+     "script": "MasterYiDoubleStrike",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [20, 20, 20, 20, 20, 20, 20],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.225,
+     "castFrame": 7,
+     "missileSpeed": 0,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6826,
+     "mAnimationName": "Passive"
+    },
+    "DoubleStrikeReady": {
+     "script": "DoubleStrikeReady",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "DoubleStrikeStacks": {
+     "script": "DoubleStrikeStacks",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 11,
+ "roles": ["fighter", "assassin"]
+}

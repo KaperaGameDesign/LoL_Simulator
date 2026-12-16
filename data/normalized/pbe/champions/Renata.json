@@ -1,0 +1,723 @@
+{
+ "alias": "Renata",
+ "name": "Renata Glasc",
+ "stats": {
+  "hp": {
+   "base": 545,
+   "perLevel": 94
+  },
+  "hpRegen": {
+   "base": 1.1,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 49,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 27,
+   "perLevel": 4.7
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 350,
+   "perLevel": 50,
+   "regen": 2.3,
+   "regenPerLevel": 0.1
+  },
+  "moveSpeed": 330,
+  "attackRange": 550,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 2.11
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.112,
+   "mAttackProbability": 1
+  },
+  "extra": [],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.173333,
+    "mAttackName": "RenataBasicAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "RenataBasicAttack2": {
+   "script": "RenataBasicAttack2",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [800, 800, 800, 800, 800, 800, 800],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.33065,
+   "castFrame": 8,
+   "missileSpeed": 1800,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1800,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "RenataPassiveBasicAttack": {
+   "script": "RenataPassiveBasicAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 8,
+   "missileSpeed": 1800,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack1_First_Shot",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1800,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "RenataBasicAttack": {
+   "script": "RenataBasicAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 8,
+   "missileSpeed": 1800,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1800,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "RenataQ",
+   "ability": "RenataQAbility",
+   "spells": {
+    "RenataQ": {
+     "script": "RenataQ",
+     "name": "Handshake",
+     "cooldown": [16, 16, 16, 16, 16, 16, 16],
+     "cost": [0, 80, 80, 80, 80, 80, 80],
+     "castRange": [900, 900, 900, 900, 900, 900, 900],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "Damage": [35, 80, 125, 170, 215, 260, 305],
+      "RootDuration": [1, 1, 1, 1, 1, 1, 1],
+      "SelfSlow": [-0.3, -0.3, -0.3, -0.3, -0.3, -0.3, -0.3],
+      "StunDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "PullDistance": [275, 275, 275, 275, 275, 275, 275],
+      "APRatio": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_RenataQ_Tooltip",
+      "nameKey": "Spell_RenataQ_Name",
+      "costKey": null,
+      "levelUp": ["Damage"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 4.545,
+     "missileSpeed": 1450,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 70,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1_Cast",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1450,
+      "travelTime": null,
+      "width": 70
+     }
+    },
+    "RenataQRecast": {
+     "script": "RenataQRecast",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0.25,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mLineWidth": 85,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_FreeRecast"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "W": {
+   "root": "RenataW",
+   "ability": "RenataWAbility",
+   "spells": {
+    "RenataW": {
+     "script": "RenataW",
+     "name": "Bailout",
+     "cooldown": [24, 28, 27, 26, 25, 24, 10],
+     "cost": [0, 80, 80, 80, 80, 80, 80],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "Duration": [5, 5, 5, 5, 5, 5, 5],
+      "BonusAttackSpeed": [5, 10, 15, 20, 25, 30, 35],
+      "BonusMoveSpeed": [7.5, 10, 12.5, 15, 17.5, 20, 22.5],
+      "APToPercentRatio": [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01],
+      "TriumphPercent": [20, 20, 20, 20, 20, 20, 20],
+      "TicksBeforeDeath": [10, 10, 10, 10, 10, 10, 10],
+      "MaxStatMultiplier": [2, 2, 2, 2, 2, 2, 2],
+      "TicksPerSecond": [4, 4, 4, 4, 4, 4, 4],
+      "TagDuration": [6, 6, 6, 6, 6, 6, 6]
+     },
+     "calculations": {
+      "ASCalc": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "BonusAttackSpeed",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APToPercentRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "MSCalc": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "BonusMoveSpeed",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APToPercentRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "{85d7d7f0}": {
+       "mMultiplier": {
+        "mNumber": 0.25,
+        "__type": "NumberCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "TicksBeforeDeath",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "FinalASCalc": {
+       "mMultiplier": {
+        "mNumber": 0.02,
+        "__type": "NumberCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "BonusAttackSpeed",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APToPercentRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "FinalMSCalc": {
+       "mMultiplier": {
+        "mNumber": 0.02,
+        "__type": "NumberCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "BonusMoveSpeed",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APToPercentRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_RenataW_Tooltip",
+      "nameKey": "Spell_RenataW_Name",
+      "costKey": null,
+      "levelUp": ["BonusAttackSpeed", "BonusMoveSpeed", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1,
+     "mSpellTags": ["PositiveEffect_Boon"],
+     "mAnimationName": "Spell3"
+    }
+   }
+  },
+  "E": {
+   "root": "RenataE",
+   "ability": "RenataEAbility",
+   "spells": {
+    "RenataE": {
+     "script": "RenataE",
+     "name": "Loyalty Program",
+     "cooldown": [14, 14, 13, 12, 11, 10, 10],
+     "cost": [0, 70, 80, 90, 100, 110, 120],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "Damage": [35, 65, 95, 125, 155, 185, 215],
+      "SlowPercent": [30, 30, 30, 30, 30, 30, 30],
+      "ShieldValue": [35, 50, 65, 80, 95, 110, 125],
+      "ShieldDuration": [3, 3, 3, 3, 3, 3, 3],
+      "SlowDuration": [2, 2, 2, 2, 2, 2, 2],
+      "InitialAoE": [325, 325, 325, 325, 325, 325, 325],
+      "EndAoE": [225, 225, 225, 225, 225, 225, 225],
+      "ShieldAPRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.55,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{fe737c05}": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "SlowPercent",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "ShieldCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "ShieldValue",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "ShieldAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_RenataE_Tooltip",
+      "nameKey": "Spell_RenataE_Name",
+      "costKey": null,
+      "levelUp": ["Damage", "Cooldown", "ShieldValue", "BaseCost"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 4.545,
+     "missileSpeed": 1450,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 110,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 22539,
+     "mSpellTags": ["PositiveEffect_Boon", "Trait_DamageAbility", "Trait_Shield", "Trait_SignatureSpell", "Trait_Ranged_Piercing", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1450,
+      "travelTime": null,
+      "width": 110
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "RenataR",
+   "ability": "RenataRAbility",
+   "spells": {
+    "RenataR": {
+     "script": "RenataR",
+     "name": "Hostile Takeover",
+     "cooldown": [150, 150, 130, 110, 10, 10, 10],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [2000, 2000, 2000, 2000, 2000, 2000, 2000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BerserkDuration": [0.75, 1.25, 1.75, 2.25, 2.75, 3.25, 3.75],
+      "BonusAttackSpeed": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_RenataR_Tooltip",
+      "nameKey": "Spell_RenataR_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "BerserkDuration"]
+     },
+     "mCastTime": 0.75,
+     "castFrame": 7.5,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 325,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ImmobilizingCCSpell", "Trait_Ranged_Piercing", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "RenataRDebuff": {
+     "script": "RenataRDebuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "RenataRMissile": {
+     "script": "RenataRMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 10, 10, 0],
+     "cost": [],
+     "castRange": [2000, 2000, 2000, 2000, 2000, 2000, 2000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 7.53,
+     "missileSpeed": 650,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 250,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4106,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "AcceleratingMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": 250
+     }
+    },
+    "RenataRMissileSides": {
+     "script": "RenataRMissileSides",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 10, 10, 0],
+     "cost": [],
+     "castRange": [2000, 2000, 2000, 2000, 2000, 2000, 2000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 7.53,
+     "missileSpeed": 650,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 250,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4106,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "DemonWindup",
+     "missile": {
+      "type": "AcceleratingMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": 250
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "RenataPassive",
+   "ability": "RenataPassiveAbility",
+   "spells": {
+    "RenataPassive": {
+     "script": "RenataPassive",
+     "name": "Leverage",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "PercentAmp": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "APToPercentRatio": [0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002],
+      "MonsterDamageCap": [150, 150, 150, 150, 150, 150, 150],
+      "PassiveDuration": [6, 6, 6, 6, 6, 6, 6]
+     },
+     "calculations": {
+      "PercentAmpCalc": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.01,
+         "mInitialBonusPerLevel": 0.0012,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mBonusPerLevelAtAndAfter": 0.0013,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 9,
+           "mAdditionalBonusAtThisLevel": 0.0013,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        },
+        {
+         "mDataValue": "APToPercentRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "PercentAmpCalcSelf": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.01,
+         "mInitialBonusPerLevel": 0.0012,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mBonusPerLevelAtAndAfter": 0.0013,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 9,
+           "mAdditionalBonusAtThisLevel": 0.0013,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        },
+        {
+         "mDataValue": "APToPercentRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_RenataPassive_Tooltip",
+      "nameKey": "Spell_RenataPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "RenataPassiveDebuff": {
+     "script": "RenataPassiveDebuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "RenataPassiveBasicAttack": {
+     "script": "RenataPassiveBasicAttack",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 8,
+     "missileSpeed": 1800,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5327,
+     "mAnimationName": "Attack1_First_Shot",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1800,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": 8414464,
+ "id": 888,
+ "roles": ["support", "mage"]
+}

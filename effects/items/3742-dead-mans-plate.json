@@ -1,0 +1,30 @@
+{
+  "source": "item:3742",
+  "controls": [{"id": "charged", "combat": true, "type": "toggle", "label": "Full Momentum when the fight starts", "default": true}],
+  "effects": [
+    {
+      "name": "Momentum: move speed",
+      "mode": "flat",
+      "stat": "moveSpeedFlat",
+      "value": {"data": "MaxMovementSpeed"},
+      "when": "charged",
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Shipwrecker",
+      "on": "hit",
+      "when": [{"stacksAtLeast": ["momentum", 1]}],
+      "do": [
+        {"damage": {"calc": "MaxDamageCalc"}, "damageType": "physical"},
+        {"stacks": "momentum", "add": -1, "max": 1, "duration": 3600, "control": "charged", "timeline": "buff", "label": "Momentum"}
+      ],
+      "note": "full Momentum when the fight starts (+20 move speed, the full damage); recharging Momentum is not modeled (✔ Practice Tool)",
+      "basis": "tooltip; formula"
+    }
+  ],
+  "notModeled": [
+    "building Momentum while moving"
+  ]
+}

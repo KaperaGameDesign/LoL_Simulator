@@ -1,0 +1,7 @@
+[
+  {
+    "name":"W R AA Q AA AA",
+    "description":"Void Seeker marks the target for Killer Instinct, then Icathian Rain between attacks.",
+    "timeline":[{"do":"W"},{"do":"R"},{"do":"AA"},{"do":"Q"},{"do":"AA"},{"do":"AA"}]
+  }
+]

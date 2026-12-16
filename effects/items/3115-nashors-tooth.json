@@ -1,0 +1,11 @@
+{
+  "source": "item:3115",
+  "procs": [
+    {
+      "name": "Icathian Bite",
+      "on": "hit",
+      "do": [{"damage": {"calc": "TotalOnHitDamage"}, "damageType": "magic", "onHit": true}],
+      "basis": "tooltip"
+    }
+  ]
+}

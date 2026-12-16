@@ -1,0 +1,102 @@
+{
+  "source": "item:3124",
+  "controls": [
+    {
+      "id": "stacks",
+      "combat": true,
+      "type": "number",
+      "label": "Stacks (attacks within 4 s)",
+      "default": 0,
+      "max": {
+        "data": "MaxStacks"
+      }
+    }
+  ],
+  "effects": [
+    {
+      "name": "Seething Strike: AS",
+      "mode": "flat",
+      "stat": "attackSpeed",
+      "value": {
+        "mul": [
+          {
+            "data": "AttackSpeedPerStack"
+          },
+          {
+            "var": "stacks"
+          }
+        ]
+      },
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Phantom hit",
+      "on": "attack",
+      "when": [
+        {
+          "stacksAtLeast": [
+            "stacks",
+            {
+              "data": "MaxStacks"
+            }
+          ]
+        },
+        {
+          "every": 3,
+          "id": "full",
+          "window": {
+            "data": "BuffDuration"
+          },
+          "from": "last",
+          "label": "Phantom hit"
+        }
+      ],
+      "do": [
+        {
+          "script": "repeatOnHit",
+          "delay": 0.15
+        }
+      ],
+      "note": "📖 wiki: at max Seething Strike stacks each attack adds a Phantom stack (up to 2), the next attack uses both: the 7th, 10th, 13th… attack (✔ Practice Tool); Phantom stacks are lost 4 s after the last attack; the extra on-hit lands 0.15 s after the attack is launched (✔ Practice Tool), even if the attack itself is still flying; one-time empowered on-hits (Kraken, Energized) are not repeated",
+      "basis": "tooltip (every third attack applies on-hit effects twice)",
+      "mark": "dot"
+    },
+    {
+      "name": "Seething Strike",
+      "on": "attack",
+      "do": [
+        {
+          "stacks": "stacks",
+          "add": 1,
+          "max": {
+            "data": "MaxStacks"
+          },
+          "duration": {
+            "data": "BuffDuration"
+          },
+          "control": "stacks",
+          "timeline": "stack",
+          "label": "Seething Strike"
+        }
+      ],
+      "note": "a stack on attack (windup end); a new attack refreshes all stacks (✔ Practice Tool)",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Wrath",
+      "on": "hit",
+      "do": [
+        {
+          "damage": {
+            "data": "OnHitDamage"
+          },
+          "damageType": "magic",
+          "onHit": true
+        }
+      ],
+      "basis": "tooltip"
+    }
+  ]
+}

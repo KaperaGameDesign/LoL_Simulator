@@ -1,0 +1,26 @@
+[
+  {
+    "name": "AA E E Q AA R",
+    "description": "Apply Trial by Fire, trigger a linked chain and apply the refreshed burn.",
+    "timeline": [
+      {
+        "do": "AA"
+      },
+      {
+        "do": "E"
+      },
+      {
+        "do": "E"
+      },
+      {
+        "do": "Q"
+      },
+      {
+        "do": "AA"
+      },
+      {
+        "do": "R"
+      }
+    ]
+  }
+]

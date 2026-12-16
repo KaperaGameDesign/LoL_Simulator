@@ -1,0 +1,972 @@
+{
+ "alias": "Viktor",
+ "name": "Viktor",
+ "stats": {
+  "hp": {
+   "base": 600,
+   "perLevel": 105
+  },
+  "hpRegen": {
+   "base": 1.6,
+   "perLevel": 0.13
+  },
+  "ad": {
+   "base": 53,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 23,
+   "perLevel": 4.4
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 405,
+   "perLevel": 45,
+   "regen": 1.6,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 330,
+  "attackRange": 525,
+  "attackSpeed": {
+   "base": 0.658,
+   "ratio": 0.658,
+   "perLevelPercent": 2.11
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.12
+  },
+  "extra": [
+   {
+    "mAttackName": "ViktorBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.12,
+    "mAttackName": "ViktorCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "ViktorBasicAttack": {
+   "script": "ViktorBasicAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [650, 650, 650, 650, 650, 650, 650],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.05,
+   "castFrame": 10,
+   "missileSpeed": 2300,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2300,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "ViktorCritAttack": {
+   "script": "ViktorCritAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [402, 402, 402, 402, 402, 402, 402],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.05,
+   "castFrame": 10,
+   "missileSpeed": 2300,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2300,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "ViktorBasicAttack2": {
+   "script": "ViktorBasicAttack2",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [650, 650, 650, 650, 650, 650, 650],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.05,
+   "castFrame": 10,
+   "missileSpeed": 2300,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2300,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "ViktorQ",
+   "ability": "ViktorQAbility",
+   "spells": {
+    "ViktorQ": {
+     "script": "ViktorQ",
+     "name": "Siphon Power",
+     "cooldown": [9, 9, 8, 7, 6, 5, 5],
+     "cost": [0, 45, 50, 55, 60, 65, 70],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [],
+     "dataValues": {
+      "MissileDamage": [45, 60, 75, 90, 105, 120, 135],
+      "AABonusDamage": [-5, 20, 45, 70, 95, 120, 145],
+      "BuffDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "MissileAPRatio": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "HitAPRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "ShieldManaRatio": [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08],
+      "ShieldAPRatio": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "AugmentShieldBonus": [1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6],
+      "AugmentMoveSpeedBonus": [30, 30, 30, 30, 30, 30, 30],
+      "TurretDamageMod": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "TotalMissileDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MissileDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "MissileAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "AttackTotalDMG": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "AABonusDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "HitAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{147c7de9}": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ShieldLevelScaling": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 30,
+         "mEndValue": 130,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mDataValue": "ShieldAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalAugmentedShieldValue": {
+       "mMultiplier": {
+        "mDataValue": "AugmentShieldBonus",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "ShieldLevelScaling",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [
+      [],
+      [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      [30, 30, 30, 30, 30, 30, 30],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "game_spell_tooltip_ViktorPowerTransfer",
+      "nameKey": "game_spell_displayname_ViktorPowerTransfer",
+      "costKey": null,
+      "levelUp": ["Cooldown", "Cost", "MissileDamage", "AABonusDamage"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 8,
+     "missileSpeed": 2000,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Shield", "PositiveEffect_EmpowerAttack"],
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "ViktorQReturn": {
+     "script": "ViktorQReturn",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 12.035,
+     "missileSpeed": 2000,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 7183,
+     "mAnimationName": "Idle1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "ViktorQBuff": {
+     "script": "ViktorQBuff",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [650, 650, 800, 800, 800, 800, 800],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.05,
+     "castFrame": 7,
+     "missileSpeed": 25000,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5327,
+     "mAnimationName": "Spell1_Attack"
+    }
+   }
+  },
+  "W": {
+   "root": "ViktorW",
+   "ability": "ViktorWAbility",
+   "spells": {
+    "ViktorW": {
+     "script": "ViktorW",
+     "name": "Gravity Field",
+     "cooldown": [18, 17, 16, 15, 14, 13, 13],
+     "cost": [0, 65, 65, 65, 65, 65, 65],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {
+      "SlowPotency": [-30, -33, -36, -39, -42, -45, -48],
+      "StunDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "FieldDuration": [4, 4, 4, 4, 4, 4, 4],
+      "StackCadence": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "StacksForStun": [6, 6, 6, 6, 6, 6, 6],
+      "SlowDuration": [1, 1, 1, 1, 1, 1, 1],
+      "AugmentSlow": [20, 20, 20, 20, 20, 20, 20],
+      "Size": [275, 275, 275, 275, 275, 275, 275],
+      "IGNORE___replaced_the_values_in_the__json": []
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "game_spell_tooltip_ViktorGravitonField",
+      "nameKey": "game_spell_displayname_ViktorGravitonField",
+      "costKey": null,
+      "levelUp": ["Cooldown", "SlowPotency"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.3889,
+     "spellTotalTime": 1.3334,
+     "castFrame": 9,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "ViktorWStun": {
+     "script": "ViktorWStun",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "ViktorE",
+   "ability": "ViktorEAbility",
+   "spells": {
+    "ViktorE": {
+     "script": "ViktorE",
+     "name": "Hextech Ray",
+     "cooldown": [12, 12, 11, 10, 9, 8, 8],
+     "cost": [0, 60, 70, 80, 90, 100, 100],
+     "castRange": [550, 550, 550, 550, 550, 550, 550],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {
+      "LaserRange": [700, 700, 700, 700, 700, 700, 700],
+      "BaseDamageLaser": [30, 70, 110, 150, 190, 230, 270],
+      "BaseDamageAftershock": [-10, 20, 50, 80, 110, 140, 170],
+      "Delay": [1, 1, 1, 1, 1, 1, 1],
+      "LaserAPRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "AftershockAPRatio": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      "AftershockMinionMulti": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "LaserDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamageLaser",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "LaserAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "AftershockDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamageAftershock",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "AftershockAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{86b88e5d}": {
+       "mMultiplier": {
+        "mDataValue": "AftershockMinionMulti",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamageAftershock",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "AftershockAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [30, 70, 110, 150, 190, 230, 270],
+      [0, 20, 60, 100, 140, 180, 220],
+      [1, 1, 1, 1, 1, 1, 1],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_ViktorDeathRay_Tooltip",
+      "nameKey": "Spell_ViktorDeathRay_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamageLaser", "BaseDamageAftershock", "Cooldown", "Cost"]
+     },
+     "missileSpeed": 1050,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 90,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6282,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "DragDirection"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "ViktorEMissile": {
+     "script": "ViktorEMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 16.16,
+     "missileSpeed": 1050,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 90,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1050,
+      "travelTime": null,
+      "width": 80
+     }
+    },
+    "ViktorEAugMissile": {
+     "script": "ViktorEAugMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 16.16,
+     "missileSpeed": 1050,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 90,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1050,
+      "travelTime": null,
+      "width": 80
+     }
+    },
+    "ViktorEMissile2": {
+     "script": "ViktorEMissile2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 16.16,
+     "missileSpeed": 1500,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 90,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1500,
+      "travelTime": null,
+      "width": 80
+     }
+    },
+    "ViktorEAugParticle": {
+     "script": "ViktorEAugParticle",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 16.16,
+     "missileSpeed": 1500,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1500,
+      "travelTime": null,
+      "width": 80
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "ViktorR",
+   "ability": "ViktorRAbility",
+   "spells": {
+    "ViktorR": {
+     "script": "ViktorR",
+     "name": "Arcane Storm",
+     "cooldown": [0, 120, 100, 80, 0, 0, 0],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {
+      "InitialBurstBaseDamage": [100, 100, 175, 250, 325, 400, 475],
+      "SubsequentBurstBaseDamage": [25, 65, 105, 145, 185, 225, 265],
+      "StormDuration": [6.5, 6.5, 6.5, 6.5, 6.5, 6.5, 6.5],
+      "TickCadence": [1, 1, 1, 1, 1, 1, 1],
+      "MaxTicks": [6, 6, 6, 6, 6, 6, 6],
+      "MaxStormSpeed": [275, 275, 275, 275, 275, 275, 275],
+      "MinStormSpeed": [200, 200, 200, 200, 200, 200, 200],
+      "MinDistance": [300, 300, 300, 300, 300, 300, 300],
+      "MaxDistance": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+      "AugmentBoost": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "StormRadius": [325, 325, 325, 325, 325, 325, 325],
+      "EnhancedSizeMult": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "EnhancedSlow": [40, 40, 40, 40, 40, 40, 40],
+      "EnhancedSlowDuration": [2, 2, 2, 2, 2, 2, 2],
+      "MaxGrowths": [6, 6, 6, 6, 6, 6, 6],
+      "SubsequentBurstAPRaio": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "InitialBurstAPRatio": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "Tooltip_DurationExtension": [3, 3, 3, 3, 3, 3, 3]
+     },
+     "calculations": {
+      "InitialBurstDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "InitialBurstBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "InitialBurstAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "SubsequentBurstDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "SubsequentBurstBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "SubsequentBurstAPRaio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{d3c6a7eb}": {
+       "mFormulaParts": [
+        {
+         "mNumber": 3,
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "game_spell_tooltip_ViktorChaosStorm",
+      "nameKey": "game_spell_displayname_ViktorChaosStormGuide",
+      "costKey": null,
+      "levelUp": ["Cooldown", "InitialBurstBaseDamage", "SubsequentBurstBaseDamage"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 10,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_DoT", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "ViktorRGuide": {
+     "script": "ViktorRGuide",
+     "name": "Guide Singularity",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [20000, 20000, 20000, 20000, 20000, 20000, 20000],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [150, 150, 250, 350, 0, 0, 30],
+      [100, 100, 175, 250, 0, 0, 100],
+      [120, 120, 100, 80, 0, 0, 0],
+      [0.5, 0.5, 0.5, 0.5, 0, 0, 0],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_ViktorChaosStormGuide_Tooltip",
+      "nameKey": "Spell_ViktorChaosStormGuide_Name",
+      "costKey": "Spell_Cost_Empty",
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 20.799999,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_UltimateReactivation", "Trait_FreeRecast"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "ViktorRTimer": {
+     "script": "ViktorRTimer",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "ViktorPassive",
+   "ability": "ViktorPassiveAbility",
+   "spells": {
+    "ViktorPassive": {
+     "script": "ViktorPassive",
+     "name": "Glorious Evolution",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "MinionStacks": [1, 1, 1, 1, 1, 1, 1],
+      "CannonStacks": [10, 10, 10, 10, 10, 10, 10],
+      "ChampionStacks": [20, 20, 20, 20, 20, 20, 20],
+      "EvolutionStackBreakpoint": [100, 100, 100, 100, 100, 100, 100],
+      "ARAMStacksoverTime": [1, 1, 1, 1, 1, 1, 1],
+      "ARAMStackCadence": [5, 5, 5, 5, 5, 5, 5]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ViktorP_Tooltip",
+      "nameKey": "Spell_ViktorP_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ViktorEAug": {
+     "script": "ViktorEAug",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ViktorQAug": {
+     "script": "ViktorQAug",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ViktorQEAug": {
+     "script": "ViktorQEAug",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ViktorWAug": {
+     "script": "ViktorWAug",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ViktorWEAug": {
+     "script": "ViktorWEAug",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ViktorQWAug": {
+     "script": "ViktorQWAug",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ViktorQWEAug": {
+     "script": "ViktorQWEAug",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ViktorQWERAug": {
+     "script": "ViktorQWERAug",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ViktorPassiveCount": {
+     "script": "ViktorPassiveCount",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 112,
+ "roles": ["mage"]
+}

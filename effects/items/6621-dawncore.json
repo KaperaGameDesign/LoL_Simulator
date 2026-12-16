@@ -1,0 +1,19 @@
+{
+  "source": "item:6621",
+  "effects": [
+    {
+      "name": "AP from base mana regen",
+      "mode": "convert",
+      "stat": "ap",
+      "value": {"mul": [{"data": "APPerManaRegen"}, {"stat": "baseManaRegenPercent", "part": "bonus"}]},
+      "basis": "tooltip"
+    },
+    {
+      "name": "Heal and shield power from base mana regen",
+      "mode": "convert",
+      "stat": "healShieldPower",
+      "value": {"mul": [{"data": "HSPowerPerManaRegen"}, {"stat": "baseManaRegenPercent", "part": "bonus"}]},
+      "basis": "tooltip"
+    }
+  ]
+}

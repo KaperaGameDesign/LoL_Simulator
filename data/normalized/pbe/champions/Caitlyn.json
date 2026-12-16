@@ -1,0 +1,889 @@
+{
+ "alias": "Caitlyn",
+ "name": "Caitlyn",
+ "stats": {
+  "hp": {
+   "base": 580,
+   "perLevel": 107
+  },
+  "hpRegen": {
+   "base": 0.7,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 62,
+   "perLevel": 3.8
+  },
+  "armor": {
+   "base": 27,
+   "perLevel": 4.7
+  },
+  "mr": {
+   "base": 33,
+   "perLevel": 1.1
+  },
+  "resource": {
+   "type": 0,
+   "base": 315,
+   "perLevel": 40,
+   "regen": 1.48,
+   "regenPerLevel": 0.14
+  },
+  "moveSpeed": 325,
+  "attackRange": 650,
+  "attackSpeed": {
+   "base": 0.681,
+   "ratio": 0.625,
+   "perLevelPercent": 4
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.122917,
+   "mAttackProbability": 1,
+   "mAttackName": "CaitlynBasicAttack"
+  },
+  "extra": [],
+  "crit": [
+   {
+    "mAttackName": "CaitlynCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "CaitlynBasicAttack": {
+   "script": "CaitlynBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.485,
+   "castFrame": 8.5,
+   "missileSpeed": 2500,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "AttackSelector",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "CaitlynCritAttack": {
+   "script": "CaitlynCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.485,
+   "castFrame": 8.5,
+   "missileSpeed": 2500,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2500,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "CaitlynQ",
+   "ability": "CaitlynQAbility",
+   "spells": {
+    "CaitlynQ": {
+     "script": "CaitlynQ",
+     "name": "Piltover Peacemaker",
+     "cooldown": [11, 10, 9, 8, 7, 6, 6],
+     "cost": [0, 55, 60, 65, 70, 75, 80],
+     "castRange": [1300, 1300, 1300, 1300, 1300, 1300, 1300],
+     "castRadius": [90, 90, 90, 90, 90, 90, 90],
+     "dataValues": {
+      "BaseDamage": [5, 50, 95, 140, 185, 230, 275],
+      "SecondaryMult": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "tADRatio": [1.05, 1.25, 1.45, 1.65, 1.85, 2.05, 2.25]
+     },
+     "calculations": {
+      "InitialDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mSubpart": {
+          "mDataValue": "tADRatio",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "SecondaryDamage": {
+       "mMultiplier": {
+        "mDataValue": "SecondaryMult",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "InitialDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [
+      [],
+      [],
+      [50, 50, 50, 50, 50, 50, 50],
+      [1, 1, 1, 1, 1, 1, 1],
+      [1.3, 1.3, 1.45, 1.6, 1.75, 1.9, 2.05],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_CaitlynPiltoverPeacemaker_Tooltip",
+      "nameKey": "Spell_CaitlynPiltoverPeacemaker_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "tADRatio", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0.625,
+     "spellTotalTime": 1,
+     "castFrame": 30,
+     "missileSpeed": 2200,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Ranged_Piercing", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2200,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "CaitlynQ2": {
+     "script": "CaitlynQ2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1300, 1300, 1300, 1300, 1300, 1300, 1300],
+     "castRadius": [90, 90, 90, 90, 90, 90, 90],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [0, 25, 70, 115, 160, 205, 250],
+      [20, 20, 20, 20, 20, 20, 20],
+      [50, 50, 50, 50, 50, 50, 50],
+      [1, 1, 1, 1, 1, 1, 1],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.625,
+     "spellTotalTime": 1,
+     "castFrame": 30,
+     "missileSpeed": 2200,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 90,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2200,
+      "travelTime": null,
+      "width": 90
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "CaitlynW",
+   "ability": "CaitlynWAbility",
+   "spells": {
+    "CaitlynW": {
+     "script": "CaitlynW",
+     "name": "Yordle Snap Trap",
+     "cooldown": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+     "cost": [0, 20, 20, 20, 20, 20, 20],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [75, 75, 75, 75, 75, 75, 75],
+     "dataValues": {
+      "BaseDamage": [35, 35, 80, 125, 170, 215, 260],
+      "ADRatio": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "TrapDuration": [25, 30, 35, 40, 45, 50, 55],
+      "MaximumTraps": [3, 3, 3, 4, 4, 5, 5],
+      "RootDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "MaximumCharges": [3, 3, 3, 4, 4, 5, 5]
+     },
+     "calculations": {
+      "HeadShotBonusDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [2, 2, 2, 2, 2, 2, 2],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_CaitlynYordleTrap_Tooltip",
+      "nameKey": "Spell_CaitlynYordleTrap_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "AmmoRechargeTime", "MaximumTraps", "TrapDuration"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1450,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoRechargeTime": [38, 26, 22, 18, 14, 10, 10],
+     "mMaxAmmo": [2, 3, 3, 4, 4, 5, 5],
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Trap", "Trait_SignatureSpell", "Trait_Ammo", "Trait_Low_Damage"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "CaitlynWSight": {
+     "script": "CaitlynWSight",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "CaitlynWSnare": {
+     "script": "CaitlynWSnare",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mAffectsTypeFlags": 2,
+     "mDoesntBreakChannels": true
+    }
+   }
+  },
+  "E": {
+   "root": "CaitlynE",
+   "ability": "CaitlynEAbility",
+   "spells": {
+    "CaitlynE": {
+     "script": "CaitlynE",
+     "name": "90 Caliber Net",
+     "cooldown": [18, 16, 14, 12, 10, 8, 6],
+     "cost": [0, 75, 75, 75, 75, 75, 75],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {
+      "Damage": [30, 80, 130, 180, 230, 280, 330],
+      "SlowDuration": [1, 1, 1, 1, 1, 1, 1],
+      "SlowAmount": [50, 50, 50, 50, 50, 50, 50]
+     },
+     "calculations": {
+      "NetDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.8,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [1, 1, 1, 1, 1, 1, 1],
+      [50, 50, 50, 50, 50, 50, 50],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_CaitlynEntrapment_Tooltip",
+      "nameKey": "Spell_CaitlynEntrapment_Name",
+      "costKey": null,
+      "levelUp": ["Damage", "Cooldown"]
+     },
+     "spellCastTime": 0.15,
+     "spellTotalTime": 0.6,
+     "castFrame": 7,
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 70,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15375,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_DamageAbility", "Trait_Ranged_StopsFirstHit", "Trait_Low_Damage"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "CaitlynEMissile": {
+     "script": "CaitlynEMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [0, 60, 120, 180, 240, 300, 360],
+      [1, 1.2, 1.4, 1.6, 1.8, 2, 2.2],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0.9,
+     "castFrame": 5,
+     "missileSpeed": 1600,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 70,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": 70
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "CaitlynR",
+   "ability": "CaitlynRAbility",
+   "spells": {
+    "CaitlynR": {
+     "script": "CaitlynR",
+     "name": "Ace in the Hole",
+     "cooldown": [90, 90, 90, 90, 90, 90, 90],
+     "cost": [0, 100, 100, 100, 0, 0, 0],
+     "castRange": [3500, 3500, 3500, 3500, 3500, 3500, 3500],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "RBaseDamage": [125, 300, 475, 650, 825, 1000, 1175],
+      "RADRatio": [1, 1, 1, 1, 1, 1, 1],
+      "CriticalStrikeModifier": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+     },
+     "calculations": {
+      "RTotalDamage": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mPart1": {
+           "mStat": 8,
+           "mDataValue": "CriticalStrikeModifier",
+           "__type": "StatByNamedDataValueCalculationPart"
+          },
+          "mPart2": {
+           "mSubparts": [
+            {
+             "mStat": 9,
+             "mCoefficient": 1,
+             "__type": "StatByCoefficientCalculationPart"
+            },
+            {
+             "mNumber": -1,
+             "__type": "NumberCalculationPart"
+            }
+           ],
+           "__type": "SumOfSubPartsCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "RBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "RADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_CaitlynAceintheHole_Tooltip",
+      "nameKey": "game_spell_displayname_CaitlynAceintheHole",
+      "costKey": null,
+      "levelUp": ["RBaseDamage"]
+     },
+     "spellCastTime": 0.375,
+     "spellTotalTime": 1,
+     "castFrame": 14.04,
+     "missileSpeed": 1500,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4106,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ChannelSpell", "Trait_DamageAbility"],
+     "mAnimationName": "Spell4"
+    },
+    "CaitlynRMissile": {
+     "script": "CaitlynRMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 90, 130, 170, 215, 260, 300],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 20,
+     "missileSpeed": 3200,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 40,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4106,
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 3200,
+      "travelTime": null,
+      "width": 40
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "CaitlynPassive",
+   "ability": "CaitlynPassiveAbility",
+   "spells": {
+    "CaitlynPassive": {
+     "script": "CaitlynPassive",
+     "name": "Headshot",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {
+      "CriticalStrikeScaling": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      "TowerCap": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "AttacksPerHeadshot": [5, 5, 5, 5, 5, 5, 5],
+      "BrushStackBonus": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "HeadShotBonusDamage": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mSubpart": {
+          "mSubparts": [
+           {
+            "mLevel1Value": 0.6,
+            "mBreakpoints": [
+             {
+              "mLevel": 7,
+              "mAdditionalBonusAtThisLevel": 0.1,
+              "__type": "Breakpoint"
+             },
+             {
+              "mLevel": 13,
+              "mAdditionalBonusAtThisLevel": 0.1,
+              "__type": "Breakpoint"
+             }
+            ],
+            "__type": "ByCharLevelBreakpointsCalculationPart"
+           },
+           {
+            "mPart1": {
+             "mStat": 8,
+             "mDataValue": "CriticalStrikeScaling",
+             "__type": "StatByNamedDataValueCalculationPart"
+            },
+            "mPart2": {
+             "mSubparts": [
+              {
+               "mStat": 9,
+               "mCoefficient": 1,
+               "__type": "StatByCoefficientCalculationPart"
+              },
+              {
+               "mNumber": -1,
+               "__type": "NumberCalculationPart"
+              }
+             ],
+             "__type": "SumOfSubPartsCalculationPart"
+            },
+            "__type": "ProductOfSubPartsCalculationPart"
+           }
+          ],
+          "__type": "SumOfSubPartsCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "HeadShotMinionBonusDamage": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mSubpart": {
+          "mSubparts": [
+           {
+            "mNumber": 1,
+            "__type": "NumberCalculationPart"
+           },
+           {
+            "mPart1": {
+             "mNumber": -1,
+             "__type": "NumberCalculationPart"
+            },
+            "mPart2": {
+             "mLevel1Value": 0.5,
+             "mBreakpoints": [
+              {
+               "mLevel": 7,
+               "mAdditionalBonusAtThisLevel": 0.1,
+               "__type": "Breakpoint"
+              },
+              {
+               "mLevel": 13,
+               "mAdditionalBonusAtThisLevel": 0.1,
+               "__type": "Breakpoint"
+              }
+             ],
+             "__type": "ByCharLevelBreakpointsCalculationPart"
+            },
+            "__type": "ProductOfSubPartsCalculationPart"
+           }
+          ],
+          "__type": "SumOfSubPartsCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BrushAttackTotal": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mSubparts": [
+          {
+           "mNumber": 1,
+           "__type": "NumberCalculationPart"
+          },
+          {
+           "mDataValue": "BrushStackBonus",
+           "__type": "NamedDataValueCalculationPart"
+          }
+         ],
+         "__type": "SumOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{36ebd3cf}": {
+       "mFormulaParts": [
+        {
+         "mStat": 9,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{42962485}": {
+       "DamageType": 0,
+       "mFormulaParts": [
+        {
+         "mSubparts": [
+          {
+           "mSpellCalculationKey": "HeadShotMinionBonusDamage",
+           "__type": "CalculationReferencePart"
+          },
+          {
+           "mSpellCalculationKey": "HeadShotBonusDamage",
+           "__type": "CalculationReferencePart"
+          }
+         ],
+         "__type": "SumOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_CaitlynP_Tooltip",
+      "nameKey": "Spell_CaitlynP_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": ""
+    },
+    "CaitlynPassiveCount": {
+     "script": "CaitlynPassiveCount",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "CaitlynPassiveDriver": {
+     "script": "CaitlynPassiveDriver",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "CaitlynPassiveMissile": {
+     "script": "CaitlynPassiveMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      [1, 1, 1, 1, 1, 1, 1],
+      [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 1,
+     "spellCastTime": 0.4236,
+     "castFrame": 9,
+     "missileSpeed": 3000,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6826,
+     "mAnimationName": "Passive",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 3000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "CaitlynPassiveRangeCheck": {
+     "script": "CaitlynPassiveRangeCheck",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "CaitlynPassiveRangeMarker": {
+     "script": "CaitlynPassiveRangeMarker",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 51,
+ "roles": ["marksman"]
+}

@@ -1,0 +1,750 @@
+{
+ "alias": "Skarner",
+ "name": "Skarner",
+ "stats": {
+  "hp": {
+   "base": 630,
+   "perLevel": 110
+  },
+  "hpRegen": {
+   "base": 1.5,
+   "perLevel": 0.15
+  },
+  "ad": {
+   "base": 63,
+   "perLevel": 5
+  },
+  "armor": {
+   "base": 33,
+   "perLevel": 4.5
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 320,
+   "perLevel": 40,
+   "regen": 1.44,
+   "regenPerLevel": 0.15
+  },
+  "moveSpeed": 335,
+  "attackRange": 150,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 2
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.3,
+   "mAttackTotalTime": 1.6,
+   "mAttackProbability": 0.4
+  },
+  "extra": [],
+  "crit": []
+ },
+ "attackSpells": {
+  "SkarnerCritAttack": {
+   "script": "SkarnerCritAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 10,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  },
+  "SkarnerBasicAttack2": {
+   "script": "SkarnerBasicAttack2",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 10,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  },
+  "SkarnerBasicAttack": {
+   "script": "SkarnerBasicAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [385, 385, 385, 385, 385, 385, 385],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 10,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "SkarnerQ",
+   "ability": "SkarnerQAbility",
+   "spells": {
+    "SkarnerQ": {
+     "script": "SkarnerQ",
+     "name": "Shattered Earth / Upheaval",
+     "cooldown": [8, 8, 6.75, 5.5, 4.25, 3, 3],
+     "cost": [0, 30, 30, 30, 30, 30, 30],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {
+      "RockHoldDuration": [5, 5, 5, 5, 5, 5, 5],
+      "AttackRadius": [300, 300, 300, 300, 300, 300, 300],
+      "BaseDamage": [0, 10, 20, 30, 40, 50, 60],
+      "MaxHPPercent": [0.11, 0.11, 0.11, 0.11, 0.11, 0.11, 0.11],
+      "SlowDuration": [1, 1, 1, 1, 1, 1, 1],
+      "SlowPercent": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "MonsterDamageCap": [100, 150, 200, 250, 300, 350, 400],
+      "AttackRange": [25, 25, 25, 25, 25, 25, 25],
+      "AttackSpeed": [0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45],
+      "BonusHealthRatio": [0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03],
+      "ADRatio": [0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9],
+      "TurretDamageMod": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "AbilityDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mDataValue": "BonusHealthRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_Skarner_Q_Tooltip",
+      "nameKey": "Spell_Skarner_Q_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "AttackSpeed", "MonsterDamageCap", "Cooldown"]
+     },
+     "spellCastTime": 0.35,
+     "spellTotalTime": 0.35,
+     "mCantCancelWhileWindingUp": true,
+     "mSpellTags": ["Trait_AttackReset", "Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Ranged_StopsFirstHit", "Trait_AoE", "PositiveEffect_EmpowerAttack"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "SkarnerQRockThrow": {
+     "script": "SkarnerQRockThrow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [1050, 1050, 1050, 1050, 1050, 1050, 1050],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_FreeRecast"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1_toss",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": 90
+     }
+    },
+    "SkarnerQClawAttack": {
+     "script": "SkarnerQClawAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [50, 50, 50, 50, 50, 50, 50],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.405,
+     "castFrame": 10,
+     "missileSpeed": 2000,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mApplyAttackDamage": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5327,
+     "mAnimationName": "Attack_Rock1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "SkarnerQRockAttack": {
+     "script": "SkarnerQRockAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.1067,
+     "castFrame": 10,
+     "mCantCancelWhileWindingUp": true,
+     "mApplyAttackDamage": true,
+     "mAffectsTypeFlags": 22666,
+     "mAnimationName": "Spell1_Rock_Melee"
+    },
+    "SkarnerQSecondClawEmpower": {
+     "script": "SkarnerQSecondClawEmpower",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "SkarnerQFirstClawEmpower": {
+     "script": "SkarnerQFirstClawEmpower",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "SkarnerW",
+   "ability": "SkarnerWAbility",
+   "spells": {
+    "SkarnerW": {
+     "script": "SkarnerW",
+     "name": "Seismic Bastion",
+     "cooldown": [10, 10, 9, 8, 7, 6, 6],
+     "cost": [0, 60, 65, 70, 75, 80, 80],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [30, 50, 70, 90, 110, 130, 150],
+      "DamageAPRatio": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      "InitialShieldRatio": [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08],
+      "ShieldDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "SlowEffect": [-0.2, -0.2, -0.2, -0.2, -0.2, -0.2, -0.2],
+      "SlowDuration": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "InitialShield": {
+       "mFormulaParts": [
+        {
+         "mStat": 12,
+         "mDataValue": "InitialShieldRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "DamageAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_Skarner_W_Tooltip",
+      "nameKey": "Spell_Skarner_W_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0.3,
+     "spellTotalTime": 0.5,
+     "mCastType": 7,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Shield", "Trait_Low_Damage", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1650,
+      "travelTime": null,
+      "width": 200
+     }
+    },
+    "SkarnerWShield": {
+     "script": "SkarnerWShield",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "SkarnerE",
+   "ability": "SkarnerEAbility",
+   "spells": {
+    "SkarnerE": {
+     "script": "SkarnerE",
+     "name": "Ixtal's Impact",
+     "cooldown": [23, 22, 21, 20, 19, 18, 18],
+     "cost": [0, 50, 55, 60, 65, 70, 70],
+     "castRange": [1700, 1700, 1700, 1700, 1700, 1700, 1700],
+     "castRadius": [],
+     "dataValues": {
+      "ChargeDuration": [2.75, 2.75, 2.75, 2.75, 2.75, 2.75, 2.75],
+      "InitialSpeed": [150, 150, 150, 150, 150, 150, 150],
+      "Acceleration": [100, 100, 100, 100, 100, 100, 100],
+      "MaximumSpeed": [950, 950, 950, 950, 950, 950, 950],
+      "GrabHitboxRadius": [160, 160, 160, 160, 160, 160, 160],
+      "GrabHitboxOffset": [90, 90, 90, 90, 90, 90, 90],
+      "WallRevealRadius": [650, 650, 650, 650, 650, 650, 650],
+      "WallWarningRadius": [1750, 1750, 1750, 1750, 1750, 1750, 1750],
+      "GrabbedMoveSpeedBonus": [200, 200, 200, 200, 200, 200, 200],
+      "MinGrabbedSpeed": [650, 650, 650, 650, 650, 650, 650],
+      "DistancePostGrab": [675, 675, 675, 675, 675, 675, 675],
+      "StunDuration": [1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1],
+      "PinBaseDamage": [0, 30, 60, 90, 120, 150, 180],
+      "ADRatio": [1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2],
+      "PinDamageRatio": [0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06],
+      "VictimOffsetIncrease": [200, 200, 200, 200, 200, 200, 200],
+      "RefundPercent": [0.65, 0.65, 0.65, 0.65, 0.65, 0.65, 0.65],
+      "MinimumQRenew": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "InitialHitboxRadius": [160, 160, 160, 160, 160, 160, 160],
+      "InitialHitboxOffset": [90, 90, 90, 90, 90, 90, 90],
+      "SecondHitboxDelay": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "SecondHitboxRadius": [100, 100, 100, 100, 100, 100, 100],
+      "SecondHitboxOffset": [150, 150, 150, 150, 150, 150, 150],
+      "FinalHitboxDelay": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4]
+     },
+     "calculations": {
+      "PinDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "PinBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mDataValue": "PinDamageRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_Skarner_E_Tooltip",
+      "nameKey": "Spell_Skarner_E_Name",
+      "costKey": null,
+      "levelUp": ["PinBaseDamage", "Cooldown", "Cost"]
+     },
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Low_Damage"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "SkarnerECancel": {
+     "script": "SkarnerECancel",
+     "name": "Ixtal's Impact",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_Skarner_ECancel_Tooltip",
+      "nameKey": "Spell_Skarner_E_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mAffectsTypeFlags": 8192,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "SkarnerEStun": {
+     "script": "SkarnerEStun",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "SkarnerEGrabbed": {
+     "script": "SkarnerEGrabbed",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "SkarnerR",
+   "ability": "SkarnerRAbility",
+   "spells": {
+    "SkarnerR": {
+     "script": "SkarnerR",
+     "name": "Impale",
+     "cooldown": [120, 120, 105, 90, 90, 90, 90],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [625, 625, 625, 625, 625, 625, 625],
+     "castRadius": [],
+     "dataValues": {
+      "BackwardOffset": [50, 50, 50, 50, 50, 50, 50],
+      "HitboxStartHalfWidth": [175, 175, 175, 175, 175, 175, 175],
+      "HitboxEndHalfWidth": [100, 100, 100, 100, 100, 100, 100],
+      "BaseDamage": [50, 150, 250, 350, 450, 550, 650],
+      "Duration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "HoldDistance": [300, 300, 300, 300, 300, 300, 300],
+      "SpeedBoostAmount": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "SpeedBoostDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "DropDistance": [200, 200, 200, 200, 200, 200, 200]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_Skarner_R_Tooltip",
+      "nameKey": "Spell_Skarner_R_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "mCastTime": 0.75,
+     "spellCastTime": 0.75,
+     "spellTotalTime": 0.75,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 2,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Target_Directional", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell4_channel"
+    },
+    "SkarnerRImpale": {
+     "script": "SkarnerRImpale",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "SkarnerRTailGrabCenter": {
+     "script": "SkarnerRTailGrabCenter",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "SkarnerRTailGrabLeft": {
+     "script": "SkarnerRTailGrabLeft",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "SkarnerRTailGrabRight": {
+     "script": "SkarnerRTailGrabRight",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "SkarnerPassive",
+   "ability": "SkarnerPassiveAbility",
+   "spells": {
+    "SkarnerPassive": {
+     "script": "SkarnerPassive",
+     "name": "Threads of Vibration",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "StacksToTriggerPassive": [3, 3, 3, 3, 3, 3, 3],
+      "Duration": [4, 4, 4, 4, 4, 4, 4],
+      "TickFrequency": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "PercentHealthDamage": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mStartValue": 5,
+         "mEndValue": 9,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "DamageMonsterCap": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 100,
+         "mEndValue": 300,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_Skarner_Passive_Tooltip",
+      "nameKey": "Spell_Skarner_Passive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "SkarnerPassiveAttack": {
+     "script": "SkarnerPassiveAttack",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [385, 385, 385, 385, 385, 385, 385],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.34615,
+     "castFrame": 10,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5327,
+     "mAnimationName": "Attack_Passive1"
+    },
+    "SkarnerPassiveDot": {
+     "script": "SkarnerPassiveDot",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 72,
+ "roles": ["tank", "fighter"]
+}

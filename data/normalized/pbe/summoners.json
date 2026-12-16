@@ -1,0 +1,520 @@
+{
+ "1": {
+  "id": 1,
+  "key": "SummonerBoost",
+  "name": "Cleanse",
+  "description": "Removes all disables (excluding suppression and airborne) and summoner spell debuffs affecting your champion and gives Tenacity.",
+  "gameModes": ["ARAM", "TUTORIAL", "KIWI", "ULTBOOK", "FIRSTBLOOD", "SWIFTPLAY", "CLASSIC", "PRACTICETOOL", "RUBY", "RUBY_TRIAL_1", "BRAWL", "URF", "KIWI_JADE", "RUBY_TRIAL_3", "ONEFORALL", "ARSR", "NEXUSBLITZ", "DOOMBOTSTEEMO", "RUBY_TRIAL_2"],
+  "script": "SummonerBoost",
+  "cooldown": [240, 240, 240, 240, 240, 240, 240],
+  "cost": [],
+  "castRange": [200, 200, 200, 200, 200, 200, 200],
+  "castRadius": [100, 100, 100, 100, 100, 100, 100],
+  "dataValues": {
+   "TenacityValue": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+   "TenacityDuration": [3, 3, 3, 3, 3, 3, 3]
+  },
+  "calculations": {},
+  "effectAmount": [],
+  "tooltip": {
+   "key": "Spell_SummonerBoost_Tooltip",
+   "nameKey": "Spell_SummonerBoost_Name",
+   "costKey": null,
+   "levelUp": []
+  },
+  "castFrame": 10,
+  "missileSpeed": 0,
+  "castConeDistance": 100,
+  "mAffectsTypeFlags": 9221,
+  "mSpellTags": ["Trait_SummonerSpell"],
+  "mDoesntBreakChannels": true,
+  "mTargetingTypeData": {
+   "__type": "Self"
+  }
+ },
+ "3": {
+  "id": 3,
+  "key": "SummonerExhaust",
+  "name": "Exhaust",
+  "description": "Slows target enemy champion and reduces their damage dealt.",
+  "gameModes": ["URF", "PRACTICETOOL", "CLASSIC", "ULTBOOK", "DOOMBOTSTEEMO", "ARAM", "RUBY_TRIAL_3", "NEXUSBLITZ", "SWIFTPLAY", "ONEFORALL", "TUTORIAL", "RUBY", "WIPMODEWIP", "RUBY_TRIAL_2", "WIPMODEWIP3", "RUBY_TRIAL_1", "ARSR"],
+  "script": "SummonerExhaust",
+  "cooldown": [240, 240, 240, 240, 240, 240, 240],
+  "cost": [],
+  "castRange": [650, 650, 650, 650, 650, 650, 650],
+  "castRadius": [210, 210, 210, 210, 210, 210, 210],
+  "dataValues": {
+   "DebuffDuration": [3, 3, 3, 3, 3, 3, 3],
+   "DamageReduction": [35, 35, 35, 35, 35, 35, 35],
+   "Slow": [40, 40, 40, 40, 40, 40, 40]
+  },
+  "calculations": {
+   "DamageReductionTOOLTIP": {
+    "mFormulaParts": [
+     {
+      "mEffectIndex": 2,
+      "__type": "EffectValueCalculationPart"
+     }
+    ],
+    "__type": "GameCalculation"
+   }
+  },
+  "effectAmount": [],
+  "tooltip": {
+   "key": "Spell_SummonerExhaust_Tooltip",
+   "nameKey": "Spell_SummonerExhaust_Name",
+   "costKey": null,
+   "levelUp": []
+  },
+  "castFrame": 10,
+  "missileSpeed": 20,
+  "castConeDistance": 100,
+  "mAffectsTypeFlags": 2,
+  "mSpellTags": ["Trait_SummonerSpell"],
+  "mDoesntBreakChannels": true,
+  "mAnimationName": "Idle1"
+ },
+ "4": {
+  "id": 4,
+  "key": "SummonerFlash",
+  "name": "Flash",
+  "description": "Teleports you a short distance toward your cursor.",
+  "gameModes": ["ARAM", "TUTORIAL", "KIWI", "ULTBOOK", "FIRSTBLOOD", "SWIFTPLAY", "CLASSIC", "PRACTICETOOL", "RUBY", "RUBY_TRIAL_1", "BRAWL", "WIPMODEWIP4", "URF", "SNOWURF", "KIWI_JADE", "RUBY_TRIAL_3", "ONEFORALL", "ARSR", "NEXUSBLITZ", "DOOMBOTSTEEMO", "RUBY_TRIAL_2"],
+  "script": "SummonerFlash",
+  "cooldown": [300, 300, 300, 300, 300, 300, 300],
+  "cost": [],
+  "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+  "castRadius": [100, 100, 100, 100, 100, 100, 100],
+  "dataValues": {},
+  "calculations": {},
+  "effectAmount": [
+   [400, 400, 400, 400, 400, 400, 400],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "tooltip": {
+   "key": "Spell_SummonerFlash_Tooltip",
+   "nameKey": "Spell_SummonerFlash_Name",
+   "costKey": null,
+   "levelUp": []
+  },
+  "castFrame": 10,
+  "missileSpeed": 0,
+  "castConeDistance": 100,
+  "mSpellTags": ["PositiveEffect_Teleport", "Trait_SummonerFlash", "Trait_SummonerSpell"],
+  "mDoesntBreakChannels": true,
+  "mTargetingTypeData": {
+   "__type": "Location"
+  }
+ },
+ "6": {
+  "id": 6,
+  "key": "SummonerHaste",
+  "name": "Ghost",
+  "description": "Gain Move Speed and ignore unit collision for the duration.",
+  "gameModes": ["ARAM", "TUTORIAL_MODULE_1", "TUTORIAL", "KIWI", "ULTBOOK", "FIRSTBLOOD", "SWIFTPLAY", "CLASSIC", "PRACTICETOOL", "RUBY", "RUBY_TRIAL_1", "BRAWL", "URF", "KIWI_JADE", "RUBY_TRIAL_3", "TUTORIAL_MODULE_2", "ONEFORALL", "ASSASSINATE", "ARSR", "NEXUSBLITZ", "DOOMBOTSTEEMO", "RUBY_TRIAL_2"],
+  "script": "SummonerHaste",
+  "cooldown": [240, 240, 240, 240, 240, 240, 240],
+  "cost": [],
+  "castRange": [200, 200, 200, 200, 200, 200, 200],
+  "castRadius": [100, 100, 100, 100, 100, 100, 100],
+  "dataValues": {
+   "Duration": [10, 10, 10, 10, 10, 10, 10]
+  },
+  "calculations": {
+   "MoveSpeedMod": {
+    "mFormulaParts": [
+     {
+      "mStartValue": 0.24,
+      "mEndValue": 0.48,
+      "__type": "ByCharLevelInterpolationCalculationPart"
+     }
+    ],
+    "mDisplayAsPercent": true,
+    "__type": "GameCalculation"
+   },
+   "{7bcbbf47}": {
+    "mFormulaParts": [
+     {
+      "mStartValue": 4,
+      "mEndValue": 7,
+      "__type": "ByCharLevelInterpolationCalculationPart"
+     }
+    ],
+    "mPrecision": 1,
+    "__type": "GameCalculation"
+   }
+  },
+  "effectAmount": [],
+  "tooltip": {
+   "key": "Spell_SummonerHaste_Tooltip",
+   "nameKey": "Spell_SummonerHaste_Name",
+   "costKey": null,
+   "levelUp": []
+  },
+  "castFrame": 25,
+  "missileSpeed": 0,
+  "castConeDistance": 100,
+  "mAffectsTypeFlags": 9221,
+  "mSpellTags": ["Trait_SummonerGhost", "Trait_SummonerSpell"],
+  "mDoesntBreakChannels": true,
+  "mTargetingTypeData": {
+   "__type": "Self"
+  },
+  "mAnimationName": "Spell3"
+ },
+ "7": {
+  "id": 7,
+  "key": "SummonerHeal",
+  "name": "Heal",
+  "description": "Restores Health and grants Move Speed to you and target allied champion.",
+  "gameModes": ["ARAM", "TUTORIAL_MODULE_1", "TUTORIAL", "KIWI", "ULTBOOK", "SWIFTPLAY", "CLASSIC", "PRACTICETOOL", "RUBY", "RUBY_TRIAL_1", "BRAWL", "URF", "KIWI_JADE", "RUBY_TRIAL_3", "TUTORIAL_MODULE_2", "ONEFORALL", "ASSASSINATE", "ARSR", "NEXUSBLITZ", "DOOMBOTSTEEMO", "RUBY_TRIAL_2"],
+  "script": "SummonerHeal",
+  "cooldown": [240, 240, 240, 240, 240, 240, 240],
+  "cost": [],
+  "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+  "castRadius": [],
+  "dataValues": {
+   "AllyRange": [900, 900, 900, 900, 900, 900, 900],
+   "MoveSpeed": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+   "MoveSpeedDuration": [1, 1, 1, 1, 1, 1, 1],
+   "StackingHealDebuff": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+   "DebuffDuration": [30, 30, 30, 30, 30, 30, 30],
+   "CursorForgiveness": [200, 200, 200, 200, 200, 200, 200]
+  },
+  "calculations": {
+   "TotalHeal": {
+    "mFormulaParts": [
+     {
+      "mStartValue": 80,
+      "mEndValue": 318,
+      "__type": "ByCharLevelInterpolationCalculationPart"
+     }
+    ],
+    "__type": "GameCalculation"
+   }
+  },
+  "effectAmount": [],
+  "tooltip": {
+   "key": "Spell_SummonerHeal_Tooltip",
+   "nameKey": "Spell_SummonerHeal_Name",
+   "costKey": null,
+   "levelUp": []
+  },
+  "castFrame": 10,
+  "missileSpeed": 0,
+  "castConeDistance": 100,
+  "mAffectsTypeFlags": 1,
+  "mSpellTags": ["PositiveEffect_Boon", "Trait_SummonerSpell"],
+  "mDoesntBreakChannels": true,
+  "mTargetingTypeData": {
+   "__type": "TargetOrLocation"
+  }
+ },
+ "11": {
+  "id": 11,
+  "key": "SummonerSmite",
+  "name": "Smite",
+  "description": "Deals true damage to a monster or minion.",
+  "gameModes": ["DOOMBOTSTEEMO", "PRACTICETOOL", "CLASSIC", "SWIFTPLAY", "URF", "NEXUSBLITZ", "ONEFORALL", "TUTORIAL", "ARSR"],
+  "script": "SummonerSmite",
+  "cooldown": [15, 15, 15, 15, 15, 15, 15],
+  "cost": [],
+  "castRange": [500, 500, 500, 500, 500, 500, 500],
+  "castRadius": [210, 210, 210, 210, 210, 210, 210],
+  "dataValues": {
+   "SmiteBaseDamage": [600, 600, 600, 600, 600, 600, 600],
+   "SmiteUpgradedDamage": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+   "Smite2ndUpgradedDamage": [1400, 1400, 1400, 1400, 1400, 1400, 1400],
+   "AoESmiteRatio": [1, 1, 1, 1, 1, 1, 1],
+   "SmiteSlowAmount": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+   "SmiteSlowDuration": [2, 2, 2, 2, 2, 2, 2],
+   "FirstPVPDamage": [40, 40, 40, 40, 40, 40, 40],
+   "SecondPVPDamage": [40, 40, 40, 40, 40, 40, 40],
+   "SmiteComebackXP": [50, 50, 50, 50, 50, 50, 50]
+  },
+  "calculations": {
+   "PetDPS": {
+    "mExpandedTooltipCalculationDisplay": 6,
+    "mFormulaParts": [
+     {
+      "mStartValue": 20,
+      "mEndValue": 150,
+      "__type": "ByCharLevelInterpolationCalculationPart"
+     },
+     {
+      "mStat": 2,
+      "mStatFormula": 2,
+      "mCoefficient": 0.1,
+      "__type": "StatByCoefficientCalculationPart"
+     },
+     {
+      "mCoefficient": 0.16,
+      "__type": "StatByCoefficientCalculationPart"
+     },
+     {
+      "mStat": 12,
+      "mStatFormula": 2,
+      "mCoefficient": 0.04,
+      "__type": "StatByCoefficientCalculationPart"
+     },
+     {
+      "mStat": 1,
+      "mStatFormula": 2,
+      "mCoefficient": 0.25,
+      "__type": "StatByCoefficientCalculationPart"
+     },
+     {
+      "mStat": 6,
+      "mStatFormula": 2,
+      "mCoefficient": 0.25,
+      "__type": "StatByCoefficientCalculationPart"
+     }
+    ],
+    "__type": "GameCalculation"
+   },
+   "PetHPS": {
+    "mFormulaParts": [
+     {
+      "mLevel1Value": 6,
+      "mBreakpoints": [
+       {
+        "mLevel": 4,
+        "mBonusPerLevelAtAndAfter": 2,
+        "__type": "Breakpoint"
+       }
+      ],
+      "__type": "ByCharLevelBreakpointsCalculationPart"
+     }
+    ],
+    "__type": "GameCalculation"
+   }
+  },
+  "effectAmount": [
+   [15, 15, 15, 15, 15, 15, 15],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "tooltip": {
+   "key": "Spell_SummonerSmite_Tooltip",
+   "nameKey": "Spell_SummonerSmite_Name",
+   "costKey": null,
+   "levelUp": []
+  },
+  "castFrame": 10,
+  "missileSpeed": 20,
+  "mAmmoRechargeTime": [90, 90, 90, 90, 90, 90, 90],
+  "mMaxAmmo": [2, 2, 2, 2, 2, 2, 2],
+  "castConeDistance": 100,
+  "mAffectsTypeFlags": 6152,
+  "mSpellTags": ["Trait_SummonerSmite", "Trait_SummonerSpell"],
+  "mDoesntBreakChannels": true,
+  "mAnimationName": "Idle1"
+ },
+ "12": {
+  "id": 12,
+  "key": "SummonerTeleport",
+  "name": "Teleport",
+  "description": "After a brief channel, become untargetable and travel to an allied unit. Upgrades into Unleashed Teleport, which significantly increases travel speed. ",
+  "gameModes": ["CLASSIC", "SWIFTPLAY", "ULTBOOK", "WIPMODEWIP4", "DOOMBOTSTEEMO", "PRACTICETOOL", "ONEFORALL", "RUBY", "ARSR", "RUBY_TRIAL_2", "TUTORIAL", "ASSASSINATE", "RUBY_TRIAL_3", "RUBY_TRIAL_1"],
+  "script": "SummonerTeleport",
+  "cooldown": [300, 300, 300, 300, 300, 300, 300],
+  "cost": [],
+  "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+  "castRadius": [240, 240, 240, 240, 240, 240, 240],
+  "dataValues": {
+   "MSDuration": [3, 3, 3, 3, 3, 3, 3],
+   "ChannelDuration": [3, 3, 3, 3, 3, 3, 3],
+   "MSAmount": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+   "TravelSpeed": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+   "MaxTravelTime": [8, 8, 8, 8, 8, 8, 8],
+   "UpgradeMinute": [10, 10, 10, 10, 10, 10, 10]
+  },
+  "calculations": {
+   "UpgradedCooldown": {
+    "mFormulaParts": [
+     {
+      "mLevel1Value": 240,
+      "__type": "ByCharLevelBreakpointsCalculationPart"
+     }
+    ],
+    "__type": "GameCalculation"
+   }
+  },
+  "effectAmount": [],
+  "tooltip": {
+   "key": "Spell_SummonerTeleport_Tooltip",
+   "nameKey": "Spell_SummonerTeleport_Name",
+   "costKey": null,
+   "levelUp": []
+  },
+  "castFrame": 10,
+  "missileSpeed": 20,
+  "castConeDistance": 100,
+  "mAffectsTypeFlags": 1108,
+  "mSpellTags": ["PositiveEffect_Teleport", "Trait_ChannelSpell", "Trait_SummonerSpell", "Trait_SummonerTeleport"],
+  "mAnimationName": "Idle1"
+ },
+ "13": {
+  "id": 13,
+  "key": "SummonerMana",
+  "name": "Clarity",
+  "description": "Restores your and ally champion's Mana.",
+  "gameModes": ["KIWI", "FIRSTBLOOD", "ARAM", "KIWI_JADE"],
+  "script": "SummonerMana",
+  "cooldown": [240, 240, 240, 240, 240, 240, 240],
+  "cost": [],
+  "castRange": [600, 600, 600, 600, 600, 600, 600],
+  "castRadius": [600, 600, 600, 600, 600, 600, 600],
+  "dataValues": {
+   "GDSSelfManaPerc": [50, 50, 50, 50, 50, 50, 50],
+   "GDSAllyManaPerc": [25, 25, 25, 25, 25, 25, 25]
+  },
+  "calculations": {},
+  "effectAmount": [
+   [50, 50, 50, 50, 50, 50, 50],
+   [25, 25, 25, 25, 25, 25, 25],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "tooltip": {
+   "key": "Spell_SummonerMana_Tooltip",
+   "nameKey": "Spell_SummonerMana_Name",
+   "costKey": null,
+   "levelUp": []
+  },
+  "castFrame": 10,
+  "missileSpeed": 20,
+  "castConeDistance": 100,
+  "mAffectsTypeFlags": 1029,
+  "mSpellTags": ["PositiveEffect_Boon", "Trait_SummonerSpell"],
+  "mDoesntBreakChannels": true,
+  "mTargetingTypeData": {
+   "__type": "SelfAoe"
+  }
+ },
+ "14": {
+  "id": 14,
+  "key": "SummonerDot",
+  "name": "Ignite",
+  "description": "Deals true damage over time to target enemy champion and reduces healing effects on them for the duration.",
+  "gameModes": ["ARAM", "TUTORIAL", "KIWI", "ULTBOOK", "FIRSTBLOOD", "SWIFTPLAY", "CLASSIC", "PRACTICETOOL", "RUBY", "RUBY_TRIAL_1", "BRAWL", "URF", "KIWI_JADE", "RUBY_TRIAL_3", "ONEFORALL", "ASSASSINATE", "ARSR", "NEXUSBLITZ", "DOOMBOTSTEEMO", "RUBY_TRIAL_2"],
+  "script": "SummonerDot",
+  "cooldown": [180, 180, 180, 180, 180, 180, 180],
+  "cost": [],
+  "castRange": [600, 600, 600, 600, 600, 600, 600],
+  "castRadius": [550, 550, 550, 550, 550, 550, 550],
+  "dataValues": {
+   "GrievousAmount": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+   "SightRadius": [100, 100, 100, 100, 100, 100, 100],
+   "DotDuration": [5, 5, 5, 5, 5, 5, 5],
+   "InverseDuration": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2]
+  },
+  "calculations": {
+   "TooltipTrueDamageCalculation": {
+    "mFormulaParts": [
+     {
+      "mLevel1Value": 70,
+      "mInitialBonusPerLevel": 20,
+      "mBreakpoints": [
+       {
+        "mLevel": 6,
+        "mBonusPerLevelAtAndAfter": 25,
+        "__type": "Breakpoint"
+       }
+      ],
+      "__type": "ByCharLevelBreakpointsCalculationPart"
+     }
+    ],
+    "__type": "GameCalculation"
+   },
+   "DamagePerSecond": {
+    "mMultiplier": {
+     "mDataValue": "InverseDuration",
+     "__type": "NamedDataValueCalculationPart"
+    },
+    "mModifiedGameCalculation": "TooltipTrueDamageCalculation",
+    "__type": "GameCalculationModified"
+   }
+  },
+  "effectAmount": [],
+  "tooltip": {
+   "key": "Spell_SummonerDot_Tooltip",
+   "nameKey": "Spell_SummonerDot_Name",
+   "costKey": null,
+   "levelUp": []
+  },
+  "spellCastTime": 0.25,
+  "spellTotalTime": 1,
+  "castFrame": 5.17,
+  "missileSpeed": 828.5,
+  "castConeDistance": 100,
+  "mAffectsTypeFlags": 4106,
+  "mSpellTags": ["Trait_SummonerSpell"],
+  "mDoesntBreakChannels": true,
+  "mAnimationName": "Spell4"
+ },
+ "21": {
+  "id": 21,
+  "key": "SummonerBarrier",
+  "name": "Barrier",
+  "description": "Gain a brief Shield.",
+  "gameModes": ["ARAM", "TUTORIAL", "KIWI", "ULTBOOK", "FIRSTBLOOD", "SWIFTPLAY", "CLASSIC", "PRACTICETOOL", "RUBY", "RUBY_TRIAL_1", "BRAWL", "URF", "KIWI_JADE", "RUBY_TRIAL_3", "ONEFORALL", "ASSASSINATE", "ARSR", "NEXUSBLITZ", "DOOMBOTSTEEMO", "RUBY_TRIAL_2"],
+  "script": "SummonerBarrier",
+  "cooldown": [180, 180, 180, 180, 180, 180, 180],
+  "cost": [],
+  "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+  "castRadius": [600, 600, 600, 600, 600, 600, 600],
+  "dataValues": {
+   "ShieldDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5]
+  },
+  "calculations": {
+   "ShieldStrength": {
+    "mFormulaParts": [
+     {
+      "mStartValue": 100,
+      "mEndValue": 460,
+      "__type": "ByCharLevelInterpolationCalculationPart"
+     }
+    ],
+    "__type": "GameCalculation"
+   }
+  },
+  "effectAmount": [],
+  "tooltip": {
+   "key": "Spell_SummonerBarrier_Tooltip",
+   "nameKey": "Spell_SummonerBarrier_Name",
+   "costKey": null,
+   "levelUp": []
+  },
+  "castFrame": 10,
+  "missileSpeed": 0,
+  "castConeDistance": 100,
+  "mAffectsTypeFlags": 15567,
+  "mSpellTags": ["Trait_SummonerSpell"],
+  "mDoesntBreakChannels": true,
+  "mTargetingTypeData": {
+   "__type": "Self"
+  }
+ }
+}

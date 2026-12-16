@@ -1,0 +1,59 @@
+{
+  "source": "rune:8351",
+  "procs": [
+    {
+      "name": "Glacial Augment",
+      "on": "cc",
+      "when": [
+        {
+          "cc": "immobilize"
+        }
+      ],
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "mark": "dot",
+      "do": [
+        {
+          "stacks": "zone",
+          "add": 1,
+          "max": 1,
+          "duration": {
+            "data": "SlowZoneDuration"
+          },
+          "timeline": "buff",
+          "label": "Glacial Augment: frozen zones"
+        }
+      ],
+      "note": "zones for 3 s + the immobilize's duration (tooltip; the bar shows 3 s)",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "slow",
+      "value": {
+        "calc": "SlowZoneCalc"
+      },
+      "unit": "%"
+    },
+    {
+      "label": "damage reduction",
+      "value": {
+        "data": "DmgReduction"
+      },
+      "unit": "%",
+      "note": "enemies in the zones, vs your allies"
+    },
+    {
+      "label": "cooldown",
+      "value": {
+        "data": "Cooldown"
+      },
+      "unit": "s"
+    }
+  ],
+  "notModeled": [
+    "the zones' slow and damage reduction"
+  ]
+}

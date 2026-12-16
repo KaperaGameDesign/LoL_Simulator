@@ -1,0 +1,641 @@
+{
+ "alias": "Vex",
+ "name": "Vex",
+ "stats": {
+  "hp": {
+   "base": 590,
+   "perLevel": 104
+  },
+  "hpRegen": {
+   "base": 1.3,
+   "perLevel": 0.12
+  },
+  "ad": {
+   "base": 54,
+   "perLevel": 2.75
+  },
+  "armor": {
+   "base": 23,
+   "perLevel": 4.45
+  },
+  "mr": {
+   "base": 28,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 490,
+   "perLevel": 32,
+   "regen": 1.2,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 335,
+  "attackRange": 550,
+  "attackSpeed": {
+   "base": 0.669,
+   "ratio": 0.625,
+   "perLevelPercent": 1
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.25,
+   "mAttackTotalTime": 1.6,
+   "mAttackProbability": 0.5,
+   "mAttackName": "VexBasicAttack"
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "VexBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackCastTime": 0.25,
+    "mAttackTotalTime": 1.6,
+    "mAttackName": "VexCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "VexCritAttack": {
+   "script": "VexCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [554.099976, 554.099976, 554.099976, 554.099976, 554.099976, 554.099976, 554.099976],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.225,
+   "castFrame": 8,
+   "missileSpeed": 2250,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "VexBasicAttack2": {
+   "script": "VexBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [554.099976, 554.099976, 554.099976, 554.099976, 554.099976, 554.099976, 554.099976],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.225,
+   "spellTotalTime": 0,
+   "castFrame": 8,
+   "missileSpeed": 2250,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "VexBasicAttack": {
+   "script": "VexBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [554.099976, 554.099976, 554.099976, 554.099976, 554.099976, 554.099976, 554.099976],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.225,
+   "spellTotalTime": 0,
+   "castFrame": 8,
+   "missileSpeed": 2250,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "VexQ",
+   "ability": "VexQAbility",
+   "spells": {
+    "VexQ": {
+     "script": "VexQ",
+     "name": "Mistral Bolt",
+     "cooldown": [8, 8, 7, 6, 5, 4, 4],
+     "cost": [0, 45, 50, 55, 60, 65, 65],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [25, 70, 115, 160, 205, 250, 295],
+      "APRatio": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7]
+     },
+     "calculations": {
+      "QDamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{7b4a4737}": {
+       "mMultiplier": {
+        "mNumber": 1.1,
+        "__type": "NumberCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_VexQ_Tooltip",
+      "nameKey": "Spell_VexQ_Name",
+      "costKey": null,
+      "levelUp": ["Cost", "Cooldown", "BaseDamage"]
+     },
+     "spellCastTime": 0.15,
+     "spellTotalTime": 0,
+     "missileSpeed": 700,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_SignatureSpell", "Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Ranged_Piercing", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 600,
+      "travelTime": null,
+      "width": 180
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "VexW",
+   "ability": "VexWAbility",
+   "spells": {
+    "VexW": {
+     "script": "VexW",
+     "name": "Personal Space",
+     "cooldown": [17, 16, 15, 14, 13, 12, 11],
+     "cost": [0, 75, 75, 75, 75, 75, 75],
+     "castRange": [475, 475, 475, 475, 475, 475, 475],
+     "castRadius": [750, 750, 750, 750, 750, 750, 750],
+     "dataValues": {
+      "ShieldAmount": [25, 50, 75, 100, 125, 150, 175],
+      "BaseDamage": [40, 80, 120, 160, 200, 240, 280],
+      "ShieldDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "AOERadius": [475, 475, 475, 475, 475, 475, 475],
+      "BonusAOERadiusVsDashes": [75, 75, 75, 75, 75, 75, 75],
+      "DamageAPRatio": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+     },
+     "calculations": {
+      "ShieldCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "ShieldAmount",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.75,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "WDamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "DamageAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_VexW_Tooltip",
+      "nameKey": "Spell_VexW_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "ShieldAmount", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0,
+     "castFrame": 8.5,
+     "missileSpeed": 1500,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 14346,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Shield", "Trait_Low_Damage", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "E": {
+   "root": "VexE",
+   "ability": "VexEAbility",
+   "spells": {
+    "VexE": {
+     "script": "VexE",
+     "name": "Looming Darkness",
+     "cooldown": [12, 12, 12, 12, 12, 12, 12],
+     "cost": [0, 70, 80, 90, 100, 110, 110],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [175, 175, 175, 175, 175, 175, 175],
+     "dataValues": {
+      "BaseDamage": [30, 50, 70, 90, 110, 130, 150],
+      "SlowAmount": [0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55],
+      "SlowDuration": [2, 2, 2, 2, 2, 2, 2],
+      "StartingRadius": [200, 200, 200, 200, 200, 200, 200],
+      "RadiusGrowthRate": [13, 13, 13, 13, 13, 13, 13],
+      "APRatio": [0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65],
+      "MaxRadius": [300, 300, 300, 300, 300, 300, 300],
+      "GloomCDChampTooltip": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "GloomCDNonChampTooltip": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+     },
+     "calculations": {
+      "EDamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_VexE_Tooltip",
+      "nameKey": "Spell_VexE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "SlowAmount", "APRatio"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0,
+     "missileSpeed": 1250,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Target_Area", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1300,
+      "travelTime": null,
+      "width": 80
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "VexR",
+   "ability": "VexRAbility",
+   "spells": {
+    "VexR": {
+     "script": "VexR",
+     "name": "Shadow Surge",
+     "cooldown": [140, 140, 120, 100, 100, 100, 100],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [2000, 2000, 2500, 3000, 3000, 3000, 3000],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [25, 75, 125, 175, 225, 275, 325],
+      "RecastDamage": [50, 150, 250, 350, 450, 550, 650],
+      "R2Duration": [4, 4, 4, 4, 4, 4, 4],
+      "TakedownWindow": [8, 8, 8, 8, 8, 8, 8],
+      "ResetWindow": [12, 12, 12, 12, 12, 12, 12]
+     },
+     "calculations": {
+      "RDamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.2,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "RecastDamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "RecastDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_VexR_Tooltip",
+      "nameKey": "Spell_VexR_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "BaseDamage", "RecastDamage", "CastRange"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0,
+     "castFrame": 7,
+     "missileSpeed": 1750,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_CCImmune", "PositiveEffect_MoveBlock"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": 130
+     }
+    },
+    "VexR2": {
+     "script": "VexR2",
+     "name": "Shadow Surge",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "RecastDamage": [50, 150, 250, 350, 450, 550, 650]
+     },
+     "calculations": {
+      "RecastDamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "RecastDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_VexR_Tooltip",
+      "nameKey": "Spell_VexR_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 2,
+     "mSpellTags": ["Trait_Ultimate", "Trait_FreeRecast"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "P": {
+   "root": "VexP",
+   "ability": "VexPAbility",
+   "spells": {
+    "VexP": {
+     "script": "VexP",
+     "name": "Doom 'n Gloom",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1600, 1600, 1600, 1600, 1600, 1600, 1600],
+     "castRadius": [],
+     "dataValues": {
+      "GloomDuration": [6, 6, 6, 6, 6, 6, 6],
+      "MaxDoomCD": [15, 15, 15, 15, 15, 15, 15],
+      "DashListenerRange": [1600, 1600, 1600, 1600, 1600, 1600, 1600],
+      "DashLockoutTime": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "GloomCDChamp": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "GloomCDNonChamp": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "FearSlowPercentMax": [0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99],
+      "FearedMinionSpeed": [25, 25, 25, 25, 25, 25, 25],
+      "EFearedMinionSpeed": [5, 5, 5, 5, 5, 5, 5],
+      "FearSlowPercentMin": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "RangeOfMaxFearSlow": [800, 800, 800, 800, 800, 800, 800],
+      "RangeOfMinFearSlow": [250, 250, 250, 250, 250, 250, 250],
+      "APRatio": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25]
+     },
+     "calculations": {
+      "GloomProcCalc": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 40,
+         "mEndValue": 150,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "FearDuration": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.75,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": 0.25,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 9,
+           "mAdditionalBonusAtThisLevel": 0.25,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mAdditionalBonusAtThisLevel": 0.25,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mPrecision": -1,
+       "__type": "GameCalculation"
+      },
+      "{c21c264c}": {
+       "mFormulaParts": [
+        {
+         "mNumber": 25000,
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "DoomCD": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 25,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": -3,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": -3,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": -3,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "GloomMinionMod": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.4,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": 0.05,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 9,
+           "mAdditionalBonusAtThisLevel": 0.05,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mAdditionalBonusAtThisLevel": 0.05,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": 0.05,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_VexP_Tooltip",
+      "nameKey": "Spell_VexP_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mSpellTags": ["Trait_ImmobilizingCCSpell"],
+     "mAnimationName": ""
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": 9446656,
+ "id": 711,
+ "roles": ["mage"]
+}

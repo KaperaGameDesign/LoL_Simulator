@@ -1,0 +1,45 @@
+{
+  "source": "misc:elder",
+  "name": "Aspect of the Dragon",
+  "data": {
+    "BurnMin": 75, "BurnMax": 225, "BurnFromMinute": 25, "BurnStep": 15, "MinutesPerStep": 2, "BurnTicks": 3, "BurnDuration": 2.25,
+    "ExecuteThreshold": 0.2, "ExecuteDelay": 0.5, "ExecuteCooldown": 2
+  },
+  "procs": [
+    {
+      "name": "Burn",
+      "on": "damage",
+      "do": [
+        {
+          "dot": "burn",
+          "perSecond": {"div": [
+            {"min": [{"data": "BurnMax"}, {"add": [
+              {"data": "BurnMin"},
+              {"mul": [{"data": "BurnStep"}, {"floor": {"div": [
+                {"max": [0, {"add": [{"var": "minute"}, {"mul": [{"data": "BurnFromMinute"}, -1]}]}]},
+                {"data": "MinutesPerStep"}
+              ]}}]}
+            ]}]},
+            {"data": "BurnTicks"}
+          ]},
+          "duration": {"data": "BurnDuration"},
+          "firstTick": 0.25,
+          "tick": 1,
+          "damageType": "true"
+        }
+      ],
+      "note": "75 at 25:00, +15 per two minutes up to 225 at 45:00. Damage other than Elder's own triggers ticks at 0.25, 1.25, 2.25 s (wiki A59).",
+      "basis": "wiki"
+    },
+    {
+      "name": "Elder Immolation",
+      "on": "damage",
+      "when": [{"atLeast": [{"data": "ExecuteThreshold"}, {"var": "targetHpAfterPercent"}]}],
+      "cooldown": {"data": "ExecuteCooldown"},
+      "cooldownPerTarget": true,
+      "do": [{"damage": {"var": "targetHpAfter"}, "damageType": "true", "delay": {"data": "ExecuteDelay"}, "label": "execute"}],
+      "note": "execute below 20% max HP after 0.5 s, once per 2 s per target; deals the HP left at the trigger (damage in the 0.5 s before is counted on top)",
+      "basis": "wiki"
+    }
+  ]
+}

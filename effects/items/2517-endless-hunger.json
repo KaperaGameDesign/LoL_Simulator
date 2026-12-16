@@ -1,0 +1,63 @@
+{
+  "source": "item:2517",
+  "controls": [
+    {
+      "id": "feast",
+      "combat": true,
+      "type": "toggle",
+      "label": "Feast: omnivamp after a takedown",
+      "default": false,
+      "assume": true
+    }
+  ],
+  "effects": [
+    {
+      "name": "Famine",
+      "mode": "convert",
+      "stat": "abilityHaste",
+      "value": {
+        "ranged": [
+          {
+            "calc": "{e4d9f16b}"
+          },
+          {
+            "calc": "{87892572}"
+          }
+        ]
+      },
+      "basis": "tooltip; 📖 wiki",
+      "note": "5 + 13% bonus AD (ranged 10%), the item's own AD included"
+    },
+    {
+      "name": "Feast",
+      "mode": "flat",
+      "stat": "omnivamp",
+      "value": {
+        "data": "OmnivampOnTakedown"
+      },
+      "when": "feast",
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Feast",
+      "on": "takedown",
+      "do": [
+        {
+          "stacks": "feast",
+          "add": 1,
+          "max": 1,
+          "duration": {
+            "data": "OmnivampDuration"
+          },
+          "control": "feast",
+          "timeline": "buff",
+          "label": "Feast: omnivamp"
+        }
+      ],
+      "basis": "tooltip",
+      "note": "15% omnivamp for 8 s after a champion takedown; the fight column's checkbox gives it for the whole fight (a takedown before it)"
+    }
+  ]
+}

@@ -1,0 +1,763 @@
+{
+ "alias": "Senna",
+ "name": "Senna",
+ "stats": {
+  "hp": {
+   "base": 530,
+   "perLevel": 89
+  },
+  "hpRegen": {
+   "base": 0.7,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 50,
+   "perLevel": 0
+  },
+  "armor": {
+   "base": 25,
+   "perLevel": 4
+  },
+  "mr": {
+   "base": 33,
+   "perLevel": 1.1
+  },
+  "resource": {
+   "type": 0,
+   "base": 350,
+   "perLevel": 45,
+   "regen": 2.3,
+   "regenPerLevel": 0.14
+  },
+  "moveSpeed": 330,
+  "attackRange": 600,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.4,
+   "perLevelPercent": 2.6
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.55,
+   "mAttackTotalTime": 1.6,
+   "mAttackDelayCastOffsetPercentAttackSpeedRatio": 0.6,
+   "mAttackProbability": 1,
+   "mAttackName": "SennaBasicAttack"
+  },
+  "extra": [
+   {
+    "mAttackName": "SennaBasicAttack2"
+   },
+   {
+    "mAttackName": "SennaBasicAttack3"
+   },
+   {
+    "mAttackName": "SennaBasicAttackSouls"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackCastTime": 0.55,
+    "mAttackTotalTime": 1.6,
+    "mAttackDelayCastOffsetPercentAttackSpeedRatio": 0.6,
+    "mAttackName": "SennaCritAttack"
+   },
+   {
+    "mAttackName": "SennaCritAttack2"
+   }
+  ]
+ },
+ "attackSpells": {
+  "SennaCritAttack": {
+   "script": "SennaCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0,
+   "spellTotalTime": 0,
+   "castFrame": 14,
+   "missileSpeed": 8000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6794,
+   "mAnimationName": "Crit"
+  },
+  "SennaBasicAttack": {
+   "script": "SennaBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0,
+   "spellTotalTime": 0,
+   "castFrame": 14,
+   "missileSpeed": 8000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6794
+  },
+  "SennaBasicAttackSouls": {
+   "script": "SennaBasicAttackSouls",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0,
+   "spellTotalTime": 0,
+   "castFrame": 14,
+   "missileSpeed": 8000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7839,
+   "mAnimationName": "Attack_Passive1"
+  },
+  "SennaCritAttack2": {
+   "script": "SennaCritAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0,
+   "spellTotalTime": 0,
+   "castFrame": 14,
+   "missileSpeed": 8000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6794,
+   "mAnimationName": "Attack3"
+  },
+  "SennaBasicAttack3": {
+   "script": "SennaBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0,
+   "spellTotalTime": 0,
+   "castFrame": 14,
+   "missileSpeed": 8000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6794,
+   "mAnimationName": "Attack3"
+  },
+  "SennaBasicAttack2": {
+   "script": "SennaBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0,
+   "spellTotalTime": 0,
+   "castFrame": 14,
+   "missileSpeed": 8000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6794,
+   "mAnimationName": "Attack2"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "SennaQ",
+   "ability": "SennaQAbility",
+   "spells": {
+    "SennaQ": {
+     "script": "SennaQ",
+     "name": "Piercing Darkness",
+     "cooldown": [15, 15, 15, 15, 15, 15, 15],
+     "cost": [0, 70, 80, 90, 100, 110, 110],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [5, 30, 55, 80, 105, 130, 155],
+      "BaseHeal": [20, 40, 60, 80, 100, 120, 140],
+      "HealAPRatio": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "HealADRatio": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "CDReductionOnHit": [1, 1, 1, 1, 1, 1, 1],
+      "RectangleWidthEnemy": [100, 100, 100, 100, 100, 100, 100],
+      "RectangleWidthAlly": [280, 280, 280, 280, 280, 280, 280],
+      "RectangleLeadDistance": [80, 80, 80, 80, 80, 80, 80],
+      "RectangleRange": [1300, 1300, 1300, 1300, 1300, 1300, 1300],
+      "MaxTargetingRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+      "BaseSlow": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "SlowDuration": [0.75, 1, 1.25, 1.5, 1.75, 2, 2.25],
+      "SlowAPRatio": [0.0007, 0.0007, 0.0007, 0.0007, 0.0007, 0.0007, 0.0007],
+      "BADDamageRatio": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "BADDamageRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalHeal": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseHeal",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "HealAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "HealADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalSlow": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseSlow",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "SlowAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.0015,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SennaQ_Tooltip",
+      "nameKey": "Spell_SennaQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "BaseHeal", "SlowDuration", "Cost"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 24,
+     "mChannelDuration": [1, 1, 1, 1, 1, 1, 1],
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 65,
+     "mAffectsTypeFlags": 24575,
+     "mSpellTags": ["PositiveEffect_Boon", "Trait_MultiTargetAttack", "Trait_DamageAbility", "Trait_ActiveHeal", "Trait_Strike", "Trait_SignatureSpell", "Trait_Target_Directional", "Trait_Ranged_Piercing", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "mCanCompleteCastWithoutTarget": true,
+      "__type": "Target"
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "W": {
+   "root": "SennaW",
+   "ability": "SennaWAbility",
+   "spells": {
+    "SennaW": {
+     "script": "SennaW",
+     "name": "Last Embrace",
+     "cooldown": [11, 11, 11, 11, 11, 11, 11],
+     "cost": [0, 50, 55, 60, 65, 70, 70],
+     "castRange": [1300, 1300, 1300, 1300, 1300, 1300, 1300],
+     "castRadius": [280, 280, 280, 280, 280, 280, 280],
+     "dataValues": {
+      "BaseDamage": [30, 70, 110, 150, 190, 230, 270],
+      "RootDuration": [1, 1.25, 1.5, 1.75, 2, 2.25, 2.5],
+      "DelayTime": [0, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.9,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SennaW_Tooltip",
+      "nameKey": "Spell_SennaW_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "RootDuration", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 12,
+     "missileSpeed": 1000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Camouflage", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1200,
+      "travelTime": null,
+      "width": 70
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "SennaE",
+   "ability": "SennaEAbility",
+   "spells": {
+    "SennaE": {
+     "script": "SennaE",
+     "name": "Curse of the Black Mist",
+     "cooldown": [26, 26, 24.5, 23, 21.5, 20, 20],
+     "cost": [0, 70, 70, 70, 70, 70, 70],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [400, 400, 400, 400, 400, 400, 400],
+     "dataValues": {
+      "BuffDuration": [5.5, 6, 6.5, 7, 7.5, 8, 8.5],
+      "MovementSpeedPercent": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "DefenseRadius": [400, 400, 400, 400, 400, 400, 400],
+      "DurationBeforeRestealth": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "MinAllyduration": [2, 2, 2, 2, 2, 2, 2],
+      "AllyMSMult": [1, 1, 1, 1, 1, 1, 1],
+      "SmokeLinger": [3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5],
+      "SmokeArmTime": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "SmokeRadius": [150, 150, 150, 150, 150, 150, 150],
+      "MSAPRatio": [0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005]
+     },
+     "calculations": {
+      "TotalMS": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MovementSpeedPercent",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "MSAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SennaE_Tooltip",
+      "nameKey": "Spell_SennaE_Name",
+      "costKey": null,
+      "levelUp": ["BuffDuration", "Cooldown"]
+     },
+     "mCastTime": 1,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 40,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["PositiveEffect_Boon", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell3"
+    }
+   }
+  },
+  "R": {
+   "root": "SennaR",
+   "ability": "SennaRAbility",
+   "spells": {
+    "SennaR": {
+     "script": "SennaR",
+     "name": "Dawning Shadow",
+     "cooldown": [140, 140, 120, 100, 100, 100, 100],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {
+      "Damage": [100, 250, 400, 550, 700, 850, 1000],
+      "Shield": [80, 120, 160, 200, 240, 280, 320],
+      "ShieldDuration": [3, 3, 3, 3, 3, 3, 3],
+      "PostCastAnimLock": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "DamageAPRatio": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      "ShieldAPRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "DamageAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1.15,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalShield": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Shield",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "ShieldAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mBuffName": "{e88568f8}",
+         "mIconKey": "%i:sennaScalingIcon%",
+         "mScalingTagKey": "font color='#0bf7de'",
+         "mCoefficient": 1.5,
+         "__type": "BuffCounterByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SennaR_Tooltip",
+      "nameKey": "Spell_SennaR_Name",
+      "costKey": null,
+      "levelUp": ["Damage", "Shield", "Cooldown"]
+     },
+     "spellCastTime": 1,
+     "spellTotalTime": 1,
+     "castFrame": 35,
+     "missileSpeed": 2000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 180,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 16418,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_Boon", "Trait_DamageAbility", "Trait_Shield", "Trait_Ranged_Piercing", "Trait_Melee_BigWindup", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 20000,
+      "travelTime": null,
+      "width": 160
+     }
+    },
+    "SennaRAlly": {
+     "script": "SennaRAlly",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.5,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 40,
+     "missileSpeed": 2000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 180,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 16385,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 20000,
+      "travelTime": null,
+      "width": 1200
+     }
+    },
+    "SennaRWarningMis": {
+     "script": "SennaRWarningMis",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.5,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 30,
+     "missileSpeed": 2000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 180,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 16384,
+     "mSpellTags": ["Trait_Ultimate"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 20000,
+      "travelTime": null,
+      "width": 1200
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "SennaPassive",
+   "ability": "SennaPassiveAbility",
+   "spells": {
+    "SennaPassive": {
+     "script": "SennaPassive",
+     "name": "Absolution",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "ADPerStack": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "StacksForBonus": [20, 20, 20, 20, 20, 20, 20],
+      "SoulDuration": [8, 8, 8, 8, 8, 8, 8],
+      "BonusRange": [20, 20, 20, 20, 20, 20, 20],
+      "CritDamageMod": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      "BonusCritChance": [10, 10, 10, 10, 10, 10, 10],
+      "CritToLifestealConversionPercent": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "SoulDropPercentChance": [0.32, 0.32, 0.32, 0.32, 0.32, 0.32, 0.32],
+      "SoulDropPercentChanceOnSennaKill": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05],
+      "MSStealDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "SoulTravelDistanceBad": [350, 350, 350, 350, 350, 350, 350],
+      "SoulTravelDistanceGood": [-50, -50, -50, -50, -50, -50, -50],
+      "SoulTravelVarianceRadiusInner": [130, 130, 130, 130, 130, 130, 130],
+      "SoulTravelVarianceRadiusOuter": [150, 150, 150, 150, 150, 150, 150],
+      "ChanceForGoodSoul": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "ThreshSoulsToTriggerQuest": [50, 50, 50, 50, 50, 50, 50],
+      "SennaSoulsToTriggerQuest": [100, 100, 100, 100, 100, 100, 100],
+      "QuestRewardForSennaStacks": [40, 40, 40, 40, 40, 40, 40],
+      "QuestRewardSennaAPPerStack": [1, 1, 1, 1, 1, 1, 1],
+      "QuestRewardSennaArmorPerStack": [1, 1, 1, 1, 1, 1, 1],
+      "QuestRewardForThreshStacks": [40, 40, 40, 40, 40, 40, 40],
+      "QuestAssistWindow": [3, 3, 3, 3, 3, 3, 3],
+      "MarkDuration": [4, 4, 4, 4, 4, 4, 4],
+      "ArmorShredDuration": [6, 6, 6, 6, 6, 6, 6]
+     },
+     "calculations": {
+      "BonusOnHitDamage": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mCoefficient": 0.2,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MSSteal": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.1,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": 0.05,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 9,
+           "mAdditionalBonusAtThisLevel": 0.05,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "{bb59ad08}": {
+       "mFormulaParts": [
+        {
+         "mBuffName": "{e88568f8}",
+         "mDataValue": "ADPerStack",
+         "__type": "BuffCounterByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BonusCurentHealthDamage": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 1,
+         "mInitialBonusPerLevel": 1,
+         "mBreakpoints": [
+          {
+           "mLevel": 11,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "DebuffDuration": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 6,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": -1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": -1,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "CriticalDamage": {
+       "mExpandedTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mStat": 9,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SennaPassive_Tooltip",
+      "nameKey": "Spell_SennaPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 235,
+ "roles": ["support", "marksman"]
+}

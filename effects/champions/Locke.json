@@ -1,0 +1,19 @@
+{
+  "source": "champion:Locke",
+  "spell": "W",
+  "controls": [
+    {"id": "sealed", "label": "Sealed Champions (Purgatory)", "type": "number", "default": 0, "uiDefault": 0, "max": 50},
+    {"id": "ignition", "label": "Soul Ignition", "type": "toggle", "internal": true, "combat": true, "combatMax": false, "default": false}
+  ],
+  "effects": [
+    {
+      "name": "Soul Ignition: attack speed",
+      "mode": "flat",
+      "stat": "attackSpeed",
+      "value": {"calc": "AttackSpeed"},
+      "when": "ignition",
+      "basis": "PBE Locke W, wiki"
+    }
+  ],
+  "notModeled": ["Soul Ignition movement speed"]
+}

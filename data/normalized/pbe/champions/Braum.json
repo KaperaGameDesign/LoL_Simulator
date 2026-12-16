@@ -1,0 +1,884 @@
+{
+ "alias": "Braum",
+ "name": "Braum",
+ "stats": {
+  "hp": {
+   "base": 610,
+   "perLevel": 112
+  },
+  "hpRegen": {
+   "base": 1.7,
+   "perLevel": 0.2
+  },
+  "ad": {
+   "base": 55,
+   "perLevel": 3.2
+  },
+  "armor": {
+   "base": 35,
+   "perLevel": 5
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 311,
+   "perLevel": 45,
+   "regen": 1.4,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 335,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.644,
+   "ratio": 0.644,
+   "perLevelPercent": 3.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.07,
+   "mAttackProbability": 1
+  },
+  "extra": [
+   {
+    "mAttackName": "BraumBasicAttack2"
+   },
+   {
+    "mAttackName": "BraumBasicAttack3"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.07
+   }
+  ]
+ },
+ "attackSpells": {
+  "BraumBasicAttack3": {
+   "script": "BraumBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 9.5,
+   "missileSpeed": 0,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack3"
+  },
+  "BraumBasicAttack2": {
+   "script": "BraumBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 9.5,
+   "missileSpeed": 0,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  },
+  "BraumCritAttack": {
+   "script": "BraumCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 10,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  },
+  "BraumBasicAttackShieldOverride": {
+   "script": "BraumBasicAttackShieldOverride",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 11,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Spell3_Attack"
+  },
+  "BraumBasicAttackPassiveOverride": {
+   "script": "BraumBasicAttackPassiveOverride",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 11,
+   "missileSpeed": 347.799988,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack_Passive1"
+  },
+  "BraumBasicAttack": {
+   "script": "BraumBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 11,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  },
+  "BraumBasicAttackTower": {
+   "script": "BraumBasicAttackTower",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 11,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack_Turret"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "BraumQ",
+   "ability": "BraumQAbility",
+   "spells": {
+    "BraumQ": {
+     "script": "BraumQ",
+     "name": "Winter's Bite",
+     "cooldown": [8.5, 8, 7.5, 7, 6.5, 6, 5.5],
+     "cost": [0, 45, 50, 55, 60, 65, 70],
+     "castRange": [200000, 200000, 200000, 200000, 200000, 200000, 200000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [30, 75, 120, 165, 210, 255, 300],
+      "MaxHPDamageValue": [0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025],
+      "InitialSlow": [70, 70, 70, 70, 70, 70, 70],
+      "MinSlow": [30, 30, 30, 30, 30, 30, 30],
+      "SlowDuration": [2, 2, 2, 2, 2, 2, 2],
+      "MissileRange": [1050, 1050, 1050, 1050, 1050, 1050, 1050],
+      "DebuffDuration": [4, 4, 4, 4, 4, 4, 4]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mDataValue": "MaxHPDamageValue",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [30, 75, 120, 165, 210, 255, 300],
+      [70, 70, 70, 70, 70, 70, 70],
+      [30, 30, 30, 30, 30, 30, 30],
+      [0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02],
+      [2, 2, 2, 2, 2, 2, 2],
+      [1050, 1050, 1050, 1050, 1050, 1050, 1050],
+      [4, 4, 4, 4, 4, 4, 4],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_BraumQ_Tooltip",
+      "nameKey": "Spell_BraumQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.3889,
+     "spellTotalTime": 1.3334,
+     "castFrame": 8,
+     "missileSpeed": 1100,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 70,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Ranged_StopsFirstHit"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "BraumQHit": {
+     "script": "BraumQHit",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "BraumQMissile": {
+     "script": "BraumQMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1050, 1050, 1050, 1050, 1050, 1050, 1050],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [75, 250, 425, 600, 0, 0, 175],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.375,
+     "spellTotalTime": 1.5,
+     "castFrame": 1,
+     "missileSpeed": 1700,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1700,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "BraumQSlow": {
+     "script": "BraumQSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "BraumW",
+   "ability": "BraumWAbility",
+   "spells": {
+    "BraumW": {
+     "script": "BraumW",
+     "name": "Stand Behind Me",
+     "cooldown": [13, 12, 11, 10, 9, 8, 7],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [650, 650, 650, 650, 650, 650, 650],
+     "dataValues": {
+      "RangedDamageThreshold": [400, 400, 400, 400, 400, 400, 400],
+      "AllyArmorPercent": [0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12],
+      "BraumArmorPercent": [0.36, 0.36, 0.36, 0.36, 0.36, 0.36, 0.36],
+      "BaseResists": [15, 20, 25, 30, 35, 40, 45],
+      "Duration": [3, 3, 3, 3, 3, 3, 3],
+      "BonusDashSpeed": [750, 750, 750, 750, 750, 750, 750]
+     },
+     "calculations": {
+      "GrantedAllyArmor": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseResists",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 1,
+         "mStatFormula": 2,
+         "mDataValue": "AllyArmorPercent",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "GrantedAllyMR": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseResists",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 6,
+         "mStatFormula": 2,
+         "mDataValue": "AllyArmorPercent",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "GrantedBraumArmor": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseResists",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 1,
+         "mStatFormula": 2,
+         "mDataValue": "BraumArmorPercent",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "GrantedBraumMR": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseResists",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 6,
+         "mStatFormula": 2,
+         "mDataValue": "BraumArmorPercent",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [3, 3, 3, 3, 3, 3, 3],
+      [750, 750, 750, 750, 750, 750, 750],
+      [],
+      [],
+      [],
+      [40, 40, 40, 40, 40, 40, 40],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_BraumW_Tooltip",
+      "nameKey": "Spell_BraumW_Name",
+      "costKey": null,
+      "levelUp": ["BaseResists", "Cooldown"]
+     },
+     "castFrame": 7.935,
+     "missileSpeed": 1500,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "PositiveEffect_Boon"],
+     "mAnimationName": "Spell2"
+    },
+    "BraumWDummySpell": {
+     "script": "BraumWDummySpell",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [15, 30, 45, 60, 0, 0, 15],
+      [0, 10, 20, 30, 0, 0, 10],
+      [6, 6, 6, 6, 0, 0, 0],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 13,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "PositiveEffect_Boon"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": ""
+    },
+    "BraumWPassiveStatsDoubler": {
+     "script": "BraumWPassiveStatsDoubler",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "BraumE",
+   "ability": "BraumEAbility",
+   "spells": {
+    "BraumE": {
+     "script": "BraumE",
+     "name": "Unbreakable",
+     "cooldown": [18, 16, 14, 12, 10, 8, 8],
+     "cost": [0, 30, 35, 40, 45, 50, 55],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [350, 350, 350, 350, 350, 350, 350],
+     "dataValues": {
+      "RangedReflect": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "ShieldHoldDuration": [2.75, 3, 3.25, 3.5, 3.75, 4, 4.25],
+      "ShieldFacingDRAmount": [30, 35, 40, 45, 50, 55, 60],
+      "MoveSpeedPercent": [10, 10, 10, 10, 10, 10, 10]
+     },
+     "calculations": {},
+     "effectAmount": [
+      [],
+      [2.75, 3, 3.25, 3.5, 3.75, 4, 4.25],
+      [30, 35, 40, 45, 50, 55, 60],
+      [10, 10, 10, 10, 10, 10, 10],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_BraumE_Tooltip",
+      "nameKey": "Spell_BraumE_Name",
+      "costKey": null,
+      "levelUp": ["ShieldHoldDuration", "ShieldFacingDRAmount", "Cooldown", "Cost"]
+     },
+     "mCastTime": 0.01,
+     "castFrame": 7.5,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 700,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_Parry", "Trait_SignatureSpell"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     }
+    },
+    "BraumEMSBoost": {
+     "script": "BraumEMSBoost",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "BraumEShieldBuff": {
+     "script": "BraumEShieldBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "BraumRWrapper",
+   "ability": "BraumRWrapperAbility",
+   "spells": {
+    "BraumRWrapper": {
+     "script": "BraumRWrapper",
+     "name": "Glacial Fissure",
+     "cooldown": [130, 130, 115, 100, 85, 85, 85],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [50, 150, 250, 350, 450, 550, 650],
+      "KnockupDuration": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "FirstKnockupDuration": [0.5, 1, 1.5, 2, 2.5, 3, 3.5],
+      "MoveSpeedMod": [30, 40, 50, 60, 70, 80, 90],
+      "SlowZoneDuration": [4, 4, 4, 4, 4, 4, 4],
+      "SlowDebuffDuration": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "MinKnockup": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "MaxKnockup": [0.5, 1, 1.5, 2, 2.5, 3, 3.5],
+      "MaxKnockupRatio": [0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.6,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_BraumRWrapper_Tooltip",
+      "nameKey": "Spell_BraumRWrapper_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "FirstKnockupDuration", "MoveSpeedMod", "Cooldown"]
+     },
+     "mCastTime": 0.5,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "spell4"
+    },
+    "BraumRMissile": {
+     "script": "BraumRMissile",
+     "name": null,
+     "cooldown": [160, 140, 120, 100, 9, 9, 9],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 150, 250, 350, 0, 0, 100],
+      [0.3, 0.3, 0.3, 0.3, 0, 0, 0],
+      [4, 4, 4, 4, 0, 0, 0],
+      [60, 60, 60, 60, 0, 0, 0],
+      [1.5, 1.5, 1.5, 1.5, 0, 0, 0],
+      [1.5, 1.5, 1.5, 1.5, 0, 0, 0],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.375,
+     "spellTotalTime": 1.5,
+     "castFrame": 1,
+     "missileSpeed": 1400,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 115,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1400,
+      "travelTime": null,
+      "width": 115
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "BraumPassive",
+   "ability": "BraumPassiveAbility",
+   "spells": {
+    "BraumPassive": {
+     "script": "BraumPassive",
+     "name": "Concussive Blows",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "StackDuration": [4, 4, 4, 4, 4, 4, 4],
+      "StackCap": [4, 4, 4, 4, 4, 4, 4],
+      "AlreadyStunnedDamageAmp": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "values": [16, 26, 36, 46, 56, 66, 76, 86, 96, 106, 116, 126, 136, 146, 156, 166, 176, 186, 196, 206, 216, 226, 236, 246, 256, 266, 276, 286, 296, 306, 316],
+         "__type": "ByCharLevelFormulaCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "OnHitDamage": {
+       "mMultiplier": {
+        "mDataValue": "AlreadyStunnedDamageAmp",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      },
+      "StunCD": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 8,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": -2,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": -2,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "StunDuration": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 1.25,
+         "mBreakpoints": [
+          {
+           "mLevel": 7,
+           "mAdditionalBonusAtThisLevel": 0.25,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mAdditionalBonusAtThisLevel": 0.25,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mPrecision": 2,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_BraumPassive_Tooltip",
+      "nameKey": "Spell_BraumPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mSpellTags": ["Trait_ImmobilizingCCSpell"]
+    },
+    "BraumMark": {
+     "script": "BraumMark",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "BraumMarkStunReduction": {
+     "script": "BraumMarkStunReduction",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "BraumStunDebuff": {
+     "script": "BraumStunDebuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 201,
+ "roles": ["tank", "support"]
+}

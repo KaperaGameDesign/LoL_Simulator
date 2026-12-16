@@ -1,0 +1,7 @@
+[
+  {
+    "name":"Q AA R1 E1 E2 W AA R2 Q AA",
+    "description":"Walk out after Q. Chain R1 and both casts of E before spending the next Kama.",
+    "timeline":[{"do":"Q"},{"do":"AA"},{"do":"R"},{"do":"E"},{"do":"E"},{"do":"W"},{"do":"AA"},{"do":"R"},{"do":"Q"},{"do":"AA"}]
+  }
+]

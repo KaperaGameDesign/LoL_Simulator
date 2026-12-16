@@ -1,0 +1,102 @@
+{
+  "source": "rune:8140",
+  "controls": [
+    {
+      "id": "mementos",
+      "type": "number",
+      "label": "Mementos (champion takedowns)",
+      "default": 0,
+      "max": {
+        "data": "MaxStacks"
+      }
+    }
+  ],
+  "values": [
+    {
+      "label": "trinket haste",
+      "value": {
+        "mul": [
+          {
+            "data": "TrinketAH"
+          },
+          {
+            "var": "mementos"
+          }
+        ]
+      },
+      "unit": "haste",
+      "note": "6 per memento, up to 18 (summoner haste instead only in modes without trinkets)"
+    },
+    {
+      "label": "Stealth Ward recharge",
+      "value": {
+        "div": [
+          {
+            "mul": [
+              {
+                "byLevel": [
+                  180,
+                  90
+                ]
+              },
+              100
+            ]
+          },
+          {
+            "add": [
+              100,
+              {
+                "mul": [
+                  {
+                    "data": "TrinketAH"
+                  },
+                  {
+                    "var": "mementos"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "unit": "s",
+      "note": "180–90 s by level (item 3340 data) with the haste"
+    },
+    {
+      "label": "Oracle Lens recharge",
+      "value": {
+        "div": [
+          {
+            "mul": [
+              {
+                "byLevel": [
+                  160,
+                  100
+                ]
+              },
+              100
+            ]
+          },
+          {
+            "add": [
+              100,
+              {
+                "mul": [
+                  {
+                    "data": "TrinketAH"
+                  },
+                  {
+                    "var": "mementos"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "unit": "s",
+      "note": "160–100 s by level (item 3364 data) with the haste"
+    }
+  ],
+  "basis": "tooltip; trinket recharge times from the items' data, linear by level"
+}

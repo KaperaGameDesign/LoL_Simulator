@@ -1,0 +1,1439 @@
+{
+ "scenario": {
+  "name": "Xerath lvl 11: E, W (center), Q, R (all shots)",
+  "champion": "Xerath",
+  "level": 11,
+  "ranks": {
+   "Q": 5,
+   "W": 3,
+   "E": 1,
+   "R": 2
+  },
+  "items": [
+   3020,
+   4645,
+   3089
+  ],
+  "runes": [
+   5008,
+   5008,
+   5001
+  ],
+  "target": {
+   "hp": 3500,
+   "armor": 80,
+   "mr": 60
+  },
+  "distance": 1000,
+  "burst": "E W Q R",
+  "marginal": true
+ },
+ "result": {
+  "name": "Xerath lvl 11: E, W (center), Q, R (all shots)",
+  "dataVersion": "17.1.8460050+branch.main.content.beta",
+  "targetDamage": {
+   "all": 2779.1012556390974,
+   "champions": 2779.1012556390974,
+   "breakdown": [
+    {
+     "target": 0,
+     "damage": 2779.101255639098,
+     "sources": [
+      {
+       "key": "champion:Xerath:R",
+       "label": "R Rite of the Arcane",
+       "damage": 1789.4375939849624,
+       "hits": 5
+      },
+      {
+       "key": "champion:Xerath:W",
+       "label": "W Eye of Destruction (center)",
+       "damage": 423.6561428571428,
+       "hits": 1
+      },
+      {
+       "key": "champion:Xerath:Q",
+       "label": "Q Arcanopulse",
+       "damage": 399.89473684210526,
+       "hits": 1
+      },
+      {
+       "key": "champion:Xerath:E",
+       "label": "E Shocking Orb",
+       "damage": 166.11278195488723,
+       "hits": 1
+      }
+     ]
+    }
+   ]
+  },
+  "totalDamage": 2779.1012556390974,
+  "duration": 5.040714,
+  "measurementStart": 0,
+  "pendingStart": false,
+  "countedDamages": [
+   {
+    "t": 0.964286,
+    "key": "champion:Xerath:E",
+    "label": "E Shocking Orb",
+    "type": "magic",
+    "raw": 220.93,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.7518796992481203,
+    "final": 166.11278195488723,
+    "parts": [
+     {
+      "key": "champion:Xerath:E",
+      "label": "E Shocking Orb",
+      "value": 166.11278195488723
+     }
+    ],
+    "tags": [
+     "ActiveSpell"
+    ],
+    "slot": "E",
+    "launchDistance": 1000,
+    "distance": 1000,
+    "hpAfter": 3333.8872180451126,
+    "activation": 0,
+    "target": 0,
+    "instance": 1,
+    "cause": [],
+    "targetArmor": 80,
+    "targetMr": 60
+   },
+   {
+    "t": 1,
+    "key": "champion:Xerath:W",
+    "label": "W Eye of Destruction (center)",
+    "type": "magic",
+    "raw": 563.46267,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.7518796992481203,
+    "final": 423.6561428571428,
+    "parts": [
+     {
+      "key": "champion:Xerath:W",
+      "label": "W Eye of Destruction (center)",
+      "value": 423.6561428571428
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "W",
+    "distance": 1000,
+    "hpAfter": 2910.23107518797,
+    "activation": 1,
+    "target": 0,
+    "instance": 2,
+    "cause": [],
+    "targetArmor": 80,
+    "targetMr": 60
+   },
+   {
+    "t": 1.540714,
+    "key": "champion:Xerath:Q",
+    "label": "Q Arcanopulse",
+    "type": "magic",
+    "raw": 531.86,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.7518796992481203,
+    "final": 399.89473684210526,
+    "parts": [
+     {
+      "key": "champion:Xerath:Q",
+      "label": "Q Arcanopulse",
+      "value": 399.89473684210526
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "Q",
+    "distance": 1000,
+    "hpAfter": 2510.3363383458645,
+    "activation": 2,
+    "target": 0,
+    "instance": 3,
+    "cause": [],
+    "targetArmor": 80,
+    "targetMr": 60
+   },
+   {
+    "t": 2.640714,
+    "key": "champion:Xerath:R",
+    "label": "R shot 1",
+    "type": "magic",
+    "raw": 370.93,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.7518796992481203,
+    "final": 278.89473684210526,
+    "parts": [
+     {
+      "key": "champion:Xerath:R",
+      "label": "R shot 1",
+      "value": 278.89473684210526
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "R",
+    "distance": 1000,
+    "hpAfter": 2231.4416015037596,
+    "activation": 3,
+    "target": 0,
+    "instance": 5,
+    "cause": [],
+    "targetArmor": 80,
+    "targetMr": 60
+   },
+   {
+    "t": 3.240714,
+    "key": "champion:Xerath:R",
+    "label": "R shot 2 (+1 stacks)",
+    "type": "magic",
+    "raw": 412.7,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.7518796992481203,
+    "final": 310.30075187969925,
+    "parts": [
+     {
+      "key": "champion:Xerath:R",
+      "label": "R shot 2 (+1 stacks)",
+      "value": 310.30075187969925
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "R",
+    "distance": 1000,
+    "hpAfter": 1921.1408496240604,
+    "activation": 3,
+    "target": 0,
+    "instance": 6,
+    "cause": [],
+    "targetArmor": 80,
+    "targetMr": 60
+   },
+   {
+    "t": 3.840714,
+    "key": "champion:Xerath:R",
+    "label": "R shot 3 (+2 stacks)",
+    "type": "magic",
+    "raw": 454.47,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.7518796992481203,
+    "final": 341.70676691729324,
+    "parts": [
+     {
+      "key": "champion:Xerath:R",
+      "label": "R shot 3 (+2 stacks)",
+      "value": 341.70676691729324
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "R",
+    "distance": 1000,
+    "hpAfter": 1579.4340827067672,
+    "activation": 3,
+    "target": 0,
+    "instance": 7,
+    "cause": [],
+    "targetArmor": 80,
+    "targetMr": 60
+   },
+   {
+    "t": 4.440714,
+    "key": "champion:Xerath:R",
+    "label": "R shot 4 (+3 stacks)",
+    "type": "magic",
+    "raw": 496.24,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.7518796992481203,
+    "final": 373.1127819548872,
+    "parts": [
+     {
+      "key": "champion:Xerath:R",
+      "label": "R shot 4 (+3 stacks)",
+      "value": 373.1127819548872
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "R",
+    "distance": 1000,
+    "hpAfter": 1206.3213007518798,
+    "activation": 3,
+    "target": 0,
+    "instance": 8,
+    "cause": [],
+    "targetArmor": 80,
+    "targetMr": 60
+   },
+   {
+    "t": 5.040714,
+    "key": "champion:Xerath:R",
+    "label": "R shot 5 (+4 stacks)",
+    "type": "magic",
+    "raw": 538.01,
+    "dealtMult": 1,
+    "receivedMult": 1.2,
+    "resistMult": 0.7518796992481203,
+    "final": 485.4225563909774,
+    "parts": [
+     {
+      "key": "champion:Xerath:R",
+      "label": "R shot 5 (+4 stacks)",
+      "value": 404.51879699248116
+     },
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 80.90375939849623
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "R",
+    "amplifiers": [
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 0.2,
+      "bucket": "multiplicative"
+     }
+    ],
+    "distance": 1000,
+    "hpAfter": 720.8987443609026,
+    "activation": 3,
+    "target": 0,
+    "instance": 9,
+    "cause": [],
+    "targetArmor": 80,
+    "targetMr": 60
+   }
+  ],
+  "movement": {
+   "mode": "approach",
+   "reactionMs": 0,
+   "initial": 1000,
+   "distance": 1000,
+   "walked": 0,
+   "segments": [],
+   "energy": []
+  },
+  "combatStartAt": null,
+  "dps": 551.3308740863094,
+  "byType": {
+   "physical": 0,
+   "magic": 2779.1012556390974,
+   "true": 0
+  },
+  "targetHp": {
+   "max": 3500,
+   "left": 720.8987443609026
+  },
+  "targets": [
+   {
+    "name": "target",
+    "secondary": false,
+    "max": 3500,
+    "left": 720.8987443609026,
+    "damage": 2779.1012556390974
+   }
+  ],
+  "killedAt": null,
+  "mana": {
+   "start": 593.05,
+   "spent": 380,
+   "left": 227.03294063599992
+  },
+  "stats": {
+   "hp": 1615.15,
+   "mana": 593.05,
+   "ad": 81.325,
+   "ap": 335.4,
+   "attackSpeed": 0.7325875000000001,
+   "magicPenFlat": 27
+  },
+  "bySource": [
+   {
+    "key": "champion:Xerath:R",
+    "label": "R Rite of the Arcane",
+    "damage": 1708.5338345864661,
+    "share": 0.6147792676210218
+   },
+   {
+    "key": "champion:Xerath:W",
+    "label": "W Eye of Destruction",
+    "damage": 423.6561428571428,
+    "share": 0.15244357937570593
+   },
+   {
+    "key": "champion:Xerath:Q",
+    "label": "Q Arcanopulse",
+    "damage": 399.89473684210526,
+    "share": 0.14389354689062714
+   },
+   {
+    "key": "champion:Xerath:E",
+    "label": "E Shocking Orb",
+    "damage": 166.11278195488723,
+    "share": 0.05977212295443586
+   },
+   {
+    "key": "item:4645",
+    "label": "Shadowflame",
+    "damage": 80.90375939849623,
+    "share": 0.02911148315820942
+   }
+  ],
+  "spans": [
+   {
+    "activation": 0,
+    "row": "E",
+    "name": "E Shocking Orb",
+    "free": 0,
+    "start": 0,
+    "distance": 1000,
+    "busyEnd": 0.25,
+    "casts": [
+     {
+      "t": 0.25,
+      "text": "E Shocking Orb cast"
+     }
+    ]
+   },
+   {
+    "activation": 1,
+    "row": "W",
+    "name": "W Eye of Destruction",
+    "free": 0.25,
+    "start": 0.25,
+    "distance": 1000,
+    "busyEnd": 0.5,
+    "casts": [
+     {
+      "t": 0.5,
+      "text": "W Eye of Destruction cast"
+     }
+    ]
+   },
+   {
+    "activation": 2,
+    "row": "Q",
+    "name": "Q Arcanopulse (charge 0.536 s)",
+    "free": 0.5,
+    "start": 0.5,
+    "distance": 1000,
+    "busyEnd": 1.5407142857142857,
+    "casts": [
+     {
+      "t": 0.5,
+      "text": "Q charge started"
+     },
+     {
+      "t": 1.040714,
+      "text": "Q Arcanopulse cast"
+     }
+    ]
+   },
+   {
+    "activation": 3,
+    "row": "R",
+    "name": "R Rite of the Arcane (5 shots)",
+    "free": 1.5407142857142857,
+    "start": 1.5407142857142857,
+    "distance": 1000,
+    "busyEnd": 4.440714285714286,
+    "casts": [
+     {
+      "t": 1.5407142857142857,
+      "text": "R Rite of the Arcane cast"
+     }
+    ]
+   }
+  ],
+  "buffs": [
+   {
+    "source": "item:4645",
+    "label": "Shadowflame: Cinderbloom",
+    "start": 5.040714,
+    "end": 5.040714
+   }
+  ],
+  "forms": [],
+  "statSamples": [
+   {
+    "t": 0,
+    "stats": {
+     "ad": 81.325,
+     "ap": 335.4,
+     "armor": 63.243,
+     "mr": 41.408,
+     "hp": 1615.15,
+     "attackSpeed": 0.733,
+     "abilityHaste": 0,
+     "moveSpeed": 385,
+     "critChance": 0,
+     "lethality": 0,
+     "magicPenFlat": 27,
+     "magicPenPercent": 0,
+     "armorPenPercent": 0,
+     "attackRange": 525
+    }
+   }
+  ],
+  "endState": {
+   "at": 4.440714285714286,
+   "wait": {
+    "AA": 0,
+    "Q": 1.5999999999999996,
+    "W": 8.059285714285714,
+    "E": 8.809285714285714,
+    "R": 114.9999997142857,
+    "item:3020": 0,
+    "item:4645": 0,
+    "item:3089": 0
+   }
+  },
+  "marginal": [
+   {
+    "key": "item:3089",
+    "label": "Rabadon's Deathcap",
+    "metric": "damage",
+    "without": 1889.8754887218042,
+    "delta": 889.2257669172931,
+    "share": 0.3199688262933773,
+    "heal": {
+     "metric": "heal",
+     "without": 10.410334588500003,
+     "delta": 0,
+     "share": 0
+    }
+   },
+   {
+    "key": "item:4645",
+    "label": "Shadowflame",
+    "metric": "damage",
+    "without": 1923.8885270270273,
+    "delta": 855.2127286120702,
+    "share": 0.3077299637344091,
+    "heal": {
+     "metric": "heal",
+     "without": 10.410334588500003,
+     "delta": 0,
+     "share": 0
+    }
+   },
+   {
+    "key": "item:3020",
+    "label": "Sorcerer's Shoes",
+    "metric": "damage",
+    "without": 2549.1066689655177,
+    "delta": 229.9945866735797,
+    "share": 0.0827586206896549,
+    "heal": {
+     "metric": "heal",
+     "without": 10.410334588500003,
+     "delta": 0,
+     "share": 0
+    }
+   },
+   {
+    "key": "rune:5008",
+    "label": "Adaptive Force",
+    "metric": "damage",
+    "without": 2732.3579962406016,
+    "delta": 46.743259398495894,
+    "share": 0.01681955967010873,
+    "heal": {
+     "metric": "heal",
+     "without": 10.410334588500003,
+     "delta": 0,
+     "share": 0
+    }
+   },
+   {
+    "key": "rune:5001",
+    "label": "Health Scaling",
+    "metric": "damage",
+    "without": 2779.1012556390974,
+    "delta": 0,
+    "share": 0,
+    "heal": {
+     "metric": "heal",
+     "without": 10.410334588500003,
+     "delta": 0,
+     "share": 0
+    }
+   }
+  ],
+  "totalHeal": 10.410334588500003,
+  "hps": 2.0652500000000007,
+  "healBySource": [
+   {
+    "key": "vamp:regen",
+    "label": "Base health regen",
+    "heal": 10.410334588500003,
+    "share": 1,
+    "via": [
+     "regen"
+    ],
+    "effective": 0
+   }
+  ],
+  "heals": [
+   {
+    "t": 1,
+    "from": 0,
+    "key": "vamp:regen",
+    "label": "Health regen",
+    "kind": "regen",
+    "final": 2.0652500000000003,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "vamp:regen",
+      "label": "Base health regen",
+      "value": 2.0652500000000003,
+      "via": "regen"
+     }
+    ],
+    "activation": 3
+   },
+   {
+    "t": 2.040714,
+    "from": 1,
+    "key": "vamp:regen",
+    "label": "Health regen",
+    "kind": "regen",
+    "final": 2.1493345885000004,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "vamp:regen",
+      "label": "Base health regen",
+      "value": 2.1493345885000004,
+      "via": "regen"
+     }
+    ],
+    "activation": -1
+   },
+   {
+    "t": 3.240714,
+    "from": 2.040714,
+    "key": "vamp:regen",
+    "label": "Health regen",
+    "kind": "regen",
+    "final": 2.478300000000001,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "vamp:regen",
+      "label": "Base health regen",
+      "value": 2.478300000000001,
+      "via": "regen"
+     }
+    ],
+    "activation": -1
+   },
+   {
+    "t": 4.440714,
+    "from": 3.240714,
+    "key": "vamp:regen",
+    "label": "Health regen",
+    "kind": "regen",
+    "final": 2.4783,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "vamp:regen",
+      "label": "Base health regen",
+      "value": 2.4783,
+      "via": "regen"
+     }
+    ],
+    "activation": -1
+   },
+   {
+    "t": 5.040714,
+    "from": 4.440714,
+    "key": "vamp:regen",
+    "label": "Health regen",
+    "kind": "regen",
+    "final": 1.2391500000000013,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "vamp:regen",
+      "label": "Base health regen",
+      "value": 1.2391500000000013,
+      "via": "regen"
+     }
+    ],
+    "activation": -1
+   }
+  ],
+  "self": {
+   "startHp": 1615.2,
+   "minHp": 1615.15,
+   "endHp": 1615.15,
+   "diedAt": null,
+   "damageTaken": 0,
+   "absorbed": 0,
+   "struck": 0,
+   "redirected": 0,
+   "attackReduced": 0,
+   "effectiveHeal": 0,
+   "overheal": 10.410334588500003,
+   "shieldsGiven": 0,
+   "shieldBySource": [],
+   "multipliers": {
+    "selfHeal": 1,
+    "selfShield": 1,
+    "allyHeal": 1,
+    "allyShield": 1
+   }
+  },
+  "ally": {
+   "heal": 0,
+   "shield": 0,
+   "hps": 0,
+   "bySource": [],
+   "effects": []
+  },
+  "shields": [],
+  "hpSamples": [
+   {
+    "t": 0,
+    "hp": 1615.2,
+    "max": 1615.2,
+    "shield": 0
+   }
+  ],
+  "damages": [
+   {
+    "t": 0.964286,
+    "key": "champion:Xerath:E",
+    "label": "E Shocking Orb",
+    "type": "magic",
+    "raw": 220.93,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.7518796992481203,
+    "final": 166.11278195488723,
+    "parts": [
+     {
+      "key": "champion:Xerath:E",
+      "label": "E Shocking Orb",
+      "value": 166.11278195488723
+     }
+    ],
+    "tags": [
+     "ActiveSpell"
+    ],
+    "slot": "E",
+    "launchDistance": 1000,
+    "distance": 1000,
+    "hpAfter": 3333.8872180451126,
+    "activation": 0,
+    "target": 0,
+    "instance": 1,
+    "cause": [],
+    "targetArmor": 80,
+    "targetMr": 60
+   },
+   {
+    "t": 1,
+    "key": "champion:Xerath:W",
+    "label": "W Eye of Destruction (center)",
+    "type": "magic",
+    "raw": 563.46267,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.7518796992481203,
+    "final": 423.6561428571428,
+    "parts": [
+     {
+      "key": "champion:Xerath:W",
+      "label": "W Eye of Destruction (center)",
+      "value": 423.6561428571428
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "W",
+    "distance": 1000,
+    "hpAfter": 2910.23107518797,
+    "activation": 1,
+    "target": 0,
+    "instance": 2,
+    "cause": [],
+    "targetArmor": 80,
+    "targetMr": 60
+   },
+   {
+    "t": 1.540714,
+    "key": "champion:Xerath:Q",
+    "label": "Q Arcanopulse",
+    "type": "magic",
+    "raw": 531.86,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.7518796992481203,
+    "final": 399.89473684210526,
+    "parts": [
+     {
+      "key": "champion:Xerath:Q",
+      "label": "Q Arcanopulse",
+      "value": 399.89473684210526
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "Q",
+    "distance": 1000,
+    "hpAfter": 2510.3363383458645,
+    "activation": 2,
+    "target": 0,
+    "instance": 3,
+    "cause": [],
+    "targetArmor": 80,
+    "targetMr": 60
+   },
+   {
+    "t": 2.640714,
+    "key": "champion:Xerath:R",
+    "label": "R shot 1",
+    "type": "magic",
+    "raw": 370.93,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.7518796992481203,
+    "final": 278.89473684210526,
+    "parts": [
+     {
+      "key": "champion:Xerath:R",
+      "label": "R shot 1",
+      "value": 278.89473684210526
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "R",
+    "distance": 1000,
+    "hpAfter": 2231.4416015037596,
+    "activation": 3,
+    "target": 0,
+    "instance": 5,
+    "cause": [],
+    "targetArmor": 80,
+    "targetMr": 60
+   },
+   {
+    "t": 3.240714,
+    "key": "champion:Xerath:R",
+    "label": "R shot 2 (+1 stacks)",
+    "type": "magic",
+    "raw": 412.7,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.7518796992481203,
+    "final": 310.30075187969925,
+    "parts": [
+     {
+      "key": "champion:Xerath:R",
+      "label": "R shot 2 (+1 stacks)",
+      "value": 310.30075187969925
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "R",
+    "distance": 1000,
+    "hpAfter": 1921.1408496240604,
+    "activation": 3,
+    "target": 0,
+    "instance": 6,
+    "cause": [],
+    "targetArmor": 80,
+    "targetMr": 60
+   },
+   {
+    "t": 3.840714,
+    "key": "champion:Xerath:R",
+    "label": "R shot 3 (+2 stacks)",
+    "type": "magic",
+    "raw": 454.47,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.7518796992481203,
+    "final": 341.70676691729324,
+    "parts": [
+     {
+      "key": "champion:Xerath:R",
+      "label": "R shot 3 (+2 stacks)",
+      "value": 341.70676691729324
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "R",
+    "distance": 1000,
+    "hpAfter": 1579.4340827067672,
+    "activation": 3,
+    "target": 0,
+    "instance": 7,
+    "cause": [],
+    "targetArmor": 80,
+    "targetMr": 60
+   },
+   {
+    "t": 4.440714,
+    "key": "champion:Xerath:R",
+    "label": "R shot 4 (+3 stacks)",
+    "type": "magic",
+    "raw": 496.24,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.7518796992481203,
+    "final": 373.1127819548872,
+    "parts": [
+     {
+      "key": "champion:Xerath:R",
+      "label": "R shot 4 (+3 stacks)",
+      "value": 373.1127819548872
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "R",
+    "distance": 1000,
+    "hpAfter": 1206.3213007518798,
+    "activation": 3,
+    "target": 0,
+    "instance": 8,
+    "cause": [],
+    "targetArmor": 80,
+    "targetMr": 60
+   },
+   {
+    "t": 5.040714,
+    "key": "champion:Xerath:R",
+    "label": "R shot 5 (+4 stacks)",
+    "type": "magic",
+    "raw": 538.01,
+    "dealtMult": 1,
+    "receivedMult": 1.2,
+    "resistMult": 0.7518796992481203,
+    "final": 485.4225563909774,
+    "parts": [
+     {
+      "key": "champion:Xerath:R",
+      "label": "R shot 5 (+4 stacks)",
+      "value": 404.51879699248116
+     },
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 80.90375939849623
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "R",
+    "amplifiers": [
+     {
+      "key": "item:4645",
+      "label": "Shadowflame: Cinderbloom",
+      "value": 0.2,
+      "bucket": "multiplicative"
+     }
+    ],
+    "distance": 1000,
+    "hpAfter": 720.8987443609026,
+    "activation": 3,
+    "target": 0,
+    "instance": 9,
+    "cause": [],
+    "targetArmor": 80,
+    "targetMr": 60
+   }
+  ],
+  "log": [
+   {
+    "t": 0,
+    "kind": "action",
+    "text": "E Shocking Orb",
+    "activation": 0
+   },
+   {
+    "t": 0.25,
+    "kind": "cast",
+    "text": "E Shocking Orb cast",
+    "activation": 0
+   },
+   {
+    "t": 0.25,
+    "kind": "action",
+    "text": "W Eye of Destruction",
+    "activation": 1
+   },
+   {
+    "t": 0.5,
+    "kind": "cast",
+    "text": "W Eye of Destruction cast",
+    "activation": 1
+   },
+   {
+    "t": 0.5,
+    "kind": "action",
+    "text": "Q Arcanopulse (charge 0.536 s)",
+    "activation": 2
+   },
+   {
+    "t": 0.5,
+    "kind": "cast",
+    "text": "Q charge started",
+    "activation": 2
+   },
+   {
+    "t": 0.964286,
+    "kind": "damage",
+    "text": "E Shocking Orb",
+    "activation": 0,
+    "damage": {
+     "t": 0.964286,
+     "key": "champion:Xerath:E",
+     "label": "E Shocking Orb",
+     "type": "magic",
+     "raw": 220.93,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.7518796992481203,
+     "final": 166.11278195488723,
+     "parts": [
+      {
+       "key": "champion:Xerath:E",
+       "label": "E Shocking Orb",
+       "value": 166.11278195488723
+      }
+     ],
+     "tags": [
+      "ActiveSpell"
+     ],
+     "slot": "E",
+     "launchDistance": 1000,
+     "distance": 1000,
+     "hpAfter": 3333.8872180451126,
+     "activation": 0,
+     "target": 0,
+     "instance": 1,
+     "cause": [],
+     "targetArmor": 80,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 1,
+    "kind": "heal",
+    "text": "Health regen",
+    "activation": 3,
+    "source": "vamp:regen",
+    "amount": 2.0652500000000003
+   },
+   {
+    "t": 1,
+    "kind": "damage",
+    "text": "W Eye of Destruction (center)",
+    "activation": 1,
+    "damage": {
+     "t": 1,
+     "key": "champion:Xerath:W",
+     "label": "W Eye of Destruction (center)",
+     "type": "magic",
+     "raw": 563.46267,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.7518796992481203,
+     "final": 423.6561428571428,
+     "parts": [
+      {
+       "key": "champion:Xerath:W",
+       "label": "W Eye of Destruction (center)",
+       "value": 423.6561428571428
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE"
+     ],
+     "slot": "W",
+     "distance": 1000,
+     "hpAfter": 2910.23107518797,
+     "activation": 1,
+     "target": 0,
+     "instance": 2,
+     "cause": [],
+     "targetArmor": 80,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 1.040714,
+    "kind": "cast",
+    "text": "Q Arcanopulse cast",
+    "activation": 2
+   },
+   {
+    "t": 1.540714,
+    "kind": "damage",
+    "text": "Q Arcanopulse",
+    "activation": 2,
+    "damage": {
+     "t": 1.540714,
+     "key": "champion:Xerath:Q",
+     "label": "Q Arcanopulse",
+     "type": "magic",
+     "raw": 531.86,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.7518796992481203,
+     "final": 399.89473684210526,
+     "parts": [
+      {
+       "key": "champion:Xerath:Q",
+       "label": "Q Arcanopulse",
+       "value": 399.89473684210526
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE"
+     ],
+     "slot": "Q",
+     "distance": 1000,
+     "hpAfter": 2510.3363383458645,
+     "activation": 2,
+     "target": 0,
+     "instance": 3,
+     "cause": [],
+     "targetArmor": 80,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 1.5407142857142857,
+    "kind": "action",
+    "text": "R Rite of the Arcane (5 shots)",
+    "activation": 3
+   },
+   {
+    "t": 1.5407142857142857,
+    "kind": "cast",
+    "text": "R Rite of the Arcane cast",
+    "activation": 3
+   },
+   {
+    "t": 2.040714,
+    "kind": "heal",
+    "text": "Health regen",
+    "activation": -1,
+    "source": "vamp:regen",
+    "amount": 2.1493345885000004
+   },
+   {
+    "t": 2.040714,
+    "kind": "cast",
+    "text": "R shot 1 fired",
+    "activation": 3
+   },
+   {
+    "t": 2.640714,
+    "kind": "cast",
+    "text": "R shot 2 fired",
+    "activation": 3
+   },
+   {
+    "t": 2.640714,
+    "kind": "damage",
+    "text": "R shot 1",
+    "activation": 3,
+    "damage": {
+     "t": 2.640714,
+     "key": "champion:Xerath:R",
+     "label": "R shot 1",
+     "type": "magic",
+     "raw": 370.93,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.7518796992481203,
+     "final": 278.89473684210526,
+     "parts": [
+      {
+       "key": "champion:Xerath:R",
+       "label": "R shot 1",
+       "value": 278.89473684210526
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE"
+     ],
+     "slot": "R",
+     "distance": 1000,
+     "hpAfter": 2231.4416015037596,
+     "activation": 3,
+     "target": 0,
+     "instance": 5,
+     "cause": [],
+     "targetArmor": 80,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 3.240714,
+    "kind": "heal",
+    "text": "Health regen",
+    "activation": -1,
+    "source": "vamp:regen",
+    "amount": 2.478300000000001
+   },
+   {
+    "t": 3.240714,
+    "kind": "cast",
+    "text": "R shot 3 fired",
+    "activation": 3
+   },
+   {
+    "t": 3.240714,
+    "kind": "damage",
+    "text": "R shot 2 (+1 stacks)",
+    "activation": 3,
+    "damage": {
+     "t": 3.240714,
+     "key": "champion:Xerath:R",
+     "label": "R shot 2 (+1 stacks)",
+     "type": "magic",
+     "raw": 412.7,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.7518796992481203,
+     "final": 310.30075187969925,
+     "parts": [
+      {
+       "key": "champion:Xerath:R",
+       "label": "R shot 2 (+1 stacks)",
+       "value": 310.30075187969925
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE"
+     ],
+     "slot": "R",
+     "distance": 1000,
+     "hpAfter": 1921.1408496240604,
+     "activation": 3,
+     "target": 0,
+     "instance": 6,
+     "cause": [],
+     "targetArmor": 80,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 3.840714,
+    "kind": "cast",
+    "text": "R shot 4 fired",
+    "activation": 3
+   },
+   {
+    "t": 3.840714,
+    "kind": "damage",
+    "text": "R shot 3 (+2 stacks)",
+    "activation": 3,
+    "damage": {
+     "t": 3.840714,
+     "key": "champion:Xerath:R",
+     "label": "R shot 3 (+2 stacks)",
+     "type": "magic",
+     "raw": 454.47,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.7518796992481203,
+     "final": 341.70676691729324,
+     "parts": [
+      {
+       "key": "champion:Xerath:R",
+       "label": "R shot 3 (+2 stacks)",
+       "value": 341.70676691729324
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE"
+     ],
+     "slot": "R",
+     "distance": 1000,
+     "hpAfter": 1579.4340827067672,
+     "activation": 3,
+     "target": 0,
+     "instance": 7,
+     "cause": [],
+     "targetArmor": 80,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 4.440714,
+    "kind": "heal",
+    "text": "Health regen",
+    "activation": -1,
+    "source": "vamp:regen",
+    "amount": 2.4783
+   },
+   {
+    "t": 4.440714,
+    "kind": "cast",
+    "text": "R shot 5 fired",
+    "activation": 3
+   },
+   {
+    "t": 4.440714,
+    "kind": "damage",
+    "text": "R shot 4 (+3 stacks)",
+    "activation": 3,
+    "damage": {
+     "t": 4.440714,
+     "key": "champion:Xerath:R",
+     "label": "R shot 4 (+3 stacks)",
+     "type": "magic",
+     "raw": 496.24,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.7518796992481203,
+     "final": 373.1127819548872,
+     "parts": [
+      {
+       "key": "champion:Xerath:R",
+       "label": "R shot 4 (+3 stacks)",
+       "value": 373.1127819548872
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE"
+     ],
+     "slot": "R",
+     "distance": 1000,
+     "hpAfter": 1206.3213007518798,
+     "activation": 3,
+     "target": 0,
+     "instance": 8,
+     "cause": [],
+     "targetArmor": 80,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 5.040714,
+    "kind": "damage",
+    "text": "R shot 5 (+4 stacks)",
+    "activation": 3,
+    "damage": {
+     "t": 5.040714,
+     "key": "champion:Xerath:R",
+     "label": "R shot 5 (+4 stacks)",
+     "type": "magic",
+     "raw": 538.01,
+     "dealtMult": 1,
+     "receivedMult": 1.2,
+     "resistMult": 0.7518796992481203,
+     "final": 485.4225563909774,
+     "parts": [
+      {
+       "key": "champion:Xerath:R",
+       "label": "R shot 5 (+4 stacks)",
+       "value": 404.51879699248116
+      },
+      {
+       "key": "item:4645",
+       "label": "Shadowflame: Cinderbloom",
+       "value": 80.90375939849623
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE"
+     ],
+     "slot": "R",
+     "amplifiers": [
+      {
+       "key": "item:4645",
+       "label": "Shadowflame: Cinderbloom",
+       "value": 0.2,
+       "bucket": "multiplicative"
+      }
+     ],
+     "distance": 1000,
+     "hpAfter": 720.8987443609026,
+     "activation": 3,
+     "target": 0,
+     "instance": 9,
+     "cause": [],
+     "targetArmor": 80,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 5.040714,
+    "kind": "heal",
+    "text": "Health regen",
+    "activation": -1,
+    "source": "vamp:regen",
+    "amount": 1.2391500000000013
+   }
+  ],
+  "warnings": [],
+  "notModeled": [
+   "Q charge range uses a linear approximation (wiki: steps every 0.25 s after a random 0–0.25 s delay)"
+  ]
+ }
+}

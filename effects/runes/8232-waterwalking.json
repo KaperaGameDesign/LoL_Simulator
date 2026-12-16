@@ -1,0 +1,21 @@
+{
+  "source": "rune:8232",
+  "controls": [{"id": "river", "type": "toggle", "label": "In river", "default": false}],
+  "effects": [
+    {
+      "name": "Waterwalking: MS",
+      "mode": "flat",
+      "stat": "moveSpeedFlat",
+      "value": {"data": "MovementSpeed"},
+      "when": "river",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Waterwalking: adaptive",
+      "mode": "adaptive",
+      "value": {"calc": "AdaptiveForceCalc"},
+      "when": "river",
+      "basis": "tooltip"
+    }
+  ]
+}

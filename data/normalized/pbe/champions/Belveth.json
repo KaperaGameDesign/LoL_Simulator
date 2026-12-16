@@ -1,0 +1,858 @@
+{
+ "alias": "Belveth",
+ "name": "Bel'Veth",
+ "stats": {
+  "hp": {
+   "base": 580,
+   "perLevel": 105
+  },
+  "hpRegen": {
+   "base": 1.2,
+   "perLevel": 0.12
+  },
+  "ad": {
+   "base": 55,
+   "perLevel": 1.5
+  },
+  "armor": {
+   "base": 28,
+   "perLevel": 5
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 14,
+   "base": 45,
+   "perLevel": 0,
+   "regen": 0,
+   "regenPerLevel": 0
+  },
+  "moveSpeed": 340,
+  "attackRange": 150,
+  "attackSpeed": {
+   "base": 0.67,
+   "ratio": 0.67,
+   "perLevelPercent": 0
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.22,
+   "mAttackTotalTime": 1.493,
+   "mAttackProbability": 1,
+   "mAttackName": "BelvethBasicAttack"
+  },
+  "extra": [
+   {
+    "mAttackName": "BelvethBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackName": "BelvethCritAttack"
+   },
+   {
+    "mAttackName": "BelvethCritAttack2"
+   }
+  ]
+ },
+ "attackSpells": {
+  "BelvethBasicAttack2": {
+   "script": "BelvethBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 9,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Attack2"
+  },
+  "BelvethCritAttack": {
+   "script": "BelvethCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 9,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234
+  },
+  "BelvethCritAttack2": {
+   "script": "BelvethCritAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 9,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Attack2"
+  },
+  "BelvethBasicAttack": {
+   "script": "BelvethBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 9,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "BelvethQ",
+   "ability": "BelvethQAbility",
+   "spells": {
+    "BelvethQ": {
+     "script": "BelvethQ",
+     "name": "Void Surge",
+     "cooldown": [4, 4, 3.25, 2.5, 1.75, 1, 1],
+     "cost": [],
+     "castRange": [450, 450, 450, 450, 450, 450, 450],
+     "castRadius": [],
+     "dataValues": {
+      "PerSideCooldown": [16, 16, 15, 14, 13, 12, 11],
+      "PerSideCDAttackSpeedMultiplier": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "BaseDashSpeed": [850, 850, 850, 850, 850, 850, 850],
+      "DashDistance": [400, 400, 400, 400, 400, 400, 400],
+      "MaxDistanceOverWalls": [625, 625, 625, 625, 625, 625, 625],
+      "RiftDashSpeed": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+      "CDReduction": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "AttackSpeed": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "NumberOfAttacks": [2, 2, 2, 2, 2, 2, 2],
+      "SpeedDuration": [4, 4, 4, 4, 4, 4, 4],
+      "AttackSpeedDuration": [2, 2, 2, 2, 2, 2, 2],
+      "BaseHealthSteal": [0, 0.01, 0.02, 0.03, 0.04, 0.05, 0.06],
+      "ADRatio": [1.05, 1.05, 1.05, 1.05, 1.05, 1.05, 1.05],
+      "Damage": [10, 12, 14, 16, 18, 20, 22],
+      "MonsterMod": [70, 70, 70, 70, 70, 70, 70],
+      "MinonMod": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "BaseDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{290ee56e}": {
+       "mFormulaParts": [
+        {
+         "mStat": 4,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_BelvethQ_Tooltip",
+      "nameKey": "Spell_BelvethQ_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["Damage", "PerSideCooldown", "Cooldown"]
+     },
+     "castFrame": 7.5,
+     "mSpellTags": ["Trait_PlayerSelectedDashDirection", "Trait_AttackReset", "Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Target_Directional", "Trait_Melee_SmallWindup", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "BelvethQDummySpellCast": {
+     "script": "BelvethQDummySpellCast",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [15, 30, 45, 60, 0, 0, 15],
+      [0, 10, 20, 30, 0, 0, 10],
+      [6, 6, 6, 6, 0, 0, 0],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 13,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "W": {
+   "root": "BelvethW",
+   "ability": "BelvethWAbility",
+   "spells": {
+    "BelvethW": {
+     "script": "BelvethW",
+     "name": "Above and Below",
+     "cooldown": [12, 12, 11, 10, 9, 8, 10],
+     "cost": [],
+     "castRange": [715, 715, 715, 715, 715, 715, 715],
+     "castRadius": [],
+     "dataValues": {
+      "Duration": [0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1],
+      "BaseDamage": [20, 80, 140, 200, 260, 320, 380],
+      "SlowPercent": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "SlowDuration": [2, 2, 2, 2, 2, 2, 2]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStatFormula": 2,
+         "mCoefficient": 1.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_BelvethW_Tooltip",
+      "nameKey": "Spell_BelvethW_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["BaseDamage", "Duration", "Cooldown"]
+     },
+     "mCastTime": 0.5,
+     "spellTotalTime": 0,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Target_Directional", "Trait_Melee_SmallWindup", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "Spell2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 300000,
+      "travelTime": null,
+      "width": 100
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "BelvethE",
+   "ability": "BelvethEAbility",
+   "spells": {
+    "BelvethE": {
+     "script": "BelvethE",
+     "name": "Royal Maelstrom",
+     "cooldown": [24, 24, 21, 18, 15, 12, 12],
+     "cost": [],
+     "castRange": [500, 500, 500, 500, 500, 500, 500],
+     "castRadius": [],
+     "dataValues": {
+      "TotalDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "AttackSpeedMult": [8, 8, 8, 8, 8, 8, 8],
+      "DamagePerHit": [8, 10, 12, 14, 16, 18, 20],
+      "OnHitRatio": [0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12],
+      "NumberOfStrikes": [6, 6, 6, 6, 6, 6, 6],
+      "MonsterMod": [2, 2, 2, 2, 2, 2, 2],
+      "MissingHealthMult": [1, 1, 1, 1, 1, 1, 1],
+      "DRPercent": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7],
+      "BonusLifeSteal": [0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45]
+     },
+     "calculations": {
+      "TotalStrikes": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "NumberOfStrikes",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mPart1": {
+          "mDataValue": "NumberOfStrikes",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mStat": 4,
+          "mStatFormula": 2,
+          "mCoefficient": 0.4,
+          "__type": "StatByCoefficientCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "DamagePerStrike": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "DamagePerHit",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 0.12,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalLifesteal": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BonusLifesteal",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "MaxDamagePerStrikeTooltip": {
+       "mMultiplier": {
+        "mNumber": 2,
+        "__type": "NumberCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "DamagePerStrike",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_BelvethE_Tooltip",
+      "nameKey": "Spell_BelvethE_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["DamagePerHit", "DRPercent", "BonusLifeSteal", "Cooldown"]
+     },
+     "spellTotalTime": 0,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_ChannelSpell", "Trait_DamageAbility", "Trait_ActiveHeal", "Trait_DoT", "Trait_Parry", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "None"
+    }
+   }
+  },
+  "R": {
+   "root": "BelvethR",
+   "ability": "BelvethRAbility",
+   "spells": {
+    "BelvethR": {
+     "script": "BelvethR",
+     "name": "Endless Banquet",
+     "cooldown": [1, 1, 1, 1, 1, 1, 1],
+     "cost": [],
+     "castRange": [450, 450, 450, 450, 450, 450, 450],
+     "castRadius": [],
+     "dataValues": {
+      "PassiveStacksOnDevour": [1, 1, 1, 1, 1, 1, 1],
+      "OnHitDamage": [0, 2, 4, 6, 8, 10, 12],
+      "CorpseDuration": [15, 15, 15, 15, 15, 15, 15],
+      "BaseDamage": [100, 150, 200, 250, 300, 350, 400],
+      "MissingHealthDamage": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "AoERange": [500, 500, 500, 500, 500, 500, 500],
+      "MaxExecuteVsMonsters": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+      "SteroidDuration": [45, 45, 45, 45, 45, 45, 45],
+      "SteroidDurationUpgrade": [90, 90, 90, 90, 90, 90, 90],
+      "StackThresholdForUpgrade": [40, 40, 40, 40, 40, 40, 40],
+      "StackThresholdForPermanent": [80, 80, 80, 80, 80, 80, 80],
+      "VoidDuration": [180, 180, 180, 180, 180, 180, 180],
+      "MinionRadius": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+      "BonusAARange": [-25, 25, 75, 125, 175, 225, 275],
+      "RPassiveStackDuration": [5, 5, 5, 5, 5, 5, 5],
+      "OOCMS": [],
+      "BaseMaxHealth": [-50, 100, 250, 400, 550, 700, 850],
+      "TotalASMod": [-0.01, 0.06, 0.13, 0.2, 0.27, 0.34, 0.41],
+      "MaxEpicMonsterStacks": [8, 8, 8, 8, 8, 8, 8],
+      "VoidlingHPScale": [-0.05, 0.2, 0.45, 0.7, 0.95, 1.2, 1.45],
+      "VoidlingADScale": [1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1],
+      "MeleeVoidlingSkinScaleMod": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "VoidlingMovementSpeedMod": [100, 100, 100, 100, 100, 100, 100],
+      "SizeIncreasePercent": [-0.03, 0.05, 0.13, 0.21, 0.29, 0.37, 0.45]
+     },
+     "calculations": {
+      "FinalOnHitDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "OnHitDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.03,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxHealthOnDevour": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseMaxHealth",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1.5,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 1.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalExplosionDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 1.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxMonsterOnHitTooltip": {
+       "mMultiplier": {
+        "mDataValue": "MaxEpicMonsterStacks",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "FinalOnHitDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_BelvethR_Tooltip",
+      "nameKey": "Spell_BelvethR_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["OnHitDamage", "BaseDamage", "BaseMaxHealth", "TotalASMod", "BonusAARange", "VoidlingHPScale"]
+     },
+     "mCastTime": 1,
+     "spellCastTime": 1,
+     "spellTotalTime": -1,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 1024,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_AoE"],
+     "mAnimationName": "None"
+    },
+    "BelvethRListener": {
+     "script": "BelvethRListener",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "BelvethRPassive": {
+     "script": "BelvethRPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "BelvethPassive",
+   "ability": "BelvethPassiveAbility",
+   "spells": {
+    "BelvethPassive": {
+     "script": "BelvethPassive",
+     "name": "Death in Lavender ",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "MonsterStacks": [1, 1, 1, 1, 1, 1, 1],
+      "ChampionStacks": [2, 2, 2, 2, 2, 2, 2],
+      "ARAMBonusStacks": [1, 1, 1, 1, 1, 1, 1],
+      "TakedownDuration": [4, 4, 4, 4, 4, 4, 4],
+      "SheenDuration": [3, 3, 3, 3, 3, 3, 3],
+      "BaronBuffDuration": [180, 180, 180, 180, 180, 180, 180],
+      "SheenNumberOfAttacks": [2, 2, 2, 2, 2, 2, 2],
+      "AttackADRatio": [1, 1, 1, 1, 1, 1, 1],
+      "OnHitRatio": [1, 1, 1, 1, 1, 1, 1],
+      "BrawlBonusStacks": [2, 2, 2, 2, 2, 2, 2],
+      "ASPerStackLevel1Value": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "ASPerStackInitialBonusPerLevel": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05],
+      "ASPerStackLevel6BonusPerLevel": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "ASPerStackLevel11BonusPerLevel": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "AdditionalBonusAtThisLevel": []
+     },
+     "calculations": {
+      "AttackSpeedPerStack": {
+       "mFormulaParts": [
+        {
+         "{91d404a5}": "ASPerStackLevel1Value",
+         "{bbd778a2}": "ASPerStackInitialBonusPerLevel",
+         "{9823b29a}": [
+          {
+           "level": 6,
+           "{ae9b464d}": "AdditionalBonusAtThisLevel",
+           "{b0d8b2ac}": "ASPerStackLevel6BonusPerLevel",
+           "__type": "{0333530c}"
+          },
+          {
+           "level": 11,
+           "{ae9b464d}": "AdditionalBonusAtThisLevel",
+           "{b0d8b2ac}": "ASPerStackLevel11BonusPerLevel",
+           "__type": "{0333530c}"
+          }
+         ],
+         "__type": "{4ce08984}"
+        }
+       ],
+       "mPrecision": 2,
+       "__type": "GameCalculation"
+      },
+      "SheenSpeedPerStack": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 0.2,
+         "mEndValue": 0.2,
+         "mScaleByStatProgressionMultiplier": true,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "TotalAttackSpeedFromStacks": {
+       "mMultiplier": {
+        "mBuffName": "{7f3c01cf}",
+        "mCoefficient": 1,
+        "__type": "BuffCounterByCoefficientCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mModifiedGameCalculation": "AttackSpeedPerStack",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_BelvethPassive_Tooltip",
+      "nameKey": "Spell_BelvethPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "BelvethPassiveMissile1": {
+     "script": "BelvethPassiveMissile1",
+     "name": null,
+     "cooldown": [0, 12, 11, 10, 9, 8, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [0, 80, 110, 140, 170, 200, 0],
+      [0, 12, 11, 10, 9, 8, 0],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 14.8,
+     "missileSpeed": 1800,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeSplineMovement",
+      "speed": null,
+      "travelTime": 0.4,
+      "width": null
+     }
+    },
+    "BelvethPassiveMissile2": {
+     "script": "BelvethPassiveMissile2",
+     "name": null,
+     "cooldown": [0, 12, 11, 10, 9, 8, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [0, 80, 110, 140, 170, 200, 0],
+      [0, 12, 11, 10, 9, 8, 0],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 14.8,
+     "missileSpeed": 1800,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeSplineMovement",
+      "speed": null,
+      "travelTime": 0.4,
+      "width": null
+     }
+    },
+    "BelvethPassiveMissile3": {
+     "script": "BelvethPassiveMissile3",
+     "name": null,
+     "cooldown": [0, 12, 11, 10, 9, 8, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [0, 80, 110, 140, 170, 200, 0],
+      [0, 12, 11, 10, 9, 8, 0],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 14.8,
+     "missileSpeed": 1800,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeSplineMovement",
+      "speed": null,
+      "travelTime": 0.4,
+      "width": null
+     }
+    },
+    "BelvethPassiveMissile4": {
+     "script": "BelvethPassiveMissile4",
+     "name": null,
+     "cooldown": [0, 12, 11, 10, 9, 8, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [0, 80, 110, 140, 170, 200, 0],
+      [0, 12, 11, 10, 9, 8, 0],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 14.8,
+     "missileSpeed": 1800,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeSplineMovement",
+      "speed": null,
+      "travelTime": 0.4,
+      "width": null
+     }
+    },
+    "BelvethPassiveStacks": {
+     "script": "BelvethPassiveStacks",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 200,
+ "roles": ["fighter"]
+}

@@ -1,0 +1,526 @@
+{
+ "alias": "MonkeyKing",
+ "name": "Wukong",
+ "stats": {
+  "hp": {
+   "base": 610,
+   "perLevel": 99
+  },
+  "hpRegen": {
+   "base": 1.1,
+   "perLevel": 0.13
+  },
+  "ad": {
+   "base": 66,
+   "perLevel": 3.5
+  },
+  "armor": {
+   "base": 31,
+   "perLevel": 4.7
+  },
+  "mr": {
+   "base": 28,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 330,
+   "perLevel": 65,
+   "regen": 1.6,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 340,
+  "attackRange": 175,
+  "attackSpeed": {
+   "base": 0.69,
+   "ratio": 0.658,
+   "perLevelPercent": 3
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.091667,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "MonkeyKingBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.091667,
+    "mAttackName": "MonkeyKingCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "MonkeyKingCritAttack": {
+   "script": "MonkeyKingCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 9.5,
+   "missileSpeed": 0,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Spell3"
+  },
+  "MonkeyKingBasicAttack2": {
+   "script": "MonkeyKingBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 9.5,
+   "missileSpeed": 0,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  },
+  "MonkeyKingBasicAttack": {
+   "script": "MonkeyKingBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 19,
+   "missileSpeed": 20,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "MonkeyKingDoubleAttack",
+   "ability": "MonkeyKingDoubleAttackAbility",
+   "spells": {
+    "MonkeyKingDoubleAttack": {
+     "script": "MonkeyKingDoubleAttack",
+     "name": "Crushing Blow",
+     "cooldown": [8, 8, 7.5, 7, 6.5, 6, 6],
+     "cost": [0, 20, 20, 20, 20, 20, 20],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [400, 400, 400, 400, 400, 400, 400],
+     "dataValues": {
+      "BaseDamage": [-5, 20, 45, 70, 95, 120, 145],
+      "ADRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "ArmorShredPercent": [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35],
+      "ShredDuration": [3, 3, 3, 3, 3, 3, 3],
+      "BuffDuration": [6, 6, 6, 6, 6, 6, 6],
+      "AttackRangeBonus": [125, 135, 145, 155, 165, 175, 185],
+      "CooldownDecrease": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BonusDamageTT": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_MonkeyKingDoubleAttack_Tooltip",
+      "nameKey": "Spell_MonkeyKingDoubleAttack_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "ArmorShredPercent", "AttackRangeBonus", "Cooldown"]
+     },
+     "mCastTime": 0.5,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6794,
+     "mSpellTags": ["PositiveEffect_EmpowerAttack", "Trait_AttackReset", "Trait_DamageAbility", "Trait_Strike"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "W": {
+   "root": "MonkeyKingDecoy",
+   "ability": "MonkeyKingDecoyAbility",
+   "spells": {
+    "MonkeyKingDecoy": {
+     "script": "MonkeyKingDecoy",
+     "name": "Warrior Trickster",
+     "cooldown": [22, 22, 21, 20, 19, 18, 18],
+     "cost": [0, 60, 55, 50, 45, 40, 40],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [],
+     "dataValues": {
+      "CloneDamageMod": [0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6],
+      "StealthDuration": [1, 1, 1, 1, 1, 1, 1],
+      "CloneDuration": [4, 4, 4, 4, 4, 4, 4],
+      "DashSpeed": [900, 900, 900, 900, 900, 900, 900],
+      "RangeClamp": [300, 300, 300, 300, 300, 300, 300],
+      "MinRange": [100, 100, 100, 100, 100, 100, 100]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_MonkeyKingDecoy_Tooltip",
+      "nameKey": "Spell_MonkeyKingDecoy_Name",
+      "costKey": null,
+      "levelUp": ["CloneDamageMod", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 11.395,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_PlayerSelectedDashDirection", "Trait_Invisibility", "Trait_CreateClone", "Trait_SignatureSpell", "Trait_Low_Damage"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "Crit"
+    }
+   }
+  },
+  "E": {
+   "root": "MonkeyKingNimbus",
+   "ability": "MonkeyKingNimbusAbility",
+   "spells": {
+    "MonkeyKingNimbus": {
+     "script": "MonkeyKingNimbus",
+     "name": "Nimbus Strike",
+     "cooldown": [10, 10, 9.25, 8.5, 7.75, 7, 7],
+     "cost": [0, 30, 35, 40, 45, 50, 50],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "BaseDamage": [40, 80, 120, 160, 200, 240, 280],
+      "AttackSpeed": [0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65],
+      "AttackSpeedDuration": [5, 5, 5, 5, 5, 5, 5],
+      "DashSpeed": [1050, 1050, 1050, 1050, 1050, 1050, 1050],
+      "EndPointOffsetDistance": [75, 75, 75, 75, 75, 75, 75],
+      "ExtraTargets": [2, 2, 2, 2, 2, 2, 2],
+      "ExtraTargetRange": [700, 700, 700, 700, 700, 700, 700],
+      "MonsterDamageRatio": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalDamageMonsters": {
+       "mMultiplier": {
+        "mDataValue": "MonsterDamageRatio",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_MonkeyKingNimbus_Tooltip",
+      "nameKey": "Spell_MonkeyKingNimbus_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "AttackSpeed", "Cooldown", "Cost"]
+     },
+     "castFrame": 7.935,
+     "missileSpeed": 2200,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_DamageAbility", "Trait_CreateClone", "Trait_Low_Damage", "Trait_AoE"]
+    }
+   }
+  },
+  "R": {
+   "root": "MonkeyKingSpinToWin",
+   "ability": "MonkeyKingSpinToWinAbility",
+   "spells": {
+    "MonkeyKingSpinToWin": {
+     "script": "MonkeyKingSpinToWin",
+     "name": "Cyclone",
+     "cooldown": [140, 130, 120, 110, 100, 90, 80],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [660, 660, 660, 660, 660, 660, 660],
+     "castRadius": [35, 35, 35, 35, 35, 35, 35],
+     "dataValues": {
+      "KnockupDuration": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "SpinDuration": [2, 2, 2, 2, 2, 2, 2],
+      "MoveSpeed": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "BasePercentMaxHPDmgPerSec": [0.02, 0.04, 0.06, 0.08, 0.1, 0.12, 0.14],
+      "SecondsPerTick": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "RecastWindow": [8, 8, 8, 8, 8, 8, 8],
+      "LockoutTimeBetweenCasts": [1, 1, 1, 1, 1, 1, 1],
+      "ADRatioPerSecond": [1.375, 1.375, 1.375, 1.375, 1.375, 1.375, 1.375]
+     },
+     "calculations": {
+      "DamagePerSecondTotal": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mDataValue": "ADRatioPerSecond",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{26c20668}": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BasePercentMaxHPDmgPerSec",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "MonsterCap": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 200,
+         "mBreakpoints": [
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": 200,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": 200,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalDamageTT": {
+       "mMultiplier": {
+        "mDataValue": "SpinDuration",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "DamagePerSecondTotal",
+       "__type": "GameCalculationModified"
+      },
+      "PercentHPDamageTT": {
+       "mMultiplier": {
+        "mDataValue": "SpinDuration",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mExpandedTooltipCalculationDisplay": 5,
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "{26c20668}",
+       "__type": "GameCalculationModified"
+      },
+      "MonsterCapTT": {
+       "mMultiplier": {
+        "mDataValue": "SpinDuration",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "MonsterCap",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_MonkeyKingSpinToWin_Tooltip",
+      "nameKey": "Spell_MonkeyKingSpinToWin_Name",
+      "costKey": null,
+      "levelUp": ["BasePercentMaxHPDmgPerSec", "Cooldown"]
+     },
+     "castFrame": 9.75,
+     "missileSpeed": 700,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 160,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_DoT", "Trait_Ranged_Zone", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "MonkeyKingSpinToWinLeave": {
+     "script": "MonkeyKingSpinToWinLeave",
+     "name": null,
+     "cooldown": [135, 120, 105, 90, 90, 90, 90],
+     "cost": [],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [0, 20, 110, 200, 100, 100, 190],
+      [7.5, 10, 12.5, 15, 17.5, 20, 22.5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_MonkeyKingSpinToWinLeave_Tooltip",
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 0.66,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "P": {
+   "root": "MonkeyKingPassive",
+   "ability": "MonkeyKingPassiveAbility",
+   "spells": {
+    "MonkeyKingPassive": {
+     "script": "MonkeyKingPassive",
+     "name": "Stone Skin",
+     "cooldown": [20, 20, 20, 20, 20, 20, 20],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "CombatDuration": [3, 3, 3, 3, 3, 3, 3],
+      "StackDuration": [5, 5, 5, 5, 5, 5, 5],
+      "MaxStacks": [5, 5, 5, 5, 5, 5, 5],
+      "StackMultiplier": [1, 1, 1, 1, 1, 1, 1],
+      "HealthPercentPer5": [0.0035, 0.0035, 0.0035, 0.0035, 0.0035, 0.0035, 0.0035],
+      "TooltipMult": [6, 6, 6, 6, 6, 6, 6],
+      "TooltipMaxHealthPercentPer5": [2.1, 2.1, 2.1, 2.1, 2.1, 2.1, 2.1],
+      "FallOffRate": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "BonusArmor": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 4.5,
+         "mEndValue": 10,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TooltipMaxArmor": {
+       "mMultiplier": {
+        "mDataValue": "TooltipMult",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "BonusArmor",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_MonkeyKingPassive_Tooltip",
+      "nameKey": "Spell_MonkeyKingPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 62,
+ "roles": ["fighter", "tank"]
+}

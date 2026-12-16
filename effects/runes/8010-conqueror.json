@@ -1,0 +1,204 @@
+{
+  "source": "rune:8010",
+  "controls": [
+    {
+      "id": "stacks",
+      "combat": true,
+      "type": "number",
+      "label": "Conqueror stacks",
+      "default": 0,
+      "max": {
+        "data": "MaxStacks"
+      }
+    }
+  ],
+  "effects": [
+    {
+      "name": "Conqueror",
+      "mode": "adaptive",
+      "value": {
+        "mul": [
+          {
+            "byLevel": [
+              {
+                "data": "MinAdaptivePerStack"
+              },
+              {
+                "data": "MaxAdaptivePerStack"
+              }
+            ]
+          },
+          {
+            "var": "stacks"
+          }
+        ]
+      },
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Conqueror (attack)",
+      "on": "damage",
+      "when": [
+        {
+          "damageClass": "basic"
+        },
+        {"notCausedBy": "item:3085"},
+        {
+          "oncePerCast": "stack"
+        }
+      ],
+      "do": [
+        {
+          "stacks": "stacks",
+          "add": {
+            "ranged": [
+              2,
+              1
+            ]
+          },
+          "max": {
+            "data": "MaxStacks"
+          },
+          "duration": {
+            "data": "BuffDuration"
+          },
+          "control": "stacks",
+          "timeline": "stack",
+          "label": "Conqueror"
+        }
+      ],
+      "basis": "Tooltip. Runaan bolts give no additional stacks (wiki, Runaan's Hurricane V11.5)."
+    },
+    {
+      "name": "Conqueror (ability)",
+      "on": "damage",
+      "when": [
+        {
+          "damageClass": "ability"
+        },
+        {
+          "oncePerCast": "stack",
+          "again": {
+            "data": "TimeUntilNextStackFromSameSpell"
+          }
+        }
+      ],
+      "do": [
+        {
+          "stacks": "stacks",
+          "add": 2,
+          "max": {
+            "data": "MaxStacks"
+          },
+          "duration": {
+            "data": "BuffDuration"
+          },
+          "control": "stacks",
+          "timeline": "stack",
+          "label": "Conqueror"
+        }
+      ],
+      "note": "one grant per cast; the same cast grants again after 4 s (✔ Practice Tool, Anivia R); item actives grant stacks like abilities (✔ Practice Tool)",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Conqueror: heal",
+      "on": "damage",
+      "when": [
+        {
+          "stacksAtLeast": [
+            "stacks",
+            {
+              "data": "MaxStacks"
+            }
+          ]
+        }
+      ],
+      "do": [
+        {
+          "heal": {
+            "mul": [
+              {
+                "var": "damageDealt"
+              },
+              {
+                "ranged": [
+                  {
+                    "data": "HealingPercent"
+                  },
+                  {
+                    "data": "RangedHealingPercent"
+                  }
+                ]
+              }
+            ]
+          },
+          "healKind": "drain"
+        }
+      ],
+      "note": "At full stacks, drain a share of damage dealt. Lifebloom Crown interaction inferred from the drain classification.",
+      "basis": "tooltip and wiki (Vamp)"
+    }
+  ],
+  "values": [
+    {
+      "label": "per stack",
+      "value": {
+        "byLevel": [
+          {
+            "data": "MinAdaptivePerStack"
+          },
+          {
+            "data": "MaxAdaptivePerStack"
+          }
+        ]
+      },
+      "unit": "force"
+    },
+    {
+      "label": "at max stacks",
+      "value": {
+        "mul": [
+          {
+            "byLevel": [
+              {
+                "data": "MinAdaptivePerStack"
+              },
+              {
+                "data": "MaxAdaptivePerStack"
+              }
+            ]
+          },
+          {
+            "data": "MaxStacks"
+          }
+        ]
+      },
+      "unit": "force"
+    },
+    {
+      "label": "heal at max stacks",
+      "value": {
+        "ranged": [
+          {
+            "data": "HealingPercent"
+          },
+          {
+            "data": "RangedHealingPercent"
+          }
+        ]
+      },
+      "unit": "%",
+      "note": "of damage dealt"
+    },
+    {
+      "label": "duration",
+      "value": {
+        "data": "BuffDuration"
+      },
+      "unit": "s"
+    }
+  ]
+}

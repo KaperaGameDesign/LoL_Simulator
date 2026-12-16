@@ -1,0 +1,75 @@
+{
+  "activeRange": "summoner",
+  "source": "summoner:11",
+  "controls": [
+    {
+      "id": "unleashed",
+      "type": "toggle",
+      "label": "Unleashed Smite (15 treats)",
+      "default": false
+    }
+  ],
+  "procs": [
+    {
+      "name": "Smite",
+      "on": "active",
+      "cooldown": 15,
+      "static": true,
+      "when": [
+        {
+          "atLeast": [
+            {
+              "max": [
+                {
+                  "var": "unleashed"
+                },
+                {
+                  "var": "questJungle"
+                }
+              ]
+            },
+            1
+          ]
+        }
+      ],
+      "do": [
+        {
+          "damage": {
+            "data": "FirstPVPDamage"
+          },
+          "damageType": "true"
+        },
+        {
+          "cc": "slow",
+          "duration": {
+            "data": "SmiteSlowDuration"
+          }
+        }
+      ],
+      "note": "Unleashed Smite (15 treats) and Primal Smite (the Jungle quest, 35 treats) on a champion: 40 true damage and a 20% slow for 2 s; plain Smite cannot target champions (📖 wiki); 2 charges, 15 s between casts",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Smite on a champion",
+      "value": {
+        "data": "FirstPVPDamage"
+      },
+      "unit": "true",
+      "note": "Unleashed or Primal Smite; slow 20%, 2 s"
+    },
+    {
+      "label": "Smite on a monster",
+      "value": {
+        "data": "SmiteBaseDamage"
+      },
+      "unit": "true",
+      "note": "Unleashed 1000, Primal 1400"
+    }
+  ],
+  "notModeled": [
+    "damage to monsters and minions",
+    "charges recharging (90 s)"
+  ]
+}

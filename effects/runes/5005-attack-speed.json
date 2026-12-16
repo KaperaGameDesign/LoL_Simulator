@@ -1,0 +1,12 @@
+{
+  "source": "rune:5005",
+  "effects": [
+    {
+      "name": "Attack Speed",
+      "mode": "flat",
+      "stat": "attackSpeed",
+      "value": {"mul": [{"data": "StatGain"}, 0.01]},
+      "basis": "tooltip"
+    }
+  ]
+}

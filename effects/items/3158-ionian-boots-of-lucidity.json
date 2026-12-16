@@ -1,0 +1,14 @@
+{
+  "source": "item:3158",
+  "effects": [
+    {
+      "name": "Ionian Insight",
+      "mode": "flat",
+      "stat": "summonerHaste",
+      "value": {
+        "data": "SummonerHaste"
+      },
+      "basis": "tooltip"
+    }
+  ]
+}

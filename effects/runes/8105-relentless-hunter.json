@@ -1,0 +1,46 @@
+{
+  "source": "rune:8105",
+  "controls": [
+    {
+      "id": "bounty",
+      "type": "number",
+      "label": "Bounty Hunter stacks",
+      "default": 0,
+      "max": 5
+    }
+  ],
+  "effects": [
+    {
+      "name": "Relentless Hunter: out of combat",
+      "mode": "flat",
+      "stat": "moveSpeedFlat",
+      "value": {
+        "add": [
+          {
+            "data": "StartingOOCMS"
+          },
+          {
+            "mul": [
+              {
+                "data": "OOCMS"
+              },
+              {
+                "var": "bounty"
+              }
+            ]
+          }
+        ]
+      },
+      "basis": "tooltip",
+      "when": {
+        "atLeast": [
+          0,
+          {
+            "var": "inCombat"
+          }
+        ]
+      },
+      "note": "out of combat only: not in a fight nor in the in-combat stats view"
+    }
+  ]
+}

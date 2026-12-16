@@ -1,0 +1,55 @@
+{
+  "source": "champion:Udyr",
+  "spell": "P",
+  "controls": [
+    {
+      "id": "awaken",
+      "label": "Awakened Spirit ready at the start",
+      "type": "toggle",
+      "default": true
+    },
+    {
+      "id": "as",
+      "label": "Stance attack speed",
+      "type": "number",
+      "internal": true,
+      "combat": true,
+      "combatMax": false,
+      "default": 0,
+      "max": 10
+    },
+    {
+      "id": "ls",
+      "label": "Iron Mantle life steal",
+      "type": "number",
+      "internal": true,
+      "combat": true,
+      "combatMax": false,
+      "default": 0,
+      "max": 10
+    }
+  ],
+  "effects": [
+    {
+      "name": "Wilding Claw and Monk Training: attack speed",
+      "mode": "flat",
+      "stat": "attackSpeed",
+      "value": {
+        "var": "as"
+      },
+      "basis": "PBE Udyr Q and P, wiki"
+    },
+    {
+      "name": "Iron Mantle: life steal on two attacks",
+      "mode": "flat",
+      "stat": "lifeSteal",
+      "value": {
+        "var": "ls"
+      },
+      "basis": "PBE Udyr W, wiki"
+    }
+  ],
+  "notModeled": [
+    "movement speed of the stances"
+  ]
+}

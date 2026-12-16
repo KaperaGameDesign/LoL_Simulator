@@ -1,0 +1,712 @@
+{
+ "alias": "Orianna",
+ "name": "Orianna",
+ "stats": {
+  "hp": {
+   "base": 565,
+   "perLevel": 110
+  },
+  "hpRegen": {
+   "base": 1.4,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 44,
+   "perLevel": 2.6
+  },
+  "armor": {
+   "base": 20,
+   "perLevel": 4.2
+  },
+  "mr": {
+   "base": 26,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 418,
+   "perLevel": 25,
+   "regen": 1.6,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 325,
+  "attackRange": 525,
+  "attackSpeed": {
+   "base": 0.658,
+   "ratio": 0.658,
+   "perLevelPercent": 3.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.124561,
+   "mAttackProbability": 0.3
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.4,
+    "mAttackName": "OriannaBasicAttack2"
+   },
+   {
+    "mAttackProbability": 0.3,
+    "mAttackName": "OriannaBasicAttack3"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.124561,
+    "mAttackName": "OriannaCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "OriannaBasicAttack3": {
+   "script": "OriannaBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "mCastTime": 0.2666,
+   "spellCastTime": 0.32465,
+   "castFrame": 8,
+   "missileSpeed": 1450,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Attack3",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "OriannaBasicAttack2": {
+   "script": "OriannaBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "mCastTime": 0.2666,
+   "spellCastTime": 0.32465,
+   "castFrame": 8,
+   "missileSpeed": 1450,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "OriannaCritAttack": {
+   "script": "OriannaCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "mCastTime": 0.2666,
+   "spellCastTime": 0.32465,
+   "castFrame": 8,
+   "missileSpeed": 1450,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "OriannaBasicAttack": {
+   "script": "OriannaBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "mCastTime": 0.2666,
+   "spellCastTime": 0.32465,
+   "castFrame": 8,
+   "missileSpeed": 1450,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1500,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "OrianaIzunaCommand",
+   "ability": "OrianaIzunaCommandAbility",
+   "spells": {
+    "OrianaIzunaCommand": {
+     "script": "OrianaIzunaCommand",
+     "name": "Command: Attack",
+     "cooldown": [7, 7, 6, 5, 4, 3, 3],
+     "cost": [0, 35, 35, 35, 35, 35, 35],
+     "castRange": [825, 825, 825, 825, 825, 825, 825],
+     "castRadius": [145, 145, 145, 145, 145, 145, 145],
+     "dataValues": {
+      "BaseDamage": [30, 60, 90, 120, 150, 180, 210],
+      "ReducedDamagePercent": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.6,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ReducedDamage": {
+       "mMultiplier": {
+        "mDataValue": "ReducedDamagePercent",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_OrianaIzunaCommand_Tooltip",
+      "nameKey": "Spell_OrianaIzunaCommand_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Ranged_Zone", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "OrianaIzuna": {
+     "script": "OrianaIzuna",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [2000, 2000, 2000, 2000, 2000, 2000, 2000],
+     "castRadius": [220, 220, 220, 220, 220, 220, 220],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [20, 65, 110, 155, 200, 245, 290],
+      [20, 24, 28, 32, 36, 40, 44],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "missileSpeed": 1400,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Ult_Loop",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1400,
+      "travelTime": null,
+      "width": 80
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "OrianaDissonanceCommand",
+   "ability": "OrianaDissonanceCommandAbility",
+   "spells": {
+    "OrianaDissonanceCommand": {
+     "script": "OrianaDissonanceCommand",
+     "name": "Command: Dissonance",
+     "cooldown": [7, 7, 7, 7, 7, 7, 7],
+     "cost": [0, 60, 65, 70, 75, 80, 85],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {
+      "BaseDamage": [30, 70, 110, 150, 190, 230, 270],
+      "APRatio": [0.85, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85],
+      "SlowAmount": [0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45],
+      "HasteAmount": [0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45],
+      "FieldDuration": [3, 3, 3, 3, 3, 3, 3],
+      "SlowAndHasteDuration": [2, 2, 2, 2, 2, 2, 2]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_OrianaDissonanceCommand_Tooltip",
+      "nameKey": "Spell_OrianaDissonanceCommand_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "SlowAmount", "HasteAmount", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 1.98,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mSpellTags": ["PositiveEffect_Boon", "Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "OrianaDissonanceAlly": {
+     "script": "OrianaDissonanceAlly",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "OrianaDissonanceEnemy": {
+     "script": "OrianaDissonanceEnemy",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "OrianaRedactCommand",
+   "ability": "OrianaRedactCommandAbility",
+   "spells": {
+    "OrianaRedactCommand": {
+     "script": "OrianaRedactCommand",
+     "name": "Command: Protect",
+     "cooldown": [9, 9, 9, 9, 9, 9, 9],
+     "cost": [0, 60, 60, 60, 60, 60, 60],
+     "castRange": [1120, 1120, 1120, 1120, 1120, 1120, 1120],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {
+      "ShieldAmount": [20, 55, 90, 125, 160, 195, 230],
+      "DefenseBonus": [0, 6, 12, 18, 24, 30, 36],
+      "BaseDamage": [30, 60, 90, 120, 150, 180, 210],
+      "ShieldDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5]
+     },
+     "calculations": {
+      "TotalDamageTooltip": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.3,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalShieldTooltip": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "ShieldAmount",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.45,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [20, 55, 90, 125, 160, 195, 230],
+      [0, 6, 12, 18, 24, 30, 36],
+      [30, 60, 90, 120, 150, 180, 210],
+      [75, 75, 75, 75, 75, 75, 75],
+      [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_OrianaRedactCommand_Tooltip",
+      "nameKey": "Spell_OrianaRedactCommand_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "DefenseBonus", "DefenseBonus", "ShieldAmount"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 1.98,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1,
+     "mSpellTags": ["PositiveEffect_Boon", "Trait_DamageAbility", "Trait_Shield", "Trait_Low_Damage", "Trait_AoE"],
+     "mAnimationName": "Ult_Loop"
+    },
+    "OrianaRedact": {
+     "script": "OrianaRedact",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [2500, 2500, 2500, 2500, 2500, 2500, 2500],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [5, 10, 15, 20, 25, 30, 35],
+      [10, 24, 38, 52, 66, 80, 94],
+      [20, 26, 32, 38, 44, 50, 56],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.935,
+     "missileSpeed": 1850,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mAnimationName": "Idle1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1850,
+      "travelTime": null,
+      "width": 80
+     }
+    },
+    "OrianaRedactShield": {
+     "script": "OrianaRedactShield",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "OrianaDetonateCommand",
+   "ability": "OrianaDetonateCommandAbility",
+   "spells": {
+    "OrianaDetonateCommand": {
+     "script": "OrianaDetonateCommand",
+     "name": "Command: Shockwave",
+     "cooldown": [110, 110, 95, 80, 80, 80, 80],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [410, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {
+      "Damage": [100, 225, 350, 475, 600, 725, 850],
+      "AoERadius": [415, 415, 415, 415, 415, 415, 415],
+      "StunDuration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 1.1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_OrianaDetonateCommand_Tooltip",
+      "nameKey": "Spell_OrianaDetonateCommand_Name",
+      "costKey": null,
+      "levelUp": ["Damage", "Cooldown"]
+     },
+     "mCastTime": 0.5,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 12,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "OrianaStun": {
+     "script": "OrianaStun",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "OriannaP",
+   "ability": "OriannaPAbility",
+   "spells": {
+    "OriannaP": {
+     "script": "OriannaP",
+     "name": "Clockwork Windup",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "StackMult": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "StackCount": [2, 2, 2, 2, 2, 2, 2],
+      "StackDuration": [4, 4, 4, 4, 4, 4, 4],
+      "APRatio": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "DamageType": 1,
+       "mFormulaParts": [
+        {
+         "mStartValue": 10,
+         "mEndValue": 50,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "StackDamage": {
+       "mMultiplier": {
+        "mDataValue": "StackMult",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      },
+      "StackDamageMax": {
+       "mMultiplier": {
+        "mPart1": {
+         "mDataValue": "StackMult",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        "mPart2": {
+         "mNumber": 2,
+         "__type": "NumberCalculationPart"
+        },
+        "__type": "ProductOfSubPartsCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_OriannaP_Tooltip",
+      "nameKey": "Spell_OriannaP_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "OriannaPSelf": {
+     "script": "OriannaPSelf",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "OriannaPStack": {
+     "script": "OriannaPStack",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 61,
+ "roles": ["mage", "support"]
+}

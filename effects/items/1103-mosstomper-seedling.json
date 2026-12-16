@@ -1,0 +1,102 @@
+{
+  "source": "item:1103",
+  "procs": [
+    {
+      "name": "Mosstomper's Courage",
+      "on": "start",
+      "when": [
+        {
+          "atLeast": [
+            {
+              "var": "questJungle"
+            },
+            1
+          ]
+        }
+      ],
+      "do": [
+        {
+          "shield": {
+            "calc": "MaxShield"
+          }
+        }
+      ],
+      "note": "fully grown (the Jungle quest): a shield until broken, back after 10 s without damage or after killing a camp (📖 wiki); the fight starts with it",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Companion attack",
+      "value": {
+        "add": [
+          {
+            "byLevel": [
+              20,
+              150
+            ]
+          },
+          {
+            "mul": [
+              0.1,
+              {
+                "stat": "ad",
+                "part": "bonus"
+              }
+            ]
+          },
+          {
+            "mul": [
+              0.16,
+              {
+                "stat": "ap"
+              }
+            ]
+          },
+          {
+            "mul": [
+              0.04,
+              {
+                "stat": "hp",
+                "part": "bonus"
+              }
+            ]
+          },
+          {
+            "mul": [
+              0.25,
+              {
+                "stat": "armor",
+                "part": "bonus"
+              }
+            ]
+          },
+          {
+            "mul": [
+              0.25,
+              {
+                "stat": "mr",
+                "part": "bonus"
+              }
+            ]
+          }
+        ]
+      },
+      "unit": "true",
+      "note": "once a second, only monsters attacking you: companions never attack champions (📖 wiki)"
+    },
+    {
+      "label": "Mosstomper's Courage",
+      "value": {
+        "calc": "MaxShield"
+      },
+      "unit": "shield",
+      "note": "with the Jungle quest, until broken"
+    }
+  ],
+  "notModeled": [
+    "the companion's attacks on monsters (it never attacks champions)",
+    "treats, healing and mana from monsters (jungling is not modeled)",
+    "the shield coming back after 10 s without damage"
+  ]
+}

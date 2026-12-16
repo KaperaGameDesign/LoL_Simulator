@@ -1,0 +1,75 @@
+{
+  "source": "item:3083",
+  "effects": [
+    {
+      "name": "Warmog's Vitality",
+      "mode": "convert",
+      "stat": "hp",
+      "value": {
+        "mul": [
+          {
+            "data": "HPAmp"
+          },
+          {
+            "stat": "hp",
+            "part": "items"
+          }
+        ]
+      },
+      "basis": "tooltip",
+      "note": "12% of HP from items' stats, not from item passives (📖 wiki)"
+    }
+  ],
+  "values": [
+    {
+      "label": "bonus HP",
+      "value": {
+        "stat": "hp",
+        "part": "bonus"
+      },
+      "unit": "HP",
+      "note": "Warmog's Heart needs 2000"
+    },
+    {
+      "label": "Warmog's Heart",
+      "value": {
+        "mul": [
+          {
+            "calc": "TotalHealing"
+          },
+          {
+            "div": [
+              1,
+              {
+                "data": "SecondsPerHeal"
+              }
+            ]
+          },
+          {
+            "min": [
+              1,
+              {
+                "floor": {
+                  "div": [
+                    {
+                      "stat": "hp",
+                      "part": "bonus"
+                    },
+                    {
+                      "data": "HealthThreshold"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "unit": "heal",
+      "note": "HP per second out of combat (no damage taken for 8 s), only with 2000 bonus HP; not in the fight"
+    }
+  ],
+  "notModeled": [
+    "Warmog's Heart: healing out of combat (not in a fight)"
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  {
+    "name":"Q E R Q AA",
+    "description":"Mark the target, trigger Spirit Abjuration and recall the bolt after the burst.",
+    "timeline":[{"do":"Q"},{"do":"E"},{"do":"R"},{"do":"Q"},{"do":"AA"}]
+  }
+]

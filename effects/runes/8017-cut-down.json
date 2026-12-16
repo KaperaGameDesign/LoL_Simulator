@@ -1,0 +1,12 @@
+{
+  "source": "rune:8017",
+  "amps": [
+    {
+      "name": "Cut Down",
+      "value": {"data": "BonusPercentDamage"},
+      "when": [{"targetHpAbove": {"data": "EnemyHealthPercentageThreshold"}}],
+      "note": "HP before the damage",
+      "basis": "tooltip"
+    }
+  ]
+}

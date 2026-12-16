@@ -1,0 +1,29 @@
+{
+  "source": "item:3146",
+  "activeRange": 700,
+  "procs": [
+    {
+      "name": "Lightning Bolt",
+      "on": "active",
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "do": [
+        {
+          "damage": {
+            "calc": "ActiveDamage"
+          },
+          "damageType": "magic"
+        },
+        {
+          "cc": "slow",
+          "duration": {
+            "data": "SlowDuration"
+          }
+        }
+      ],
+      "basis": "tooltip",
+      "note": "instant (✔ Practice Tool); slows 25% for 1.5 s"
+    }
+  ]
+}

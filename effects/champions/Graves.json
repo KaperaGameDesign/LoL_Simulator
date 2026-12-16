@@ -1,0 +1,23 @@
+{
+  "source": "champion:Graves",
+  "spell": "E",
+  "controls": [
+    {"id": "grit", "label": "True Grit stacks", "type": "number", "internal": true, "combat": true, "combatMax": false, "default": 0, "max": {"data": "MaxStacks"}}
+  ],
+  "effects": [
+    {
+      "name": "True Grit: armor",
+      "mode": "flat",
+      "stat": "armor",
+      "value": {"mul": [{"data": "ArmorPerStack"}, {"var": "grit"}]},
+      "basis": "PBE Graves E, wiki"
+    },
+    {
+      "name": "True Grit: magic resistance",
+      "mode": "flat",
+      "stat": "mr",
+      "value": {"mul": [{"calc": "MRGrant"}, {"var": "grit"}]},
+      "basis": "PBE Graves E (50% of the armor), wiki"
+    }
+  ]
+}

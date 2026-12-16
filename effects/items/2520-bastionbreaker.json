@@ -1,0 +1,17 @@
+{
+  "source": "item:2520",
+  "procs": [
+    {
+      "name": "Shaped Charge",
+      "on": "damage",
+      "when": [{"damageClass": "ability"}],
+      "do": [{"damage": {"calc": "AbilityDamageCalc"}, "damageType": "true"}],
+      "note": "the next ability hit, then a 20 s cooldown (📖 wiki)",
+      "basis": "tooltip; formula",
+      "cooldown": {"data": "Cooldown"}
+    }
+  ],
+  "notModeled": [
+    "Sabotage (structures, epic monsters)"
+  ]
+}

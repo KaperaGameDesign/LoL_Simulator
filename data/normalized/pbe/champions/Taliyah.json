@@ -1,0 +1,1216 @@
+{
+ "alias": "Taliyah",
+ "name": "Taliyah",
+ "stats": {
+  "hp": {
+   "base": 550,
+   "perLevel": 104
+  },
+  "hpRegen": {
+   "base": 1.3,
+   "perLevel": 0.13
+  },
+  "ad": {
+   "base": 58,
+   "perLevel": 3.3
+  },
+  "armor": {
+   "base": 18,
+   "perLevel": 4.7
+  },
+  "mr": {
+   "base": 28,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 470,
+   "perLevel": 30,
+   "regen": 1.6,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 330,
+  "attackRange": 525,
+  "attackSpeed": {
+   "base": 0.658,
+   "ratio": 0.625,
+   "perLevelPercent": 1.36
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.138542,
+   "mAttackProbability": 1
+  },
+  "extra": [],
+  "crit": [
+   {
+    "mAttackName": "TaliyahCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "TaliyahBasicAttack": {
+   "script": "TaliyahBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [300, 300, 300, 300, 300, 300, 300],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "mCastTime": 0.25,
+   "castFrame": 7,
+   "missileSpeed": 2100,
+   "mCastType": 1,
+   "mLineWidth": 60,
+   "mAffectsTypeFlags": 7375,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2100,
+    "travelTime": null,
+    "width": 60
+   }
+  },
+  "TaliyahCritAttack": {
+   "script": "TaliyahCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [300, 300, 300, 300, 300, 300, 300],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32575,
+   "castFrame": 7.75,
+   "missileSpeed": 2200,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2200,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "TaliyahQ",
+   "ability": "TaliyahQAbility",
+   "spells": {
+    "TaliyahQ": {
+     "script": "TaliyahQ",
+     "name": "Threaded Volley",
+     "cooldown": [7, 7, 6, 5, 4, 3, 2],
+     "cost": [0, 55, 60, 65, 70, 75, 75],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [],
+     "dataValues": {
+      "WorkedGroundCDR": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "MinimumWorkedGroundCD": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "BigRockDamageMult": [0, 1.8, 1.8, 1.8, 1.8, 1.8, 1.8],
+      "BaseDamage": [37.5, 55, 72.5, 90, 107.5, 125, 142.5],
+      "MinionExecuteThreshold": [],
+      "ExtraMissileReducedDamagePercent": [60, 60, 60, 60, 60, 60, 60],
+      "MonsterBonusFlatDamage": [15, 20, 25, 30, 35, 40, 45],
+      "SlowPercent": [0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45],
+      "SlowDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "MonsterStunDuration": [3, 3, 3, 3, 3, 3, 3],
+      "AoERadius": [175, 175, 175, 175, 175, 175, 175],
+      "AoERadiusBig": [225, 225, 225, 225, 225, 225, 225],
+      "APRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "GroundExhaustDuration": [30, 30, 30, 30, 30, 30, 30],
+      "BigRockManaCost": [10, 10, 10, 10, 10, 10, 10],
+      "GroundExhaustRadius": [400, 400, 400, 400, 400, 400, 400]
+     },
+     "calculations": {
+      "RockDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mPrecision": -1,
+       "__type": "GameCalculation"
+      },
+      "BigRockDamage": {
+       "mMultiplier": {
+        "mDataValue": "BigRockDamageMult",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "RockDamage",
+       "__type": "GameCalculationModified"
+      },
+      "MaxDamageTooltip": {
+       "mMultiplier": {
+        "mNumber": 2.6,
+        "__type": "NumberCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "RockDamage",
+       "__type": "GameCalculationModified"
+      },
+      "TotalBonusFlatMonsterDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MonsterBonusFlatDamage",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{c363b92e}": {
+       "mMultiplier": {
+        "mDataValue": "BigRockDamageMult",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalBonusFlatMonsterDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [30, 30, 30, 30, 30, 30, 30],
+      [10, 10, 10, 10, 10, 10, 10],
+      [400, 400, 400, 400, 400, 400, 400],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_TaliyahQ_Tooltip",
+      "nameKey": "Spell_TaliyahQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "SlowPercent", "MonsterBonusFlatDamage", "Cooldown", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "spellTotalTime": 0,
+     "castFrame": 7.5,
+     "missileSpeed": 3600,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Ranged_StopsFirstHit", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "TaliyahQFloatyMissile": {
+     "script": "TaliyahQFloatyMissile",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TaliyahQMis": {
+     "script": "TaliyahQMis",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [4000, 4000, 4000, 4000, 4000, 4000, 4000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "castFrame": 7.5,
+     "missileSpeed": 3600,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "AcceleratingMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": 100
+     }
+    },
+    "TaliyahQSlow": {
+     "script": "TaliyahQSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TaliyahQMisBig": {
+     "script": "TaliyahQMisBig",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [4000, 4000, 4000, 4000, 4000, 4000, 4000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "castFrame": 7.5,
+     "missileSpeed": 3600,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": 100
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "TaliyahWVC",
+   "ability": "TaliyahWVCAbility",
+   "spells": {
+    "TaliyahWVC": {
+     "script": "TaliyahWVC",
+     "name": "Seismic Shove",
+     "cooldown": [14, 14, 12.5, 11, 9.5, 8, 8],
+     "cost": [0, 40, 30, 20, 10, 0, 0],
+     "castRange": [900, 900, 900, 900, 900, 900, 900],
+     "castRadius": [225, 225, 225, 225, 225, 225, 225],
+     "dataValues": {
+      "KnockupDelay": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "ThrowDistance": [400, 400, 400, 400, 400, 400, 400]
+     },
+     "calculations": {},
+     "effectAmount": [
+      [],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [400, 400, 400, 400, 400, 400, 400],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_TaliyahWVC_Tooltip",
+      "nameKey": "Spell_TaliyahWVC_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "spellTotalTime": 0,
+     "castFrame": 7.5,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 50,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_KnockBack", "Trait_Target_Area", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "DragDirection"
+     },
+     "mAnimationName": "Spell2_Cast"
+    },
+    "TaliyahW": {
+     "script": "TaliyahW",
+     "name": null,
+     "cooldown": [18, 16, 14, 12, 10, 8, 8],
+     "cost": [0, 70, 80, 90, 100, 110, 120],
+     "castRange": [900, 900, 900, 900, 900, 900, 900],
+     "castRadius": [200, 200, 200, 200, 200, 200, 200],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [40, 60, 80, 100, 120, 140, 160],
+      [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      [400, 400, 400, 400, 400, 400, 400],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "AreaClamped"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "TaliyahWCastTime": {
+     "script": "TaliyahWCastTime",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TaliyahWKnockUp": {
+     "script": "TaliyahWKnockUp",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TaliyahWMoveBuff": {
+     "script": "TaliyahWMoveBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TaliyahWNoClick": {
+     "script": "TaliyahWNoClick",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [200, 200, 200, 200, 200, 200, 200],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "AreaClamped"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "E": {
+   "root": "TaliyahE",
+   "ability": "TaliyahEAbility",
+   "spells": {
+    "TaliyahE": {
+     "script": "TaliyahE",
+     "name": "Unraveled Earth",
+     "cooldown": [14, 14, 14, 14, 14, 14, 14],
+     "cost": [0, 90, 90, 90, 90, 90, 90],
+     "castRange": [950, 950, 950, 950, 950, 950, 950],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [25, 70, 115, 160, 205, 250, 295],
+      "BaseDetonationDamage": [15, 30, 45, 60, 75, 90, 105],
+      "MonsterModPercent": [2.25, 2.25, 2.25, 2.25, 2.25, 2.25, 2.25],
+      "StunDuration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "MaxStunDuration": [2, 2, 2, 2, 2, 2, 2],
+      "MineDamageFalloff": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "DelayBetweenRows": [0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17],
+      "SlowPercent": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "MineLifetime": [4, 4, 4, 4, 4, 4, 4],
+      "MineRadius": [85, 85, 85, 85, 85, 85, 85]
+     },
+     "calculations": {
+      "ScatterDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.7,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "DetonationDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDetonationDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.3,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxDetonationDamageTooltip": {
+       "mMultiplier": {
+        "mNumber": 2.5,
+        "__type": "NumberCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "DetonationDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [
+      [],
+      [],
+      [4, 4, 4, 4, 4, 4, 4],
+      [85, 85, 85, 85, 85, 85, 85],
+      [],
+      [4, 4, 4, 4, 4, 4, 4],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_TaliyahE_Tooltip",
+      "nameKey": "Spell_TaliyahE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "BaseDetonationDamage"]
+     },
+     "mCastTime": 0.25,
+     "spellTotalTime": 0,
+     "castFrame": 7.5,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Ranged_Zone", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "TaliyahEMine": {
+     "script": "TaliyahEMine",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TaliyahEMineDamage": {
+     "script": "TaliyahEMineDamage",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TaliyahEMineDamageMarker": {
+     "script": "TaliyahEMineDamageMarker",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TaliyahEMineMoveSpeedCeiling": {
+     "script": "TaliyahEMineMoveSpeedCeiling",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TaliyahEMineSlow": {
+     "script": "TaliyahEMineSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TaliyahEMineStun": {
+     "script": "TaliyahEMineStun",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TaliyahESoundBlowupMis": {
+     "script": "TaliyahESoundBlowupMis",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [3000, 3000, 3000, 3000, 3000, 3000, 3000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "missileSpeed": 1700,
+     "mCastType": 1,
+     "mAffectsTypeFlags": 16384,
+     "mSpellTags": [""],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1700,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "TaliyahESoundMis": {
+     "script": "TaliyahESoundMis",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [3000, 3000, 3000, 3000, 3000, 3000, 3000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "missileSpeed": 1700,
+     "mCastType": 1,
+     "mAffectsTypeFlags": 16384,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1700,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "TaliyahR",
+   "ability": "TaliyahRAbility",
+   "spells": {
+    "TaliyahR": {
+     "script": "TaliyahR",
+     "name": "Weaver's Wall",
+     "cooldown": [180, 180, 150, 120, 0, 0, 140],
+     "cost": [0, 100, 100, 100, 0, 0, 0],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "DamageLockoutTime": [3, 3, 3, 3, 3, 3, 3],
+      "MaxJumpRange": [700, 700, 700, 700, 700, 700, 700],
+      "MinJumpRange": [150, 150, 150, 150, 150, 150, 150],
+      "MaxJumpRangeOverWalls": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+      "WallDuration": [4, 4, 4, 4, 4, 4, 4],
+      "WallLength": [2500, 2500, 4500, 6500, 0, 0, 0],
+      "DCapPassive": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "MissileSpeed": [2000, 2000, 2000, 2000, 2000, 2000, 2000],
+      "ManaCost": [100, 100, 100, 100, 100, 100, 100]
+     },
+     "calculations": {},
+     "effectAmount": [
+      [4, 4, 4, 4, 4, 4, 4],
+      [2500, 2500, 4500, 6500, 0, 0, 0],
+      [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      [2500, 2500, 2500, 2500, 2500, 2500, 2500],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_TaliyahR_Tooltip",
+      "nameKey": "Spell_TaliyahR_Name",
+      "costKey": null,
+      "levelUp": ["WallLength", "Cooldown"]
+     },
+     "mCastTime": 0.01,
+     "spellTotalTime": 0,
+     "castFrame": 0.1,
+     "mChannelDuration": [1, 1, 1, 1, 1, 1, 1],
+     "missileSpeed": 2000,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 120,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ImmobilizingCCSpell", "Trait_RecastOrReplaceSpell", "Trait_CreateTerrain"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "TaliyahRNoClick": {
+     "script": "TaliyahRNoClick",
+     "name": null,
+     "cooldown": [160, 140, 120, 100, 0, 0, 0],
+     "cost": [0, 100, 100, 100, 0, 0, 0],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [5, 5, 5, 5, 5, 5, 5],
+      [1500, 3000, 4500, 6000, 0, 0, 1500],
+      [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      [2500, 2500, 2500, 2500, 2500, 2500, 2500],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.01,
+     "spellTotalTime": 0,
+     "castFrame": 0.1,
+     "mChannelDuration": [1, 1, 1, 1, 1, 1, 1],
+     "missileSpeed": 2000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 120,
+     "mAffectsTypeFlags": 8192,
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": 120
+     }
+    },
+    "TaliyahRBlowUp": {
+     "script": "TaliyahRBlowUp",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [900, 900, 900, 900, 900, 900, 900],
+     "castRadius": [2600, 2600, 2600, 2600, 2600, 2600, 2600],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "castFrame": 7.5,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 6154,
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "TaliyahRBlowUpSoundMis": {
+     "script": "TaliyahRBlowUpSoundMis",
+     "name": null,
+     "cooldown": [160, 140, 120, 100, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [5, 6, 7, 8, 0, 0, 1],
+      [0.06, 0.08, 0.1, 0.12, 0, 0, 0.02],
+      [3000, 4000, 5000, 6000, 0, 0, 1000],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.01,
+     "castFrame": 0.1,
+     "missileSpeed": 1700,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 120,
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1700,
+      "travelTime": null,
+      "width": 120
+     }
+    },
+    "TaliyahRCastRoot": {
+     "script": "TaliyahRCastRoot",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TaliyahRKnockAside": {
+     "script": "TaliyahRKnockAside",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TaliyahRMis": {
+     "script": "TaliyahRMis",
+     "name": null,
+     "cooldown": [160, 140, 120, 100, 0, 0, 0],
+     "cost": [0, 100, 100, 100, 0, 0, 0],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [5, 6, 7, 8, 0, 0, 1],
+      [0.06, 0.08, 0.1, 0.12, 0, 0, 0.02],
+      [3000, 4000, 5000, 6000, 0, 0, 1000],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.01,
+     "castFrame": 0.1,
+     "missileSpeed": 1700,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 120,
+     "mAffectsTypeFlags": 7183,
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1700,
+      "travelTime": null,
+      "width": 120
+     }
+    },
+    "TaliyahRPreMis": {
+     "script": "TaliyahRPreMis",
+     "name": null,
+     "cooldown": [160, 140, 120, 100, 9, 9, 9],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 150, 250, 350, 0, 0, 100],
+      [0.3, 0.3, 0.3, 0.3, 0, 0, 0],
+      [4, 4, 4, 4, 0, 0, 0],
+      [60, 60, 60, 60, 0, 0, 0],
+      [1.5, 1.5, 1.5, 1.5, 0, 0, 0],
+      [1.5, 1.5, 1.5, 1.5, 0, 0, 0],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.375,
+     "spellTotalTime": 1.5,
+     "castFrame": 1,
+     "missileSpeed": 1400,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 115,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1400,
+      "travelTime": null,
+      "width": 115
+     }
+    },
+    "TaliyahRSuperPassive": {
+     "script": "TaliyahRSuperPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TaliyahRPassiveCDManager": {
+     "script": "TaliyahRPassiveCDManager",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TaliyahRSurfOptIn": {
+     "script": "TaliyahRSurfOptIn",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "TaliyahRSurfing": {
+     "script": "TaliyahRSurfing",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "TaliyahPassive",
+   "ability": "TaliyahPassiveAbility",
+   "spells": {
+    "TaliyahPassive": {
+     "script": "TaliyahPassive",
+     "name": "Rock Surfing",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "FallOffTime": [3, 3, 3, 3, 3, 3, 3]
+     },
+     "calculations": {
+      "TotalMS": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.1,
+         "mBreakpoints": [
+          {
+           "mLevel": 9,
+           "mAdditionalBonusAtThisLevel": 0.05,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 12,
+           "mAdditionalBonusAtThisLevel": 0.1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 15,
+           "mAdditionalBonusAtThisLevel": 0.15,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 27,
+           "mAdditionalBonusAtThisLevel": 0.25,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 30,
+           "mAdditionalBonusAtThisLevel": 0.3,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "game_character_passiveTooltip_Taliyah",
+      "nameKey": "game_character_passiveName_Taliyah",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TaliyahPSpeedBuff": {
+     "script": "TaliyahPSpeedBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TaliyahPStackingUp": {
+     "script": "TaliyahPStackingUp",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 163,
+ "roles": ["mage", "support"]
+}

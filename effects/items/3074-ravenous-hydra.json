@@ -1,0 +1,75 @@
+{
+  "source": "item:3074",
+  "activeRange": {"data":"Radius"},
+  "procs": [
+    {
+      "name": "Ravenous Crescent",
+      "on": "active",
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "do": [
+        {
+          "busy": {
+            "var": "attackWindup"
+          }
+        },
+        {
+          "damage": {
+            "calc": "PrimaryDamage"
+          },
+          "damageType": "physical",
+          "delay": {
+            "var": "attackWindup"
+          },
+          "lifeSteal": true
+        },
+        {
+          "damage": {
+            "calc": "PrimaryDamage"
+          },
+          "damageType": "physical",
+          "delay": {
+            "var": "attackWindup"
+          },
+          "lifeSteal": true,
+          "other": true
+        }
+      ],
+      "basis": "tooltip",
+      "note": "cast time = your attack windup (📖 wiki); life steal at 100% (📖 wiki); does not reset the attack timer (✔ PBE A74, Katarina level 1); the cooldown starts at the cast, the wiki says at its end (a windup later); single target: damage to the primary target only; area around you: the second target too"
+    },
+    {
+      "name": "Cleave",
+      "on": "hit",
+      "when": [
+        {
+          "tag": "BasicAttack"
+        }
+      ],
+      "do": [
+        {
+          "damage": {
+            "ranged": [
+              {
+                "calc": "MeleeItemCalcValue"
+              },
+              {
+                "calc": "RangedItemCalcValue"
+              }
+            ]
+          },
+          "damageType": "physical",
+          "tags": [
+            "AOE"
+          ],
+          "other": true,
+          "lifeSteal": true
+        }
+      ],
+      "note": "basic attacks deal 40% (melee) / 20% (ranged) AD to other enemies near the target: the second target (📖 wiki Tiamat: proc damage, no spell effects)",
+      "basis": "tooltip"
+    }
+  ],
+  "secondTarget": true
+}

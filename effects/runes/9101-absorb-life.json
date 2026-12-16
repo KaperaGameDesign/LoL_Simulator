@@ -1,0 +1,18 @@
+{
+  "source": "rune:9101",
+  "procs": [
+    {
+      "name": "Absorb Life",
+      "on": "takedown",
+      "do": [
+        {
+          "heal": {
+            "calc": "HealAmount"
+          }
+        }
+      ],
+      "basis": "tooltip",
+      "note": "also on minion and monster kills (no minions in the simulation)"
+    }
+  ]
+}

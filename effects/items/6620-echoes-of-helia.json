@@ -1,0 +1,90 @@
+{
+  "source": "item:6620",
+  "controls": [
+    {
+      "id": "full",
+      "combat": true,
+      "assume": true,
+      "type": "toggle",
+      "label": "Soul Charges full at the start",
+      "default": false
+    }
+  ],
+  "procs": [
+    {
+      "name": "Soul Siphon (start)",
+      "on": "start",
+      "do": [
+        {
+          "script": "soulSiphon",
+          "rate": {
+            "data": "DamageStorageRate"
+          },
+          "max": {
+            "calc": "MaxCharges"
+          },
+          "min": {
+            "data": "MinimumHealToTrigger"
+          },
+          "full": "full"
+        }
+      ],
+      "mark": "none",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Soul Siphon (charges)",
+      "on": "damage",
+      "do": [
+        {
+          "script": "soulSiphon",
+          "rate": {
+            "data": "DamageStorageRate"
+          },
+          "max": {
+            "calc": "MaxCharges"
+          },
+          "min": {
+            "data": "MinimumHealToTrigger"
+          },
+          "full": "full"
+        }
+      ],
+      "mark": "none",
+      "note": "30% of the damage dealt to champions before resistances, up to 80–250 by level (📖 wiki)",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Soul Siphon",
+      "on": "allyHealed",
+      "do": [
+        {
+          "script": "soulSiphon",
+          "rate": {
+            "data": "DamageStorageRate"
+          },
+          "max": {
+            "calc": "MaxCharges"
+          },
+          "min": {
+            "data": "MinimumHealToTrigger"
+          },
+          "full": "full"
+        }
+      ],
+      "mark": "none",
+      "note": "healing or shielding an ally (not yourself) uses all charges to heal that ally for as much (📖 wiki); heals of items count too (modeled by analogy with A80); heal and shield power applies (PBE A82)",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Soul Charges",
+      "value": {
+        "calc": "MaxCharges"
+      },
+      "unit": "heal",
+      "note": "at most: 30% of the damage to champions before resistances, healed to the next ally you heal or shield"
+    }
+  ]
+}

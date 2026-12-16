@@ -1,0 +1,18 @@
+{
+  "source": "champion:Orianna",
+  "spell": "E",
+  "controls": [
+    {"id": "home", "label": "Ball on Orianna", "type": "toggle", "internal": true, "combat": true, "combatMax": false, "default": true}
+  ],
+  "effects": [
+    {
+      "name": "Command: Protect: resistances while Orianna holds the Ball",
+      "mode": "flat",
+      "stat": ["armor", "mr"],
+      "value": {"data": "DefenseBonus"},
+      "when": "home",
+      "basis": "PBE Orianna E, wiki"
+    }
+  ],
+  "notModeled": ["Command: Dissonance movement speed"]
+}

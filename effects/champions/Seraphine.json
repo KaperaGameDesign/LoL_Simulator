@@ -1,0 +1,18 @@
+{
+  "source": "champion:Seraphine",
+  "spell": "P",
+  "controls": [
+    {
+      "id": "echo",
+      "label": "Echo stacks at the start",
+      "type": "number",
+      "default": 2,
+      "uiDefault": 2,
+      "max": 2
+    }
+  ],
+  "effects": [],
+  "notModeled": [
+    "Notes from allies"
+  ]
+}

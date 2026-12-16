@@ -1,0 +1,2439 @@
+{
+ "scenario": {
+  "name": "Jinx lvl 13: W, E, switch to rockets, 3 rockets on 2 targets, R (600 units away)",
+  "champion": "Jinx",
+  "level": 13,
+  "ranks": {
+   "Q": 5,
+   "W": 5,
+   "E": 1,
+   "R": 2
+  },
+  "items": [
+   3006,
+   3031,
+   3094,
+   3036
+  ],
+  "runes": [
+   8008,
+   9104,
+   8017,
+   5005,
+   5008,
+   5001
+  ],
+  "targets": [
+   {
+    "name": "carry",
+    "hp": 2200,
+    "armor": 90,
+    "mr": 55
+   },
+   {
+    "name": "support",
+    "hp": 2000,
+    "armor": 85,
+    "mr": 55
+   }
+  ],
+  "distance": 600,
+  "burst": "W E rockets R",
+  "marginal": true
+ },
+ "result": {
+  "name": "Jinx lvl 13: W, E, switch to rockets, 3 rockets on 2 targets, R (600 units away)",
+  "dataVersion": "17.1.8460050+branch.main.content.beta",
+  "targetDamage": {
+   "all": 2995.462998642214,
+   "champions": 2995.462998642214,
+   "breakdown": [
+    {
+     "target": 0,
+     "damage": 1722.357300376963,
+     "sources": [
+      {
+       "key": "champion:Jinx:AA",
+       "label": "AA (rockets)",
+       "damage": 897.6605520504731,
+       "hits": 3
+      },
+      {
+       "key": "champion:Jinx:R",
+       "label": "R Super Mega Death Rocket!",
+       "damage": 393.31988865415855,
+       "hits": 1
+      },
+      {
+       "key": "champion:Jinx:W",
+       "label": "W Zap!",
+       "damage": 340.796214511041,
+       "hits": 1
+      },
+      {
+       "key": "champion:Jinx:E",
+       "label": "E Flame Chompers!",
+       "damage": 62.70967741935484,
+       "hits": 1
+      },
+      {
+       "key": "item:3094",
+       "label": "Rapid Firecannon: Sharpshooter",
+       "damage": 27.87096774193548,
+       "hits": 1
+      }
+     ]
+    },
+    {
+     "target": 1,
+     "damage": 1273.105698265251,
+     "sources": [
+      {
+       "key": "champion:Jinx:Q",
+       "label": "Fishbones splash",
+       "damage": 939.6534782608695,
+       "hits": 3
+      },
+      {
+       "key": "champion:Jinx:R",
+       "label": "R Super Mega Death Rocket! (area, 80%)",
+       "damage": 270.7425425850267,
+       "hits": 1
+      },
+      {
+       "key": "champion:Jinx:E",
+       "label": "E Flame Chompers!",
+       "damage": 62.70967741935484,
+       "hits": 1
+      }
+     ]
+    }
+   ]
+  },
+  "totalDamage": 2995.462998642214,
+  "duration": 3.339451,
+  "measurementStart": 0,
+  "pendingStart": false,
+  "countedDamages": [
+   {
+    "t": 0.710658,
+    "key": "champion:Jinx:W",
+    "label": "W Zap!",
+    "type": "physical",
+    "raw": 500.15,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.6309148264984227,
+    "final": 340.796214511041,
+    "parts": [
+     {
+      "key": "champion:Jinx:W",
+      "label": "W Zap!",
+      "value": 315.5520504731861
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 25.244164037854887
+     }
+    ],
+    "tags": [
+     "ActiveSpell"
+    ],
+    "slot": "W",
+    "launchDistance": 600,
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 600,
+    "hpAfter": 1859.203785488959,
+    "activation": 0,
+    "target": 0,
+    "instance": 1,
+    "cause": [],
+    "targetArmor": 90,
+    "targetMr": 55
+   },
+   {
+    "t": 0.971735,
+    "key": "champion:Jinx:AA",
+    "label": "AA (rockets)",
+    "type": "physical",
+    "raw": 450.250625,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.6309148264984227,
+    "final": 306.7953785488959,
+    "parts": [
+     {
+      "key": "champion:Jinx:AA",
+      "label": "AA (rockets)",
+      "value": 284.0697949526814
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 22.725583596214513
+     }
+    ],
+    "tags": [
+     "BasicAttack"
+    ],
+    "launchDistance": 600,
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 600,
+    "hpAfter": 1552.408406940063,
+    "activation": 3,
+    "target": 0,
+    "instance": 4,
+    "cause": [],
+    "targetArmor": 90,
+    "targetMr": 55
+   },
+   {
+    "t": 0.971735,
+    "key": "item:3094",
+    "label": "Rapid Firecannon: Sharpshooter",
+    "type": "magic",
+    "raw": 40,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.6451612903225806,
+    "final": 27.87096774193548,
+    "parts": [
+     {
+      "key": "item:3094",
+      "label": "Rapid Firecannon: Sharpshooter",
+      "value": 25.806451612903224
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 2.064516129032258
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item"
+    ],
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 600,
+    "hpAfter": 1524.5374391981277,
+    "activation": 3,
+    "target": 0,
+    "instance": 4,
+    "cause": [
+     "item:3094"
+    ],
+    "targetArmor": 90,
+    "targetMr": 55
+   },
+   {
+    "t": 0.971735,
+    "key": "champion:Jinx:Q",
+    "label": "Fishbones splash",
+    "type": "physical",
+    "raw": 450.250625,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.644122383252818,
+    "final": 313.2178260869565,
+    "parts": [
+     {
+      "key": "champion:Jinx:Q",
+      "label": "Fishbones splash",
+      "value": 290.01650563607086
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 23.20132045088567
+     }
+    ],
+    "tags": [
+     "Proc",
+     "AOE"
+    ],
+    "slot": "Q",
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 600,
+    "hpAfter": 1686.7821739130436,
+    "activation": 3,
+    "target": 1,
+    "instance": 4,
+    "cause": [],
+    "targetArmor": 85,
+    "targetMr": 55
+   },
+   {
+    "t": 1.42884,
+    "key": "champion:Jinx:E",
+    "label": "E Flame Chompers!",
+    "type": "magic",
+    "raw": 90,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.6451612903225806,
+    "final": 62.70967741935484,
+    "parts": [
+     {
+      "key": "champion:Jinx:E",
+      "label": "E Flame Chompers!",
+      "value": 58.064516129032256
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 4.645161290322581
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "E",
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 600,
+    "hpAfter": 1461.8277617787726,
+    "activation": 1,
+    "target": 0,
+    "instance": 2,
+    "cause": [],
+    "targetArmor": 90,
+    "targetMr": 55
+   },
+   {
+    "t": 1.42884,
+    "key": "champion:Jinx:E",
+    "label": "E Flame Chompers!",
+    "type": "magic",
+    "raw": 90,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.6451612903225806,
+    "final": 62.70967741935484,
+    "parts": [
+     {
+      "key": "champion:Jinx:E",
+      "label": "E Flame Chompers!",
+      "value": 58.064516129032256
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 4.645161290322581
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "E",
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 600,
+    "hpAfter": 1624.0724964936887,
+    "activation": 1,
+    "target": 1,
+    "instance": 2,
+    "cause": [],
+    "targetArmor": 85,
+    "targetMr": 55
+   },
+   {
+    "t": 1.822066,
+    "key": "champion:Jinx:AA",
+    "label": "AA (rockets)",
+    "type": "physical",
+    "raw": 450.250625,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.6309148264984227,
+    "final": 306.7953785488959,
+    "parts": [
+     {
+      "key": "champion:Jinx:AA",
+      "label": "AA (rockets)",
+      "value": 284.0697949526814
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 22.725583596214513
+     }
+    ],
+    "tags": [
+     "BasicAttack"
+    ],
+    "launchDistance": 600,
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 600,
+    "hpAfter": 1155.0323832298768,
+    "activation": 4,
+    "target": 0,
+    "instance": 5,
+    "cause": [],
+    "targetArmor": 90,
+    "targetMr": 55
+   },
+   {
+    "t": 1.822066,
+    "key": "champion:Jinx:Q",
+    "label": "Fishbones splash",
+    "type": "physical",
+    "raw": 450.250625,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.644122383252818,
+    "final": 313.2178260869565,
+    "parts": [
+     {
+      "key": "champion:Jinx:Q",
+      "label": "Fishbones splash",
+      "value": 290.01650563607086
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 23.20132045088567
+     }
+    ],
+    "tags": [
+     "Proc",
+     "AOE"
+    ],
+    "slot": "Q",
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 600,
+    "hpAfter": 1310.854670406732,
+    "activation": 4,
+    "target": 1,
+    "instance": 5,
+    "cause": [],
+    "targetArmor": 85,
+    "targetMr": 55
+   },
+   {
+    "t": 2.68651,
+    "key": "champion:Jinx:AA",
+    "label": "AA (rockets)",
+    "type": "physical",
+    "raw": 450.250625,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.6309148264984227,
+    "final": 284.0697949526814,
+    "parts": [
+     {
+      "key": "champion:Jinx:AA",
+      "label": "AA (rockets)",
+      "value": 284.0697949526814
+     }
+    ],
+    "tags": [
+     "BasicAttack"
+    ],
+    "launchDistance": 600,
+    "distance": 600,
+    "hpAfter": 870.9625882771954,
+    "activation": 5,
+    "target": 0,
+    "instance": 6,
+    "cause": [],
+    "targetArmor": 90,
+    "targetMr": 55
+   },
+   {
+    "t": 2.68651,
+    "key": "champion:Jinx:Q",
+    "label": "Fishbones splash",
+    "type": "physical",
+    "raw": 450.250625,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.644122383252818,
+    "final": 313.2178260869565,
+    "parts": [
+     {
+      "key": "champion:Jinx:Q",
+      "label": "Fishbones splash",
+      "value": 290.01650563607086
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 23.20132045088567
+     }
+    ],
+    "tags": [
+     "Proc",
+     "AOE"
+    ],
+    "slot": "Q",
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 600,
+    "hpAfter": 997.6368443197756,
+    "activation": 5,
+    "target": 1,
+    "instance": 6,
+    "cause": [],
+    "targetArmor": 85,
+    "targetMr": 55
+   },
+   {
+    "t": 3.339451,
+    "key": "champion:Jinx:R",
+    "label": "R Super Mega Death Rocket!",
+    "type": "physical",
+    "raw": 623.4120235168414,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.6309148264984227,
+    "final": 393.31988865415855,
+    "parts": [
+     {
+      "key": "champion:Jinx:R",
+      "label": "R Super Mega Death Rocket!",
+      "value": 393.31988865415855
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "R",
+    "distance": 600,
+    "hpAfter": 477.64269962303683,
+    "activation": 6,
+    "target": 0,
+    "instance": 7,
+    "cause": [],
+    "targetArmor": 90,
+    "targetMr": 55
+   },
+   {
+    "t": 3.339451,
+    "key": "champion:Jinx:R",
+    "label": "R Super Mega Death Rocket! (area, 80%)",
+    "type": "physical",
+    "raw": 420.3277973632539,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.644122383252818,
+    "final": 270.7425425850267,
+    "parts": [
+     {
+      "key": "champion:Jinx:R",
+      "label": "R Super Mega Death Rocket! (area, 80%)",
+      "value": 270.7425425850267
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "R",
+    "distance": 600,
+    "hpAfter": 726.894301734749,
+    "activation": 6,
+    "target": 1,
+    "instance": 7,
+    "cause": [],
+    "targetArmor": 85,
+    "targetMr": 55
+   }
+  ],
+  "movement": {
+   "mode": "approach",
+   "reactionMs": 0,
+   "initial": 600,
+   "distance": 600,
+   "walked": 0,
+   "segments": [],
+   "energy": [
+    {
+     "t": 0,
+     "stacks": 100
+    },
+    {
+     "t": 0.671735,
+     "stacks": 0
+    },
+    {
+     "t": 1.522066,
+     "stacks": 6
+    },
+    {
+     "t": 2.38651,
+     "stacks": 12
+    }
+   ]
+  },
+  "combatStartAt": null,
+  "dps": 896.9926489839839,
+  "byType": {
+   "physical": 2842.172676061569,
+   "magic": 153.29032258064515,
+   "true": 0
+  },
+  "targetHp": {
+   "max": 2200,
+   "left": 477.64269962303683
+  },
+  "targets": [
+   {
+    "name": "carry",
+    "secondary": false,
+    "max": 2200,
+    "left": 477.64269962303683,
+    "damage": 1722.3573003769632
+   },
+   {
+    "name": "support",
+    "secondary": false,
+    "max": 2000,
+    "left": 726.894301734749,
+    "damage": 1273.105698265251
+   }
+  ],
+  "killedAt": null,
+  "mana": {
+   "start": 807.5,
+   "spent": 310,
+   "left": 509.2882620300001
+  },
+  "stats": {
+   "hp": 1889.75,
+   "mana": 807.5,
+   "ad": 207.25,
+   "attackSpeed": 1.20634375,
+   "critChance": 0.75,
+   "armorPenPercent": 0.35
+  },
+  "bySource": [
+   {
+    "key": "champion:Jinx:Q",
+    "label": "Q Switcheroo!",
+    "damage": 870.0495169082126,
+    "share": 0.29045577171295034
+   },
+   {
+    "key": "champion:Jinx:AA",
+    "label": "Basic attacks",
+    "damage": 852.2093848580441,
+    "share": 0.2845000539964387
+   },
+   {
+    "key": "champion:Jinx:R",
+    "label": "R Super Mega Death Rocket!",
+    "damage": 664.0624312391852,
+    "share": 0.2216894121343485
+   },
+   {
+    "key": "champion:Jinx:W",
+    "label": "W Zap!",
+    "damage": 315.5520504731861,
+    "share": 0.10534333110314492
+   },
+   {
+    "key": "rune:8017",
+    "label": "Cut Down",
+    "damage": 151.65413129261833,
+    "share": 0.05062794344692631
+   },
+   {
+    "key": "champion:Jinx:E",
+    "label": "E Flame Chompers!",
+    "damage": 116.12903225806451,
+    "share": 0.03876830804142918
+   },
+   {
+    "key": "item:3094",
+    "label": "Rapid Firecannon",
+    "damage": 25.806451612903224,
+    "share": 0.00861517956476204
+   }
+  ],
+  "spans": [
+   {
+    "activation": 0,
+    "row": "W",
+    "name": "W Zap!",
+    "free": 0,
+    "start": 0,
+    "distance": 600,
+    "busyEnd": 0.52884,
+    "casts": [
+     {
+      "t": 0.52884,
+      "text": "W Zap! cast"
+     }
+    ]
+   },
+   {
+    "activation": 1,
+    "row": "E",
+    "name": "E Flame Chompers!",
+    "free": 0.52884,
+    "start": 0.52884,
+    "distance": 600,
+    "busyEnd": 0.52884,
+    "casts": [
+     {
+      "t": 0.52884,
+      "text": "E Flame Chompers! cast"
+     }
+    ]
+   },
+   {
+    "activation": 2,
+    "row": "Q",
+    "name": "Q Switcheroo! (rockets)",
+    "free": 0.52884,
+    "start": 0.52884,
+    "distance": 600,
+    "busyEnd": 0.52884,
+    "casts": []
+   },
+   {
+    "activation": 3,
+    "row": "AA",
+    "name": "AA (rockets)",
+    "free": 0.52884,
+    "start": 0.52884,
+    "distance": 600,
+    "busyEnd": 0.6717349457528446,
+    "casts": []
+   },
+   {
+    "activation": 4,
+    "row": "AA",
+    "name": "AA (rockets)",
+    "free": 0.6717349457528446,
+    "start": 1.375624863720561,
+    "waited": "attack timer",
+    "distance": 600,
+    "busyEnd": 1.5220655416866626,
+    "casts": []
+   },
+   {
+    "activation": 5,
+    "row": "AA",
+    "name": "AA (rockets)",
+    "free": 1.5220655416866626,
+    "start": 2.2434214738900526,
+    "waited": "attack timer",
+    "distance": 600,
+    "busyEnd": 2.3865095260376985,
+    "casts": []
+   },
+   {
+    "activation": 6,
+    "row": "R",
+    "name": "R Super Mega Death Rocket!",
+    "free": 2.3865095260376985,
+    "start": 2.38651,
+    "distance": 600,
+    "busyEnd": 2.98651,
+    "casts": [
+     {
+      "t": 2.98651,
+      "text": "R Super Mega Death Rocket! cast"
+     }
+    ]
+   }
+  ],
+  "buffs": [],
+  "forms": [
+   {
+    "form": "minigun",
+    "start": 0,
+    "end": 0.52884
+   },
+   {
+    "form": "rockets",
+    "start": 0.52884,
+    "end": 8.38651
+   }
+  ],
+  "statSamples": [
+   {
+    "t": 0,
+    "stats": {
+     "ad": 207.25,
+     "ap": 0,
+     "armor": 71.99,
+     "mr": 45.045,
+     "hp": 1889.75,
+     "attackSpeed": 1.181,
+     "abilityHaste": 0,
+     "moveSpeed": 384.8,
+     "critChance": 0.75,
+     "lethality": 0,
+     "magicPenFlat": 0,
+     "magicPenPercent": 0,
+     "armorPenPercent": 0.35,
+     "attackRange": 525
+    }
+   },
+   {
+    "t": 0.671735,
+    "stats": {
+     "ad": 207.25,
+     "ap": 0,
+     "armor": 71.99,
+     "mr": 45.045,
+     "hp": 1889.75,
+     "attackSpeed": 1.152,
+     "abilityHaste": 0,
+     "moveSpeed": 384.8,
+     "critChance": 0.75,
+     "lethality": 0,
+     "magicPenFlat": 0,
+     "magicPenPercent": 0,
+     "armorPenPercent": 0.35,
+     "attackRange": 725
+    }
+   },
+   {
+    "t": 1.522066,
+    "stats": {
+     "ad": 207.25,
+     "ap": 0,
+     "armor": 71.99,
+     "mr": 45.045,
+     "hp": 1889.75,
+     "attackSpeed": 1.179,
+     "abilityHaste": 0,
+     "moveSpeed": 384.8,
+     "critChance": 0.75,
+     "lethality": 0,
+     "magicPenFlat": 0,
+     "magicPenPercent": 0,
+     "armorPenPercent": 0.35,
+     "attackRange": 725
+    }
+   },
+   {
+    "t": 2.38651,
+    "stats": {
+     "ad": 207.25,
+     "ap": 0,
+     "armor": 71.99,
+     "mr": 45.045,
+     "hp": 1889.75,
+     "attackSpeed": 1.206,
+     "abilityHaste": 0,
+     "moveSpeed": 384.8,
+     "critChance": 0.75,
+     "lethality": 0,
+     "magicPenFlat": 0,
+     "magicPenPercent": 0,
+     "armorPenPercent": 0.35,
+     "attackRange": 725
+    }
+   },
+   {
+    "t": 8.38651,
+    "stats": {
+     "ad": 207.25,
+     "ap": 0,
+     "armor": 71.99,
+     "mr": 45.045,
+     "hp": 1889.75,
+     "attackSpeed": 1.125,
+     "abilityHaste": 0,
+     "moveSpeed": 384.8,
+     "critChance": 0.75,
+     "lethality": 0,
+     "magicPenFlat": 0,
+     "magicPenPercent": 0,
+     "armorPenPercent": 0.35,
+     "attackRange": 725
+    }
+   }
+  ],
+  "endState": {
+   "at": 2.98651,
+   "wait": {
+    "AA": 0.10484067180202716,
+    "Q": 0,
+    "W": 1.5423299999999998,
+    "E": 21.54233,
+    "R": 65,
+    "item:3006": 0,
+    "item:3031": 0,
+    "item:3094": 0,
+    "item:3036": 0
+   },
+   "form": "rockets"
+  },
+  "marginal": [
+   {
+    "key": "item:3031",
+    "label": "Infinity Edge",
+    "metric": "damage",
+    "without": 1802.152381072836,
+    "delta": 1193.310617569378,
+    "share": 0.3983726783172694,
+    "heal": {
+     "metric": "heal",
+     "without": 6.1612870950000005,
+     "delta": 0,
+     "share": 0
+    }
+   },
+   {
+    "key": "item:3036",
+    "label": "Lord Dominik's Regards",
+    "metric": "damage",
+    "without": 1918.8716404355937,
+    "delta": 1076.5913582066205,
+    "share": 0.3594073299168171,
+    "heal": {
+     "metric": "heal",
+     "without": 6.1612870950000005,
+     "delta": 0,
+     "share": 0
+    }
+   },
+   {
+    "key": "item:3094",
+    "label": "Rapid Firecannon",
+    "metric": "damage",
+    "without": 2608.1114169835937,
+    "delta": 387.35158165862043,
+    "share": 0.12931275793898955,
+    "heal": {
+     "metric": "heal",
+     "without": 6.95094156,
+     "delta": -0.7896544649999999,
+     "share": -0.12816388082951358
+    }
+   },
+   {
+    "key": "rune:8017",
+    "label": "Cut Down",
+    "metric": "damage",
+    "without": 2817.6799518294124,
+    "delta": 177.78304681280196,
+    "share": 0.0593507737846829,
+    "heal": {
+     "metric": "heal",
+     "without": 6.1612870950000005,
+     "delta": 0,
+     "share": 0
+    }
+   },
+   {
+    "key": "rune:5008",
+    "label": "Adaptive Force",
+    "metric": "damage",
+    "without": 2929.836182644504,
+    "delta": 65.6268159977103,
+    "share": 0.02190873865825005,
+    "heal": {
+     "metric": "heal",
+     "without": 6.1612870950000005,
+     "delta": 0,
+     "share": 0
+    }
+   },
+   {
+    "key": "item:3006",
+    "label": "Berserker's Greaves",
+    "metric": "damage",
+    "without": 2995.462998642214,
+    "delta": 0,
+    "share": 0,
+    "heal": {
+     "metric": "heal",
+     "without": 6.819208560000001,
+     "delta": -0.6579214650000001,
+     "share": -0.10678312093814224
+    }
+   },
+   {
+    "key": "rune:8008",
+    "label": "Lethal Tempo",
+    "metric": "damage",
+    "without": 2995.462998642214,
+    "delta": 0,
+    "share": 0,
+    "heal": {
+     "metric": "heal",
+     "without": 6.212369610000001,
+     "delta": -0.05108251500000135,
+     "share": -0.008290883741070232
+    }
+   },
+   {
+    "key": "rune:9104",
+    "label": "Legend: Alacrity",
+    "metric": "damage",
+    "without": 2995.462998642214,
+    "delta": 0,
+    "share": 0,
+    "heal": {
+     "metric": "heal",
+     "without": 6.21854667,
+     "delta": -0.057259575000000014,
+     "share": -0.009293443742699026
+    }
+   },
+   {
+    "key": "rune:5005",
+    "label": "Attack Speed",
+    "metric": "damage",
+    "without": 2995.462998642214,
+    "delta": 0,
+    "share": 0,
+    "heal": {
+     "metric": "heal",
+     "without": 6.3587389949999995,
+     "delta": -0.19745189999999926,
+     "share": -0.032047183803565193
+    }
+   },
+   {
+    "key": "rune:5001",
+    "label": "Health Scaling",
+    "metric": "damage",
+    "without": 2995.462998642214,
+    "delta": 0,
+    "share": 0,
+    "heal": {
+     "metric": "heal",
+     "without": 6.1612870950000005,
+     "delta": 0,
+     "share": 0
+    }
+   }
+  ],
+  "totalHeal": 6.1612870950000005,
+  "hps": 1.8450000000000002,
+  "healBySource": [
+   {
+    "key": "vamp:regen",
+    "label": "Base health regen",
+    "heal": 6.1612870950000005,
+    "share": 1,
+    "via": [
+     "regen"
+    ],
+    "effective": 0
+   }
+  ],
+  "heals": [
+   {
+    "t": 1.375624863720561,
+    "from": 0,
+    "key": "vamp:regen",
+    "label": "Health regen",
+    "kind": "regen",
+    "final": 2.538027873564436,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "vamp:regen",
+      "label": "Base health regen",
+      "value": 2.538027873564436,
+      "via": "regen"
+     }
+    ],
+    "activation": 4
+   },
+   {
+    "t": 2.38651,
+    "from": 1.375624863720561,
+    "key": "vamp:regen",
+    "label": "Health regen",
+    "kind": "regen",
+    "final": 1.8650830764355648,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "vamp:regen",
+      "label": "Base health regen",
+      "value": 1.8650830764355648,
+      "via": "regen"
+     }
+    ],
+    "activation": 6
+   },
+   {
+    "t": 3.339451,
+    "from": 2.38651,
+    "key": "vamp:regen",
+    "label": "Health regen",
+    "kind": "regen",
+    "final": 1.758176145,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "vamp:regen",
+      "label": "Base health regen",
+      "value": 1.758176145,
+      "via": "regen"
+     }
+    ],
+    "activation": -1
+   }
+  ],
+  "self": {
+   "startHp": 1889.8,
+   "minHp": 1889.75,
+   "endHp": 1889.8,
+   "diedAt": null,
+   "damageTaken": 0,
+   "absorbed": 0,
+   "struck": 0,
+   "redirected": 0,
+   "attackReduced": 0,
+   "effectiveHeal": 0,
+   "overheal": 6.1612870950000005,
+   "shieldsGiven": 0,
+   "shieldBySource": [],
+   "multipliers": {
+    "selfHeal": 1,
+    "selfShield": 1,
+    "allyHeal": 1,
+    "allyShield": 1
+   }
+  },
+  "ally": {
+   "heal": 0,
+   "shield": 0,
+   "hps": 0,
+   "bySource": [],
+   "effects": []
+  },
+  "shields": [],
+  "hpSamples": [
+   {
+    "t": 0,
+    "hp": 1889.8,
+    "max": 1889.8,
+    "shield": 0
+   }
+  ],
+  "damages": [
+   {
+    "t": 0.710658,
+    "key": "champion:Jinx:W",
+    "label": "W Zap!",
+    "type": "physical",
+    "raw": 500.15,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.6309148264984227,
+    "final": 340.796214511041,
+    "parts": [
+     {
+      "key": "champion:Jinx:W",
+      "label": "W Zap!",
+      "value": 315.5520504731861
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 25.244164037854887
+     }
+    ],
+    "tags": [
+     "ActiveSpell"
+    ],
+    "slot": "W",
+    "launchDistance": 600,
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 600,
+    "hpAfter": 1859.203785488959,
+    "activation": 0,
+    "target": 0,
+    "instance": 1,
+    "cause": [],
+    "targetArmor": 90,
+    "targetMr": 55
+   },
+   {
+    "t": 0.971735,
+    "key": "champion:Jinx:AA",
+    "label": "AA (rockets)",
+    "type": "physical",
+    "raw": 450.250625,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.6309148264984227,
+    "final": 306.7953785488959,
+    "parts": [
+     {
+      "key": "champion:Jinx:AA",
+      "label": "AA (rockets)",
+      "value": 284.0697949526814
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 22.725583596214513
+     }
+    ],
+    "tags": [
+     "BasicAttack"
+    ],
+    "launchDistance": 600,
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 600,
+    "hpAfter": 1552.408406940063,
+    "activation": 3,
+    "target": 0,
+    "instance": 4,
+    "cause": [],
+    "targetArmor": 90,
+    "targetMr": 55
+   },
+   {
+    "t": 0.971735,
+    "key": "item:3094",
+    "label": "Rapid Firecannon: Sharpshooter",
+    "type": "magic",
+    "raw": 40,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.6451612903225806,
+    "final": 27.87096774193548,
+    "parts": [
+     {
+      "key": "item:3094",
+      "label": "Rapid Firecannon: Sharpshooter",
+      "value": 25.806451612903224
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 2.064516129032258
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item"
+    ],
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 600,
+    "hpAfter": 1524.5374391981277,
+    "activation": 3,
+    "target": 0,
+    "instance": 4,
+    "cause": [
+     "item:3094"
+    ],
+    "targetArmor": 90,
+    "targetMr": 55
+   },
+   {
+    "t": 0.971735,
+    "key": "champion:Jinx:Q",
+    "label": "Fishbones splash",
+    "type": "physical",
+    "raw": 450.250625,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.644122383252818,
+    "final": 313.2178260869565,
+    "parts": [
+     {
+      "key": "champion:Jinx:Q",
+      "label": "Fishbones splash",
+      "value": 290.01650563607086
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 23.20132045088567
+     }
+    ],
+    "tags": [
+     "Proc",
+     "AOE"
+    ],
+    "slot": "Q",
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 600,
+    "hpAfter": 1686.7821739130436,
+    "activation": 3,
+    "target": 1,
+    "instance": 4,
+    "cause": [],
+    "targetArmor": 85,
+    "targetMr": 55
+   },
+   {
+    "t": 1.42884,
+    "key": "champion:Jinx:E",
+    "label": "E Flame Chompers!",
+    "type": "magic",
+    "raw": 90,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.6451612903225806,
+    "final": 62.70967741935484,
+    "parts": [
+     {
+      "key": "champion:Jinx:E",
+      "label": "E Flame Chompers!",
+      "value": 58.064516129032256
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 4.645161290322581
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "E",
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 600,
+    "hpAfter": 1461.8277617787726,
+    "activation": 1,
+    "target": 0,
+    "instance": 2,
+    "cause": [],
+    "targetArmor": 90,
+    "targetMr": 55
+   },
+   {
+    "t": 1.42884,
+    "key": "champion:Jinx:E",
+    "label": "E Flame Chompers!",
+    "type": "magic",
+    "raw": 90,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.6451612903225806,
+    "final": 62.70967741935484,
+    "parts": [
+     {
+      "key": "champion:Jinx:E",
+      "label": "E Flame Chompers!",
+      "value": 58.064516129032256
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 4.645161290322581
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "E",
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 600,
+    "hpAfter": 1624.0724964936887,
+    "activation": 1,
+    "target": 1,
+    "instance": 2,
+    "cause": [],
+    "targetArmor": 85,
+    "targetMr": 55
+   },
+   {
+    "t": 1.822066,
+    "key": "champion:Jinx:AA",
+    "label": "AA (rockets)",
+    "type": "physical",
+    "raw": 450.250625,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.6309148264984227,
+    "final": 306.7953785488959,
+    "parts": [
+     {
+      "key": "champion:Jinx:AA",
+      "label": "AA (rockets)",
+      "value": 284.0697949526814
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 22.725583596214513
+     }
+    ],
+    "tags": [
+     "BasicAttack"
+    ],
+    "launchDistance": 600,
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 600,
+    "hpAfter": 1155.0323832298768,
+    "activation": 4,
+    "target": 0,
+    "instance": 5,
+    "cause": [],
+    "targetArmor": 90,
+    "targetMr": 55
+   },
+   {
+    "t": 1.822066,
+    "key": "champion:Jinx:Q",
+    "label": "Fishbones splash",
+    "type": "physical",
+    "raw": 450.250625,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.644122383252818,
+    "final": 313.2178260869565,
+    "parts": [
+     {
+      "key": "champion:Jinx:Q",
+      "label": "Fishbones splash",
+      "value": 290.01650563607086
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 23.20132045088567
+     }
+    ],
+    "tags": [
+     "Proc",
+     "AOE"
+    ],
+    "slot": "Q",
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 600,
+    "hpAfter": 1310.854670406732,
+    "activation": 4,
+    "target": 1,
+    "instance": 5,
+    "cause": [],
+    "targetArmor": 85,
+    "targetMr": 55
+   },
+   {
+    "t": 2.68651,
+    "key": "champion:Jinx:AA",
+    "label": "AA (rockets)",
+    "type": "physical",
+    "raw": 450.250625,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.6309148264984227,
+    "final": 284.0697949526814,
+    "parts": [
+     {
+      "key": "champion:Jinx:AA",
+      "label": "AA (rockets)",
+      "value": 284.0697949526814
+     }
+    ],
+    "tags": [
+     "BasicAttack"
+    ],
+    "launchDistance": 600,
+    "distance": 600,
+    "hpAfter": 870.9625882771954,
+    "activation": 5,
+    "target": 0,
+    "instance": 6,
+    "cause": [],
+    "targetArmor": 90,
+    "targetMr": 55
+   },
+   {
+    "t": 2.68651,
+    "key": "champion:Jinx:Q",
+    "label": "Fishbones splash",
+    "type": "physical",
+    "raw": 450.250625,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.644122383252818,
+    "final": 313.2178260869565,
+    "parts": [
+     {
+      "key": "champion:Jinx:Q",
+      "label": "Fishbones splash",
+      "value": 290.01650563607086
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 23.20132045088567
+     }
+    ],
+    "tags": [
+     "Proc",
+     "AOE"
+    ],
+    "slot": "Q",
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 600,
+    "hpAfter": 997.6368443197756,
+    "activation": 5,
+    "target": 1,
+    "instance": 6,
+    "cause": [],
+    "targetArmor": 85,
+    "targetMr": 55
+   },
+   {
+    "t": 3.339451,
+    "key": "champion:Jinx:R",
+    "label": "R Super Mega Death Rocket!",
+    "type": "physical",
+    "raw": 623.4120235168414,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.6309148264984227,
+    "final": 393.31988865415855,
+    "parts": [
+     {
+      "key": "champion:Jinx:R",
+      "label": "R Super Mega Death Rocket!",
+      "value": 393.31988865415855
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "R",
+    "distance": 600,
+    "hpAfter": 477.64269962303683,
+    "activation": 6,
+    "target": 0,
+    "instance": 7,
+    "cause": [],
+    "targetArmor": 90,
+    "targetMr": 55
+   },
+   {
+    "t": 3.339451,
+    "key": "champion:Jinx:R",
+    "label": "R Super Mega Death Rocket! (area, 80%)",
+    "type": "physical",
+    "raw": 420.3277973632539,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.644122383252818,
+    "final": 270.7425425850267,
+    "parts": [
+     {
+      "key": "champion:Jinx:R",
+      "label": "R Super Mega Death Rocket! (area, 80%)",
+      "value": 270.7425425850267
+     }
+    ],
+    "tags": [
+     "ActiveSpell",
+     "AOE"
+    ],
+    "slot": "R",
+    "distance": 600,
+    "hpAfter": 726.894301734749,
+    "activation": 6,
+    "target": 1,
+    "instance": 7,
+    "cause": [],
+    "targetArmor": 85,
+    "targetMr": 55
+   }
+  ],
+  "log": [
+   {
+    "t": 0,
+    "kind": "proc",
+    "text": "Rapid Firecannon: Energize (fight start)",
+    "activation": -1,
+    "source": "item:3094",
+    "quiet": true
+   },
+   {
+    "t": 0,
+    "kind": "action",
+    "text": "W Zap!",
+    "activation": 0
+   },
+   {
+    "t": 0.52884,
+    "kind": "cast",
+    "text": "W Zap! cast",
+    "activation": 0
+   },
+   {
+    "t": 0.52884,
+    "kind": "action",
+    "text": "E Flame Chompers!",
+    "activation": 1
+   },
+   {
+    "t": 0.52884,
+    "kind": "cast",
+    "text": "E Flame Chompers! cast",
+    "activation": 1
+   },
+   {
+    "t": 0.52884,
+    "kind": "action",
+    "text": "Q Switcheroo! (rockets)",
+    "activation": 2
+   },
+   {
+    "t": 0.52884,
+    "kind": "action",
+    "text": "AA (rockets)",
+    "activation": 3
+   },
+   {
+    "t": 0.671735,
+    "kind": "proc",
+    "text": "Rapid Firecannon: Energize",
+    "activation": 3,
+    "source": "item:3094",
+    "quiet": true
+   },
+   {
+    "t": 0.671735,
+    "kind": "proc",
+    "text": "Lethal Tempo (stack)",
+    "activation": 3,
+    "source": "rune:8008",
+    "quiet": true
+   },
+   {
+    "t": 0.671735,
+    "kind": "stack",
+    "text": "Lethal Tempo: 1/6",
+    "activation": 3,
+    "source": "rune:8008"
+   },
+   {
+    "t": 0.710658,
+    "kind": "damage",
+    "text": "W Zap!",
+    "activation": 0,
+    "damage": {
+     "t": 0.710658,
+     "key": "champion:Jinx:W",
+     "label": "W Zap!",
+     "type": "physical",
+     "raw": 500.15,
+     "dealtMult": 1.08,
+     "receivedMult": 1,
+     "resistMult": 0.6309148264984227,
+     "final": 340.796214511041,
+     "parts": [
+      {
+       "key": "champion:Jinx:W",
+       "label": "W Zap!",
+       "value": 315.5520504731861
+      },
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 25.244164037854887
+      }
+     ],
+     "tags": [
+      "ActiveSpell"
+     ],
+     "slot": "W",
+     "launchDistance": 600,
+     "amplifiers": [
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 0.08,
+       "bucket": "additive"
+      }
+     ],
+     "distance": 600,
+     "hpAfter": 1859.203785488959,
+     "activation": 0,
+     "target": 0,
+     "instance": 1,
+     "cause": [],
+     "targetArmor": 90,
+     "targetMr": 55
+    }
+   },
+   {
+    "t": 0.971735,
+    "kind": "damage",
+    "text": "AA (rockets)",
+    "activation": 3,
+    "damage": {
+     "t": 0.971735,
+     "key": "champion:Jinx:AA",
+     "label": "AA (rockets)",
+     "type": "physical",
+     "raw": 450.250625,
+     "dealtMult": 1.08,
+     "receivedMult": 1,
+     "resistMult": 0.6309148264984227,
+     "final": 306.7953785488959,
+     "parts": [
+      {
+       "key": "champion:Jinx:AA",
+       "label": "AA (rockets)",
+       "value": 284.0697949526814
+      },
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 22.725583596214513
+      }
+     ],
+     "tags": [
+      "BasicAttack"
+     ],
+     "launchDistance": 600,
+     "amplifiers": [
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 0.08,
+       "bucket": "additive"
+      }
+     ],
+     "distance": 600,
+     "hpAfter": 1552.408406940063,
+     "activation": 3,
+     "target": 0,
+     "instance": 4,
+     "cause": [],
+     "targetArmor": 90,
+     "targetMr": 55
+    }
+   },
+   {
+    "t": 0.971735,
+    "kind": "proc",
+    "text": "Rapid Firecannon: Energize (hit)",
+    "activation": 3,
+    "source": "item:3094",
+    "quiet": true
+   },
+   {
+    "t": 0.971735,
+    "kind": "proc",
+    "text": "Rapid Firecannon: Sharpshooter",
+    "activation": 3,
+    "source": "item:3094",
+    "quiet": true
+   },
+   {
+    "t": 0.971735,
+    "kind": "damage",
+    "text": "Rapid Firecannon: Sharpshooter",
+    "activation": 3,
+    "damage": {
+     "t": 0.971735,
+     "key": "item:3094",
+     "label": "Rapid Firecannon: Sharpshooter",
+     "type": "magic",
+     "raw": 40,
+     "dealtMult": 1.08,
+     "receivedMult": 1,
+     "resistMult": 0.6451612903225806,
+     "final": 27.87096774193548,
+     "parts": [
+      {
+       "key": "item:3094",
+       "label": "Rapid Firecannon: Sharpshooter",
+       "value": 25.806451612903224
+      },
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 2.064516129032258
+      }
+     ],
+     "tags": [
+      "Proc",
+      "Item"
+     ],
+     "amplifiers": [
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 0.08,
+       "bucket": "additive"
+      }
+     ],
+     "distance": 600,
+     "hpAfter": 1524.5374391981277,
+     "activation": 3,
+     "target": 0,
+     "instance": 4,
+     "cause": [
+      "item:3094"
+     ],
+     "targetArmor": 90,
+     "targetMr": 55
+    }
+   },
+   {
+    "t": 0.971735,
+    "kind": "damage",
+    "text": "Fishbones splash",
+    "activation": 3,
+    "damage": {
+     "t": 0.971735,
+     "key": "champion:Jinx:Q",
+     "label": "Fishbones splash",
+     "type": "physical",
+     "raw": 450.250625,
+     "dealtMult": 1.08,
+     "receivedMult": 1,
+     "resistMult": 0.644122383252818,
+     "final": 313.2178260869565,
+     "parts": [
+      {
+       "key": "champion:Jinx:Q",
+       "label": "Fishbones splash",
+       "value": 290.01650563607086
+      },
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 23.20132045088567
+      }
+     ],
+     "tags": [
+      "Proc",
+      "AOE"
+     ],
+     "slot": "Q",
+     "amplifiers": [
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 0.08,
+       "bucket": "additive"
+      }
+     ],
+     "distance": 600,
+     "hpAfter": 1686.7821739130436,
+     "activation": 3,
+     "target": 1,
+     "instance": 4,
+     "cause": [],
+     "targetArmor": 85,
+     "targetMr": 55
+    }
+   },
+   {
+    "t": 1.375624863720561,
+    "kind": "heal",
+    "text": "Health regen",
+    "activation": 4,
+    "source": "vamp:regen",
+    "amount": 2.538027873564436
+   },
+   {
+    "t": 1.375624863720561,
+    "kind": "action",
+    "text": "AA (rockets)",
+    "activation": 4
+   },
+   {
+    "t": 1.42884,
+    "kind": "damage",
+    "text": "E Flame Chompers!",
+    "activation": 1,
+    "damage": {
+     "t": 1.42884,
+     "key": "champion:Jinx:E",
+     "label": "E Flame Chompers!",
+     "type": "magic",
+     "raw": 90,
+     "dealtMult": 1.08,
+     "receivedMult": 1,
+     "resistMult": 0.6451612903225806,
+     "final": 62.70967741935484,
+     "parts": [
+      {
+       "key": "champion:Jinx:E",
+       "label": "E Flame Chompers!",
+       "value": 58.064516129032256
+      },
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 4.645161290322581
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE"
+     ],
+     "slot": "E",
+     "amplifiers": [
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 0.08,
+       "bucket": "additive"
+      }
+     ],
+     "distance": 600,
+     "hpAfter": 1461.8277617787726,
+     "activation": 1,
+     "target": 0,
+     "instance": 2,
+     "cause": [],
+     "targetArmor": 90,
+     "targetMr": 55
+    }
+   },
+   {
+    "t": 1.42884,
+    "kind": "damage",
+    "text": "E Flame Chompers!",
+    "activation": 1,
+    "damage": {
+     "t": 1.42884,
+     "key": "champion:Jinx:E",
+     "label": "E Flame Chompers!",
+     "type": "magic",
+     "raw": 90,
+     "dealtMult": 1.08,
+     "receivedMult": 1,
+     "resistMult": 0.6451612903225806,
+     "final": 62.70967741935484,
+     "parts": [
+      {
+       "key": "champion:Jinx:E",
+       "label": "E Flame Chompers!",
+       "value": 58.064516129032256
+      },
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 4.645161290322581
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE"
+     ],
+     "slot": "E",
+     "amplifiers": [
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 0.08,
+       "bucket": "additive"
+      }
+     ],
+     "distance": 600,
+     "hpAfter": 1624.0724964936887,
+     "activation": 1,
+     "target": 1,
+     "instance": 2,
+     "cause": [],
+     "targetArmor": 85,
+     "targetMr": 55
+    }
+   },
+   {
+    "t": 1.522066,
+    "kind": "proc",
+    "text": "Rapid Firecannon: Energize",
+    "activation": 4,
+    "source": "item:3094",
+    "quiet": true
+   },
+   {
+    "t": 1.522066,
+    "kind": "proc",
+    "text": "Lethal Tempo (stack)",
+    "activation": 4,
+    "source": "rune:8008",
+    "quiet": true
+   },
+   {
+    "t": 1.522066,
+    "kind": "stack",
+    "text": "Lethal Tempo: 2/6",
+    "activation": 4,
+    "source": "rune:8008"
+   },
+   {
+    "t": 1.822066,
+    "kind": "damage",
+    "text": "AA (rockets)",
+    "activation": 4,
+    "damage": {
+     "t": 1.822066,
+     "key": "champion:Jinx:AA",
+     "label": "AA (rockets)",
+     "type": "physical",
+     "raw": 450.250625,
+     "dealtMult": 1.08,
+     "receivedMult": 1,
+     "resistMult": 0.6309148264984227,
+     "final": 306.7953785488959,
+     "parts": [
+      {
+       "key": "champion:Jinx:AA",
+       "label": "AA (rockets)",
+       "value": 284.0697949526814
+      },
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 22.725583596214513
+      }
+     ],
+     "tags": [
+      "BasicAttack"
+     ],
+     "launchDistance": 600,
+     "amplifiers": [
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 0.08,
+       "bucket": "additive"
+      }
+     ],
+     "distance": 600,
+     "hpAfter": 1155.0323832298768,
+     "activation": 4,
+     "target": 0,
+     "instance": 5,
+     "cause": [],
+     "targetArmor": 90,
+     "targetMr": 55
+    }
+   },
+   {
+    "t": 1.822066,
+    "kind": "proc",
+    "text": "Rapid Firecannon: Energize (hit)",
+    "activation": 4,
+    "source": "item:3094",
+    "quiet": true
+   },
+   {
+    "t": 1.822066,
+    "kind": "damage",
+    "text": "Fishbones splash",
+    "activation": 4,
+    "damage": {
+     "t": 1.822066,
+     "key": "champion:Jinx:Q",
+     "label": "Fishbones splash",
+     "type": "physical",
+     "raw": 450.250625,
+     "dealtMult": 1.08,
+     "receivedMult": 1,
+     "resistMult": 0.644122383252818,
+     "final": 313.2178260869565,
+     "parts": [
+      {
+       "key": "champion:Jinx:Q",
+       "label": "Fishbones splash",
+       "value": 290.01650563607086
+      },
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 23.20132045088567
+      }
+     ],
+     "tags": [
+      "Proc",
+      "AOE"
+     ],
+     "slot": "Q",
+     "amplifiers": [
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 0.08,
+       "bucket": "additive"
+      }
+     ],
+     "distance": 600,
+     "hpAfter": 1310.854670406732,
+     "activation": 4,
+     "target": 1,
+     "instance": 5,
+     "cause": [],
+     "targetArmor": 85,
+     "targetMr": 55
+    }
+   },
+   {
+    "t": 2.2434214738900526,
+    "kind": "action",
+    "text": "AA (rockets)",
+    "activation": 5
+   },
+   {
+    "t": 2.38651,
+    "kind": "heal",
+    "text": "Health regen",
+    "activation": 6,
+    "source": "vamp:regen",
+    "amount": 1.8650830764355648
+   },
+   {
+    "t": 2.38651,
+    "kind": "proc",
+    "text": "Rapid Firecannon: Energize",
+    "activation": 5,
+    "source": "item:3094",
+    "quiet": true
+   },
+   {
+    "t": 2.38651,
+    "kind": "proc",
+    "text": "Lethal Tempo (stack)",
+    "activation": 5,
+    "source": "rune:8008",
+    "quiet": true
+   },
+   {
+    "t": 2.38651,
+    "kind": "stack",
+    "text": "Lethal Tempo: 3/6",
+    "activation": 5,
+    "source": "rune:8008"
+   },
+   {
+    "t": 2.38651,
+    "kind": "action",
+    "text": "R Super Mega Death Rocket!",
+    "activation": 6
+   },
+   {
+    "t": 2.68651,
+    "kind": "damage",
+    "text": "AA (rockets)",
+    "activation": 5,
+    "damage": {
+     "t": 2.68651,
+     "key": "champion:Jinx:AA",
+     "label": "AA (rockets)",
+     "type": "physical",
+     "raw": 450.250625,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.6309148264984227,
+     "final": 284.0697949526814,
+     "parts": [
+      {
+       "key": "champion:Jinx:AA",
+       "label": "AA (rockets)",
+       "value": 284.0697949526814
+      }
+     ],
+     "tags": [
+      "BasicAttack"
+     ],
+     "launchDistance": 600,
+     "distance": 600,
+     "hpAfter": 870.9625882771954,
+     "activation": 5,
+     "target": 0,
+     "instance": 6,
+     "cause": [],
+     "targetArmor": 90,
+     "targetMr": 55
+    }
+   },
+   {
+    "t": 2.68651,
+    "kind": "proc",
+    "text": "Rapid Firecannon: Energize (hit)",
+    "activation": 5,
+    "source": "item:3094",
+    "quiet": true
+   },
+   {
+    "t": 2.68651,
+    "kind": "damage",
+    "text": "Fishbones splash",
+    "activation": 5,
+    "damage": {
+     "t": 2.68651,
+     "key": "champion:Jinx:Q",
+     "label": "Fishbones splash",
+     "type": "physical",
+     "raw": 450.250625,
+     "dealtMult": 1.08,
+     "receivedMult": 1,
+     "resistMult": 0.644122383252818,
+     "final": 313.2178260869565,
+     "parts": [
+      {
+       "key": "champion:Jinx:Q",
+       "label": "Fishbones splash",
+       "value": 290.01650563607086
+      },
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 23.20132045088567
+      }
+     ],
+     "tags": [
+      "Proc",
+      "AOE"
+     ],
+     "slot": "Q",
+     "amplifiers": [
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 0.08,
+       "bucket": "additive"
+      }
+     ],
+     "distance": 600,
+     "hpAfter": 997.6368443197756,
+     "activation": 5,
+     "target": 1,
+     "instance": 6,
+     "cause": [],
+     "targetArmor": 85,
+     "targetMr": 55
+    }
+   },
+   {
+    "t": 2.98651,
+    "kind": "cast",
+    "text": "R Super Mega Death Rocket! cast",
+    "activation": 6
+   },
+   {
+    "t": 3.339451,
+    "kind": "damage",
+    "text": "R Super Mega Death Rocket!",
+    "activation": 6,
+    "damage": {
+     "t": 3.339451,
+     "key": "champion:Jinx:R",
+     "label": "R Super Mega Death Rocket!",
+     "type": "physical",
+     "raw": 623.4120235168414,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.6309148264984227,
+     "final": 393.31988865415855,
+     "parts": [
+      {
+       "key": "champion:Jinx:R",
+       "label": "R Super Mega Death Rocket!",
+       "value": 393.31988865415855
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE"
+     ],
+     "slot": "R",
+     "distance": 600,
+     "hpAfter": 477.64269962303683,
+     "activation": 6,
+     "target": 0,
+     "instance": 7,
+     "cause": [],
+     "targetArmor": 90,
+     "targetMr": 55
+    }
+   },
+   {
+    "t": 3.339451,
+    "kind": "damage",
+    "text": "R Super Mega Death Rocket! (area, 80%)",
+    "activation": 6,
+    "damage": {
+     "t": 3.339451,
+     "key": "champion:Jinx:R",
+     "label": "R Super Mega Death Rocket! (area, 80%)",
+     "type": "physical",
+     "raw": 420.3277973632539,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.644122383252818,
+     "final": 270.7425425850267,
+     "parts": [
+      {
+       "key": "champion:Jinx:R",
+       "label": "R Super Mega Death Rocket! (area, 80%)",
+       "value": 270.7425425850267
+      }
+     ],
+     "tags": [
+      "ActiveSpell",
+      "AOE"
+     ],
+     "slot": "R",
+     "distance": 600,
+     "hpAfter": 726.894301734749,
+     "activation": 6,
+     "target": 1,
+     "instance": 7,
+     "cause": [],
+     "targetArmor": 85,
+     "targetMr": 55
+    }
+   },
+   {
+    "t": 6.671735,
+    "kind": "heal",
+    "text": "Health regen",
+    "activation": -1,
+    "source": "vamp:regen",
+    "amount": 7.906240125000001
+   },
+   {
+    "t": 8.38651,
+    "kind": "heal",
+    "text": "Health regen",
+    "activation": -1,
+    "source": "vamp:regen",
+    "amount": 3.1637598749999993
+   }
+  ],
+  "warnings": [],
+  "notModeled": [
+   "Get Excited! movement speed",
+   "Q toggle while an attack winds up (the timeline switches between actions)",
+   "Jinx: MS from the passive (decaying)",
+   "Jinx: first stack from epic monsters and structures (no such targets)"
+  ]
+ }
+}

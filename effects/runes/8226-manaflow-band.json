@@ -1,0 +1,94 @@
+{
+  "source": "rune:8226",
+  "controls": [
+    {
+      "id": "mana",
+      "type": "number",
+      "label": "Mana gained",
+      "default": 0,
+      "max": {
+        "data": "MaxManaIncrease"
+      },
+      "step": {
+        "data": "ManaIncrease"
+      }
+    }
+  ],
+  "effects": [
+    {
+      "name": "Manaflow Band",
+      "mode": "flat",
+      "stat": "mana",
+      "value": {
+        "var": "mana"
+      },
+      "basis": "tooltip",
+      "note": "stacks come only from champion abilities: an item active does not give one (✔ Practice Tool: Gunblade)"
+    },
+    {
+      "name": "Manaflow Band: mana restore",
+      "mode": "flat",
+      "stat": "missingManaRestore",
+      "value": {
+        "div": [
+          {
+            "data": "PercentManaRestore"
+          },
+          {
+            "data": "PercentManaRestoreCooldown"
+          }
+        ]
+      },
+      "when": {
+        "atLeast": [
+          {
+            "var": "mana"
+          },
+          {
+            "data": "MaxManaIncrease"
+          }
+        ]
+      },
+      "basis": "tooltip",
+      "note": "after 250 bonus mana: 1% of missing mana every 5 s; the simulation spreads it evenly over time"
+    }
+  ],
+  "values": [
+    {
+      "label": "bonus mana",
+      "value": {
+        "var": "mana"
+      },
+      "unit": "mana"
+    },
+    {
+      "label": "missing mana restored",
+      "value": {
+        "mul": [
+          {
+            "data": "PercentManaRestore"
+          },
+          {
+            "min": [
+              1,
+              {
+                "floor": {
+                  "div": [
+                    {
+                      "var": "mana"
+                    },
+                    {
+                      "data": "MaxManaIncrease"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "unit": "%",
+      "note": "every 5 s, at 250 bonus mana"
+    }
+  ]
+}

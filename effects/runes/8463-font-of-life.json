@@ -1,0 +1,50 @@
+{
+  "source": "rune:8463",
+  "procs": [
+    {
+      "name": "Font of Life",
+      "on": "cc",
+      "when": [
+        {
+          "or": [
+            [
+              {
+                "cc": "immobilize"
+              }
+            ],
+            [
+              {
+                "cc": "slow"
+              }
+            ]
+          ]
+        }
+      ],
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "do": [
+        {
+          "heal": {
+            "mul": [
+              {
+                "calc": "BaseHeal"
+              },
+              {
+                "ranged": [
+                  1,
+                  {
+                    "data": "RangedMod"
+                  }
+                ]
+              }
+            ]
+          },
+          "target": "both"
+        }
+      ],
+      "basis": "tooltip",
+      "note": "impairing an enemy's movement (immobilizing or slowing) heals you and the lowest-HP ally nearby"
+    }
+  ]
+}

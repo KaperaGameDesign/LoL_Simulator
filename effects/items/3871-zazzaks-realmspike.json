@@ -1,0 +1,23 @@
+{
+  "source": "item:3871",
+  "procs": [
+    {
+      "name": "Void Explosion",
+      "on": "damage",
+      "when": [{"damageClass": "ability"}],
+      "cooldown": {"calc": "Cooldown"},
+      "do": [
+        {
+          "damage": {
+            "add": [{"calc": "TooltipDamage"}, {"mul": [{"data": "PercentHPDamage"}, {"var": "targetMaxHp"}]}]
+          },
+          "damageType": "magic",
+          "delay": 0.5,
+          "tags": ["ActiveSpell"]
+        }
+      ],
+      "basis": "tooltip; formula",
+      "note": "explodes 0.5 s after the hit (📖 wiki); counts as ability damage: refreshes Liandry's burn (✔ Practice Tool: 7 ticks instead of 6)"
+    }
+  ]
+}

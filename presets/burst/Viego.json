@@ -1,0 +1,29 @@
+[
+  {
+    "name": "E W AA Q AA R AA",
+    "description": "Harrowed Path, Spectral Maw and Blade of the Ruined King each marking for a double strike, Heartbreaker to finish.",
+    "timeline": [
+      {
+        "do": "E"
+      },
+      {
+        "do": "W"
+      },
+      {
+        "do": "AA"
+      },
+      {
+        "do": "Q"
+      },
+      {
+        "do": "AA"
+      },
+      {
+        "do": "R"
+      },
+      {
+        "do": "AA"
+      }
+    ]
+  }
+]

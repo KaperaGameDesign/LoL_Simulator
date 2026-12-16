@@ -1,0 +1,77 @@
+{
+  "source": "rune:8359",
+  "procs": [
+    {
+      "name": "Kleptomancy",
+      "on": "cast",
+      "cooldown": 2,
+      "do": [
+        {
+          "stacks": "charges",
+          "max": {
+            "data": "KleptoCharges"
+          },
+          "duration": 10,
+          "timeline": "buff",
+          "label": "Kleptomancy: empowered attacks",
+          "add": {
+            "data": "KleptoCharges"
+          }
+        }
+      ],
+      "note": "Two on-hits within 10 s of the cast, including the spell itself if it applies on-hit effects (A64). 2 s cooldown from the historical wiki entry.",
+      "basis": "tooltip; wiki"
+    },
+    {
+      "name": "Kleptomancy: loot",
+      "on": "hit",
+      "when": [
+        {
+          "repeat": false
+        },
+        {
+          "stacksAtLeast": [
+            "charges",
+            1
+          ]
+        }
+      ],
+      "mark": "dot",
+      "do": [
+        {
+          "stacks": "charges",
+          "max": {
+            "data": "KleptoCharges"
+          },
+          "duration": 10,
+          "timeline": "buff",
+          "label": "Kleptomancy: empowered attacks",
+          "add": -1,
+          "policy": "independent"
+        }
+      ],
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "empowered attacks",
+      "value": {
+        "data": "KleptoCharges"
+      },
+      "unit": "attacks",
+      "note": "after an ability"
+    },
+    {
+      "label": "gold per attack",
+      "value": {
+        "data": "GoldToGiveOnFailedLoot"
+      },
+      "unit": "gold",
+      "note": "at least"
+    }
+  ],
+  "notModeled": [
+    "rewards (gold, consumables)"
+  ]
+}

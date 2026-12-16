@@ -1,0 +1,999 @@
+{
+ "alias": "Viego",
+ "name": "Viego",
+ "stats": {
+  "hp": {
+   "base": 630,
+   "perLevel": 109
+  },
+  "hpRegen": {
+   "base": 1.4,
+   "perLevel": 0.14
+  },
+  "ad": {
+   "base": 57,
+   "perLevel": 4
+  },
+  "armor": {
+   "base": 34,
+   "perLevel": 4.6
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 10000,
+   "perLevel": 0,
+   "regen": 0,
+   "regenPerLevel": 0
+  },
+  "moveSpeed": 345,
+  "attackRange": 200,
+  "attackSpeed": {
+   "base": 0.658,
+   "ratio": 0.658,
+   "perLevelPercent": 2.75
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.25,
+   "mAttackTotalTime": 1.52,
+   "mAttackProbability": 1,
+   "mAttackName": "ViegoBasicAttack"
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0,
+    "mAttackName": "ViegoBasicAttack2"
+   },
+   {
+    "mAttackProbability": 0,
+    "mAttackName": "ViegoBasicAttack3"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackCastTime": 0.25,
+    "mAttackTotalTime": 1.52,
+    "mAttackProbability": 1,
+    "mAttackName": "ViegoCritAttack"
+   },
+   {
+    "mAttackProbability": 0,
+    "mAttackName": "ViegoCritAttack2"
+   },
+   {
+    "mAttackProbability": 0,
+    "mAttackName": "ViegoCritAttack3"
+   }
+  ]
+ },
+ "attackSpells": {
+  "ViegoBasicAttack3": {
+   "script": "ViegoBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 8,
+   "missileSpeed": 0,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack_Close"
+  },
+  "ViegoBasicAttack2": {
+   "script": "ViegoBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 8,
+   "missileSpeed": 0,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  },
+  "ViegoBasicAttack": {
+   "script": "ViegoBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 8,
+   "missileSpeed": 20,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  },
+  "ViegoCritAttack2": {
+   "script": "ViegoCritAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 8,
+   "missileSpeed": 0,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit2"
+  },
+  "ViegoCritAttack": {
+   "script": "ViegoCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 8,
+   "missileSpeed": 0,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "ViegoQ",
+   "ability": "ViegoQAbility",
+   "spells": {
+    "ViegoQ": {
+     "script": "ViegoQ",
+     "name": "Blade of the Ruined King",
+     "cooldown": [5, 5, 4.5, 4, 3.5, 3, 3],
+     "cost": [],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "Damage": [10, 25, 40, 55, 70, 85, 100],
+      "ActiveADRatio": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      "ActiveCritMod": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "BonusDamageVsMonsters": [],
+      "PercentHealthOnHit": [1, 2, 3, 4, 5, 6, 7],
+      "MinDamageOnHit": [5, 10, 15, 20, 25, 30, 35],
+      "MonsterCapOnHit": [80, 80, 80, 80, 80, 80, 80],
+      "RectangleRange": [600, 600, 600, 600, 600, 600, 600],
+      "RectangleWidth": [125, 125, 125, 125, 125, 125, 125],
+      "HealModVsMinions": [1, 1, 1, 1, 1, 1, 1],
+      "HealModVsMonsters": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+      "HealModVsChamps": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "MarkDuration": [4, 4, 4, 4, 4, 4, 4],
+      "HealthCritMod": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      "SecondAttackAPRatio": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mPart1": {
+           "mStat": 8,
+           "mDataValue": "ActiveCritMod",
+           "__type": "StatByNamedDataValueCalculationPart"
+          },
+          "mPart2": {
+           "mSubparts": [
+            {
+             "mStat": 9,
+             "mCoefficient": 1,
+             "__type": "StatByCoefficientCalculationPart"
+            },
+            {
+             "mNumber": -1,
+             "__type": "NumberCalculationPart"
+            }
+           ],
+           "__type": "SumOfSubPartsCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "ActiveADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "SecondAttackDamage": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mCoefficient": 0.2,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mDataValue": "SecondAttackAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalPercentHealthOnHit": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mDataValue": "PercentHealthOnHit",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "HealthCritDamage": {
+       "mMultiplier": {
+        "mPart1": {
+         "mNumber": 0.01,
+         "__type": "NumberCalculationPart"
+        },
+        "mPart2": {
+         "mDataValue": "PercentHealthOnHit",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        "__type": "ProductOfSubPartsCalculationPart"
+       },
+       "mExpandedTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mNumber": 1,
+         "__type": "NumberCalculationPart"
+        },
+        {
+         "mPart1": {
+          "mDataValue": "HealthCritMod",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mSubparts": [
+           {
+            "mStat": 9,
+            "mCoefficient": 1,
+            "__type": "StatByCoefficientCalculationPart"
+           },
+           {
+            "mNumber": -1,
+            "__type": "NumberCalculationPart"
+           }
+          ],
+          "__type": "SumOfSubPartsCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ViegoQ_Tooltip",
+      "nameKey": "Spell_ViegoQ_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["Damage", "PercentHealthOnHit", "MinDamageOnHit", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0.25,
+     "castFrame": 10,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 70,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_ActiveHeal", "Trait_SignatureSpell", "Trait_Strike", "Trait_Target_Directional", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "ViegoQDoubleAttack": {
+     "script": "ViegoQDoubleAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [20, 20, 20, 20, 20, 20, 20],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.35,
+     "castFrame": 6,
+     "missileSpeed": 20,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5327,
+     "mAnimationName": "Double_Attack1"
+    },
+    "ViegoQPassive": {
+     "script": "ViegoQPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "ViegoW",
+   "ability": "ViegoWAbility",
+   "spells": {
+    "ViegoW": {
+     "script": "ViegoW",
+     "name": "Spectral Maw",
+     "cooldown": [8, 8, 8, 8, 8, 8, 8],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {
+      "Damage": [25, 80, 135, 190, 245, 300, 355],
+      "StunMultPercent": [4, 4, 4, 4, 4, 4, 4],
+      "StunDuration": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "MaxStunTT": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+      "DashDistance": [300, 300, 300, 300, 300, 300, 300],
+      "DashSpeed": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+      "MinMissileRange": [500, 500, 500, 500, 500, 500, 500],
+      "MaxBonusMissileRange": [400, 400, 400, 400, 400, 400, 400],
+      "SelfSlowPercent": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "MaxChargeTime": [3, 3, 3, 3, 3, 3, 3],
+      "CDWheninterrupted": [3, 3, 3, 3, 3, 3, 3],
+      "APRatio": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ViegoW_Tooltip",
+      "nameKey": "Spell_ViegoW_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["Damage"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mChannelDuration": [1, 1, 1, 1, 1, 1, 1],
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "PositiveEffect_MoveBlock", "Trait_AttackReset", "Trait_DamageAbility", "Trait_Camouflage", "Trait_ChannelSpell", "Trait_Ranged_StopsFirstHit", "Trait_Low_Damage"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": ""
+    },
+    "ViegoWMis": {
+     "script": "ViegoWMis",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.2,
+     "spellTotalTime": 0,
+     "castFrame": 8,
+     "missileSpeed": 2000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mApplyAttackEffect": true,
+     "mLineWidth": 60,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Crit",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1300,
+      "travelTime": null,
+      "width": 60
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "ViegoE",
+   "ability": "ViegoEAbility",
+   "spells": {
+    "ViegoE": {
+     "script": "ViegoE",
+     "name": "Harrowed Path",
+     "cooldown": [14, 14, 12, 10, 8, 6, 6],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "MistDuration": [8, 8, 8, 8, 8, 8, 8],
+      "MoveSpeed": [0.225, 0.25, 0.275, 0.3, 0.325, 0.35, 0.375],
+      "AttackSpeed": [0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55],
+      "CamoRadius": [450, 450, 450, 450, 450, 450, 450],
+      "RestealthTime": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "RestealthTimeAfterHittingLargeMonster": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "MSAPRatio": [0.0004, 0.0004, 0.0004, 0.0004, 0.0004, 0.0004, 0.0004]
+     },
+     "calculations": {
+      "TotalMovespeed": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MoveSpeed",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "MSAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ViegoE_Tooltip",
+      "nameKey": "Spell_ViegoE_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["MoveSpeed", "AttackSpeed", "Cooldown"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 10,
+     "missileSpeed": 1200,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 70,
+     "castConeDistance": 100,
+     "mSpellTags": ["Trait_Camouflage"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": ""
+    },
+    "ViegoEMissile": {
+     "script": "ViegoEMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [775, 775, 775, 775, 775, 775, 775],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 10,
+     "missileSpeed": 1200,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 70,
+     "castConeDistance": 100,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": 120
+     }
+    },
+    "ViegoEMist": {
+     "script": "ViegoEMist",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ViegoEWallFollowMis": {
+     "script": "ViegoEWallFollowMis",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1550, 1550, 1550, 1550, 1550, 1550, 1550],
+     "castRadius": [310, 310, 310, 310, 310, 310, 310],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 13,
+     "missileSpeed": 200,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "WallFollowMovement",
+      "speed": 1200,
+      "travelTime": null,
+      "width": 130
+     }
+    },
+    "ViegoEWallFollowMisCounterClockwise": {
+     "script": "ViegoEWallFollowMisCounterClockwise",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1550, 1550, 1550, 1550, 1550, 1550, 1550],
+     "castRadius": [310, 310, 310, 310, 310, 310, 310],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 13,
+     "missileSpeed": 200,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "WallFollowMovement",
+      "speed": 1200,
+      "travelTime": null,
+      "width": 130
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "ViegoR",
+   "ability": "ViegoRAbility",
+   "spells": {
+    "ViegoR": {
+     "script": "ViegoR",
+     "name": "Heartbreaker",
+     "cooldown": [120, 120, 100, 80, 80, 80, 80],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {
+      "MaxHealthDamage": [8, 12, 16, 20, 24, 28, 32],
+      "SlowDuration": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "SlowPercent": [0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99],
+      "LockoutTime": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "KnockbackBonusRange": [100, 100, 100, 100, 100, 100, 100],
+      "KnockbackSpeed": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+      "KnockbackGravity": [15, 15, 15, 15, 15, 15, 15],
+      "ADRatio": [1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2],
+      "CritMod": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mPart1": {
+           "mStat": 8,
+           "mDataValue": "CritMod",
+           "__type": "StatByNamedDataValueCalculationPart"
+          },
+          "mPart2": {
+           "mSubparts": [
+            {
+             "mStat": 9,
+             "mCoefficient": 1,
+             "__type": "StatByCoefficientCalculationPart"
+            },
+            {
+             "mNumber": -1,
+             "__type": "NumberCalculationPart"
+            }
+           ],
+           "__type": "SumOfSubPartsCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalPercentHealth": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MaxHealthDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.05,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ViegoR_Tooltip",
+      "nameKey": "Spell_ViegoR_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["MaxHealthDamage", "Cooldown"]
+     },
+     "spellTotalTime": 0.5,
+     "castFrame": 20,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 4106,
+     "mSpellTags": ["PositiveEffect_Teleport", "Trait_Ultimate", "Trait_DamageAbility", "Trait_KnockBack", "Trait_ImmobilizingCCSpell", "Trait_CCImmune", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": ""
+    },
+    "ViegoRCast": {
+     "script": "ViegoRCast",
+     "name": null,
+     "cooldown": [8, 8, 8, 8, 8, 8, 8],
+     "cost": [],
+     "castRange": [300, 300, 300, 300, 300, 300, 300],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [5, 40, 75, 110, 145, 180, 215],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0.25,
+     "castFrame": 6,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8192,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "P": {
+   "root": "ViegoPassive",
+   "ability": "ViegoPassiveAbility",
+   "spells": {
+    "ViegoPassive": {
+     "script": "ViegoPassive",
+     "name": "Sovereign's Domination",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "MoveSpeedPercent": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "TransformDuration": [10, 10, 10, 10, 10, 10, 10],
+      "BaseHealPercent": [2, 2, 2, 2, 2, 2, 2],
+      "TakedownWindow": [3, 3, 3, 3, 3, 3, 3],
+      "InvulnTimeWhileAttackingSoul": [1, 1, 1, 1, 1, 1, 1],
+      "SoulDuration": [8, 8, 8, 8, 8, 8, 8]
+     },
+     "calculations": {
+      "PercentHealthHeal": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseHealPercent",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.025,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 0.02,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mStat": 4,
+         "mStatFormula": 2,
+         "mCoefficient": 5,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mCoefficient": 0.004,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ViegoPassive_Tooltip",
+      "nameKey": "Spell_ViegoPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mSpellTags": ["Trait_Immune", "Trait_ProjectileDestruction"]
+    },
+    "ViegoPassiveAttack": {
+     "script": "ViegoPassiveAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [20, 20, 20, 20, 20, 20, 20],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellTotalTime": 0.5,
+     "castFrame": 30,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5327,
+     "mAnimationName": "Passive_Attack",
+     "mOverrideAttackTime": {
+      "mCastTimePercent": 1,
+      "__type": "OverrideAttackTimeData"
+     }
+    },
+    "ViegoPassiveCasting": {
+     "script": "ViegoPassiveCasting",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ViegoPassiveNotTransformed": {
+     "script": "ViegoPassiveNotTransformed",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ViegoPassiveSoul": {
+     "script": "ViegoPassiveSoul",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ViegoPassiveTransform": {
+     "script": "ViegoPassiveTransform",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8414472,
+ "id": 234,
+ "roles": ["fighter", "assassin"]
+}

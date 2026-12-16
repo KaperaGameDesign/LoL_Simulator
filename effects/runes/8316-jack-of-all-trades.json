@@ -1,0 +1,27 @@
+{
+  "source": "rune:8316",
+  "effects": [
+    {
+      "name": "Jack of All Trades: haste",
+      "mode": "flat",
+      "stat": "abilityHaste",
+      "value": {"mul": [{"data": "HastePerStack"}, {"var": "itemStatTypes"}]},
+      "note": "stat types from the wiki's list (engine/src/build.ts jackStatTypes): flat and % MS are two, slow resist does not count, Sterak's AD and Yun Tal's crit do; percent base regen counts, flat regen does not (A72)",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Jack of All Trades: 5 stacks",
+      "mode": "adaptive",
+      "value": {"data": "Adaptive5"},
+      "when": {"atLeast": [{"var": "itemStatTypes"}, 5]},
+      "basis": "tooltip"
+    },
+    {
+      "name": "Jack of All Trades: 10 stacks",
+      "mode": "adaptive",
+      "value": {"add": [{"data": "Adaptive10"}, {"mul": [{"data": "Adaptive5"}, -1]}]},
+      "when": {"atLeast": [{"var": "itemStatTypes"}, 10]},
+      "basis": "tooltip"
+    }
+  ]
+}

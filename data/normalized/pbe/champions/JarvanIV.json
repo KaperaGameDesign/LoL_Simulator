@@ -1,0 +1,597 @@
+{
+ "alias": "JarvanIV",
+ "name": "Jarvan IV",
+ "stats": {
+  "hp": {
+   "base": 640,
+   "perLevel": 104
+  },
+  "hpRegen": {
+   "base": 1.6,
+   "perLevel": 0.14
+  },
+  "ad": {
+   "base": 64,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 36,
+   "perLevel": 4.6
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 300,
+   "perLevel": 55,
+   "regen": 1.3,
+   "regenPerLevel": 0.09
+  },
+  "moveSpeed": 340,
+  "attackRange": 175,
+  "attackSpeed": {
+   "base": 0.658,
+   "ratio": 0.658,
+   "perLevelPercent": 2.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.12456,
+   "mAttackProbability": 0.6
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.2,
+    "mAttackName": "JarvanIVBasicAttack2"
+   },
+   {
+    "mAttackProbability": 0.2,
+    "mAttackName": "JarvanIVBasicAttack3"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.12456,
+    "mAttackName": "JarvanIVCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "JarvanIVBasicAttack": {
+   "script": "JarvanIVBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 9,
+   "missileSpeed": 20,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  },
+  "JarvanIVCritAttack": {
+   "script": "JarvanIVCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 9,
+   "missileSpeed": 0,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  },
+  "JarvanIVBasicAttack3": {
+   "script": "JarvanIVBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 18,
+   "missileSpeed": 0,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack3"
+  },
+  "JarvanIVBasicAttack2": {
+   "script": "JarvanIVBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 18,
+   "missileSpeed": 0,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "JarvanIVDragonStrike",
+   "ability": "JarvanIVDragonStrikeAbility",
+   "spells": {
+    "JarvanIVDragonStrike": {
+     "script": "JarvanIVDragonStrike",
+     "name": "Dragon Strike",
+     "cooldown": [10, 10, 9, 8, 7, 6, 6],
+     "cost": [0, 45, 50, 55, 60, 65, 70],
+     "castRange": [770, 770, 770, 770, 770, 770, 770],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [50, 90, 130, 170, 210, 250, 290],
+      "BaseARShred": [0.06, 0.1, 0.14, 0.18, 0.22, 0.26, 0.3]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1.45,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [70, 80, 120, 160, 200, 240, 250],
+      [],
+      [3, 3, 3, 3, 3, 3, 3],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_JarvanIVDragonStrike_Tooltip",
+      "nameKey": "Spell_JarvanIVDragonStrike_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "BaseARShred", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 8,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 70,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Target_Directional", "Trait_Melee_SmallWindup", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "JarvanIVDragonStrikeDebuff": {
+     "script": "JarvanIVDragonStrikeDebuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "JarvanIVDragonStrikePH2": {
+     "script": "JarvanIVDragonStrikePH2",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "JarvanIVGoldenAegis",
+   "ability": "JarvanIVGoldenAegisAbility",
+   "spells": {
+    "JarvanIVGoldenAegis": {
+     "script": "JarvanIVGoldenAegis",
+     "name": "Golden Aegis",
+     "cooldown": [9, 9, 9, 9, 9, 9, 9],
+     "cost": [0, 30, 30, 30, 30, 30, 30],
+     "castRange": [625, 625, 625, 625, 625, 625, 625],
+     "castRadius": [400, 400, 400, 400, 400, 400, 400],
+     "dataValues": {
+      "BaseSlowAmount": [0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4]
+     },
+     "calculations": {
+      "TotalShield": {
+       "mFormulaParts": [
+        {
+         "mEffectIndex": 1,
+         "__type": "EffectValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.7,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BonusShield": {
+       "mFormulaParts": [
+        {
+         "mStat": 12,
+         "mCoefficient": 0.013,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [60, 60, 80, 100, 120, 140, 160],
+      [],
+      [0, 10, 20, 30, 40, 50, 60],
+      [4, 4, 4, 4, 4, 4, 4],
+      [2, 2, 2, 2, 2, 2, 2],
+      [0.013, 0.013, 0.013, 0.013, 0.013, 0.013, 0.013],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_JarvanIVGoldenAegis_Tooltip",
+      "nameKey": "Spell_JarvanIVGoldenAegis_Name",
+      "costKey": null,
+      "levelUp": ["Effect%dAmount", "BaseSlowAmount"]
+     },
+     "spellCastTime": 0.125,
+     "spellTotalTime": 0.5,
+     "castFrame": 3,
+     "missileSpeed": 1500,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Shield", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "E": {
+   "root": "JarvanIVDemacianStandard",
+   "ability": "JarvanIVDemacianStandardAbility",
+   "spells": {
+    "JarvanIVDemacianStandard": {
+     "script": "JarvanIVDemacianStandard",
+     "name": "Demacian Standard",
+     "cooldown": [12, 12, 11.5, 11, 10.5, 10, 10],
+     "cost": [0, 55, 55, 55, 55, 55, 55],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [175, 175, 175, 175, 175, 175, 175],
+     "dataValues": {
+      "EDashSpeed": [1400, 1400, 1400, 1400, 1400, 1400, 1400],
+      "EBehindJarvanCheck": [400, 400, 400, 400, 400, 400, 400],
+      "EKnockUpAoE": [0, 180, 180, 180, 180, 180, 180],
+      "PermanentAttackSpeed": [0.175, 0.2, 0.225, 0.25, 0.275, 0.3, 0.325],
+      "APRatio": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      "BaseAuraAS": [0.175, 0.2, 0.225, 0.25, 0.275, 0.3, 0.325]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mEffectIndex": 2,
+         "__type": "EffectValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [7, 10, 13, 16, 19, 22, 25],
+      [80, 80, 120, 160, 200, 240, 280],
+      [],
+      [8, 8, 8, 8, 8, 8, 8],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_JarvanIVDemacianStandard_Tooltip",
+      "nameKey": "Spell_JarvanIVDemacianStandard_Name",
+      "costKey": null,
+      "levelUp": ["Effect%dAmount", "PermanentAttackSpeed", "BaseAuraAS", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 15.04,
+     "missileSpeed": 1450,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_Boon", "Trait_DamageAbility", "Trait_AttackBuff_Duration", "Trait_Target_Area", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "JarvanIVDemacianStandardSpellPassive": {
+     "script": "JarvanIVDemacianStandardSpellPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "JarvanIVCataclysm",
+   "ability": "JarvanIVCataclysmAbility",
+   "spells": {
+    "JarvanIVCataclysm": {
+     "script": "JarvanIVCataclysm",
+     "name": "Cataclysm",
+     "cooldown": [0, 120, 105, 90, 8, 5, 0],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [650, 650, 650, 650, 650, 650, 700],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [75, 200, 325, 450, 575, 700, 825],
+      "WallDuration": [3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5]
+     },
+     "calculations": {
+      "DamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1.8,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_JarvanIVCataclysm_Tooltip",
+      "nameKey": "Spell_JarvanIVCataclysm_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 8,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4106,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_MoveBlock", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_CreateTerrain", "Trait_AoE"],
+     "mAnimationName": "Spell3"
+    },
+    "JarvanIVCataclysmAttack": {
+     "script": "JarvanIVCataclysmAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.3,
+     "spellTotalTime": 1.2,
+     "castFrame": 30,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7375,
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "P": {
+   "root": "JarvanIVMartialCadence",
+   "ability": "JarvanIVMartialCadenceAbility",
+   "spells": {
+    "JarvanIVMartialCadence": {
+     "script": "JarvanIVMartialCadence",
+     "name": "Martial Cadence",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "MaximumCadenceDamage": [400, 400, 400, 400, 400, 400, 400],
+      "MinimumCadenceDamage": [20, 20, 20, 20, 20, 20, 20],
+      "TooltipCurrentHealthDamage": [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08]
+     },
+     "calculations": {
+      "TooltipCooldown": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 6,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": -1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": -1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": -1,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_JarvanIVMartialCadence_Tooltip",
+      "nameKey": "Spell_JarvanIVMartialCadence_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "JarvanIVMartialCadenceAttack": {
+     "script": "JarvanIVMartialCadenceAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [20, 20, 20, 20, 20, 20, 20],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.35,
+     "castFrame": 7.8,
+     "missileSpeed": 0,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5327,
+     "mAnimationName": "Passive"
+    },
+    "JarvanIVMartialCadenceCheck": {
+     "script": "JarvanIVMartialCadenceCheck",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8414472,
+ "id": 59,
+ "roles": ["fighter", "tank"]
+}

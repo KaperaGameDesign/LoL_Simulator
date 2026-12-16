@@ -1,0 +1,906 @@
+{
+ "alias": "Ziggs",
+ "name": "Ziggs",
+ "stats": {
+  "hp": {
+   "base": 606,
+   "perLevel": 106
+  },
+  "hpRegen": {
+   "base": 1.3,
+   "perLevel": 0.12
+  },
+  "ad": {
+   "base": 55,
+   "perLevel": 3.1
+  },
+  "armor": {
+   "base": 21,
+   "perLevel": 4.7
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 420,
+   "perLevel": 40,
+   "regen": 1.6,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 325,
+  "attackRange": 550,
+  "attackSpeed": {
+   "base": 0.656,
+   "ratio": 0.656,
+   "perLevelPercent": 2
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.1,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "ZiggsBasicAttack2"
+   },
+   {
+    "mAttackName": "ZiggsBasicAttack"
+   },
+   {
+    "mAttackName": "ZiggsPassiveAttack"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.1,
+    "mAttackName": "ZiggsCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "ZiggsCritAttack": {
+   "script": "ZiggsCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [575.099976, 575.099976, 575.099976, 575.099976, 575.099976, 575.099976, 575.099976],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 10,
+   "missileSpeed": 1500,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "ZiggsBasicAttack": {
+   "script": "ZiggsBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [575.099976, 575.099976, 575.099976, 575.099976, 575.099976, 575.099976, 575.099976],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 10,
+   "missileSpeed": 1500,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "ZiggsBasicAttack2": {
+   "script": "ZiggsBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [575.099976, 575.099976, 575.099976, 575.099976, 575.099976, 575.099976, 575.099976],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 10,
+   "missileSpeed": 1500,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1500,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "ZiggsQ",
+   "ability": "ZiggsQAbility",
+   "spells": {
+    "ZiggsQ": {
+     "script": "ZiggsQ",
+     "name": "Bouncing Bomb",
+     "cooldown": [6.5, 6, 5.5, 5, 4.5, 4, 4],
+     "cost": [0, 50, 55, 60, 65, 70, 75],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [125, 125, 125, 125, 125, 125, 125],
+     "dataValues": {
+      "BaseDamage": [30, 80, 130, 180, 230, 280, 330],
+      "APRatio": [0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85],
+      "MaxRange": [850, 850, 850, 850, 850, 850, 850],
+      "MaxRangeFirstBounce": [325, 325, 325, 325, 325, 325, 325],
+      "MaxRangeSecondBounce": [225, 225, 225, 225, 225, 225, 225],
+      "BombTriggerRange": [180, 180, 180, 180, 180, 180, 180],
+      "ExplosionRadius": [240, 240, 240, 240, 240, 240, 240],
+      "BoundingBoxTrigger": [70, 70, 70, 70, 70, 70, 70]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [850, 850, 850, 850, 850, 850, 850],
+      [325, 325, 325, 325, 325, 325, 325],
+      [225, 225, 225, 225, 225, 225, 225],
+      [180, 180, 180, 180, 180, 180, 180],
+      [240, 240, 240, 240, 240, 240, 240],
+      [70, 70, 70, 70, 70, 70, 70],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_ZiggsQ_Tooltip",
+      "nameKey": "Spell_ZiggsQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "APRatio", "Cooldown", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.375,
+     "spellTotalTime": 1.5,
+     "castFrame": 7.5,
+     "missileSpeed": 1750,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Ranged_StopsFirstHit", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "ZiggsQSpell": {
+     "script": "ZiggsQSpell",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1625, 1625, 1625, 1625, 1625, 1625, 1625],
+     "castRadius": [225, 225, 225, 225, 225, 225, 225],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 1700,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23567,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1700,
+      "travelTime": null,
+      "width": 120
+     }
+    },
+    "ZiggsQSpell2": {
+     "script": "ZiggsQSpell2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+     "castRadius": [225, 225, 225, 225, 225, 225, 225],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 1600,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23567,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.48,
+      "width": 120
+     }
+    },
+    "ZiggsQSpell3": {
+     "script": "ZiggsQSpell3",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+     "castRadius": [225, 225, 225, 225, 225, 225, 225],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 1600,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23567,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.48,
+      "width": 120
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "ZiggsW",
+   "ability": "ZiggsWAbility",
+   "spells": {
+    "ZiggsW": {
+     "script": "ZiggsW",
+     "name": "Satchel Charge",
+     "cooldown": [20, 20, 18, 16, 14, 12, 12],
+     "cost": [0, 80, 80, 80, 80, 80, 80],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [275, 275, 275, 275, 275, 275, 275],
+     "dataValues": {
+      "BaseDamage": [25, 70, 115, 160, 205, 250, 295],
+      "BombDuration": [4, 4, 4, 4, 4, 4, 4],
+      "TurretDestroyPercent": [0.225, 0.25, 0.275, 0.3, 0.325, 0.35, 0.375],
+      "KnockbackSpeed": [600, 600, 600, 600, 600, 600, 600],
+      "KnockbackGravity": [50, 50, 50, 50, 50, 50, 50],
+      "KnockbackDistance": [500, 500, 500, 500, 500, 500, 500],
+      "ExplosionRadius": [325, 325, 325, 325, 325, 325, 325],
+      "KnockbackDistanceAlly": [775, 775, 775, 775, 775, 775, 775],
+      "PerceptionBubbleRadius": [400, 400, 400, 400, 400, 400, 400],
+      "PerceptionBubbleDuration": [6, 6, 6, 6, 6, 6, 6],
+      "CherryBonusHaste": [30, 30, 30, 30, 30, 30, 30]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ZiggsW_Tooltip",
+      "nameKey": "Spell_ZiggsW_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "TurretDestroyPercent", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1750,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_KnockBack", "Trait_RecastOrReplaceSpell", "Trait_Target_Area", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1750,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "ZiggsWToggle": {
+     "script": "ZiggsWToggle",
+     "name": null,
+     "cooldown": [20, 20, 18, 16, 14, 12, 12],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [250, 250, 250, 250, 250, 250, 250],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [35, 70, 105, 140, 175, 210, 245],
+      [4, 4, 4, 4, 4, 4, 4],
+      [0.225, 0.25, 0.275, 0.3, 0.325, 0.35, 0.375],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.425,
+     "spellTotalTime": 0.8,
+     "castFrame": 10.005,
+     "missileSpeed": 1400,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "E": {
+   "root": "ZiggsE",
+   "ability": "ZiggsEAbility",
+   "spells": {
+    "ZiggsE": {
+     "script": "ZiggsE",
+     "name": "Hexplosive Minefield",
+     "cooldown": [16, 16, 16, 16, 16, 16, 16],
+     "cost": [0, 70, 80, 90, 100, 110, 120],
+     "castRange": [900, 900, 900, 900, 900, 900, 900],
+     "castRadius": [235, 235, 235, 235, 235, 235, 235],
+     "dataValues": {
+      "APRatioPerMine": [0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5],
+      "Slow": [0, -0.1, -0.2, -0.3, -0.4, -0.5, -0.6],
+      "DamagePerMine": [-10, 30, 70, 110, 150, 190, 230],
+      "MineDuration": [10, 10, 10, 10, 10, 10, 10],
+      "SlowDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "SubsequentMineDamageMod": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "TriggerRange": [135, 135, 135, 135, 135, 135, 135],
+      "MinePerceptionBubbleSize": [150, 150, 150, 150, 150, 150, 150]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "DamagePerMine",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatioPerMine",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ReducedDamage": {
+       "mMultiplier": {
+        "mDataValue": "SubsequentMineDamageMod",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [
+      [],
+      [],
+      [10, 10, 10, 10, 10, 10, 10],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      [],
+      [135, 135, 135, 135, 135, 135, 135],
+      [150, 150, 150, 150, 150, 150, 150],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_ZiggsE_Tooltip",
+      "nameKey": "Spell_ZiggsE_Name",
+      "costKey": null,
+      "levelUp": ["DamagePerMine", "APRatioPerMine", "Slow", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.375,
+     "spellTotalTime": 1.5,
+     "castFrame": 7.5,
+     "missileSpeed": 1750,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Target_Area", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "ZiggsE2": {
+     "script": "ZiggsE2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1675, 1675, 1675, 1675, 1675, 1675, 1675],
+     "castRadius": [225, 225, 225, 225, 225, 225, 225],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 1550,
+     "mCastType": 1,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23567,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1550,
+      "travelTime": null,
+      "width": 120
+     }
+    },
+    "ZiggsE3": {
+     "script": "ZiggsE3",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+     "castRadius": [225, 225, 225, 225, 225, 225, 225],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23567,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.3,
+      "width": 120
+     }
+    },
+    "ZiggsEMine": {
+     "script": "ZiggsEMine",
+     "name": null,
+     "cooldown": [1, 1, 1, 1, 1, 2, 2],
+     "cost": [],
+     "castRange": [500, 500, 500, 500, 500, 500, 500],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [80, 120, 160, 200, 200, 200, 240],
+      [75, 150, 225, 300, 200, 200, 275],
+      [35, 35, 35, 35, 200, 200, 200],
+      [0, 0, 0, 0, 200, 200, 0],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 1.92,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 90,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mTargetingTypeData": {
+      "__type": "DragDirection"
+     },
+     "mAnimationName": "menu_idle"
+    },
+    "ZiggsESlow": {
+     "script": "ZiggsESlow",
+     "name": null,
+     "cooldown": [60, 60, 60, 60, 60, 60, 60],
+     "cost": [],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [35, 80, 125, 170, 215, 260, 305],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.425,
+     "spellTotalTime": 0.8,
+     "castFrame": 13.34,
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4106,
+     "mAnimationName": "Spell3"
+    }
+   }
+  },
+  "R": {
+   "root": "ZiggsR",
+   "ability": "ZiggsRAbility",
+   "spells": {
+    "ZiggsR": {
+     "script": "ZiggsR",
+     "name": "Mega Inferno Bomb",
+     "cooldown": [120, 120, 95, 70, 70, 70, 70],
+     "cost": [0, 100, 100, 100, 0, 0, 0],
+     "castRange": [5000, 5000, 5000, 5000, 5000, 5000, 5000],
+     "castRadius": [250, 250, 250, 250, 250, 250, 250],
+     "dataValues": {
+      "BaseDamage": [100, 300, 500, 700, 900, 1100, 1300],
+      "APRatio": [1, 1, 1, 1, 1, 1, 1],
+      "OuterRingModifier": [0.65, 0.65, 0.65, 0.65, 0.65, 0.65, 0.65],
+      "MaximumRadius": [525, 525, 525, 525, 525, 525, 525],
+      "EmpoweredRadius": [250, 250, 250, 250, 250, 250, 250]
+     },
+     "calculations": {
+      "EmpoweredDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BlastDamage": {
+       "mMultiplier": {
+        "mDataValue": "OuterRingModifier",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "EmpoweredDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ZiggsR_Tooltip",
+      "nameKey": "Spell_ZiggsR_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "BaseDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.375,
+     "spellTotalTime": 1.5,
+     "castFrame": 7.5,
+     "missileSpeed": 1750,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_Target_Area", "Trait_AoE", "Trait_Melee_BigWindup"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "P": {
+   "root": "ZiggsPassiveBuff",
+   "ability": "ZiggsPassiveBuffAbility",
+   "spells": {
+    "ZiggsPassiveBuff": {
+     "script": "ZiggsPassiveBuff",
+     "name": "Short Fuse",
+     "cooldown": [12, 12, 12, 12, 12, 12, 12],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "APRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "StructureDamageRatio": [1.75, 1.75, 1.75, 1.75, 1.75, 1.75, 1.75]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 20,
+         "mInitialBonusPerLevel": 4,
+         "mBreakpoints": [
+          {
+           "mLevel": 7,
+           "mBonusPerLevelAtAndAfter": 8,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mBonusPerLevelAtAndAfter": 12,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "SpellCdr": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 4,
+         "mBreakpoints": [
+          {
+           "mLevel": 7,
+           "mAdditionalBonusAtThisLevel": 1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mAdditionalBonusAtThisLevel": 1,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "StructureDamage": {
+       "mMultiplier": {
+        "mDataValue": "StructureDamageRatio",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [
+      [35, 80, 125, 170, 215, 260, 305],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_ZiggsPassiveBuff_Tooltip",
+      "nameKey": "Spell_ZiggsPassiveBuff_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 13.34,
+     "missileSpeed": 0,
+     "mAnimationName": ""
+    },
+    "ZiggsPassiveAttack": {
+     "script": "ZiggsPassiveAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [575.099976, 575.099976, 575.099976, 575.099976, 575.099976, 575.099976, 575.099976],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 10,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5327,
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1500,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 115,
+ "roles": ["mage"]
+}

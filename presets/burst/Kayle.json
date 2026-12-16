@@ -1,0 +1,7 @@
+[
+  {
+    "name":"Q AA E AA R AA",
+    "description":"Radiant Blast lowers resistances, Starfire Spellblade resets the attack, Divine Judgment lands 2.5 s later.",
+    "timeline":[{"do":"Q"},{"do":"AA"},{"do":"E"},{"do":"AA"},{"do":"R"},{"do":"AA"}]
+  }
+]

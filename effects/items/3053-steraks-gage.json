@@ -1,0 +1,66 @@
+{
+  "source": "item:3053",
+  "effects": [
+    {
+      "name": "The Claws that Catch: AD",
+      "mode": "convert",
+      "stat": "ad",
+      "value": {
+        "calc": "BonusAD"
+      },
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Lifeline",
+      "on": "beforeHurt",
+      "when": [
+        {
+          "hpBelow": {
+            "data": "LowHealthThreshold"
+          }
+        }
+      ],
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "cooldownKey": "lifeline",
+      "do": [
+        {
+          "shield": {
+            "calc": "ShieldSize"
+          },
+          "duration": {
+            "data": "ShieldDuration"
+          },
+          "decay": true
+        }
+      ],
+      "basis": "tooltip",
+      "note": "Unique Lifeline: one cooldown for all Lifeline items; the shield can absorb the damage that would take HP below 30% (A66)"
+    }
+  ],
+  "values": [
+    {
+      "label": "shield",
+      "value": {
+        "mul": [
+          {
+            "calc": "ShieldSize"
+          },
+          {
+            "add": [
+              1,
+              {
+                "stat": "healShieldPower"
+              }
+            ]
+          }
+        ]
+      },
+      "unit": "shield",
+      "note": "60% bonus HP, decays over 4.5 s, below 30% HP"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  {
+    "name":"E AA Q R AA Q",
+    "description":"Hookshot into an attack reset, trap the target and wait for the empowered Q2.",
+    "timeline":[{"do":"E"},{"do":"AA"},{"do":"Q"},{"do":"R"},{"do":"AA"},{"do":"Q"}]
+  }
+]

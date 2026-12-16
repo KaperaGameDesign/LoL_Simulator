@@ -1,0 +1,472 @@
+{
+ "alias": "Tryndamere",
+ "name": "Tryndamere",
+ "stats": {
+  "hp": {
+   "base": 696,
+   "perLevel": 108
+  },
+  "hpRegen": {
+   "base": 1.7,
+   "perLevel": 0.18
+  },
+  "ad": {
+   "base": 66,
+   "perLevel": 4.5
+  },
+  "armor": {
+   "base": 33,
+   "perLevel": 5.1
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.15
+  },
+  "resource": {
+   "type": null,
+   "base": 0,
+   "perLevel": 0,
+   "regen": 0,
+   "regenPerLevel": 0
+  },
+  "moveSpeed": 345,
+  "attackRange": 175,
+  "attackSpeed": {
+   "base": 0.67,
+   "ratio": 0.725,
+   "perLevelPercent": 3.4
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.11,
+   "mAttackProbability": 0.7
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.3,
+    "mAttackName": "TryndamereBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.11,
+    "mAttackName": "TryndamereCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "TryndamereBasicAttack": {
+   "script": "TryndamereBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 11.5,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  },
+  "TryndamereBasicAttack2": {
+   "script": "TryndamereBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 11.5,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  },
+  "TryndamereCritAttack": {
+   "script": "TryndamereCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 13,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "TryndamereQ",
+   "ability": "TryndamereQAbility",
+   "spells": {
+    "TryndamereQ": {
+     "script": "TryndamereQ",
+     "name": "Bloodlust",
+     "cooldown": [12, 12, 12, 12, 12, 12, 12],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {
+      "BaseHealing": [20, 30, 40, 50, 60, 70, 80],
+      "BonusHealPerFury": [0.05, 0.5, 0.95, 1.4, 1.85, 2.3, 2.75],
+      "APRatio": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "APRatioPerFury": [0.012, 0.012, 0.012, 0.012, 0.012, 0.012, 0.012],
+      "MaximumBonusAD": [5, 20, 35, 50, 65, 80, 95],
+      "RemainingHealthThreshold": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+     },
+     "calculations": {
+      "BaseHeal": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseHealing",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "HealPerFury": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BonusHealPerFury",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatioPerFury",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "MaximumHeal": {
+       "mExpandedTooltipCalculationDisplay": 6,
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseHealing",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mPart1": {
+          "mCoefficient": 1,
+          "mAbilityResource": 4,
+          "__type": "AbilityResourceByCoefficientCalculationPart"
+         },
+         "mPart2": {
+          "mSubparts": [
+           {
+            "mDataValue": "BonusHealPerFury",
+            "__type": "NamedDataValueCalculationPart"
+           },
+           {
+            "mDataValue": "APRatioPerFury",
+            "__type": "StatByNamedDataValueCalculationPart"
+           }
+          ],
+          "__type": "SumOfSubPartsCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TryndamereQ_Tooltip",
+      "nameKey": "Spell_TryndamereQ_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["MaximumBonusAD", "BaseHealing", "BonusHealPerFury"]
+     },
+     "castFrame": 10,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_ActiveHeal"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell1"
+    }
+   }
+  },
+  "W": {
+   "root": "TryndamereW",
+   "ability": "TryndamereWAbility",
+   "spells": {
+    "TryndamereW": {
+     "script": "TryndamereW",
+     "name": "Mocking Shout",
+     "cooldown": [14, 14, 14, 14, 14, 14, 14],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [830, 830, 830, 830, 830, 830, 830],
+     "dataValues": {
+      "ADReduction": [-5, -20, -35, -50, -65, -80, -95],
+      "SlowPotency": [-0.25, -0.3, -0.35, -0.4, -0.45, -0.5, -0.55],
+      "ReductionDuration": [4, 4, 4, 4, 4, 4, 4],
+      "SlowDuration": [3.25, 3.25, 3.25, 3.25, 3.25, 3.25, 3.25]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TryndamereW_Tooltip",
+      "nameKey": "Spell_TryndamereW_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["ADReduction", "SlowPotency"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "TryndamereWSlow": {
+     "script": "TryndamereWSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "TryndamereE",
+   "ability": "TryndamereEAbility",
+   "spells": {
+    "TryndamereE": {
+     "script": "TryndamereE",
+     "name": "Spinning Slash",
+     "cooldown": [12, 12, 11, 10, 9, 8, 7],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {
+      "Damage": [40, 80, 120, 160, 200, 240, 280],
+      "ADRatio": [1, 1, 1, 1, 1, 1, 1],
+      "APRatio": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      "NonChampCDRefund": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "ChampCDRefund": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "NonChampFuryGain": [2, 2, 2, 2, 2, 2, 2],
+      "ChampFuryGain": [5, 5, 5, 5, 5, 5, 5],
+      "DamageAoE": [225, 225, 225, 225, 225, 225, 225]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TryndamereE_Tooltip",
+      "nameKey": "Spell_TryndamereE_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["Damage", "Cooldown"]
+     },
+     "castFrame": 9.75,
+     "missileSpeed": 700,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 160,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_SignatureSpell", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3"
+    }
+   }
+  },
+  "R": {
+   "root": "UndyingRage",
+   "ability": "UndyingRageAbility",
+   "spells": {
+    "UndyingRage": {
+     "script": "UndyingRage",
+     "name": "Undying Rage",
+     "cooldown": [120, 120, 100, 80, 80, 80, 80],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {
+      "TryndRFuryGain": [50, 50, 75, 100, 125, 150, 175],
+      "TryndRMinHealth": [30, 30, 50, 70, 90, 110, 130],
+      "TryndRDuration": [5, 5, 5, 5, 5, 5, 5]
+     },
+     "calculations": {},
+     "effectAmount": [
+      [50, 50, 75, 100, 100, 100, 100],
+      [30, 30, 50, 70, 70, 70, 70],
+      [5, 5, 5, 5, 5, 5, 5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_UndyingRage_Tooltip",
+      "nameKey": "Spell_UndyingRage_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["Cooldown", "TryndRMinHealth", "TryndRFuryGain"]
+     },
+     "castFrame": 4.18,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["SpecialCase_StasisLocked", "Trait_Ultimate", "Trait_AttackBuff_Duration"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "Undying_Rage": {
+     "script": "Undying_Rage",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "TryndamerePassive",
+   "ability": "TryndamerePassiveAbility",
+   "spells": {
+    "TryndamerePassive": {
+     "script": "TryndamerePassive",
+     "name": "Battle Fury",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {
+      "CherryFuryModifier": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5]
+     },
+     "calculations": {
+      "PassiveCritConversionTooltip": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mNumber": 0.5,
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "{dc63b617}": {
+       "mMultiplier": {
+        "mNumber": 0.1,
+        "__type": "NumberCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.05,
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TryndamerePassive_Tooltip",
+      "nameKey": "Spell_TryndamerePassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 23,
+ "roles": ["fighter", "assassin"]
+}

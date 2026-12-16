@@ -1,0 +1,60 @@
+{
+  "source": "item:3040",
+  "effects": [
+    {
+      "name": "Awe: AP from mana",
+      "mode": "convert",
+      "stat": "ap",
+      "value": {
+        "calc": "BonusAPCalc"
+      },
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Lifeline",
+      "on": "beforeHurt",
+      "when": [
+        {
+          "hpBelow": {
+            "data": "HealthThreshold"
+          }
+        }
+      ],
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "cooldownKey": "lifeline",
+      "do": [
+        {
+          "shield": {
+            "calc": "ShieldValue"
+          },
+          "duration": {
+            "data": "ShieldDuration"
+          }
+        }
+      ],
+      "basis": "tooltip",
+      "note": "Unique Lifeline: one cooldown for all Lifeline items; the shield can absorb the damage that would take HP below 30% (A66)"
+    }
+  ],
+  "values": [
+    {
+      "label": "Lifeline shield",
+      "value": {
+        "calc": "ShieldValue"
+      },
+      "unit": "shield",
+      "note": "3 s, when damage takes you below 30% HP"
+    },
+    {
+      "label": "Lifeline cooldown",
+      "value": {
+        "data": "Cooldown"
+      },
+      "unit": "s"
+    }
+  ]
+}

@@ -1,0 +1,674 @@
+{
+ "alias": "Jax",
+ "name": "Jax",
+ "stats": {
+  "hp": {
+   "base": 650,
+   "perLevel": 103
+  },
+  "hpRegen": {
+   "base": 1.7,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 68,
+   "perLevel": 4.25
+  },
+  "armor": {
+   "base": 36,
+   "perLevel": 4.5
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.15
+  },
+  "resource": {
+   "type": 0,
+   "base": 339,
+   "perLevel": 52,
+   "regen": 1.64,
+   "regenPerLevel": 0.14
+  },
+  "moveSpeed": 350,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.638,
+   "ratio": 0.638,
+   "perLevelPercent": 3.4
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.09189,
+   "mAttackProbability": 1,
+   "mAttackName": "JaxBasicAttack"
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0,
+    "mAttackName": "JaxBasicAttack2"
+   },
+   {
+    "mAttackProbability": 0,
+    "mAttackName": "JaxBasicAttackTower"
+   },
+   {
+    "mAttackName": "JaxBasicAttackTower2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.09189,
+    "mAttackName": "JaxCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "JaxBasicAttack": {
+   "script": "JaxBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.40855,
+   "castFrame": 10.5,
+   "missileSpeed": 400,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  },
+  "JaxBasicAttackTower": {
+   "script": "JaxBasicAttackTower",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.40855,
+   "castFrame": 10.5,
+   "missileSpeed": 400,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "AttackTower"
+  },
+  "JaxBasicAttack2": {
+   "script": "JaxBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.40855,
+   "castFrame": 10.5,
+   "missileSpeed": 400,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  },
+  "JaxBasicAttackTower2": {
+   "script": "JaxBasicAttackTower2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.40855,
+   "castFrame": 10.5,
+   "missileSpeed": 400,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "AttackTower2"
+  },
+  "JaxCritAttack": {
+   "script": "JaxCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.40855,
+   "castFrame": 11.64,
+   "missileSpeed": 400,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "JaxQ",
+   "ability": "JaxQAbility",
+   "spells": {
+    "JaxQ": {
+     "script": "JaxQ",
+     "name": "Leap Strike",
+     "cooldown": [8, 8, 7.5, 7, 6.5, 6, 5.5],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "Damage": [25, 65, 105, 145, 185, 225, 265]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_JaxLeapStrike_Tooltip",
+      "nameKey": "Spell_JaxLeapStrike_Name",
+      "costKey": null,
+      "levelUp": ["Damage", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 20.85,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23615,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_DamageAbility", "Trait_Strike"],
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "W": {
+   "root": "JaxW",
+   "ability": "JaxWAbility",
+   "spells": {
+    "JaxW": {
+     "script": "JaxW",
+     "name": "Empower",
+     "cooldown": [8, 7, 6, 5, 4, 3, 3],
+     "cost": [0, 30, 30, 30, 30, 30, 30],
+     "castRange": [300, 300, 300, 300, 300, 300, 300],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "Damage": [15, 50, 85, 120, 155, 190, 225],
+      "StructureMod": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.6,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "FinalDamage": {
+       "mConditionalGameCalculation": "TotalDamage",
+       "mConditionalCalculationRequirements": {
+        "mBuffName": "{12395d09}",
+        "__type": "HasBuffCastRequirement"
+       },
+       "__type": "GameCalculationConditional"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_JaxEmpowerTwo_Tooltip",
+      "nameKey": "Spell_JaxEmpowerTwo_Name",
+      "costKey": null,
+      "levelUp": ["Damage", "Cooldown"]
+     },
+     "spellCastTime": 0.52175,
+     "spellTotalTime": 1.5334,
+     "castFrame": 9.57,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["PositiveEffect_EmpowerAttack", "Trait_AttackReset", "Trait_DamageAbility", "Trait_Strike", "Trait_SignatureSpell"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "E": {
+   "root": "JaxE",
+   "ability": "JaxEAbility",
+   "spells": {
+    "JaxE": {
+     "script": "JaxE",
+     "name": "Counter Strike",
+     "cooldown": [17, 17, 15, 13, 11, 9, 9],
+     "cost": [0, 50, 60, 70, 80, 90, 100],
+     "castRange": [20, 20, 20, 20, 20, 20, 20],
+     "castRadius": [375, 375, 375, 375, 375, 375, 375],
+     "dataValues": {
+      "BaseDamage": [10, 40, 70, 100, 130, 160, 190],
+      "StunDuration": [1, 1, 1, 1, 1, 1, 1],
+      "PercentIncreasedPerDodge": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "MaxDodgesForDamageIncrease": [5, 5, 5, 5, 5, 5, 5],
+      "PercentHealthDamage": [4, 4, 4, 4, 4, 4, 4],
+      "DodgeDuration": [2, 2, 2, 2, 2, 2, 2],
+      "AoEDamageReduction": [25, 25, 25, 25, 25, 25, 25],
+      "APRatio": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStatFormula": 2,
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxDamage": {
+       "mMultiplier": {
+        "mNumber": 2,
+        "__type": "NumberCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      },
+      "MaxPercentHealthDamage": {
+       "mMultiplier": {
+        "mNumber": 2,
+        "__type": "NumberCalculationPart"
+       },
+       "mExpandedTooltipCalculationDisplay": 5,
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "PercentHealthDamage",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MonsterDamageCap": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 9000,
+         "mEndValue": 9000,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_JaxCounterStrike_Tooltip",
+      "nameKey": "Spell_JaxCounterStrike_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown", "Cost"]
+     },
+     "spellTotalTime": 1.4,
+     "castFrame": 3.04,
+     "missileSpeed": 1450,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_SignatureSpell", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_Parry", "Trait_AttackBuff_Duration", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Idle1"
+    }
+   }
+  },
+  "R": {
+   "root": "JaxR",
+   "ability": "JaxRAbility",
+   "spells": {
+    "JaxR": {
+     "script": "JaxR",
+     "name": "Grandmaster-at-Arms",
+     "cooldown": [110, 110, 100, 90, 8, 7, 7],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [250, 250, 250, 250, 250, 250, 250],
+     "dataValues": {
+      "Duration": [8, 8, 8, 8, 8, 8, 8],
+      "PassiveBaseDamage": [20, 75, 130, 185, 240, 295, 350],
+      "PassiveFallOffTime": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "BaseResists": [30, 45, 60, 75, 90, 105, 120],
+      "ResistsPerExtraTarget": [15, 20, 25, 30, 35, 40, 45],
+      "MRMult": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "SwingDamageBase": [25, 100, 175, 250, 325, 400, 475],
+      "AoESize": [375, 375, 375, 375, 375, 375, 375],
+      "StructureMod": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "OnHitDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "PassiveBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.6,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BaseArmor": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseResists",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.4,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BonusArmor": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "ResistsPerExtraTarget",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "SwingDamageTotal": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "SwingDamageBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStatFormula": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BaseMR": {
+       "mMultiplier": {
+        "mDataValue": "MRMult",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "BaseArmor",
+       "__type": "GameCalculationModified"
+      },
+      "BonusMR": {
+       "mMultiplier": {
+        "mDataValue": "MRMult",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "BonusArmor",
+       "__type": "GameCalculationModified"
+      },
+      "FinalDamage": {
+       "mConditionalGameCalculation": "OnHitDamage",
+       "mConditionalCalculationRequirements": {
+        "mBuffName": "{1e75ffdf}",
+        "__type": "HasBuffCastRequirement"
+       },
+       "__type": "GameCalculationConditional"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_JaxRApexForm_Tooltip",
+      "nameKey": "Spell_JaxRApexForm_Name",
+      "costKey": null,
+      "levelUp": ["PassiveBaseDamage", "SwingDamageBase", "BaseResists", "BaseResists", "ResistsPerExtraTarget", "ResistsPerExtraTarget", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 8,
+     "missileSpeed": 1500,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_AttackBuff_Duration", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "JaxRPassive": {
+     "script": "JaxRPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "JaxRPassiveAttack": {
+     "script": "JaxRPassiveAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [900, 900, 900, 900, 900, 900, 900],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.311,
+     "spellTotalTime": 2.733,
+     "castFrame": 11.75,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7423,
+     "mAnimationName": "Spell4Attack"
+    }
+   }
+  },
+  "P": {
+   "root": "JaxPassive",
+   "ability": "JaxPassiveAbility",
+   "spells": {
+    "JaxPassive": {
+     "script": "JaxPassive",
+     "name": "Relentless Assault",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "BuffDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "MaxStacks": [8, 8, 8, 8, 8, 8, 8],
+      "FallOffRate": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "BelvethVsJaxQuestRewardStacks": [5, 5, 5, 5, 5, 5, 5]
+     },
+     "calculations": {
+      "AttackSpeedPerStack": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.05,
+         "mBreakpoints": [
+          {
+           "mLevel": 4,
+           "mAdditionalBonusAtThisLevel": 0.015,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 7,
+           "mAdditionalBonusAtThisLevel": 0.015,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 10,
+           "mAdditionalBonusAtThisLevel": 0.015,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mAdditionalBonusAtThisLevel": 0.015,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": 0.015,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 19,
+           "mAdditionalBonusAtThisLevel": 0.015,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "MaxBonusAttackSpeed": {
+       "mMultiplier": {
+        "mDataValue": "MaxStacks",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "AttackSpeedPerStack",
+       "__type": "GameCalculationModified"
+      },
+      "BelvethVsJaxQuestRewardAttackSpeedPerStack": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.0028,
+         "mInitialBonusPerLevel": 0.0006,
+         "mBreakpoints": [
+          {
+           "mLevel": 14,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 2,
+       "__type": "GameCalculation"
+      },
+      "BelvethVsJaxQuestRewardAttackSpeed": {
+       "mMultiplier": {
+        "mBuffName": "{a8a3dd7a}",
+        "mCoefficient": 1,
+        "__type": "BuffCounterByCoefficientCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mModifiedGameCalculation": "BelvethVsJaxQuestRewardAttackSpeedPerStack",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "game_character_passiveTooltip_Jax",
+      "nameKey": "game_character_passiveName_Jax",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 24,
+ "roles": ["fighter"]
+}

@@ -1,0 +1,7 @@
+[
+  {
+    "name":"R E Q W R AA R",
+    "description":"Dash into Charm, hit both passes of Q and use each remaining dash separately.",
+    "timeline":[{"do":"R"},{"do":"E"},{"do":"Q"},{"do":"W"},{"do":"R"},{"do":"AA"},{"do":"R"}]
+  }
+]

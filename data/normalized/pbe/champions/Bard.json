@@ -1,0 +1,1499 @@
+{
+ "alias": "Bard",
+ "name": "Bard",
+ "stats": {
+  "hp": {
+   "base": 630,
+   "perLevel": 103
+  },
+  "hpRegen": {
+   "base": 1.1,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 52,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 32,
+   "perLevel": 4.7
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 350,
+   "perLevel": 50,
+   "regen": 1.2,
+   "regenPerLevel": 0.09
+  },
+  "moveSpeed": 335,
+  "attackRange": 500,
+  "attackSpeed": {
+   "base": 0.658,
+   "ratio": 0.658,
+   "perLevelPercent": 2
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.3,
+   "mAttackTotalTime": 1.6,
+   "mAttackDelayCastOffsetPercent": -0.1,
+   "mAttackProbability": 1
+  },
+  "extra": [
+   {
+    "mAttackName": "BardBasicAttack2"
+   },
+   {
+    "mAttackName": "BardBasicAttack3"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.1,
+    "mAttackName": "BardCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "BardBasicAttack3": {
+   "script": "BardBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3821,
+   "castFrame": 10.5,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack3",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "BardBasicAttack2": {
+   "script": "BardBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3821,
+   "castFrame": 10.5,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "BardBasicAttack": {
+   "script": "BardBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3821,
+   "castFrame": 10.5,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "BardCritAttack": {
+   "script": "BardCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3821,
+   "castFrame": 12,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "BardQ",
+   "ability": "BardQAbility",
+   "spells": {
+    "BardQ": {
+     "script": "BardQ",
+     "name": "Cosmic Binding",
+     "cooldown": [12, 11, 10, 9, 8, 7, 7],
+     "cost": [0, 60, 60, 60, 60, 60, 60],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [35, 80, 125, 170, 215, 260, 305],
+      "APRatio": [1, 1, 1, 1, 1, 1, 1],
+      "SlowAmountPercentage": [60, 60, 60, 60, 60, 60, 60],
+      "SlowDuration": [0.8, 1, 1.2, 1.4, 1.6, 1.8, 2],
+      "StunDuration": [0.8, 1, 1.2, 1.4, 1.6, 1.8, 2]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_BardQ_Tooltip",
+      "nameKey": "Spell_BardQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "SlowDuration", "StunDuration", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 10,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_SignatureSpell"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "BardQInitialTargetDebuff": {
+     "script": "BardQInitialTargetDebuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "BardQMissile": {
+     "script": "BardQMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [950, 950, 950, 950, 950, 950, 950],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 15.075,
+     "missileSpeed": 1500,
+     "mCastType": 3,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Attack2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1500,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "BardQMissile2": {
+     "script": "BardQMissile2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [525, 525, 525, 525, 525, 525, 525],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 15.075,
+     "missileSpeed": 1500,
+     "mCastType": 3,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7231,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Attack2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1500,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "BardQShackleDebuff": {
+     "script": "BardQShackleDebuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "BardW",
+   "ability": "BardWAbility",
+   "spells": {
+    "BardW": {
+     "script": "BardW",
+     "name": "Caretaker's Shrine",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [0, 70, 70, 70, 70, 70, 70],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "ChargeupTime": [5, 5, 5, 5, 5, 5, 5],
+      "MaxPacks": [3, 3, 3, 3, 3, 3, 3],
+      "HealingMult": [1, 1, 1, 1, 1, 1, 1],
+      "Ammo_Limit": [2, 2, 2, 2, 2, 2, 2],
+      "Ammo_Cooldown": [18, 18, 18, 18, 18, 18, 18],
+      "MoveSpeed_Duration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "MoveSpeed_Base": [0.175, 0.2, 0.225, 0.25, 0.275, 0.3, 0.325],
+      "MoveSpeed_Ratio": [0.0006, 0.0006, 0.0006, 0.0006, 0.0006, 0.0006, 0.0006],
+      "APRatio_Min": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "APRatio_Max": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      "MinimumHeal": [0, 25, 50, 75, 100, 125, 150],
+      "MaximumHeal": [12.5, 50, 87.5, 125, 162.5, 200, 237.5]
+     },
+     "calculations": {
+      "InitialHeal": {
+       "mMultiplier": {
+        "mDataValue": "HealingMult",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "MinimumHeal",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio_Min",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxHeal": {
+       "mMultiplier": {
+        "mDataValue": "HealingMult",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "MaximumHeal",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio_Max",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Calc_MoveSpeed": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MoveSpeed_Base",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "MoveSpeed_Ratio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [],
+      [3, 3, 3, 3, 3, 3, 3],
+      [],
+      [],
+      [],
+      [],
+      [5, 5, 5, 5, 5, 5, 5],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_BardW_Tooltip",
+      "nameKey": "Spell_BardW_Name",
+      "costKey": null,
+      "levelUp": ["MinimumHeal", "MaximumHeal", "MoveSpeed_Base"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 10,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoRechargeTime": [18, 18, 18, 18, 18, 18, 18],
+     "mMaxAmmo": [2, 2, 2, 2, 2, 2, 2],
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mSpellTags": ["SpecialCase_CastNotTriggerTear", "PositiveEffect_Boon", "Trait_ActiveHeal", "Trait_Ammo"],
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "BardWActualHealing": {
+     "script": "BardWActualHealing",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mSpellTags": ["PositiveEffect_Boon"]
+    },
+    "BardWDirectHeal": {
+     "script": "BardWDirectHeal",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 10,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mSpellTags": ["SpecialCase_CastNotTriggerTear", "PositiveEffect_Boon"],
+     "mAnimationName": "Spell3"
+    },
+    "BardWHealthPack": {
+     "script": "BardWHealthPack",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 10,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mSpellTags": ["SpecialCase_CastNotTriggerTear"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "BardWSpeedBoost": {
+     "script": "BardWSpeedBoost",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "BardE",
+   "ability": "BardEAbility",
+   "spells": {
+    "BardE": {
+     "script": "BardE",
+     "name": "Magical Journey",
+     "cooldown": [22, 22, 20.5, 19, 17.5, 16, 16],
+     "cost": [0, 30, 30, 30, 30, 30, 30],
+     "castRange": [900, 900, 900, 900, 900, 900, 900],
+     "castRadius": [2600, 2600, 2600, 2600, 2600, 2600, 2600],
+     "dataValues": {
+      "FriendlyMovementBonusPercentage": [33, 33, 33, 33, 33, 33, 33],
+      "DoorDuration": [10, 10, 10, 10, 10, 10, 10],
+      "BaseTravelSpeed": [900, 900, 900, 900, 900, 900, 900]
+     },
+     "calculations": {},
+     "effectAmount": [
+      [10, 10, 10, 10, 10, 10, 10],
+      [33, 33, 33, 33, 33, 33, 33],
+      [900, 900, 900, 900, 900, 900, 900],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_BardE_Tooltip",
+      "nameKey": "Spell_BardE_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "castFrame": 10,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mAffectsTypeFlags": 15567,
+     "mTargetingTypeData": {
+      "__type": "TerrainLocation"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "BardECreateDoor": {
+     "script": "BardECreateDoor",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [150, 150, 150, 150, 150, 150, 150],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [20, 20, 20, 20, 0, 0, 0],
+      [14, 14, 14, 14, 0, 0, 0],
+      [2, 2, 2, 2, 2, 2, 2],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "castFrame": 10,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mAffectsTypeFlags": 7183,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "BardEDoorMovement": {
+     "script": "BardEDoorMovement",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "BardR",
+   "ability": "BardRAbility",
+   "spells": {
+    "BardR": {
+     "script": "BardR",
+     "name": "Tempered Fate",
+     "cooldown": [10, 110, 95, 80, 10, 10, 10],
+     "cost": [0, 100, 100, 100, 0, 0, 0],
+     "castRange": [3400, 3400, 3400, 3400, 3400, 3400, 3400],
+     "castRadius": [350, 350, 350, 350, 350, 350, 350],
+     "dataValues": {
+      "RStasisDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_BardR_Tooltip",
+      "nameKey": "Spell_BardR_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown"]
+     },
+     "mCastTime": 0.5,
+     "castFrame": 10,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mAffectsTypeFlags": 7375,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ImmobilizingCCSpell", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "BardRMissileFixedTravelTime": {
+     "script": "BardRMissileFixedTravelTime",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastType": 1,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.5,
+      "width": null
+     }
+    },
+    "BardRMissileRange1": {
+     "script": "BardRMissileRange1",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "missileSpeed": 2100,
+     "mCastType": 1,
+     "mAffectsTypeFlags": 1028,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2100,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "BardRStasis": {
+     "script": "BardRStasis",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "BardRMissileRange2": {
+     "script": "BardRMissileRange2",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "missileSpeed": 2100,
+     "mCastType": 1,
+     "mAffectsTypeFlags": 1028,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2100,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "BardRMissileRange3": {
+     "script": "BardRMissileRange3",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "missileSpeed": 2100,
+     "mCastType": 1,
+     "mAffectsTypeFlags": 1028,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2100,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "BardRMissileRange4": {
+     "script": "BardRMissileRange4",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "missileSpeed": 2100,
+     "mCastType": 1,
+     "mAffectsTypeFlags": 1028,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2100,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "BardRMissileRange5": {
+     "script": "BardRMissileRange5",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "missileSpeed": 2100,
+     "mCastType": 1,
+     "mAffectsTypeFlags": 1028,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2100,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "BardPTooltip_D_nS",
+   "ability": "BardPTooltip_D_nSAbility",
+   "spells": {
+    "BardPTooltip_D_nS": {
+     "script": "BardPTooltip_D_nS",
+     "name": "Traveler's Call",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {
+      "TooltipMSPerStack": [24, 24, 24, 24, 24, 24, 24],
+      "TooltipMSMax": [150, 150, 150, 150, 150, 150, 150],
+      "TooltipManaRestore": [12, 12, 12, 12, 12, 12, 12],
+      "BaseMeepSpawnCD": [8, 8, 8, 8, 8, 8, 8],
+      "BaseMeepDamage": [30, 30, 30, 30, 30, 30, 30],
+      "TooltipChimeDamageCheckpoint": [5, 5, 5, 5, 5, 5, 5],
+      "DamagePerCheckpoint": [6, 6, 6, 6, 6, 6, 6],
+      "SlowDuration": [1, 1, 1, 1, 1, 1, 1],
+      "ChimesPerUpgrade": [0, 5, 5, 5, 5, 5, 5],
+      "MeepAPRatio": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "MaxSpeedStacks": [10, 10, 10, 10, 10, 10, 10],
+      "SpeedStackDuration": [20, 20, 20, 20, 20, 20, 20]
+     },
+     "calculations": {
+      "MeepDamageNoChime": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseMeepDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "MeepAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ChimesForSlowUpgrade": {
+       "mMultiplier": {
+        "mNumber": 1,
+        "__type": "NumberCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mDataValue": "ChimesPerUpgrade",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ChimesForSplashDamageUpgrade": {
+       "mMultiplier": {
+        "mNumber": 3,
+        "__type": "NumberCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mDataValue": "ChimesPerUpgrade",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ChimesForSplashAreaUpgrade": {
+       "mMultiplier": {
+        "mNumber": 7,
+        "__type": "NumberCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mDataValue": "ChimesPerUpgrade",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [18, 18, 0, 0, 0, 0, 0],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_BardPTooltip_D_nS_Tooltip",
+      "nameKey": "game_character_passiveName_Bard",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "BardPChimePickupLinesMissile": {
+     "script": "BardPChimePickupLinesMissile",
+     "name": null,
+     "cooldown": [60, 60, 60, 60, 60, 60, 60],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [35, 80, 125, 170, 215, 260, 305],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.425,
+     "spellTotalTime": 0.8,
+     "castFrame": 13.34,
+     "missileSpeed": 2200,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.25,
+      "width": null
+     }
+    },
+    "BardPChimePickupSpeedBoost": {
+     "script": "BardPChimePickupSpeedBoost",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "BardPChimePickupSpeedStacks": {
+     "script": "BardPChimePickupSpeedStacks",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "BardPChimes": {
+     "script": "BardPChimes",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "BardPDisplayChimeCount": {
+     "script": "BardPDisplayChimeCount",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "BardPDisplayRequiredChimes": {
+     "script": "BardPDisplayRequiredChimes",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "BardPSpiritMissile": {
+     "script": "BardPSpiritMissile",
+     "name": null,
+     "cooldown": [11, 10, 9, 8, 7, 6, 6],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 2100,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2100,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "BardPSpiritAmmoCount": {
+     "script": "BardPSpiritAmmoCount",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "BardPDisplaySpiritTimer": {
+     "script": "BardPDisplaySpiritTimer",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "BardPSpirits": {
+     "script": "BardPSpirits",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "BardPSpiritMissileSlow": {
+     "script": "BardPSpiritMissileSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "BardPTooltip_DS_nD": {
+     "script": "BardPTooltip_DS_nD",
+     "name": "Traveler's Call",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [19, 19, 0, 0, 0, 0, 0],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_BardPTooltip_DS_nD_Tooltip",
+      "nameKey": "game_character_passiveName_Bard",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "BardPTooltip_DS_nM": {
+     "script": "BardPTooltip_DS_nM",
+     "name": "Traveler's Call",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [19, 19, 0, 0, 0, 0, 0],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_BardPTooltip_DS_nM_Tooltip",
+      "nameKey": "game_character_passiveName_Bard",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "BardPTooltip_DSAM_nA": {
+     "script": "BardPTooltip_DSAM_nA",
+     "name": "Traveler's Call",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [19, 19, 0, 0, 0, 0, 0],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_BardPTooltip_DSAM_nA_Tooltip",
+      "nameKey": "game_character_passiveName_Bard",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "BardPTooltip_DSAM_nD": {
+     "script": "BardPTooltip_DSAM_nD",
+     "name": "Traveler's Call",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [19, 19, 0, 0, 0, 0, 0],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_BardPTooltip_DSAM_nD_Tooltip",
+      "nameKey": "game_character_passiveName_Bard",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "BardPTooltip_DSAM_nM": {
+     "script": "BardPTooltip_DSAM_nM",
+     "name": "Traveler's Call",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [19, 19, 0, 0, 0, 0, 0],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_BardPTooltip_DSAM_nM_Tooltip",
+      "nameKey": "game_character_passiveName_Bard",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "BardPTooltip_DSAM_nR": {
+     "script": "BardPTooltip_DSAM_nR",
+     "name": "Traveler's Call",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [19, 19, 0, 0, 0, 0, 0],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_BardPTooltip_DSAM_nR_Tooltip",
+      "nameKey": "game_character_passiveName_Bard",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "BardPTooltip_DSAM_nS": {
+     "script": "BardPTooltip_DSAM_nS",
+     "name": "Traveler's Call",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [19, 19, 0, 0, 0, 0, 0],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_BardPTooltip_DSAM_nS_Tooltip",
+      "nameKey": "game_character_passiveName_Bard",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "BardPTooltip_DSM_nA": {
+     "script": "BardPTooltip_DSM_nA",
+     "name": "Traveler's Call",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [19, 19, 0, 0, 0, 0, 0],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_BardPTooltip_DSM_nA_Tooltip",
+      "nameKey": "game_character_passiveName_Bard",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "BardPTooltip_DSM_nD": {
+     "script": "BardPTooltip_DSM_nD",
+     "name": "Traveler's Call",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [19, 19, 0, 0, 0, 0, 0],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_BardPTooltip_DSM_nD_Tooltip",
+      "nameKey": "game_character_passiveName_Bard",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 432,
+ "roles": ["support", "mage"]
+}

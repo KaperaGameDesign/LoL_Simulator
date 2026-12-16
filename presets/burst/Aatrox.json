@@ -1,0 +1,7 @@
+[
+  {
+    "name":"R Q1+E W Q2 AA Q3 AA",
+    "description":"Dash during the first swing. All three sweet spots hit and W pulls the target back.",
+    "timeline":[{"do":"R"},{"do":"Q"},{"do":"E","concurrent":true},{"do":"W"},{"do":"Q"},{"do":"AA"},{"do":"Q"},{"do":"AA"}]
+  }
+]

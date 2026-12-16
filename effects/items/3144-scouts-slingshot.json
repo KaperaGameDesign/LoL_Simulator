@@ -1,0 +1,22 @@
+{
+  "source": "item:3144",
+  "procs": [
+    {
+      "name": "Bullseye (cooldown)",
+      "on": "attack",
+      "when": [{"onCooldown": "item:3144:bullseye"}],
+      "do": [{"cooldownReduceBy": 1, "key": "item:3144:bullseye"}],
+      "basis": "tooltip"
+    },
+    {
+      "name": "Bullseye",
+      "on": "damage",
+      "cooldown": {"data": "Cooldown"},
+      "cooldownKey": "item:3144:bullseye",
+      "takesProcScale": true,
+      "do": [{"damage": {"calc": "DamageAmount"}, "damageType": "magic"}],
+      "note": "Katarina R's knife triggers it at 25% (📖 wiki: a bug): takesProcScale",
+      "basis": "tooltip"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-13",
+  "source": "Odczyty gracza z PBE i przesłane zrzuty Titanborn oraz tabeli Crest of Cinders.",
+  "observations": {
+    "A57": { "champion": "Darius", "level": 1, "base": [37, 32], "full": [40, 34] },
+    "A58": { "champion": "Ezreal", "appliesRed": ["Q"], "otherSpellsApplyRed": false },
+    "A61": { "item": 3146, "damage": { "18": 282, "20": 291 } },
+    "A62": { "rangedDamage": 9, "type": "adaptive", "slowPercent": 29, "slowSeconds": 0.5, "cooldown": 7 },
+    "A64": { "charges": 2, "seconds": 10, "consumesOnHit": ["Ezreal Q", "Gangplank Q"] },
+    "A65": {
+      "champion": "Ezreal", "level": 1, "items": [3504, 3107, 6616], "shards": [5008, 5008, 5001],
+      "tooltip": 66, "totalDamageBlockedReadings": [91, 96, 86]
+    }
+  },
+  "reconstruction": {
+    "A61": "Brak danych o buildzie. Dla porównania przyjęto 98 AP (Gunblade i dwa shardy), 0 MR i tolerancję 1 pkt.",
+    "A62": "Przykład dystansowy dla 600 HP. Sam tooltip potwierdza typ i warunki, a nie skuteczność częściowych on-hitów.",
+    "A65": "Licznik zablokowanych obrażeń nie mierzy wprost siły tarczy. Status Rapids i pełne zużycie tarczy nieznane. 91 pozostaje niewyjaśnione."
+  }
+}

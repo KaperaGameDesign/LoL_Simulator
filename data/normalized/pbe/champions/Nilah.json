@@ -1,0 +1,699 @@
+{
+ "alias": "Nilah",
+ "name": "Nilah",
+ "stats": {
+  "hp": {
+   "base": 570,
+   "perLevel": 101
+  },
+  "hpRegen": {
+   "base": 1.2,
+   "perLevel": 0.18
+  },
+  "ad": {
+   "base": 58,
+   "perLevel": 2
+  },
+  "armor": {
+   "base": 27,
+   "perLevel": 4.2
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 350,
+   "perLevel": 35,
+   "regen": 1.64,
+   "regenPerLevel": 0.14
+  },
+  "moveSpeed": 340,
+  "attackRange": 225,
+  "attackSpeed": {
+   "base": 0.697,
+   "ratio": 0.67,
+   "perLevelPercent": 1.25
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.08,
+   "mAttackDelayCastOffsetPercentAttackSpeedRatio": 1,
+   "mAttackProbability": 0.5,
+   "mAttackName": "NilahBasicAttack"
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "NilahBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercentAttackSpeedRatio": 1,
+    "mAttackName": "NilahCritAttack"
+   },
+   {
+    "mAttackName": "NilahCritAttack2"
+   }
+  ]
+ },
+ "attackSpells": {
+  "NilahCritAttack": {
+   "script": "NilahCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 8,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  },
+  "NilahBasicAttack": {
+   "script": "NilahBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 8,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  },
+  "NilahBasicAttack2": {
+   "script": "NilahBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 8,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  },
+  "NilahCritAttack2": {
+   "script": "NilahCritAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 8,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "NilahQ",
+   "ability": "NilahQAbility",
+   "spells": {
+    "NilahQ": {
+     "script": "NilahQ",
+     "name": "Formless Blade",
+     "cooldown": [4, 4, 4, 4, 4, 4, 4],
+     "cost": [0, 30, 30, 30, 30, 30, 30],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [-10, 0, 10, 20, 30, 40, 50],
+      "CheatingThreshold": [20, 20, 20, 20, 20, 20, 20],
+      "QADRatio": [1, 1, 1, 1, 1, 1, 1],
+      "CastRange": [600, 600, 600, 600, 600, 600, 600],
+      "CritHealScalar": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "CritArmorPenScalar": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "MinionMod": [0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33],
+      "BuffDuration": [4, 4, 4, 4, 4, 4, 4],
+      "RangeIncrease": [125, 125, 125, 125, 125, 125, 125],
+      "MonsterMod": [1, 1, 1, 1, 1, 1, 1],
+      "ShieldDuration": [4, 4, 4, 4, 4, 4, 4],
+      "CritDamageRatio": [],
+      "ActiveCritScaling": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7]
+     },
+     "calculations": {
+      "DamageCalc": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mPart1": {
+           "mStat": 8,
+           "mDataValue": "ActiveCritScaling",
+           "__type": "StatByNamedDataValueCalculationPart"
+          },
+          "mPart2": {
+           "mSubparts": [
+            {
+             "mStat": 9,
+             "mCoefficient": 1,
+             "__type": "StatByCoefficientCalculationPart"
+            },
+            {
+             "mNumber": -1,
+             "__type": "NumberCalculationPart"
+            }
+           ],
+           "__type": "SumOfSubPartsCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "QADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "AttackTotalDamageTooltip": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BonusAttackSpeedCalc": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 10,
+         "mEndValue": 60,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "CritLifesteal": {
+       "mFormulaParts": [
+        {
+         "mStat": 8,
+         "mDataValue": "CritHealScalar",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "CritArmorPen": {
+       "mFormulaParts": [
+        {
+         "mStat": 8,
+         "mDataValue": "CritArmorPenScalar",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_NilahQ_Tooltip",
+      "nameKey": "Spell_NilahQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0.25,
+     "castFrame": 9,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mLineWidth": 80,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "PositiveEffect_EmpowerAttack", "Trait_ActiveHeal", "Trait_Shield", "Trait_AttackBuff_Duration", "Trait_Strike", "Trait_SignatureSpell", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": ""
+    },
+    "NilahQWrapper": {
+     "script": "NilahQWrapper",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [850, 850, 850, 850, 850, 850, 850],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.35,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 15,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "NilahQAttack": {
+     "script": "NilahQAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [325, 325, 325, 325, 325, 325, 325],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.3161,
+     "castFrame": 8,
+     "missileSpeed": 347.799988,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5327,
+     "mAnimationName": "Attack1_Emp"
+    },
+    "NilahEQMis": {
+     "script": "NilahEQMis",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 15.075,
+     "missileSpeed": 2400,
+     "mCastType": 3,
+     "mLineWidth": 125,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6794,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2400,
+      "travelTime": null,
+      "width": 125
+     }
+    },
+    "NilahQAttack2": {
+     "script": "NilahQAttack2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [325, 325, 325, 325, 325, 325, 325],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.3161,
+     "castFrame": 8,
+     "missileSpeed": 347.799988,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5327,
+     "mAnimationName": "Attack2_Emp"
+    }
+   }
+  },
+  "W": {
+   "root": "NilahW",
+   "ability": "NilahWAbility",
+   "spells": {
+    "NilahW": {
+     "script": "NilahW",
+     "name": "Jubilant Veil",
+     "cooldown": [26, 26, 25, 24, 23, 22, 21],
+     "cost": [0, 60, 45, 30, 15, 0, 0],
+     "castRange": [150, 150, 150, 150, 150, 150, 150],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "MoveSpeedPercent": [0.125, 0.15, 0.175, 0.2, 0.225, 0.25, 0.275],
+      "BaseDuration": [2.25, 2.25, 2.25, 2.25, 2.25, 2.25, 2.25],
+      "ShareBaseDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "ExtensionBonus": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "AreaTriggerSize": [150, 150, 150, 150, 150, 150, 150],
+      "MagicDamageReduction": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_NilahW_Tooltip",
+      "nameKey": "Spell_NilahW_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "MoveSpeedPercent", "Cost"]
+     },
+     "mCastTime": 0.013,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.5,
+     "mAffectsTypeFlags": 7375,
+     "mSpellTags": ["Trait_Parry", "Trait_AttackBuff_Duration", "Trait_Trap", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "E": {
+   "root": "NilahE",
+   "ability": "NilahEAbility",
+   "spells": {
+    "NilahE": {
+     "script": "NilahE",
+     "name": "Slipstream",
+     "cooldown": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [550, 550, 550, 550, 550, 550, 550],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [50, 60, 70, 80, 90, 100, 110],
+      "DashSpeed": [2200, 2200, 2200, 2200, 2200, 2200, 2200],
+      "DashTotalDistance": [600, 600, 600, 600, 600, 600, 600]
+     },
+     "calculations": {
+      "DashDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.2,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_NilahE_Tooltip",
+      "nameKey": "Spell_NilahE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "AmmoRechargeTime"]
+     },
+     "spellCastTime": 0.15,
+     "spellTotalTime": 0.6,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mAmmoRechargeTime": [26, 26, 22.5, 19, 15.5, 12, 8.5],
+     "mMaxAmmo": [2, 2, 2, 2, 2, 2, 2],
+     "mLineWidth": 50,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23567,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_AttackReset", "Trait_SignatureSpell", "Trait_DamageAbility", "Trait_Ammo", "Trait_Low_Damage"],
+     "mDoesntBreakChannels": true,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "mCanCompleteCastWithoutTarget": true,
+      "__type": "Target"
+     },
+     "mAnimationName": "Run",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.065,
+      "width": null
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "NilahR",
+   "ability": "NilahRAbility",
+   "spells": {
+    "NilahR": {
+     "script": "NilahR",
+     "name": "Apotheosis",
+     "cooldown": [110, 110, 95, 80, 160, 160, 100],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {
+      "Duration": [6, 6, 6, 6, 6, 6, 6],
+      "DamageBase": [25, 125, 225, 325, 425, 525, 625],
+      "ShieldBase": [15, 65, 115, 165, 215, 265, 315],
+      "DamagePerTick": [5, 15, 25, 35, 45, 55, 65],
+      "OtherHealingPercent": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "Microslow": [-0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1],
+      "NumTicks": [6, 6, 6, 6, 6, 6, 6],
+      "TickDelay": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2]
+     },
+     "calculations": {
+      "DamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "DamageBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ShieldCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "ShieldBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "DamagePerTickCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "DamagePerTick",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "DamagePerTickCalcTooltip": {
+       "mMultiplier": {
+        "mNumber": 4,
+        "__type": "NumberCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "DamagePerTickCalc",
+       "__type": "GameCalculationModified"
+      },
+      "ChampHealingPercent": {
+       "mFormulaParts": [
+        {
+         "mNumber": 0.2,
+         "__type": "NumberCalculationPart"
+        },
+        {
+         "mStat": 8,
+         "mCoefficient": 0.1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_NilahR_Tooltip",
+      "nameKey": "Spell_NilahR_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "DamageBase", "DamagePerTick"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 13,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_Ultimate", "SpecialCase_StasisLocked", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_ActiveHeal", "Trait_Shield", "Trait_DoT", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "P": {
+   "root": "NilahPassive",
+   "ability": "NilahPassiveAbility",
+   "spells": {
+    "NilahPassive": {
+     "script": "NilahPassive",
+     "name": "Joy Unending",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [],
+     "dataValues": {
+      "ExperiencePercentage": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "HealDistance": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+      "ShieldIncrease": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "HealingIncrease": [0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075],
+      "ShieldMaxDuration": [4, 4, 4, 4, 4, 4, 4]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_NilahPassive_Tooltip",
+      "nameKey": "Spell_NilahPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     }
+    },
+    "NilahPMissile": {
+     "script": "NilahPMissile",
+     "name": null,
+     "cooldown": [9, 9, 9, 9, 9, 9, 9],
+     "cost": [],
+     "castRange": [2000, 2000, 2000, 2000, 2000, 2000, 2000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "castFrame": 7.5,
+     "missileSpeed": 2500,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5135,
+     "mAnimationName": "Spell2",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.5,
+      "width": null
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398092,
+ "id": 895,
+ "roles": ["fighter", "assassin"]
+}

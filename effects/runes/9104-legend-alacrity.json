@@ -1,0 +1,21 @@
+{
+  "source": "rune:9104",
+  "controls": [
+    {
+      "id": "legend",
+      "type": "number",
+      "label": "Legend stacks",
+      "default": 0,
+      "max": {"data": "MaxLegendStacks"}
+    }
+  ],
+  "effects": [
+    {
+      "name": "Legend: Alacrity",
+      "mode": "flat",
+      "stat": "attackSpeed",
+      "value": {"add": [{"data": "AttackSpeedBase"}, {"mul": [{"data": "AttackSpeedPerStack"}, {"var": "legend"}]}]},
+      "basis": "tooltip"
+    }
+  ]
+}

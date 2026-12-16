@@ -1,0 +1,32 @@
+[
+  {
+    "name": "W AA Q W AA E R AA",
+    "description": "Order a stab, reposition, summon a second soldier, then dash and divide.",
+    "timeline": [
+      {
+        "do": "W"
+      },
+      {
+        "do": "AA"
+      },
+      {
+        "do": "Q"
+      },
+      {
+        "do": "W"
+      },
+      {
+        "do": "AA"
+      },
+      {
+        "do": "E"
+      },
+      {
+        "do": "R"
+      },
+      {
+        "do": "AA"
+      }
+    ]
+  }
+]

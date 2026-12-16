@@ -1,0 +1,25 @@
+{
+  "source": "item:6655",
+  "procs": [
+    {
+      "name": "Echo",
+      "on": "damage",
+      "when": [{"damageClass": "ability"}],
+      "cooldown": {"data": "Cooldown"},
+      "takesProcScale": true,
+      "do": [
+        {"damage": {"calc": "Damage"}, "damageType": "magic"},
+        {
+          "damage": {"mul": [{"data": "RepeatDamageReduction"}, {"calc": "Damage"}]},
+          "damageType": "magic",
+          "hits": {"add": [{"data": "MaxCharges"}, -1]},
+          "delay": 0.2,
+          "label": "Echo (repeats)",
+          "interval": 0.2
+        }
+      ],
+      "note": "single target: the first Echo lands with the ability, the other 5 Echoes (20% each) follow every 0.2 s as separate instances (✔ Practice Tool: 240, then 16 every ~30 frames at 144 fps); Katarina R's knife triggers it at 25% (📖 wiki: a bug; ✔ K7): takesProcScale",
+      "basis": "tooltip; Practice Tool 2026-12-10"
+    }
+  ]
+}

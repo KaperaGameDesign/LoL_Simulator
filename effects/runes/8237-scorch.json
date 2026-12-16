@@ -1,0 +1,15 @@
+{
+  "source": "rune:8237",
+  "procs": [
+    {
+      "name": "Scorch",
+      "on": "damage",
+      "when": [{"damageClass": "ability"}],
+      "cooldown": {"data": "BurnlockoutDuration"},
+      "takesProcScale": true,
+      "do": [{"damage": {"calc": "DamageCalc"}, "damageType": "magic", "delay": {"data": "DotDuration"}}],
+      "note": "Katarina R's knife triggers it at 25% (📖 wiki: a bug): takesProcScale",
+      "basis": "tooltip"
+    }
+  ]
+}

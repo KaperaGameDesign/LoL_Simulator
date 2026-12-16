@@ -1,0 +1,28 @@
+items 1103 Mosstomper Seedling.calculations.MaxShield.mFormulaParts.0.__type ByCharLevelBreakpointsCalculationPart => ByCharLevelInterpolationCalculationPart
+items 1103 Mosstomper Seedling.calculations.MaxShield.mFormulaParts.0.mBreakpoints [{'mLevel': 11, 'mBonusPerLevelAtAndAfter': 28, '__type': 'Breakpoint'}] => None
+items 1103 Mosstomper Seedling.calculations.MaxShield.mFormulaParts.0.mEndValue None => 460
+items 1103 Mosstomper Seedling.calculations.MaxShield.mFormulaParts.0.mLevel1Value 240 => None
+items 1103 Mosstomper Seedling.calculations.MaxShield.mFormulaParts.0.mStartValue None => 240
+items 1105 Mosstomper Seedling.calculations.MaxShield.mFormulaParts.0.__type ByCharLevelBreakpointsCalculationPart => ByCharLevelInterpolationCalculationPart
+items 1105 Mosstomper Seedling.calculations.MaxShield.mFormulaParts.0.mBreakpoints [{'mLevel': 11, 'mBonusPerLevelAtAndAfter': 15, '__type': 'Breakpoint'}] => None
+items 1105 Mosstomper Seedling.calculations.MaxShield.mFormulaParts.0.mEndValue None => 460
+items 1105 Mosstomper Seedling.calculations.MaxShield.mFormulaParts.0.mLevel1Value 180 => None
+items 1105 Mosstomper Seedling.calculations.MaxShield.mFormulaParts.0.mStartValue None => 240
+items 1106 Gustwalker Hatchling.dataValues.CampMSDuration 2 => 2.25
+items 1107 Scorchclaw Pup.dataValues.AvatarMaxHPBurnTotal 0.04 => 0.07
+items 3151 Gravescourge.dataValues.SpookyGhostDebuffMaxTravelDistance None => 3000
+items 3151 Gravescourge.dataValues.SpookyGhostDebuffMaxTravelTime 5 => None
+items 9503 Fatetaker.calculations.HealingRatio.mFormulaParts.0.mBreakpoints.0.mBonusPerLevelAtAndAfter 0.0417 => 0.0357
+items 9503 Fatetaker.calculations.HealingRatio.mFormulaParts.0.mBreakpoints.1.mLevel 15 => 16
+runes 8466 Titanborn.calculations.MoveSpeedMod.mRangedMultiplier.mNumber 0.5 => 0.4
+runes 8466 Titanborn.calculations.TotalDamage.mFormulaParts.0.mCoefficient 0.03 => 0.04
+runes 8466 Titanborn.calculations.TotalDamage.mRangedMultiplier.mNumber 0.5 => 0.375
+runes 8466 Titanborn.dataValues.HPRatioMeleeTT 3 => 4
+runes 8466 Titanborn.dataValues.MoveSpeedDuration 0.5 => 0.75
+runes 8466 Titanborn.dataValues.MoveSpeedModRangedTT 25 => 20
+generatedtip_item_3151_tooltipshop
+generatedtip_item_9503_tooltipshop
+perk_long_desc_unsealedspellbook
+perk_tooltip_kleptomancy
+perk_tooltip_titanborn
+Sion.spells.Q.spells.SionQ.dataValues.MonsterRatio [165, 165, 165, 165, 165, 165, 165] => [125, 125, 125, 125, 125, 125, 125]

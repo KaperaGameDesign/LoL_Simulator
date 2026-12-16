@@ -1,0 +1,953 @@
+{
+ "alias": "Gwen",
+ "name": "Gwen",
+ "stats": {
+  "hp": {
+   "base": 620,
+   "perLevel": 115
+  },
+  "hpRegen": {
+   "base": 1.8,
+   "perLevel": 0.18
+  },
+  "ad": {
+   "base": 63,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 39,
+   "perLevel": 5.2
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.15
+  },
+  "resource": {
+   "type": 0,
+   "base": 330,
+   "perLevel": 40,
+   "regen": 1.5,
+   "regenPerLevel": 0.14
+  },
+  "moveSpeed": 340,
+  "attackRange": 150,
+  "attackSpeed": {
+   "base": 0.69,
+   "ratio": 0.69,
+   "perLevelPercent": 2.25
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.3,
+   "mAttackTotalTime": 1.525
+  },
+  "extra": [
+   {
+    "mAttackName": "GwenPEmpoweredAttack"
+   },
+   {
+    "mAttackName": "GwenPEmpoweredAttack2"
+   },
+   {
+    "mAttackName": "GwenPEmpoweredAttack3"
+   }
+  ],
+  "crit": []
+ },
+ "attackSpells": {
+  "GwenBasicAttack_RResetCannotCancel": {
+   "script": "GwenBasicAttack_RResetCannotCancel",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 10,
+   "missileSpeed": 467,
+   "mCantCancelWhileWindingUp": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234
+  },
+  "GwenBasicAttack": {
+   "script": "GwenBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 10,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234
+  },
+  "GwenCritAttack": {
+   "script": "GwenCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 10,
+   "mApplyAttackDamage": true,
+   "mAnimationName": "Crit"
+  },
+  "GwenBasicAttack3": {
+   "script": "GwenBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 10,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Attack3"
+  },
+  "GwenBasicAttack2": {
+   "script": "GwenBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 10,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Attack2"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "GwenQ",
+   "ability": "GwenQAbility",
+   "spells": {
+    "GwenQ": {
+     "script": "GwenQ",
+     "name": "Snip Snip!",
+     "cooldown": [6.5, 6.5, 5.75, 5, 4.25, 3.5, 3.5],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [500, 500, 500, 500, 500, 500, 500],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "InitialArcLength": [475, 475, 475, 475, 475, 475, 475],
+      "SwipeDamageBase": [35, 60, 85, 110, 135, 160, 185],
+      "MiniDamageRatio": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "APRatio": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "BuffDuration": [6, 6, 6, 6, 6, 6, 6],
+      "MiniSwipeBaseDamage": [6, 10, 14, 18, 22, 26, 30],
+      "TrueDamageConversion": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "ExecuteBonus": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+      "MinionMod": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      "ExecuteThreshold": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "MiniSwipeAPRatio": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05]
+     },
+     "calculations": {
+      "FinalSwipeDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "SwipeDamageBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MiniSwipeDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MiniSwipeBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "MiniSwipeAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mExpandedTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mSubparts": [
+          {
+           "mSubparts": [
+            {
+             "mDataValue": "SwipeDamageBase",
+             "__type": "NamedDataValueCalculationPart"
+            },
+            {
+             "mDataValue": "APRatio",
+             "__type": "StatByNamedDataValueCalculationPart"
+            }
+           ],
+           "__type": "SumOfSubPartsCalculationPart"
+          },
+          {
+           "mPart1": {
+            "mDataValue": "MiniSwipeAPRatio",
+            "__type": "StatByNamedDataValueCalculationPart"
+           },
+           "mPart2": {
+            "mNumber": 5,
+            "__type": "NumberCalculationPart"
+           },
+           "__type": "ProductOfSubPartsCalculationPart"
+          },
+          {
+           "mPart1": {
+            "mDataValue": "MiniSwipeBaseDamage",
+            "__type": "NamedDataValueCalculationPart"
+           },
+           "mPart2": {
+            "mNumber": 5,
+            "__type": "NumberCalculationPart"
+           },
+           "__type": "ProductOfSubPartsCalculationPart"
+          }
+         ],
+         "__type": "SumOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GwenQ_Tooltip",
+      "nameKey": "Spell_GwenQ_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "MiniSwipeBaseDamage", "SwipeDamageBase"]
+     },
+     "mCastTime": 0.5,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0,
+     "castFrame": 1.98,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Target_Directional", "Trait_Melee_SmallWindup", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "GwenQStacker": {
+     "script": "GwenQStacker",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "GwenW",
+   "ability": "GwenWAbility",
+   "spells": {
+    "GwenW": {
+     "script": "GwenW",
+     "name": "Hallowed Mist",
+     "cooldown": [22, 22, 21, 20, 19, 18, 18],
+     "cost": [0, 60, 60, 60, 60, 60, 60],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [500, 500, 500, 500, 500, 500, 500],
+     "dataValues": {
+      "ZONE_VARS": [],
+      "ZoneDuration": [4, 4, 4, 4, 4, 4, 4],
+      "ZoneRadius": [370, 370, 370, 370, 370, 370, 370],
+      "ZonePullSpeed": [2000, 2000, 2000, 2000, 2000, 2000, 2000],
+      "PullOffset": [75, 75, 75, 75, 75, 75, 75],
+      "ZoneWallOffset": [-100, -100, -100, -100, -100, -100, -100],
+      "NewDashCooldown": [2, 2, 2, 2, 2, 2, 2],
+      "RecastDelay": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "BaseResists": [20, 22, 24, 26, 28, 30, 32],
+      "DashTargetForgiveness": [125, 125, 125, 125, 125, 125, 125]
+     },
+     "calculations": {
+      "TotalResists": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseResists",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.07,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GwenW_Tooltip",
+      "nameKey": "Spell_GwenW_Name",
+      "costKey": null,
+      "levelUp": ["BaseResists", "Cooldown"]
+     },
+     "spellTotalTime": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mAffectsTypeFlags": 8195,
+     "mSpellTags": ["Trait_Immune", "Trait_Untargetable"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "GwenW_GwenInsideW": {
+     "script": "GwenW_GwenInsideW",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "GwenWRecast": {
+     "script": "GwenWRecast",
+     "name": null,
+     "cooldown": [33, 30, 27, 24, 21, 18, 8],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [425, 425, 425, 425, 425, 425, 425],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellTotalTime": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mAffectsTypeFlags": 8195,
+     "mSpellTags": ["Trait_FreeRecast"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "E": {
+   "root": "GwenE",
+   "ability": "GwenEAbility",
+   "spells": {
+    "GwenE": {
+     "script": "GwenE",
+     "name": "Skip 'n Slash",
+     "cooldown": [13, 13, 12.5, 12, 11.5, 11, 11],
+     "cost": [0, 35, 35, 35, 35, 35, 35],
+     "castRange": [],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {
+      "DashRange": [350, 350, 350, 350, 350, 350, 350],
+      "DashSpeed": [800, 800, 800, 800, 800, 800, 800],
+      "WallCheatDistance": [100, 100, 100, 100, 100, 100, 100],
+      "BuffDuration": [4, 4, 4, 4, 4, 4, 4],
+      "BaseAttackSpeed": [17.5, 30, 42.5, 55, 67.5, 80, 92.5],
+      "CDRefund": [0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75],
+      "BonusAttackRange": [75, 75, 75, 75, 75, 75, 75],
+      "BaseDamage": [15, 15, 15, 15, 15, 15, 15]
+     },
+     "calculations": {
+      "BonusAttackSpeed": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseAttackSpeed",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "OnHitDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.2,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GwenE_Tooltip",
+      "nameKey": "Spell_GwenE_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "BaseAttackSpeed", "CDRefund"]
+     },
+     "castFrame": 9.75,
+     "missileSpeed": 700,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 160,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_AttackReset", "PositiveEffect_EmpowerAttack", "PositiveEffect_MoveBlock", "Trait_PlayerSelectedDashDirection", "Trait_AttackBuff_Duration"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": ""
+    },
+    "GwenEAttackBuff": {
+     "script": "GwenEAttackBuff",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castConeDistance": 0,
+     "mAnimationName": ""
+    },
+    "GwenEEmpoweredAttack": {
+     "script": "GwenEEmpoweredAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [100, 100, 100, 100, 100, 100, 100],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 8,
+     "missileSpeed": 467,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4234,
+     "mCanMoveWhileChanneling": true,
+     "mAnimationName": "Passive_Attack1"
+    },
+    "GwenEEmpoweredAttack_RResetCannotCancel": {
+     "script": "GwenEEmpoweredAttack_RResetCannotCancel",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [100, 100, 100, 100, 100, 100, 100],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 8,
+     "missileSpeed": 467,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4234,
+     "mCanMoveWhileChanneling": true,
+     "mAnimationName": "Passive_Attack1"
+    }
+   }
+  },
+  "R": {
+   "root": "GwenR",
+   "ability": "GwenRAbility",
+   "spells": {
+    "GwenR": {
+     "script": "GwenR",
+     "name": "Needlework",
+     "cooldown": [10, 120, 100, 80, 8.5, 8, 7.5],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [1300, 1300, 1300, 1300, 1300, 1300, 1300],
+     "castRadius": [],
+     "dataValues": {
+      "DebuffDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "SlowAmount": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "BaseDamage": [10, 30, 50, 70, 90, 110, 130],
+      "InitialSlow": [-0.3, -0.4, -0.5, -0.6, -0.7, -0.8, -0.9],
+      "SubsequentSlow": [-0.1, -0.15, -0.2, -0.25, -0.3, -0.35, -0.4],
+      "LockoutTime": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxDamage": {
+       "mMultiplier": {
+        "mNumber": 9,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      },
+      "TotalDamage3": {
+       "mMultiplier": {
+        "mNumber": 3,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      },
+      "TotalDamage5": {
+       "mMultiplier": {
+        "mNumber": 5,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GwenR_Tooltip",
+      "nameKey": "Spell_GwenR_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "BaseDamage", "InitialSlow"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 12,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_Ranged_Piercing", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "GwenRMis": {
+     "script": "GwenRMis",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1350, 1350, 1350, 1350, 1350, 1350, 1350],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 12,
+     "mChannelDuration": [1, 1, 1, 1, 1, 1, 1],
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1800,
+      "travelTime": null,
+      "width": 120
+     }
+    },
+    "GwenRMis_VisualOnly": {
+     "script": "GwenRMis_VisualOnly",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1300, 1300, 1300, 1300, 1300, 1300, 1300],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 12,
+     "mChannelDuration": [1, 1, 1, 1, 1, 1, 1],
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1800,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "GwenRMis3_VisualOnly": {
+     "script": "GwenRMis3_VisualOnly",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1300, 1300, 1300, 1300, 1300, 1300, 1300],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 12,
+     "mChannelDuration": [1, 1, 1, 1, 1, 1, 1],
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1800,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "GwenRRecast": {
+     "script": "GwenRRecast",
+     "name": null,
+     "cooldown": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+     "cost": [],
+     "castRange": [1300, 1300, 1300, 1300, 1300, 1300, 1300],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.5,
+     "spellTotalTime": 0.5,
+     "castFrame": 24,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 16386,
+     "mSpellTags": ["Trait_FreeRecast", "Trait_Ultimate"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1500,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "GwenRDebuff": {
+     "script": "GwenRDebuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "GwenP",
+   "ability": "GwenPAbility",
+   "spells": {
+    "GwenP": {
+     "script": "GwenP",
+     "name": "A Thousand Cuts",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "ExecuteThreshold": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4]
+     },
+     "calculations": {
+      "HealingPercent": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mNumber": 0.67,
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "{540bce84}": {
+       "DamageType": 1,
+       "mFormulaParts": [
+        {
+         "mNumber": 1,
+         "__type": "NumberCalculationPart"
+        },
+        {
+         "mCoefficient": 0.006,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 2,
+       "__type": "GameCalculation"
+      },
+      "HealCap": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 12,
+         "mEndValue": 40,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mCoefficient": 0.07,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "PercentHealth1000Cuts": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "{540bce84}",
+       "__type": "GameCalculationModified"
+      },
+      "MonsterDamageCap": {
+       "mFormulaParts": [
+        {
+         "mNumber": 3,
+         "__type": "NumberCalculationPart"
+        },
+        {
+         "mCoefficient": 0.05,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "PassiveMaxQTooltip": {
+       "mMultiplier": {
+        "mNumber": 0.06,
+        "__type": "NumberCalculationPart"
+       },
+       "mExpandedTooltipCalculationDisplay": 6,
+       "mModifiedGameCalculation": "{540bce84}",
+       "__type": "GameCalculationModified"
+      },
+      "PassiveMaxRTooltip": {
+       "mMultiplier": {
+        "mNumber": 0.09,
+        "__type": "NumberCalculationPart"
+       },
+       "mExpandedTooltipCalculationDisplay": 6,
+       "mModifiedGameCalculation": "{540bce84}",
+       "__type": "GameCalculationModified"
+      },
+      "{4197830d}": {
+       "mMultiplier": {
+        "mNumber": 0.03,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "{540bce84}",
+       "__type": "GameCalculationModified"
+      },
+      "{4097817a}": {
+       "mMultiplier": {
+        "mNumber": 0.05,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "{540bce84}",
+       "__type": "GameCalculationModified"
+      },
+      "{5bade13c}": {
+       "mFormulaParts": [
+        {
+         "mBuffName": "{9d0c98ec}",
+         "mCoefficient": 1,
+         "__type": "BuffCounterByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ExecuteDamage": {
+       "DamageType": 1,
+       "mFormulaParts": [
+        {
+         "mStartValue": 8,
+         "mEndValue": 30,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GwenP_Tooltip",
+      "nameKey": "Spell_GwenP_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "castConeDistance": 0,
+     "mAnimationName": ""
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 887,
+ "roles": ["fighter"]
+}

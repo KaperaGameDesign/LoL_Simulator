@@ -1,0 +1,690 @@
+{
+ "alias": "Nocturne",
+ "name": "Nocturne",
+ "stats": {
+  "hp": {
+   "base": 640,
+   "perLevel": 109
+  },
+  "hpRegen": {
+   "base": 1.4,
+   "perLevel": 0.15
+  },
+  "ad": {
+   "base": 62,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 36,
+   "perLevel": 4.6
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 275,
+   "perLevel": 35,
+   "regen": 1.4,
+   "regenPerLevel": 0.09
+  },
+  "moveSpeed": 345,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.721,
+   "ratio": 0.721,
+   "perLevelPercent": 2.7
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.099465,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "NocturneBasicAttack2"
+   },
+   {
+    "mAttackName": "NocturneBasicAttack"
+   },
+   {
+    "mAttackName": "NocturneUmbraBladesAttack"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.099465,
+    "mAttackName": "NocturneCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "NocturneBasicAttack": {
+   "script": "NocturneBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.41305,
+   "castFrame": 9,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375
+  },
+  "NocturneBasicAttack2": {
+   "script": "NocturneBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.41305,
+   "castFrame": 9,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "mAnimationName": "Attack2"
+  },
+  "NocturneCritAttack": {
+   "script": "NocturneCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.41305,
+   "castFrame": 7,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "mAnimationName": "Crit"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "NocturneDuskbringer",
+   "ability": "NocturneDuskbringerAbility",
+   "spells": {
+    "NocturneDuskbringer": {
+     "script": "NocturneDuskbringer",
+     "name": "Duskbringer",
+     "cooldown": [8, 8, 8, 8, 8, 8, 8],
+     "cost": [0, 60, 65, 70, 75, 80, 85],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "BaseDamage": [25, 65, 105, 145, 185, 225, 265],
+      "MoveSpeed": [15, 20, 25, 30, 35, 40, 45],
+      "BonusTrailAD": [5, 15, 25, 35, 45, 55, 65],
+      "TrailDuration": [5, 5, 5, 5, 5, 5, 5]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.85,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [15, 15, 20, 25, 30, 35, 40],
+      [65, 65, 105, 145, 185, 225, 225],
+      [5, 5, 5, 5, 5, 5, 5],
+      [15, 15, 25, 35, 45, 55, 55],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_NocturneQ_Tooltip",
+      "nameKey": "Spell_NocturneQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "MoveSpeed", "BonusTrailAD", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1600,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 14346,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Ranged_Piercing", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "NocturneDuskbringerTrail": {
+     "script": "NocturneDuskbringerTrail",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "NocturneQSpellPassive": {
+     "script": "NocturneQSpellPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "NocturneShroudofDarkness",
+   "ability": "NocturneShroudofDarknessAbility",
+   "spells": {
+    "NocturneShroudofDarkness": {
+     "script": "NocturneShroudofDarkness",
+     "name": "Shroud of Darkness",
+     "cooldown": [22, 20, 18, 16, 14, 12, 12],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [20, 20, 20, 20, 20, 20, 20],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "ActiveAS": [30, 30, 35, 40, 45, 50, 55],
+      "PassiveAS": [0.3, 0.3, 0.05, 0.05, 0.05, 0.05, 0.05],
+      "ShieldDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "DoubleASDuration": [5, 5, 5, 5, 5, 5, 5]
+     },
+     "calculations": {},
+     "effectAmount": [
+      [30, 30, 35, 40, 45, 50, 55],
+      [0.3, 0.3, 0.05, 0.05, 0.05, 0.05, 0.05],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [5, 5, 5, 5, 5, 5, 5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_NocturneW_Tooltip",
+      "nameKey": "Spell_NocturneW_Name",
+      "costKey": null,
+      "levelUp": ["ActiveAS", "Cooldown"]
+     },
+     "spellTotalTime": 1.36,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_CCImmune"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "NocturneShroudofDarknessShield": {
+     "script": "NocturneShroudofDarknessShield",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "NocturneWSpellPassive": {
+     "script": "NocturneWSpellPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "NocturneShroudOfDarknessBuff": {
+     "script": "NocturneShroudOfDarknessBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "NocturneUnspeakableHorror",
+   "ability": "NocturneUnspeakableHorrorAbility",
+   "spells": {
+    "NocturneUnspeakableHorror": {
+     "script": "NocturneUnspeakableHorror",
+     "name": "Unspeakable Horror",
+     "cooldown": [16, 15, 14, 13, 12, 11, 11],
+     "cost": [0, 60, 65, 70, 75, 80, 85],
+     "castRange": [425, 425, 425, 425, 425, 425, 425],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {
+      "TooltipFearMS": [0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9],
+      "DamageToDeal": [35, 80, 125, 170, 215, 260, 305],
+      "CCDuration": [1, 1.25, 1.5, 1.75, 2, 2.25, 2.5],
+      "LeashDuration": [2, 2, 2, 2, 2, 2, 2],
+      "LeashBreakRange": [465, 465, 465, 465, 465, 465, 465]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "DamageToDeal",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [35, 80, 125, 170, 215, 260, 305],
+      [1, 1.25, 1.5, 1.75, 2, 2.25, 2.5],
+      [2, 2, 2, 2, 2, 2, 2],
+      [465, 465, 465, 465, 465, 465, 465],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_NocturneE_Tooltip",
+      "nameKey": "Spell_NocturneE_Name",
+      "costKey": null,
+      "levelUp": ["DamageToDeal", "CCDuration", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1400,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_DoT", "Trait_Low_Damage"],
+     "mAnimationName": "Spell3"
+    },
+    "NocturneEHaste": {
+     "script": "NocturneEHaste",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "NocturneESpellPassive": {
+     "script": "NocturneESpellPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "NocturneParanoia",
+   "ability": "NocturneParanoiaAbility",
+   "spells": {
+    "NocturneParanoia": {
+     "script": "NocturneParanoia",
+     "name": "Paranoia",
+     "cooldown": [160, 160, 130, 100, 100, 100, 100],
+     "cost": [0, 100, 100, 100, 0, 0, 0],
+     "castRange": [2500, 2500, 3250, 4000, 2500, 2500, 2500],
+     "castRadius": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "dataValues": {
+      "ParanoiaDuration": [6, 6, 6, 6, 6, 6, 6],
+      "TrackDistance": [3500, 3500, 4250, 5000, 5750, 6500, 7250],
+      "BaseDamage": [150, 150, 275, 400, 525, 650, 775],
+      "DashSpeed": [1800, 1800, 1800, 1800, 1800, 1800, 1800]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1.2,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_NocturneR_Tooltip",
+      "nameKey": "Spell_NocturneR_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "CastRange", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ChannelSpell", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Idle1"
+    },
+    "NocturneParanoia2": {
+     "script": "NocturneParanoia2",
+     "name": null,
+     "cooldown": [150, 150, 125, 100, 75, 75, 75],
+     "cost": [],
+     "castRange": [1750, 2500, 3250, 4000, 2500, 2500, 3250],
+     "castRadius": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "dataValues": {
+      "BaseDamage": [150, 150, 275, 400, 525, 650, 775]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1.2,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [250, 250, 250, 250, 0, 0, 0],
+      [1750, 2500, 3250, 4000, 0, 0, 750],
+      [150, 150, 275, 400, 0, 0, 100],
+      [],
+      [],
+      [6, 6, 6, 6, 6, 6, 6],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4106,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_Ultimate"],
+     "mAnimationName": "Idle1"
+    },
+    "NocturneParanoiaTarget": {
+     "script": "NocturneParanoiaTarget",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "NocturneP",
+   "ability": "NocturnePAbility",
+   "spells": {
+    "NocturneP": {
+     "script": "NocturneP",
+     "name": "Umbra Blades",
+     "cooldown": [12, 12, 12, 12, 12, 12, 12],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "AACDR": [1, 1, 1, 1, 1, 1, 1],
+      "AAChampMonsterCDR": [3, 3, 3, 3, 3, 3, 3],
+      "Cooldown": [12, 12, 12, 12, 12, 12, 12],
+      "Radius": [360, 360, 360, 360, 360, 360, 360],
+      "DamageMinionMod": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "HealMinionMod": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "HealingAPRatio": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "HealLevel1Value": [13, 13, 13, 13, 13, 13, 13],
+      "HealLevel18Value": [32, 32, 32, 32, 32, 32, 32],
+      "TotalDamageNoCritADRatio": [1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2],
+      "TotalDamageCritADRatio": [1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1]
+     },
+     "calculations": {
+      "TotalDamageNoCrit": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mDataValue": "TotalDamageNoCritADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalHealing": {
+       "mFormulaParts": [
+        {
+         "StartDataValue": "HealLevel1Value",
+         "EndDataValue": "HealLevel18Value",
+         "__type": "ByCharLevelInterpolationNamedPart"
+        },
+        {
+         "mDataValue": "HealingAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalDamageCrit": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mDataValue": "TotalDamageCritADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_NocturneP_Tooltip",
+      "nameKey": "Spell_NocturneP_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "NocturneUmbraBlades": {
+     "script": "NocturneUmbraBlades",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "NocturneUmbraBladesAttack": {
+     "script": "NocturneUmbraBladesAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.4236,
+     "castFrame": 9,
+     "missileSpeed": 1500,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 512,
+     "mAnimationName": "Attack3"
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 56,
+ "roles": ["fighter", "assassin"]
+}

@@ -1,0 +1,560 @@
+{
+ "alias": "Tristana",
+ "name": "Tristana",
+ "stats": {
+  "hp": {
+   "base": 640,
+   "perLevel": 102
+  },
+  "hpRegen": {
+   "base": 0.8,
+   "perLevel": 0.1
+  },
+  "ad": {
+   "base": 60,
+   "perLevel": 3.4
+  },
+  "armor": {
+   "base": 30,
+   "perLevel": 4
+  },
+  "mr": {
+   "base": 33,
+   "perLevel": 1.1
+  },
+  "resource": {
+   "type": 0,
+   "base": 300,
+   "perLevel": 32,
+   "regen": 1.44,
+   "regenPerLevel": 0.09
+  },
+  "moveSpeed": 325,
+  "attackRange": 550,
+  "attackSpeed": {
+   "base": 0.656,
+   "ratio": 0.694,
+   "perLevelPercent": 1.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.152,
+   "mAttackProbability": 0.85
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.15,
+    "mAttackName": "TristanaBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.151993,
+    "mAttackName": "TristanaCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "TristanaBasicAttack2": {
+   "script": "TristanaBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [554.099976, 554.099976, 554.099976, 554.099976, 554.099976, 554.099976, 554.099976],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 6.4625,
+   "missileSpeed": 2250,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2250,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "TristanaCritAttack": {
+   "script": "TristanaCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [554.099976, 554.099976, 554.099976, 554.099976, 554.099976, 554.099976, 554.099976],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 6.4625,
+   "missileSpeed": 2250,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2250,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "TristanaBasicAttack": {
+   "script": "TristanaBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [554.099976, 554.099976, 554.099976, 554.099976, 554.099976, 554.099976, 554.099976],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 6.4625,
+   "missileSpeed": 2250,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2250,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "TristanaQ",
+   "ability": "TristanaQAbility",
+   "spells": {
+    "TristanaQ": {
+     "script": "TristanaQ",
+     "name": "Rapid Fire",
+     "cooldown": [21, 20, 19, 18, 17, 16, 16],
+     "cost": [0, 15, 20, 25, 30, 35, 40],
+     "castRange": [20, 20, 20, 20, 20, 20, 20],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "AttackSpeedMod": [0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4],
+      "BuffDuration": [7, 7, 7, 7, 7, 7, 7]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TristanaQ_Tooltip",
+      "nameKey": "Spell_TristanaQ_Name",
+      "costKey": null,
+      "levelUp": ["AttackSpeedMod", "Cooldown", "Cost"]
+     },
+     "spellTotalTime": 1.4,
+     "castFrame": 3.04,
+     "missileSpeed": 1450,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_AttackBuff_Duration"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Idle1"
+    }
+   }
+  },
+  "W": {
+   "root": "TristanaW",
+   "ability": "TristanaWAbility",
+   "spells": {
+    "TristanaW": {
+     "script": "TristanaW",
+     "name": "Rocket Jump",
+     "cooldown": [24, 22, 20, 18, 16, 14, 14],
+     "cost": [0, 30, 35, 40, 45, 50, 50],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [270, 270, 270, 270, 270, 270, 270],
+     "dataValues": {
+      "BaseDamage": [35, 70, 105, 140, 175, 210, 245],
+      "SlowDuration": [2, 2, 2, 2, 2, 2, 2],
+      "SlowMod": [-0.4, -0.4, -0.4, -0.4, -0.4, -0.4, -0.4],
+      "DamageRadius": [350, 350, 350, 350, 350, 350, 350],
+      "ADRatio": [1, 1, 1, 1, 1, 1, 1],
+      "APRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "LandingDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TristanaW_Tooltip",
+      "nameKey": "Spell_TristanaW_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 4.535,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell2_In"
+    },
+    "TristanaWSlow": {
+     "script": "TristanaWSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "TristanaE",
+   "ability": "TristanaEAbility",
+   "spells": {
+    "TristanaE": {
+     "script": "TristanaE",
+     "name": "Explosive Charge",
+     "cooldown": [16, 16, 15.5, 15, 14.5, 14, 14],
+     "cost": [0, 50, 55, 60, 65, 70, 70],
+     "castRange": [550, 550, 550, 550, 550, 550, 550],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "PassiveBaseDamage": [30, 45, 60, 75, 90, 105, 120],
+      "PassiveRadius": [300, 300, 300, 300, 300, 300, 300],
+      "ActiveBaseDamage": [35, 60, 85, 110, 135, 160, 185],
+      "ActiveBADRatio": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      "ActiveRadius": [300, 300, 300, 300, 300, 300, 300],
+      "ActiveTowerRadius": [600, 600, 600, 600, 600, 600, 600],
+      "ActiveMaxStacks": [4, 4, 4, 4, 4, 4, 4],
+      "ActiveDuration": [4, 4, 4, 4, 4, 4, 4],
+      "ActivePerStackAmp": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "CritChanceModifier": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "APRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "PassiveDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "PassiveBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.25,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ActiveDamage": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mPart1": {
+           "mStat": 8,
+           "mDataValue": "CritChanceModifier",
+           "__type": "StatByNamedDataValueCalculationPart"
+          },
+          "mPart2": {
+           "mSubparts": [
+            {
+             "mStat": 9,
+             "mCoefficient": 1,
+             "__type": "StatByCoefficientCalculationPart"
+            },
+            {
+             "mNumber": -1,
+             "__type": "NumberCalculationPart"
+            }
+           ],
+           "__type": "SumOfSubPartsCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "ActiveBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mSubpart": {
+          "mDataValue": "ActiveBADRatio",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ActiveMaxDamage": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mPart1": {
+           "mDataValue": "ActivePerStackAmp",
+           "__type": "NamedDataValueCalculationPart"
+          },
+          "mPart2": {
+           "mDataValue": "ActiveMaxStacks",
+           "__type": "NamedDataValueCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mModifiedGameCalculation": "ActiveDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TristanaE_Tooltip",
+      "nameKey": "Spell_TristanaE_Name",
+      "costKey": null,
+      "levelUp": ["PassiveBaseDamage", "ActiveBaseDamage", "Cooldown", "Cost"]
+     },
+     "castFrame": 8,
+     "missileSpeed": 2400,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6282,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_AoE"],
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2400,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "TristanaECharge": {
+     "script": "TristanaECharge",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TristanaEChargeSound": {
+     "script": "TristanaEChargeSound",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TristanaEDebuff": {
+     "script": "TristanaEDebuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "TristanaR",
+   "ability": "TristanaRAbility",
+   "spells": {
+    "TristanaR": {
+     "script": "TristanaR",
+     "name": "Buster Shot",
+     "cooldown": [100, 100, 100, 100, 100, 100, 100],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [550, 550, 550, 550, 550, 550, 550],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [175, 225, 275, 325, 375, 425, 475],
+      "KnockbackDistance": [400, 600, 800, 1000, 1200, 1400, 1600],
+      "KnockbackArea": [200, 200, 200, 200, 200, 200, 200],
+      "StunDuration": [0.25, 0.4, 0.55, 0.7, 0.85, 1, 1.15],
+      "APRatio": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "DamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.7,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TristanaR_Tooltip",
+      "nameKey": "Spell_TristanaR_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "KnockbackDistance", "StunDuration"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 10.26,
+     "missileSpeed": 2000,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_KnockBack"],
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "TristanaPassive",
+   "ability": "TristanaPassiveAbility",
+   "spells": {
+    "TristanaPassive": {
+     "script": "TristanaPassive",
+     "name": "Draw a Bead",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {
+      "BonusPassiveRange": {
+       "mFormulaParts": [
+        {
+         "mEndValue": 150,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TristanaPassive_Tooltip",
+      "nameKey": "Spell_TristanaPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 18,
+ "roles": ["marksman", "assassin"]
+}

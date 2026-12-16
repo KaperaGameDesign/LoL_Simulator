@@ -1,0 +1,950 @@
+{
+ "alias": "Kled",
+ "name": "Kled",
+ "stats": {
+  "hp": {
+   "base": 410,
+   "perLevel": 84
+  },
+  "hpRegen": {
+   "base": 1.2,
+   "perLevel": 0.15
+  },
+  "ad": {
+   "base": 65,
+   "perLevel": 3.5
+  },
+  "armor": {
+   "base": 35,
+   "perLevel": 5.2
+  },
+  "mr": {
+   "base": 28,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": null,
+   "base": 0,
+   "perLevel": 0,
+   "regen": 0,
+   "regenPerLevel": 0
+  },
+  "moveSpeed": 345,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 3.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.28,
+   "mAttackTotalTime": 1.6,
+   "mAttackProbability": 1,
+   "mAttackName": "KledBasicAttack"
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0,
+    "mAttackName": "KledBasicAttack2"
+   },
+   {
+    "mAttackProbability": 0,
+    "mAttackName": "KledBasicAttack3"
+   },
+   {
+    "mAttackProbability": 0,
+    "mAttackName": "KledRiderBasicAttack"
+   },
+   {
+    "mAttackName": "KledRiderBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackCastTime": 0.33,
+    "mAttackTotalTime": 1.6,
+    "mAttackName": "KledCritAttack"
+   },
+   {
+    "mAttackCastTime": 0.33,
+    "mAttackTotalTime": 1.6,
+    "mAttackName": "KledRiderCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "KledRiderBasicAttack2": {
+   "script": "KledRiderBasicAttack2",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [125, 125, 125, 125, 125, 125, 125],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 7,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6826,
+   "mAnimationName": "Attack2"
+  },
+  "KledRiderBasicAttack": {
+   "script": "KledRiderBasicAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [125, 125, 125, 125, 125, 125, 125],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 7,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6826
+  },
+  "KledBasicAttack4": {
+   "script": "KledBasicAttack4",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [125, 125, 125, 125, 125, 125, 125],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 12,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6826,
+   "mAnimationName": "Attack2"
+  },
+  "KledBasicAttack3": {
+   "script": "KledBasicAttack3",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [125, 125, 125, 125, 125, 125, 125],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 12,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6826,
+   "mAnimationName": "Attack3"
+  },
+  "KledBasicAttack2": {
+   "script": "KledBasicAttack2",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [125, 125, 125, 125, 125, 125, 125],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 12,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6826,
+   "mAnimationName": "Attack2"
+  },
+  "KledRiderCritAttack": {
+   "script": "KledRiderCritAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [125, 125, 125, 125, 125, 125, 125],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 12,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6826,
+   "mAnimationName": "Crit"
+  },
+  "KledBasicAttack": {
+   "script": "KledBasicAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [125, 125, 125, 125, 125, 125, 125],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 12,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6826
+  },
+  "KledCritAttack": {
+   "script": "KledCritAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [125, 125, 125, 125, 125, 125, 125],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 12,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6826,
+   "mAnimationName": "Crit"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "KledQ",
+   "ability": "KledQAbility",
+   "spells": {
+    "KledQ": {
+     "script": "KledQ",
+     "name": "Bear Trap on a Rope",
+     "cooldown": [12, 11, 10, 9, 8, 7, 6],
+     "cost": [],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [],
+     "dataValues": {
+      "GrievousAmount": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "GrievousDuration": [5, 5, 5, 5, 5, 5, 5],
+      "SlowAmount": [-0.25, -0.3, -0.35, -0.4, -0.45, -0.5, -0.55],
+      "SlowDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "CouragePerPellet": [5, 5, 5, 5, 5, 5, 5],
+      "DismountedBaseDamage": [20, 35, 50, 65, 80, 95, 110],
+      "FirstHitBaseDamage": [5, 30, 55, 80, 105, 130, 155],
+      "TetherPopTime": [1.75, 1.75, 1.75, 1.75, 1.75, 1.75, 1.75],
+      "TetherPopDamageMultiplier": [2, 2, 2, 2, 2, 2, 2],
+      "MinionDamageMultiplier": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "MissileSpawnCheckRadius": [60, 60, 60, 60, 60, 60, 60],
+      "UnnamedEffectAmount0": [],
+      "UnnamedEffectAmount3": []
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "FirstHitBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.6,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalYankDamage": {
+       "mMultiplier": {
+        "mDataValue": "TetherPopDamageMultiplier",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      },
+      "DismountedQDamage": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "DismountedBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.65,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_KledQ_Tooltip",
+      "nameKey": "Spell_KledQ_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["FirstHitBaseDamage", "FirstHitBaseDamage", "SlowAmount", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Ranged_StopsFirstHit"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "none"
+    },
+    "KledQMark": {
+     "script": "KledQMark",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "KledQMissile": {
+     "script": "KledQMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [2000, 2000, 2000, 2000, 2000, 2000, 2000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.251,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.53,
+     "missileSpeed": 1600,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 45,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "none",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": 45
+     }
+    },
+    "KledQSlow": {
+     "script": "KledQSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "KledW",
+   "ability": "KledWAbility",
+   "spells": {
+    "KledW": {
+     "script": "KledW",
+     "name": "Violent Tendencies",
+     "cooldown": [14, 13, 12, 11, 10, 9, 9],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "WCooldown": [14, 13, 12, 11, 10, 9, 8],
+      "ChampCooldownRefund": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "NonChampCooldownRefund": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "AttackSpeed": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "4HitMaxHealthDamage": [4, 4.5, 5, 5.5, 6, 6.5, 7],
+      "BaseFlatDamage": [10, 20, 30, 40, 50, 60, 70],
+      "ActiveDuration": [4, 4, 4, 4, 4, 4, 4],
+      "MonsterCap": [200, 200, 200, 200, 200, 200, 200],
+      "UnnamedEffectAmount0": []
+     },
+     "calculations": {
+      "PercentDamage": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "4HitMaxHealthDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.02,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mCoefficient": 0.004,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 2,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_KledW_Tooltip",
+      "nameKey": "Spell_KledW_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["BaseFlatDamage", "4HitMaxHealthDamage", "Cooldown"]
+     },
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_DamageAbility", "PositiveEffect_EmpowerAttack", "Trait_PassiveSlot", "Trait_Strike"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "KledE",
+   "ability": "KledEAbility",
+   "spells": {
+    "KledE": {
+     "script": "KledE",
+     "name": "Jousting",
+     "cooldown": [14, 13, 12, 11, 10, 9, 9],
+     "cost": [],
+     "castRange": [550, 550, 550, 550, 550, 550, 550],
+     "castRadius": [],
+     "dataValues": {
+      "DashSpeed": [600, 600, 600, 600, 600, 600, 600],
+      "BaseDamage": [10, 35, 60, 85, 110, 135, 160],
+      "MoveSpeed": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "MoveSpeedDuration": [1, 1, 1, 1, 1, 1, 1],
+      "RecastWindow": [3, 3, 3, 3, 3, 3, 3],
+      "PassthroughDistance": [350, 350, 350, 350, 350, 350, 350],
+      "TetherRange": [700, 700, 700, 700, 700, 700, 700],
+      "UnnamedEffectAmount0": []
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.55,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_KledE_Tooltip",
+      "nameKey": "Spell_KledE_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": ""
+    },
+    "KledE2": {
+     "script": "KledE2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [625, 625, 625, 625, 625, 625, 625],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_KledE2_Tooltip",
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "spell3"
+    },
+    "KledEDash": {
+     "script": "KledEDash",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": [""],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": ""
+    },
+    "KledESpeedBuff": {
+     "script": "KledESpeedBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "KledR",
+   "ability": "KledRAbility",
+   "spells": {
+    "KledR": {
+     "script": "KledR",
+     "name": "Chaaaaaaaarge!!!",
+     "cooldown": [140, 140, 125, 110, 110, 110, 110],
+     "cost": [],
+     "castRange": [3500, 3500, 4000, 4500, 4500, 4500, 4500],
+     "castRadius": [],
+     "dataValues": {
+      "ShieldCapBase": [100, 200, 300, 400, 500, 600, 700],
+      "PercentHPBase": [2, 4, 6, 8, 10, 12, 14],
+      "DashAreaRange": [700, 700, 700, 700, 700, 700, 700],
+      "BackwardsCheckRange": [150, 150, 150, 150, 150, 150, 150],
+      "AreaTriggerRadius": [500, 500, 500, 500, 500, 500, 500],
+      "TOOLTIPRange": [3000, 3500, 4000, 4500, 5000, 5500, 6000],
+      "SecondsToMaxPower": [3, 3, 3, 3, 3, 3, 3]
+     },
+     "calculations": {
+      "{31b91b32}": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 3,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{598e3ed3}": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "PercentHPBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.03,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaximumShield": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "ShieldCapBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 3,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaximumChargeDamage": {
+       "mMultiplier": {
+        "mNumber": 0.03,
+        "__type": "NumberCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "PercentHPBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.03,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "MinimumDamageTooltip": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "PercentHPBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.03,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_KledR_Tooltip",
+      "nameKey": "Spell_KledR_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["PercentHPBase", "ShieldCapBase", "TOOLTIPRange", "Cooldown"]
+     },
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 4106,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_MoveBlock", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_KnockBack", "Trait_Shield", "Trait_Ranged_Zone", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "none"
+    },
+    "KledRChargeAllySpeedBuff": {
+     "script": "KledRChargeAllySpeedBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mSpellTags": ["PositiveEffect_Boon"]
+    },
+    "KledRDash": {
+     "script": "KledRDash",
+     "name": null,
+     "cooldown": [180, 160, 140, 120, 10, 10, 10],
+     "cost": [],
+     "castRange": [5000, 5000, 5000, 5000, 5000, 5000, 5000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [3, 4, 5, 6, 0, 0, 1],
+      [4, 4, 4, 4, 4, 4, 4],
+      [40, 50, 60, 70, 0, 0, 10],
+      [100, 200, 300, 400, 0, 0, 100],
+      [3, 3, 3, 3, 3, 3, 3],
+      [700, 100, 150, 0, 0, 0, 0],
+      [30, 30, 30, 30, 30, 30, 30],
+      [100, 100, 225, 300, 0, 0, 0],
+      [3, 3, 3, 3, 3, 3, 3],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 4106,
+     "mSpellTags": ["PositiveEffect_MoveBlock"],
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     },
+     "mAnimationName": "none"
+    }
+   }
+  },
+  "P": {
+   "root": "KledPassive",
+   "ability": "KledPassiveAbility",
+   "spells": {
+    "KledPassive": {
+     "script": "KledPassive",
+     "name": "Skaarl, the Cowardly Lizard",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "CourageVsChamps": [15, 15, 15, 15, 15, 15, 15],
+      "CourageVsOther": [5, 5, 5, 5, 5, 5, 5],
+      "CourageLastHit": [5, 5, 5, 5, 5, 5, 5],
+      "CourageChampionTakedown": [],
+      "DismountedResistRatio": [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01],
+      "DismountedMSPenalty": [40, 40, 40, 40, 40, 40, 40],
+      "RemountDashDuration": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "MountReturnTime": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "DismountInvulnWindow": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "DismountDistanceBase": [200, 200, 200, 200, 200, 200, 200],
+      "DismountDistancePerEnemyChamp": [],
+      "DismountSpeedRadius": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+      "ResistBonusPerEnemy": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "ResistBonusRange": [1400, 1400, 1400, 1400, 1400, 1400, 1400],
+      "MountCD": [30, 30, 30, 30, 30, 30, 30]
+     },
+     "calculations": {
+      "DismountedMS": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 70,
+         "mInitialBonusPerLevel": 5,
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "SkaarlHealth": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 400,
+         "mEndValue": 1400,
+         "mScaleByStatProgressionMultiplier": true,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "SkaarlRemountHealth": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.4,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": 0.1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": 0.1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": 0.1,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "DismountedResistBonus": {
+       "mFormulaParts": [
+        {
+         "mNumber": 4,
+         "__type": "NumberCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mDataValue": "DismountedResistRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MountCooldown": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MountCD",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "DismountedResistBonusMax": {
+       "mMultiplier": {
+        "mNumber": 2.5,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "DismountedResistBonus",
+       "__type": "GameCalculationModified"
+      },
+      "DismountedAttackPenalty": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.15,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": -0.05,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": -0.05,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": -0.05,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_KledPassive_Tooltip",
+      "nameKey": "game_character_passiveName_Kled",
+      "costKey": null,
+      "levelUp": []
+     },
+     "castConeDistance": 0,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "KledPassiveCooldown": {
+     "script": "KledPassiveCooldown",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398092,
+ "id": 240,
+ "roles": ["fighter"]
+}

@@ -1,0 +1,42 @@
+{
+  "source": "item:4633",
+  "effects": [
+    {
+      "name": "Void Infusion: AP from HP",
+      "mode": "convert",
+      "stat": "ap",
+      "value": {
+        "calc": "{1247259a}"
+      },
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Infinity",
+      "on": "damage",
+      "do": [
+        {
+          "damage": {
+            "mul": [
+              {
+                "var": "damageDealt"
+              },
+              {
+                "data": "DamageIncreasePerSecond"
+              },
+              {
+                "floor": {
+                  "var": "combatTime"
+                }
+              }
+            ]
+          },
+          "damageType": "true"
+        }
+      ],
+      "note": "+0.7% of each damage dealt (after resistances) per whole second of combat, no cap (✔ Practice Tool: 5, 10, 20 s → 3.5%, 7%, 14%); DoT ticks count too: Liandry, Hatefog (✔ Practice Tool); amplifiers (Cut Down, CdG) apply to the true damage as well (✔: 780 × 14% × 1.08 = 117)",
+      "basis": "tooltip"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "source": "item:3076",
+  "procs": [
+    {
+      "name": "Thorns",
+      "on": "struck",
+      "do": [
+        {
+          "damage": {
+            "calc": "TotalDamage"
+          },
+          "damageType": "magic"
+        }
+      ],
+      "note": "each basic attack that strikes you: 10 magic damage to the attacker (📖 wiki: even if fully mitigated); only in survivability with the target's attacks on",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Thorns",
+      "value": {
+        "calc": "TotalDamage"
+      },
+      "unit": "magic",
+      "note": "per attack that strikes you"
+    },
+    {
+      "label": "Grievous Wounds",
+      "value": {
+        "data": "GrievousAmount"
+      },
+      "unit": "%",
+      "note": "on the attacker, 3 s"
+    }
+  ],
+  "notModeled": [
+    "Grievous Wounds on the attacker (the target does not heal)"
+  ]
+}

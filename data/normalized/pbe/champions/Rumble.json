@@ -1,0 +1,1028 @@
+{
+ "alias": "Rumble",
+ "name": "Rumble",
+ "stats": {
+  "hp": {
+   "base": 640,
+   "perLevel": 105
+  },
+  "hpRegen": {
+   "base": 1.4,
+   "perLevel": 0.12
+  },
+  "ad": {
+   "base": 64,
+   "perLevel": 3.2
+  },
+  "armor": {
+   "base": 36,
+   "perLevel": 4.7
+  },
+  "mr": {
+   "base": 28,
+   "perLevel": 1.55
+  },
+  "resource": {
+   "type": 7,
+   "base": 150,
+   "perLevel": 0,
+   "regen": 0,
+   "regenPerLevel": 0
+  },
+  "moveSpeed": 345,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.644,
+   "ratio": 0.644,
+   "perLevelPercent": 1.85
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.1,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "RumbleBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.1,
+    "mAttackName": "RumbleCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "RumbleBasicAttack": {
+   "script": "RumbleBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 11,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  },
+  "RumbleCritAttack": {
+   "script": "RumbleCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3439,
+   "castFrame": 11,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 8143,
+   "mTargetingTypeData": {
+    "__type": "Area"
+   },
+   "mAnimationName": "Crit"
+  },
+  "RumbleBasicAttack2": {
+   "script": "RumbleBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3439,
+   "castFrame": 11,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 8143,
+   "mTargetingTypeData": {
+    "__type": "Area"
+   },
+   "mAnimationName": "Attack2"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "RumbleFlameThrower",
+   "ability": "RumbleFlameThrowerAbility",
+   "spells": {
+    "RumbleFlameThrower": {
+     "script": "RumbleFlameThrower",
+     "name": "Flamespitter",
+     "cooldown": [10, 10, 9, 8, 7, 6, 6],
+     "cost": [],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "BaseDamage": [25, 50, 75, 100, 125, 150, 175],
+      "MinionMod": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      "HealthDamage": [0.055, 0.06, 0.065, 0.07, 0.075, 0.08, 0.085],
+      "APRatio": [1.05, 1.05, 1.05, 1.05, 1.05, 1.05, 1.05],
+      "OverheatMulti": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "FlamespitterDuration": [3, 3, 3, 3, 3, 3, 3],
+      "DebuffTicks": [3, 3, 3, 3, 3, 3, 3],
+      "TickRate": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "TotalTicks": [12, 12, 12, 12, 12, 12, 12],
+      "InitialHeatCost": [20, 20, 20, 20, 20, 20, 20],
+      "BurnDuration": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6]
+     },
+     "calculations": {
+      "FlatDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MinionDamage": {
+       "mMultiplier": {
+        "mDataValue": "MinionMod",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "FlatDamage",
+       "__type": "GameCalculationModified"
+      },
+      "EmpoweredDamage": {
+       "mMultiplier": {
+        "mDataValue": "OverheatMulti",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "FlatDamage",
+       "__type": "GameCalculationModified"
+      },
+      "EmpoweredHealth": {
+       "mMultiplier": {
+        "mDataValue": "OverheatMulti",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mDataValue": "HealthDamage",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "MonsterCap": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 65,
+         "mEndValue": 300,
+         "mScaleByStatProgressionMultiplier": true,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_RumbleFlameThrower_Tooltip",
+      "nameKey": "Spell_RumbleFlameThrower_Name",
+      "costKey": "Spell_RumbleFlameThrower_Cost",
+      "levelUp": ["BaseDamage", "HealthDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 17,
+     "missileSpeed": 5000,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 500,
+     "castConeDistance": 625,
+     "mAffectsTypeFlags": 23759,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_DoT", "Trait_SignatureSpell", "Trait_Target_Directional", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Cone"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "RumbleFlameThrowerSpray": {
+     "script": "RumbleFlameThrowerSpray",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [450, 450, 450, 450, 450, 450, 450],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 8.84,
+     "missileSpeed": 4500,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 600,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Cone"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "RumbleFlameThrowerSpraySuper": {
+     "script": "RumbleFlameThrowerSpraySuper",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [450, 450, 450, 450, 450, 450, 450],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 8.84,
+     "missileSpeed": 4500,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 600,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Cone"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "RumbleFlameThrowerVO": {
+     "script": "RumbleFlameThrowerVO",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 13,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": ""
+    },
+    "RumbleFlameThrowerVODangerZone": {
+     "script": "RumbleFlameThrowerVODangerZone",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 13,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "W": {
+   "root": "RumbleShield",
+   "ability": "RumbleShieldAbility",
+   "spells": {
+    "RumbleShield": {
+     "script": "RumbleShield",
+     "name": "Scrap Shield",
+     "cooldown": [6, 6, 6, 6, 6, 6, 6],
+     "cost": [],
+     "castRange": [20, 20, 20, 20, 20, 20, 20],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {
+      "HeatCost": [20, 20, 20, 20, 20, 20, 20],
+      "BaseShield": [-5, 25, 55, 85, 115, 145, 175],
+      "HealthShield": [0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04],
+      "MoveSpeed": [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35],
+      "APRatio": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "ShieldDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "MoveSpeedDuration": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "TotalShield": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseShield",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mDataValue": "HealthShield",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "EmpoweredShield": {
+       "mMultiplier": {
+        "mNumber": 1.5,
+        "__type": "NumberCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "TotalShield",
+       "__type": "GameCalculationModified"
+      },
+      "EmpoweredMS": {
+       "mMultiplier": {
+        "mNumber": 1.5,
+        "__type": "NumberCalculationPart"
+       },
+       "mExpandedTooltipCalculationDisplay": 5,
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "MoveSpeed",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [60, 60, 90, 120, 150, 180, 210],
+      [10, 10, 15, 20, 25, 30, 30],
+      [20, 20, 20, 20, 20, 20, 20],
+      [],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [1, 1, 1, 1, 1, 1, 1],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_RumbleShield_Tooltip",
+      "nameKey": "Spell_RumbleShield_Name",
+      "costKey": "Spell_RumbleShield_Cost",
+      "levelUp": ["BaseShield", "MoveSpeed"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 16.094999,
+     "missileSpeed": 828.5,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mSpellTags": ["Trait_Shield", "PositiveEffect_Boon"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "RumbleShieldBuff": {
+     "script": "RumbleShieldBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "RumbleShieldVO": {
+     "script": "RumbleShieldVO",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 13,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": ""
+    },
+    "RumbleShieldVODangerZone": {
+     "script": "RumbleShieldVODangerZone",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 13,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "E": {
+   "root": "RumbleGrenade",
+   "ability": "RumbleGrenadeAbility",
+   "spells": {
+    "RumbleGrenade": {
+     "script": "RumbleGrenade",
+     "name": "Electro Harpoon",
+     "cooldown": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [30, 55, 80, 105, 130, 155, 180],
+      "FirstCastHeatCost": [20, 20, 20, 20, 20, 20, 20],
+      "SecondCastHeatCost": [],
+      "PercMagicPen": [0.08, 0.1, 0.12, 0.14, 0.16, 0.18, 0.2],
+      "EnhancedMagicPen": [0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4],
+      "ShredDuration": [4, 4, 4, 4, 4, 4, 4],
+      "SlowDuration": [2, 2, 2, 2, 2, 2, 2],
+      "BaseSlowAmount": [10, 15, 20, 25, 30, 35, 40],
+      "EmpoweredSlowAmount": [20, 30, 40, 50, 60, 70, 80]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "EmpDamage": {
+       "mMultiplier": {
+        "mNumber": 1.5,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_RumbleGrenade_Tooltip",
+      "nameKey": "Spell_RumbleGrenade_Name",
+      "costKey": "Spell_RumbleGrenade_Cost",
+      "levelUp": ["BaseDamage", "BaseSlowAmount", "PercMagicPen"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoRechargeTime": [6, 6, 6, 6, 6, 6, 6],
+     "mMaxAmmo": [2, 2, 2, 2, 2, 2, 2],
+     "mLineWidth": 90,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Ammo", "Trait_Ranged_StopsFirstHit"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "RumbleGrenadeMissile": {
+     "script": "RumbleGrenadeMissile",
+     "name": null,
+     "cooldown": [3, 3, 3, 3, 3, 3, 3],
+     "cost": [],
+     "castRange": [950, 950, 950, 950, 950, 950, 950],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 14.1,
+     "missileSpeed": 2000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "RumbleGrenadeMissileDangerZone": {
+     "script": "RumbleGrenadeMissileDangerZone",
+     "name": null,
+     "cooldown": [3, 3, 3, 3, 3, 3, 3],
+     "cost": [],
+     "castRange": [950, 950, 950, 950, 950, 950, 950],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 14.1,
+     "missileSpeed": 2000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "RumbleGrenadeShred": {
+     "script": "RumbleGrenadeShred",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "RumbleGrenadeSlow": {
+     "script": "RumbleGrenadeSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "RumbleGrenadeVO": {
+     "script": "RumbleGrenadeVO",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 13,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": ""
+    },
+    "RumbleGrenadeVODangerZone": {
+     "script": "RumbleGrenadeVODangerZone",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 13,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "R": {
+   "root": "RumbleCarpetBomb",
+   "ability": "RumbleCarpetBombAbility",
+   "spells": {
+    "RumbleCarpetBomb": {
+     "script": "RumbleCarpetBomb",
+     "name": "The Equalizer",
+     "cooldown": [130, 130, 105, 80, 80, 80, 80],
+     "cost": [],
+     "castRange": [1700, 1700, 1700, 1700, 1700, 1700, 1700],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "NumMissiles": [6, 6, 6, 6, 6, 6, 6],
+      "TrailDuration": [4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5],
+      "TickRate": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "SlowAmount": [35, 35, 35, 35, 35, 35, 35],
+      "BaseDamagePerSecond": [40, 120, 200, 280, 360, 440, 520],
+      "MaxBurnSeconds": [5, 5, 5, 5, 5, 5, 5],
+      "BurnLingerTime": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "DamagePerSecond": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamagePerSecond",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.48,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalDamage": {
+       "mMultiplier": {
+        "mDataValue": "TrailDuration",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "DamagePerSecond",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [6, 6, 6, 6, 6, 6, 6],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_RumbleCarpetBomb_Tooltip",
+      "nameKey": "Spell_RumbleCarpetBomb_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["BaseDamagePerSecond", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 1.92,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 90,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_DoT", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "DragDirection"
+     },
+     "mAnimationName": "menu_idle"
+    },
+    "RumbleCarpetBombMissile": {
+     "script": "RumbleCarpetBombMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.175,
+     "spellTotalTime": 0.6,
+     "missileSpeed": 1600,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 200,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": 200
+     }
+    },
+    "RumbleCarpetBombDummy": {
+     "script": "RumbleCarpetBombDummy",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 75, 75, 0],
+     "cost": [],
+     "castRange": [1700, 1700, 1700, 1700, 1700, 1700, 1700],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.5833,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 35,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 90,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "RumbleCarpetBombSlow": {
+     "script": "RumbleCarpetBombSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "RumbleHeatSystem",
+   "ability": "RumbleHeatSystemAbility",
+   "spells": {
+    "RumbleHeatSystem": {
+     "script": "RumbleHeatSystem",
+     "name": "Junkyard Titan",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "OverheatDuration": [4, 4, 4, 4, 4, 4, 4],
+      "DangerZoneHeat": [50, 50, 50, 50, 50, 50, 50],
+      "OverheatingHeat": [150, 150, 150, 150, 150, 150, 150],
+      "OverheatPercBonusDamage": [0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04],
+      "MonsterCap": [80, 80, 80, 80, 80, 80, 80],
+      "HeatDecayPerS": [-10, -10, -10, -10, -10, -10, -10]
+     },
+     "calculations": {
+      "TotalBaseDamage": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 5,
+         "mEndValue": 40,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mCoefficient": 0.25,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "OverheatAS": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 0.3,
+         "mEndValue": 1,
+         "mScaleByStatProgressionMultiplier": true,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "MonsterCapScaling": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 90,
+         "mEndValue": 175,
+         "mScaleByStatProgressionMultiplier": true,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_RumbleHeatSystem_Tooltip",
+      "nameKey": "Spell_RumbleHeatSystem_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "RumbleOverheat": {
+     "script": "RumbleOverheat",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "RumbleOverheatAttack": {
+     "script": "RumbleOverheatAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [200, 200, 200, 200, 200, 200, 200],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.3161,
+     "castFrame": 11,
+     "missileSpeed": 347.799988,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5375
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 68,
+ "roles": ["fighter", "mage"]
+}

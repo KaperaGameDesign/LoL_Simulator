@@ -1,0 +1,50 @@
+{
+  "source": "item:3073",
+  "controls": [
+    {"id": "afterR", "combat": true, "type": "toggle", "label": "After casting R (8 s)", "default": false}
+  ],
+  "effects": [
+    {
+      "name": "Ultimate haste",
+      "mode": "flat",
+      "stat": "ultimateHaste",
+      "value": {"data": "UltimateHaste"},
+      "basis": "tooltip"
+    },
+    {
+      "name": "Overdrive: AS after R",
+      "mode": "flat",
+      "stat": "attackSpeed",
+      "value": {"mul": [{"ranged": [{"data": "BonusASMelee"}, {"data": "BonusASRanged"}]}, 0.01]},
+      "when": "afterR",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Overdrive: MS after R",
+      "mode": "flat",
+      "stat": "moveSpeedPercent",
+      "value": {"mul": [{"ranged": [{"data": "BonusMSMelee"}, {"data": "BonusMSRanged"}]}, 0.01]},
+      "when": "afterR",
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Overdrive",
+      "on": "cast",
+      "when": [{"slot": "R"}],
+      "cooldown": {"data": "Cooldown"},
+      "do": [
+        {
+          "stacks": "overdrive",
+          "add": 1,
+          "max": 1,
+          "duration": {"data": "HasteDuration"},
+          "control": "afterR"
+        }
+      ],
+      "note": "each R recast is a cast; the cooldown keeps it to one",
+      "basis": "tooltip"
+    }
+  ]
+}

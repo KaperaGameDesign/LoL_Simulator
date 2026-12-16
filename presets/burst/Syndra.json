@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Q E W R AA",
+    "description": "Dark Sphere, Scatter the Weak into it for the stun, Force of Will, Unleashed Power with the sphere.",
+    "timeline": [
+      {
+        "do": "Q"
+      },
+      {
+        "do": "E"
+      },
+      {
+        "do": "W"
+      },
+      {
+        "do": "R"
+      },
+      {
+        "do": "AA"
+      }
+    ]
+  }
+]

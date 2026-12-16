@@ -1,0 +1,26 @@
+{
+  "source": "item:3072",
+  "procs": [
+    {
+      "name": "Ichorshield",
+      "on": "overheal",
+      "when": [
+        {
+          "healKind": "lifeSteal"
+        }
+      ],
+      "do": [
+        {
+          "shield": {
+            "var": "overheal"
+          },
+          "cap": {
+            "calc": "OvershieldCalc"
+          }
+        }
+      ],
+      "basis": "tooltip",
+      "note": "life steal over max HP becomes a shield, up to the cap; it decays only out of combat (DecayTime 25 s)"
+    }
+  ]
+}

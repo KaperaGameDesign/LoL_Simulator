@@ -1,0 +1,31 @@
+{
+  "source": "rune:8313",
+  "values": [
+    {
+      "label": "Elixir of Skill",
+      "value": {
+        "min": [
+          1,
+          {
+            "floor": {
+              "div": [
+                {
+                  "var": "level"
+                },
+                {
+                  "data": "ThirdElixirLevel"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "unit": "skill point",
+      "note": "from level 9, added to your skill points (max 18)"
+    }
+  ],
+  "notModeled": [
+    "Elixir of Avarice (lvl 3: damage to minions)",
+    "Elixir of Force (lvl 6): the Misc checkbox"
+  ]
+}

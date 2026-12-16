@@ -1,0 +1,13 @@
+{
+  "source": "champion:Bard", "spell":"P",
+  "controls": [
+    {"id":"chimes","label":"Chimes collected","type":"number","max":500,"default":0,"uiDefault":0},
+    {"id":"recent","label":"Recent Chimes (speed stacks)","type":"number","max":10,"default":0,"uiDefault":0},
+    {"id":"chimeSpeed","label":"Ancient Chimes","type":"number","internal":true,"combat":true,"combatMax":false,"default":0,"max":1.5},
+    {"id":"shrine","label":"Shrine speed","type":"number","internal":true,"combat":true,"combatMax":false,"default":0,"max":10}
+  ],
+  "effects":[
+    {"name":"Ancient Chimes","stat":"moveSpeedPercent","value":{"var":"chimeSpeed"},"basis":"PBE P and League Wiki"},
+    {"name":"Caretaker's Shrine","stat":"moveSpeedPercent","value":{"var":"shrine"},"basis":"PBE W"}
+  ]
+}

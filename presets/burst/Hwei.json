@@ -1,0 +1,7 @@
+[
+  {
+    "name":"WE EQ QW R AA",
+    "description":"Stirring Lights first, fear with Grim Visage, Severing Bolt on the feared target, then Spiraling Despair. The three spells spend the lights.",
+    "timeline":[{"do":"W","spell":"WE"},{"do":"E","spell":"EQ"},{"do":"Q","spell":"QW"},{"do":"R"},{"do":"AA"}]
+  }
+]

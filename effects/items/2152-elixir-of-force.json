@@ -1,0 +1,7 @@
+{
+  "source": "item:2152",
+  "effects": [
+    {"name": "Adaptive force", "mode": "adaptive", "value": {"data": "AdaptiveAmount"}, "basis": "tooltip"}
+  ],
+  "notModeled": ["Triple Tonic only: lasts 60 s"]
+}

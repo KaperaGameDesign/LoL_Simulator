@@ -1,0 +1,882 @@
+{
+ "alias": "Zyra",
+ "name": "Zyra",
+ "stats": {
+  "hp": {
+   "base": 574,
+   "perLevel": 93
+  },
+  "hpRegen": {
+   "base": 1.1,
+   "perLevel": 0.1
+  },
+  "ad": {
+   "base": 53,
+   "perLevel": 3.2
+  },
+  "armor": {
+   "base": 29,
+   "perLevel": 4.2
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 418,
+   "perLevel": 25,
+   "regen": 1.4,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 340,
+  "attackRange": 575,
+  "attackSpeed": {
+   "base": 0.681,
+   "ratio": 0.625,
+   "perLevelPercent": 2.11
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.154167,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "ZyraBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.154167,
+    "mAttackName": "ZyraCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "ZyraCritAttack": {
+   "script": "ZyraCritAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [650, 650, 650, 650, 650, 650, 650],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.29385,
+   "castFrame": 9,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 8143,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "ZyraBasicAttack2": {
+   "script": "ZyraBasicAttack2",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [650, 650, 650, 650, 650, 650, 650],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.29385,
+   "castFrame": 7,
+   "missileSpeed": 1700,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 8143,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1700,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "ZyraBasicAttack": {
+   "script": "ZyraBasicAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [650, 650, 650, 650, 650, 650, 650],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.29385,
+   "castFrame": 7,
+   "missileSpeed": 1700,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 8143,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1700,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "ZyraQ",
+   "ability": "ZyraQAbility",
+   "spells": {
+    "ZyraQ": {
+     "script": "ZyraQ",
+     "name": "Deadly Spines",
+     "cooldown": [7.5, 7, 6.5, 6, 5.5, 5, 5],
+     "cost": [0, 55, 55, 55, 55, 55, 55],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [140, 140, 140, 140, 140, 140, 140],
+     "dataValues": {
+      "BaseDamage": [60, 60, 100, 140, 180, 220, 260]
+     },
+     "calculations": {
+      "InitialDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.65,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [60, 60, 100, 140, 180, 220, 260],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_ZyraQ_Tooltip",
+      "nameKey": "Spell_ZyraQ_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "BaseDamage"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1400,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 85,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1400,
+      "travelTime": null,
+      "width": 85
+     }
+    },
+    "ZyraQPlant": {
+     "script": "ZyraQPlant",
+     "name": "Thorn Spitters",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [810, 810, 810, 810, 810, 810, 810],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ZyraQPlant_Tooltip",
+      "nameKey": "Spell_ZyraQPlant_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1800,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mAnimationName": "Spell1"
+    },
+    "ZyraQPlantMissile": {
+     "script": "ZyraQPlantMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [675, 675, 675, 675, 675, 675, 675],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0,
+     "castFrame": 2,
+     "missileSpeed": 1200,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6794,
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1200,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "ZyraQPlantMissileOnSpawn": {
+     "script": "ZyraQPlantMissileOnSpawn",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [675, 675, 675, 675, 675, 675, 675],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [40, 90, 140, 190, 240, 290, 340],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0,
+     "castFrame": 2,
+     "missileSpeed": 1200,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6794,
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1200,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "ZyraW",
+   "ability": "ZyraWAbility",
+   "spells": {
+    "ZyraW": {
+     "script": "ZyraW",
+     "name": "Rampant Growth",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [850, 850, 850, 850, 850, 850, 850],
+     "castRadius": [45, 45, 45, 45, 45, 45, 45],
+     "dataValues": {
+      "KillAmmoRefundMinion": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "KillAmmoRefundChamp": [1, 1, 1, 1, 1, 1, 1],
+      "VisionGranted": [2, 2, 2, 2, 2, 2, 2],
+      "SeedDuration": [60, 60, 60, 60, 60, 60, 60],
+      "FlurryDamageBonus": []
+     },
+     "calculations": {},
+     "effectAmount": [
+      [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      [1, 1, 1, 1, 1, 1, 1],
+      [2, 2, 2, 2, 2, 2, 2],
+      [],
+      [],
+      [60, 60, 60, 60, 60, 60, 60],
+      [],
+      [0, 10, 20, 30, 40, 50, 60],
+      [0, 0.4, 0.8, 1.2, 1.6, 2, 2.4],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_ZyraW_Tooltip",
+      "nameKey": "Spell_ZyraW_Name",
+      "costKey": "Spell_ZyraW_Cost",
+      "levelUp": ["AmmoRechargeTime"]
+     },
+     "mCastTime": 0.2432,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.54,
+     "missileSpeed": 2200,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoRechargeTime": [17.5, 16, 14.5, 13, 11.5, 10, 8.5],
+     "mMaxAmmo": [2, 2, 2, 2, 2, 2, 2],
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1028,
+     "mSpellTags": ["Trait_Ammo", "Trait_Target_Area", "Trait_Ranged_Zone"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "ZyraWSeedMis": {
+     "script": "ZyraWSeedMis",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [4000, 4000, 4000, 4000, 4000, 4000, 4000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.29385,
+     "missileSpeed": 7500,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1024,
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 5000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "ZyraSeedTrapVision": {
+     "script": "ZyraSeedTrapVision",
+     "name": null,
+     "cooldown": [6, 6, 6, 6, 6, 6, 6],
+     "cost": [0, 60, 65, 70, 75, 80, 85],
+     "castRange": [675, 675, 675, 675, 675, 675, 675],
+     "castRadius": [810, 810, 810, 810, 810, 810, 810],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [25, 70, 115, 160, 205, 250, 295],
+      [15, 30, 45, 60, 75, 90, 105],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1800,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mAnimationName": "Spell1"
+    }
+   }
+  },
+  "E": {
+   "root": "ZyraE",
+   "ability": "ZyraEAbility",
+   "spells": {
+    "ZyraE": {
+     "script": "ZyraE",
+     "name": "Grasping Roots",
+     "cooldown": [11, 11, 11, 11, 11, 11, 11],
+     "cost": [0, 70, 75, 80, 85, 90, 95],
+     "castRange": [1150, 1150, 1150, 1150, 1150, 1150, 1150],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "MaxSlowStacks": [2, 2, 2, 2, 2, 2, 2],
+      "PheromoneDuration": [4, 4, 4, 4, 4, 4, 4],
+      "RootDuration": [0.75, 1, 1.25, 1.5, 1.75, 2, 2.25],
+      "BaseDamage": [25, 60, 95, 130, 165, 200, 235],
+      "SlowAmountPlantAttack": [30, 30, 30, 30, 30, 30, 30],
+      "SlowDurationPlantAttack": [2, 2, 2, 2, 2, 2, 2]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.6,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [60, 60, 95, 130, 165, 200, 235],
+      [30, 30, 30, 30, 30, 30, 30],
+      [2, 2, 2, 2, 2, 2, 2],
+      [4, 4, 4, 4, 0, 0, 0],
+      [1, 1, 1.25, 1.5, 1.75, 2, 2],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_ZyraE_Tooltip",
+      "nameKey": "Spell_ZyraE_Name",
+      "costKey": null,
+      "levelUp": ["Cost", "BaseDamage", "RootDuration"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0,
+     "castFrame": 4.5,
+     "missileSpeed": 1150,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 70,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Ranged_Piercing", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1150,
+      "travelTime": null,
+      "width": 70
+     }
+    },
+    "ZyraEHold": {
+     "script": "ZyraEHold",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ZyraEPlant": {
+     "script": "ZyraEPlant",
+     "name": "Vine Lasher",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [810, 810, 810, 810, 810, 810, 810],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ZyraEPlant_Tooltip",
+      "nameKey": "Spell_ZyraEPlant_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1800,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mAnimationName": "Spell1"
+    },
+    "ZyraEPlantAttack": {
+     "script": "ZyraEPlantAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [675, 675, 675, 675, 675, 675, 675],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6794
+    },
+    "ZyraEPlantAttack2": {
+     "script": "ZyraEPlantAttack2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [675, 675, 675, 675, 675, 675, 675],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6794,
+     "mAnimationName": "Attack2"
+    }
+   }
+  },
+  "R": {
+   "root": "ZyraR",
+   "ability": "ZyraRAbility",
+   "spells": {
+    "ZyraR": {
+     "script": "ZyraR",
+     "name": "Stranglethorns",
+     "cooldown": [110, 110, 100, 90, 90, 90, 90],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [500, 500, 500, 500, 500, 500, 500],
+     "dataValues": {
+      "PlantDamageBonus": [50, 50, 50, 50, 50, 50, 50],
+      "KnockupDuration": [1, 1, 1, 1, 1, 1, 1],
+      "EnragedBonusHealthPercent": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "BaseDamage": [200, 200, 300, 400, 400, 400, 400],
+      "EnragePlantsBonusDamage": [150, 150, 150, 150, 150, 150, 150]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.7,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [1, 1, 1, 1, 1, 1, 1],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [200, 200, 300, 400, 400, 400, 400],
+      [],
+      [],
+      [],
+      [150, 150, 150, 150, 150, 150, 150],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_ZyraR_Tooltip",
+      "nameKey": "Spell_ZyraR_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "BaseDamage"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Ranged_Zone", "Trait_Target_Area", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "AreaClamped"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "ZyraRKnockUp": {
+     "script": "ZyraRKnockUp",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ZyraRSplash": {
+     "script": "ZyraRSplash",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [1170, 1170, 1170, 1170, 1170, 1170, 1170],
+     "castRadius": [400, 400, 400, 400, 400, 400, 400],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [15, 40, 65, 90, 115, 140, 165],
+      [0.7, 1, 1.3, 1.6, 1.9, 2.2, 2.5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.2419,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 650,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 85,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 650,
+      "travelTime": null,
+      "width": 85
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "ZyraP",
+   "ability": "ZyraPAbility",
+   "spells": {
+    "ZyraP": {
+     "script": "ZyraP",
+     "name": "Garden of Thorns",
+     "cooldown": [8, 8, 8, 8, 8, 8, 8],
+     "cost": [0, 70, 70, 70, 70, 70, 70],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "dataValues": {
+      "PlantDuration": [8, 8, 8, 8, 8, 8, 8],
+      "PlantBaseDmg": [12, 12, 12, 12, 12, 12, 12],
+      "PlantLvlScaling": [4, 4, 4, 4, 4, 4, 4],
+      "APRatio": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2]
+     },
+     "calculations": {
+      "SeedCooldown": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 13.6,
+         "mEndValue": 9.05,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "PlantDamage": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 15,
+         "mEndValue": 75,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "monstermod": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 50,
+         "mEndValue": 100,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{c951f1e1}": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 50,
+         "mInitialBonusPerLevel": -1,
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [50, 50, 50, 50, 50, 50, 50],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "game_buff_tooltip_ZyraP",
+      "nameKey": "game_spell_displayname_ZyraP",
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 10.05,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1500,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "ZyraPSeedMis": {
+     "script": "ZyraPSeedMis",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [4000, 4000, 4000, 4000, 4000, 4000, 4000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.29385,
+     "missileSpeed": 7500,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1024,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 1,
+      "width": null
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 143,
+ "roles": ["mage", "support"]
+}

@@ -1,0 +1,12 @@
+{
+  "source": "rune:5008",
+  "effects": [
+    {
+      "name": "Adaptive Force",
+      "mode": "adaptive",
+      "ad": {"data": "StatGain1"},
+      "ap": {"data": "StatGain2"},
+      "basis": "tooltip; tests Ryze, Katarina, S2 (tie -> champion default)"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "source": "item:3087",
+  "controls": [
+    {
+      "id": "charged",
+      "combat": true,
+      "type": "toggle",
+      "label": "Energized when the fight starts",
+      "default": true
+    }
+  ],
+  "procs": [
+    {
+      "name": "Energize (fight start)",
+      "on": "start",
+      "when": [
+        {
+          "atLeast": [
+            {
+              "var": "charged"
+            },
+            1
+          ]
+        }
+      ],
+      "do": [
+        {
+          "script": "energize"
+        }
+      ],
+      "basis": "wiki (Energized); the fight starts charged (✔ Practice Tool)"
+    },
+    {
+      "name": "Energize",
+      "on": "attack",
+      "do": [
+        {
+          "script": "energize",
+          "extra": {
+            "data": "BonusEnergizedStacks"
+          }
+        }
+      ],
+      "basis": "wiki (Energized) (✔ Practice Tool)"
+    },
+    {
+      "name": "Energize (hit)",
+      "on": "hit",
+      "do": [
+        {
+          "script": "energize"
+        }
+      ],
+      "note": "announces the Energized attack to all Energized items",
+      "basis": "engine"
+    },
+    {
+      "name": "Electrospark",
+      "on": "energized",
+      "do": [
+        {
+          "damage": {
+            "data": "ChainDamage"
+          },
+          "damageType": "magic",
+          "tags": [
+            "AOE"
+          ]
+        }
+      ],
+      "note": "once per Energized attack (not repeated by Rageblade), or per ability hit with Voltaic's Galvanize (✔); proc damage tagged area: no spell effects, not changed by on-hit modifiers (📖 wiki); the engine has one target: each bounce hits another enemy (Effect values)",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Electrospark",
+      "value": {
+        "data": "ChainDamage"
+      },
+      "unit": "magic",
+      "note": "per target; 90 to minions and monsters"
+    },
+    {
+      "label": "Electrospark targets",
+      "value": {
+        "calc": "BounceCount"
+      },
+      "unit": "targets",
+      "note": "4, +1 at levels 6, 10, 14, 20"
+    },
+    {
+      "label": "Electrospark, all targets",
+      "value": {
+        "mul": [
+          {
+            "data": "ChainDamage"
+          },
+          {
+            "calc": "BounceCount"
+          }
+        ]
+      },
+      "unit": "magic"
+    },
+    {
+      "label": "Electroshock",
+      "value": {
+        "data": "BonusEnergizedStacks"
+      },
+      "unit": "stacks",
+      "note": "extra Energize per attack (15 with the usual 6)"
+    }
+  ]
+}

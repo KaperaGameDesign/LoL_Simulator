@@ -1,0 +1,804 @@
+{
+ "alias": "Pyke",
+ "name": "Pyke",
+ "stats": {
+  "hp": {
+   "base": 670,
+   "perLevel": 110
+  },
+  "hpRegen": {
+   "base": 1.4,
+   "perLevel": 0.1
+  },
+  "ad": {
+   "base": 62,
+   "perLevel": 2
+  },
+  "armor": {
+   "base": 37,
+   "perLevel": 4.7
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 415,
+   "perLevel": 50,
+   "regen": 1.6,
+   "regenPerLevel": 0.2
+  },
+  "moveSpeed": 330,
+  "attackRange": 150,
+  "attackSpeed": {
+   "base": 0.667,
+   "ratio": 0.667,
+   "perLevelPercent": 2.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.3,
+   "mAttackTotalTime": 1.5,
+   "mAttackProbability": 0.5,
+   "mAttackName": "PykeBasicAttack"
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "PykeBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackName": "PykeCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "PykeBasicAttack2": {
+   "script": "PykeBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 11.5,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  },
+  "PykeBasicAttack": {
+   "script": "PykeBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 11.5,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  },
+  "PykeCritAttack": {
+   "script": "PykeCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 13,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "PykeQ",
+   "ability": "PykeQAbility",
+   "spells": {
+    "PykeQ": {
+     "script": "PykeQ",
+     "name": "Bone Skewer",
+     "cooldown": [10, 10, 9.5, 9, 8.5, 8, 7.5],
+     "cost": [0, 70, 75, 80, 85, 90, 95],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {
+      "ManaRefund": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "BaseDamage": [50, 100, 150, 200, 250, 300, 350],
+      "SlowAmount": [0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9],
+      "SlowDuration": [1, 1, 1, 1, 1, 1, 1],
+      "MinChargeTime": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "MaxChargeTime": [3, 3, 3, 3, 3, 3, 3],
+      "SelfSlow": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "PullDistance": [500, 500, 500, 500, 500, 500, 500],
+      "MinRangeDistance": [500, 500, 500, 500, 500, 500, 500],
+      "MaxRangeDistance": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+      "ChargeTimeToGetMaxRange": [1, 1, 1, 1, 1, 1, 1],
+      "BonusADRatio": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "BonusADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_PykeQ_Tooltip",
+      "nameKey": "Spell_PykeQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mChannelDuration": [1, 1, 1, 1, 1, 1, 1],
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_ChannelSpell", "Trait_SignatureSpell", "Trait_Target_Directional", "Trait_Ranged_StopsFirstHit"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "None"
+    },
+    "PykeQMelee": {
+     "script": "PykeQMelee",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 9221,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "None"
+    },
+    "PykeQRange": {
+     "script": "PykeQRange",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.2,
+     "spellTotalTime": 0,
+     "missileSpeed": 2000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mApplyAttackEffect": true,
+     "mLineWidth": 70,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "None",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": 70
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "PykeW",
+   "ability": "PykeWAbility",
+   "spells": {
+    "PykeW": {
+     "script": "PykeW",
+     "name": "Ghostwater Dive",
+     "cooldown": [14, 14, 13, 12, 11, 10, 10],
+     "cost": [0, 65, 65, 65, 65, 65, 65],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [],
+     "dataValues": {
+      "BaseMoveSpeed": [45, 45, 45, 45, 45, 45, 45],
+      "CooldownPerChamp": [],
+      "BaseHealCap": [80, 80, 80, 80, 80, 80, 80],
+      "MaxHPHealCap": [0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55],
+      "HealADRatio": [8, 8, 8, 8, 8, 8, 8],
+      "HealRampBase": [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01],
+      "HealRampPerTick": [1.15, 1.15, 1.15, 1.15, 1.15, 1.15, 1.15],
+      "CamoDuration": [5, 5, 5, 5, 5, 5, 5]
+     },
+     "calculations": {
+      "{601654a1}": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.25,
+         "mInitialBonusPerLevel": 0.03,
+         "mBreakpoints": [
+          {
+           "mLevel": 4,
+           "mBonusPerLevelAtAndAfter": 0.02,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 8,
+           "mBonusPerLevelAtAndAfter": 0.01,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "MoveSpeed": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseMoveSpeed",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 29,
+         "mCoefficient": 2,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [45, 45, 45, 45, 45, 45, 45],
+      [],
+      [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      [0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03],
+      [80, 80, 80, 80, 80, 80, 80],
+      [0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55],
+      [8, 8, 8, 8, 8, 8, 8],
+      [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01],
+      [1.15, 1.15, 1.15, 1.15, 1.15, 1.15, 1.15],
+      [5, 5, 5, 5, 5, 5, 5]
+     ],
+     "tooltip": {
+      "key": "Spell_PykeW_Tooltip",
+      "nameKey": "Spell_PykeW_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown"]
+     },
+     "spellTotalTime": 0,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_Camouflage"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "None"
+    }
+   }
+  },
+  "E": {
+   "root": "PykeE",
+   "ability": "PykeEAbility",
+   "spells": {
+    "PykeE": {
+     "script": "PykeE",
+     "name": "Phantom Undertow",
+     "cooldown": [15, 15, 14, 13, 12, 11, 11],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [550, 550, 550, 550, 550, 550, 550],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [100, 100, 150, 200, 250, 300, 350],
+      "BonusADRatio": [1, 1, 1, 1, 1, 1, 1],
+      "BaseStunDuration": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+      "ELethalityRatio": [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01],
+      "DashDistance": [550, 550, 550, 550, 550, 550, 550],
+      "StunDelay": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "StunDuration": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseStunDuration",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 29,
+         "mCoefficient": 0.01,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mPrecision": -1,
+       "__type": "GameCalculation"
+      },
+      "TotalDamage": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [100, 100, 150, 200, 250, 300, 350],
+      [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+      [550, 550, 550, 550, 550, 550, 550],
+      [1, 1, 1, 1, 1, 1, 1],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_PykeE_Tooltip",
+      "nameKey": "Spell_PykeE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "mCastTime": 0.275,
+     "spellTotalTime": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "PositiveEffect_MoveBlock", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_Melee_SmallWindup", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "None"
+    },
+    "PykeEMissile": {
+     "script": "PykeEMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "missileSpeed": 3000,
+     "mCastType": 3,
+     "mLineWidth": 110,
+     "mAffectsTypeFlags": 14346,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "None",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 3000,
+      "travelTime": null,
+      "width": 110
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "PykeR",
+   "ability": "PykeRAbility",
+   "spells": {
+    "PykeR": {
+     "script": "PykeR",
+     "name": "Death From Below",
+     "cooldown": [115, 100, 85, 70, 55, 40, 25],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [750, 750, 750, 750, 750, 750, 750],
+     "castRadius": [],
+     "dataValues": {
+      "RRecastDuration": [20, 20, 20, 20, 20, 20, 20],
+      "ReducedDamage": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "DamageCap": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "RDamage": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 250,
+         "mBreakpoints": [
+          {
+           "mLevel": 7,
+           "mBonusPerLevelAtAndAfter": 40,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 10,
+           "mBonusPerLevelAtAndAfter": 30,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 12,
+           "mBonusPerLevelAtAndAfter": 20,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 17,
+           "mBonusPerLevelAtAndAfter": 10,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.8,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mStat": 29,
+         "mCoefficient": 1.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "RADDamage": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.8,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "RLethalityDamage": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mStat": 29,
+         "mCoefficient": 1.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "RBaseDamage": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 250,
+         "mBreakpoints": [
+          {
+           "mLevel": 7,
+           "mBonusPerLevelAtAndAfter": 40,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 10,
+           "mBonusPerLevelAtAndAfter": 30,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 12,
+           "mBonusPerLevelAtAndAfter": 20,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 17,
+           "mBonusPerLevelAtAndAfter": 10,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ReducedDamageFinal": {
+       "mMultiplier": {
+        "mDataValue": "ReducedDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "RDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_PykeR_Tooltip",
+      "nameKey": "Spell_PykeR_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown"]
+     },
+     "spellTotalTime": 0,
+     "castFrame": 15,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_AoE", "PositiveEffect_Teleport"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "None"
+    },
+    "PykeRSpellPassive": {
+     "script": "PykeRSpellPassive",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.4327,
+     "castFrame": 9.5,
+     "missileSpeed": 3000,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 16384,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 3000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "PykeRTrail": {
+     "script": "PykeRTrail",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.4327,
+     "castFrame": 9.5,
+     "missileSpeed": 3000,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 16384,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 3000,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "PykePassive",
+   "ability": "PykePassiveAbility",
+   "spells": {
+    "PykePassive": {
+     "script": "PykePassive",
+     "name": "Gift of the Drowned Ones",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "OneEnemy": [0.09, 0.09, 0.09, 0.09, 0.09, 0.09, 0.09],
+      "AdditionalBonus": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "HPPerBAD": [14, 14, 14, 14, 14, 14, 14],
+      "BonusDamagePercent": [],
+      "BonusADGain": [],
+      "BonusDamagePercentPerLevel": [],
+      "CooldownPerChamp": [1, 1, 1, 1, 1, 1, 1],
+      "AmmoCooldown": [30, 30, 30, 30, 30, 30, 30],
+      "DamageStoreMaxBonusADRatio": [8, 8, 8, 8, 8, 8, 8]
+     },
+     "calculations": {
+      "DamageStorageMax": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mNumber": 80,
+         "__type": "NumberCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "DamageStoreMaxBonusADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "OneEnemyCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "OneEnemy",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 29,
+         "mCoefficient": 0.002,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "AdditionalBonusCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "AdditionalBonus",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 29,
+         "mCoefficient": 0.004,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [14, 14, 14, 14, 14, 14, 14],
+      [],
+      [],
+      [1, 1, 1, 1, 1, 1, 1],
+      [],
+      [1, 1, 1, 1, 1, 1, 1],
+      [30, 30, 30, 30, 30, 30, 30],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_PykePassive_Tooltip",
+      "nameKey": "game_character_passiveName_Pyke",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mAffectsTypeFlags": 8192,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "None"
+    },
+    "PykePHealOFF": {
+     "script": "PykePHealOFF",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "PykePHealON": {
+     "script": "PykePHealON",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 9463048,
+ "id": 555,
+ "roles": ["support", "assassin"]
+}

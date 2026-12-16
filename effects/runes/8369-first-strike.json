@@ -1,0 +1,101 @@
+{
+  "source": "rune:8369",
+  "procs": [
+    {
+      "name": "First Strike",
+      "on": "damage",
+      "when": [
+        {
+          "damageClass": "attackOrAbility"
+        },
+        {
+          "atLeast": [
+            {
+              "data": "GraceWindow"
+            },
+            {
+              "var": "combatTime"
+            }
+          ]
+        }
+      ],
+      "cooldown": {
+        "calc": "Cooldown"
+      },
+      "do": [
+        {
+          "stacks": "firstStrike",
+          "add": 1,
+          "max": 1,
+          "duration": {
+            "data": "Duration"
+          },
+          "timeline": "buff",
+          "label": "First Strike"
+        }
+      ],
+      "note": "starts on the hit that starts combat (📖 wiki)",
+      "basis": "tooltip"
+    },
+    {
+      "name": "First Strike damage",
+      "on": "damage",
+      "when": [
+        {
+          "stacksAtLeast": [
+            "firstStrike",
+            1
+          ]
+        },
+        {
+          "notCausedBy": "item:4633"
+        }
+      ],
+      "do": [
+        {
+          "damage": {
+            "mul": [
+              {
+                "data": "DamageAmp"
+              },
+              {
+                "var": "damageDealt"
+              }
+            ]
+          },
+          "damageType": "true",
+          "delay": 0.4
+        }
+      ],
+      "note": "9% of each damage dealt (after resistances) as true damage, 0.4 s later; the hit that starts it counts too (📖 wiki); not from Riftmaker's true damage, while Riftmaker does take its % from First Strike (✔ Practice Tool: 33 s, without First Strike 722 × 23.1% = 166; with CdG and First Strike 780 → Riftmaker 213 = 194.6 + 18.9, First Strike 75)",
+      "basis": "tooltip"
+    }
+  ],
+  "notModeled": [
+    "gold"
+  ],
+  "values": [
+    {
+      "label": "bonus true damage",
+      "value": {
+        "data": "DamageAmp"
+      },
+      "unit": "%",
+      "note": "of damage dealt"
+    },
+    {
+      "label": "duration",
+      "value": {
+        "data": "Duration"
+      },
+      "unit": "s"
+    },
+    {
+      "label": "cooldown",
+      "value": {
+        "calc": "Cooldown"
+      },
+      "unit": "s"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "source": "Practice Tool PBE, stat panel (C)",
+  "date": "2026-12-09",
+  "patch": "PBE 27.1",
+  "test": "S2: adaptive goes to the larger of bonus AD and bonus AP; a tie goes to the champion's default type (Katarina: AP). Adaptive shard = 5.4 AD or 9 AP.",
+  "champion": "Katarina",
+  "level": 1,
+  "shards": [5008, 5007, 5001],
+  "variants": [
+    { "name": "no items (tie 0/0 -> AP)", "itemsOwned": [],
+      "championStats": [ { "stat": "ad", "expected": 58, "tolerance": 0.5 }, { "stat": "ap", "expected": 9, "tolerance": 0.5 } ] },
+    { "name": "Long Sword + Tome (AP > AD)", "itemsOwned": [1036, 1052],
+      "championStats": [ { "stat": "ad", "expected": 68, "tolerance": 0.5 }, { "stat": "ap", "expected": 29, "tolerance": 0.5 } ] },
+    { "name": "2x Long Sword + Tome (tie 20/20 -> AP)", "itemsOwned": [1036, 1036, 1052],
+      "championStats": [ { "stat": "ad", "expected": 78, "tolerance": 0.5 }, { "stat": "ap", "expected": 29, "tolerance": 0.5 } ] },
+    { "name": "B. F. Sword (AD > AP)", "itemsOwned": [1038],
+      "championStats": [ { "stat": "ad", "expected": 103, "tolerance": 0.5 }, { "stat": "ap", "expected": 0, "tolerance": 0.5 } ] },
+    { "name": "B. F. Sword + 2x Tome (tie 40/40 -> AP)", "itemsOwned": [1038, 1052, 1052],
+      "championStats": [ { "stat": "ad", "expected": 98, "tolerance": 0.5 }, { "stat": "ap", "expected": 49, "tolerance": 0.5 } ] }
+  ]
+}

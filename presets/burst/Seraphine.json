@@ -1,0 +1,23 @@
+[
+  {
+    "name": "E Q R AA AA",
+    "description": "Beat Drop with the Echo roots, High Note, Encore, then attacks carrying the Notes.",
+    "timeline": [
+      {
+        "do": "E"
+      },
+      {
+        "do": "Q"
+      },
+      {
+        "do": "R"
+      },
+      {
+        "do": "AA"
+      },
+      {
+        "do": "AA"
+      }
+    ]
+  }
+]

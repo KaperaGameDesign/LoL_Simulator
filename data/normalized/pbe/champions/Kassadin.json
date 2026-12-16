@@ -1,0 +1,594 @@
+{
+ "alias": "Kassadin",
+ "name": "Kassadin",
+ "stats": {
+  "hp": {
+   "base": 646,
+   "perLevel": 113
+  },
+  "hpRegen": {
+   "base": 1.2,
+   "perLevel": 0.1
+  },
+  "ad": {
+   "base": 59,
+   "perLevel": 3.9
+  },
+  "armor": {
+   "base": 21,
+   "perLevel": 4
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 400,
+   "perLevel": 87,
+   "regen": 1.2,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 335,
+  "attackRange": 150,
+  "attackSpeed": {
+   "base": 0.64,
+   "ratio": 0.64,
+   "perLevelPercent": 3.7
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.15,
+   "mAttackProbability": 1
+  },
+  "extra": [
+   {
+    "mAttackName": "KassadinBasicAttack2"
+   },
+   {
+    "mAttackName": "KassadinBasicAttack3"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.15,
+    "mAttackName": "KassadinCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "KassadinCritAttack": {
+   "script": "KassadinCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3439,
+   "castFrame": 7.68,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 8143,
+   "mTargetingTypeData": {
+    "__type": "Area"
+   },
+   "mAnimationName": "Crit"
+  },
+  "KassadinBasicAttack3": {
+   "script": "KassadinBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3439,
+   "castFrame": 7.8,
+   "missileSpeed": 0,
+   "mCantCancelWhileWindingUp": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 8143,
+   "mTargetingTypeData": {
+    "__type": "Area"
+   },
+   "mAnimationName": "Crit"
+  },
+  "KassadinBasicAttack2": {
+   "script": "KassadinBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3439,
+   "castFrame": 7.8,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 8143,
+   "mTargetingTypeData": {
+    "__type": "Area"
+   },
+   "mAnimationName": "Attack2"
+  },
+  "KassadinBasicAttack": {
+   "script": "KassadinBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3439,
+   "castFrame": 8.04,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 8143,
+   "mTargetingTypeData": {
+    "__type": "Area"
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "NullLance",
+   "ability": "NullLanceAbility",
+   "spells": {
+    "NullLance": {
+     "script": "NullLance",
+     "name": "Null Sphere",
+     "cooldown": [9, 9, 8.5, 8, 7.5, 7, 8],
+     "cost": [0, 60, 65, 70, 75, 80, 80],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [35, 65, 95, 125, 155, 185, 215],
+      "ShieldAmount": [50, 80, 110, 140, 170, 200, 230],
+      "ShieldDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5]
+     },
+     "calculations": {
+      "TotalShield": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "ShieldAmount",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.3,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.8,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [35, 65, 95, 125, 155, 185, 215],
+      [],
+      [80, 80, 110, 140, 170, 200, 230],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_NullLance_Tooltip",
+      "nameKey": "Spell_NullLance_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "ShieldAmount", "Cost", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 17.145,
+     "missileSpeed": 1400,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Shield", "Trait_Low_Damage"],
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1400,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "NetherBlade",
+   "ability": "NetherBladeAbility",
+   "spells": {
+    "NetherBlade": {
+     "script": "NetherBlade",
+     "name": "Nether Blade",
+     "cooldown": [7, 7, 7, 7, 7, 7, 7],
+     "cost": [0, 1, 1, 1, 1, 1, 1],
+     "castRange": [1, 1, 1, 1, 1, 1, 1],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "ActiveBaseDamage": [25, 50, 75, 100, 125, 150, 175],
+      "PassiveBaseDamage": [25, 25, 25, 25, 25, 25, 25],
+      "MissingManaRatio": [3.5, 4, 4.5, 5, 5.5, 6, 6.5],
+      "ChampionMissingManaRatio": [17.5, 20, 22.5, 25, 27.5, 30, 32.5]
+     },
+     "calculations": {
+      "ActiveDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "ActiveBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.8,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "OnHitDamage": {
+       "DamageType": 1,
+       "mFormulaParts": [
+        {
+         "mDataValue": "PassiveBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [4, 4, 4.5, 5, 5.5, 6, 6],
+      [25, 25, 25, 25, 25, 25, 25],
+      [25, 50, 75, 100, 125, 150, 175],
+      [20, 20, 22.5, 25, 27.5, 30, 30],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_NetherBlade_Tooltip",
+      "nameKey": "Spell_NetherBlade_Name",
+      "costKey": null,
+      "levelUp": ["ActiveBaseDamage", "MissingManaRatio", "ChampionMissingManaRatio"]
+     },
+     "castFrame": 5.3,
+     "missileSpeed": 0,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["PositiveEffect_EmpowerAttack", "Trait_AttackReset", "Trait_DamageAbility", "Trait_Strike", "Trait_Low_Damage"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "KassadinBladeFX": {
+     "script": "KassadinBladeFX",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "NetherBladeArmorPen": {
+     "script": "NetherBladeArmorPen",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "NetherBladeBuff": {
+     "script": "NetherBladeBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "ForcePulse",
+   "ability": "ForcePulseAbility",
+   "spells": {
+    "ForcePulse": {
+     "script": "ForcePulse",
+     "name": "Force Pulse",
+     "cooldown": [22, 21, 20, 19, 18, 17, 16],
+     "cost": [0, 60, 65, 70, 75, 80, 85],
+     "castRange": [],
+     "castRadius": [350, 350, 350, 350, 350, 350, 350],
+     "dataValues": {
+      "ReductionPerSpellCast": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "BaseDamage": [40, 70, 100, 130, 160, 190, 220],
+      "APRatio": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      "SlowAmount": [50, 50, 55, 60, 65, 70, 75],
+      "SlowDuration": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [50, 50, 55, 60, 65, 70, 75],
+      [1, 1, 1, 1, 1, 1, 1],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_ForcePulse_Tooltip",
+      "nameKey": "Spell_ForcePulse_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "SlowAmount", "Cooldown", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 18,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 600,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Target_Directional", "Trait_Melee_SmallWindup", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Cone"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "ForcePulseAvailable": {
+     "script": "ForcePulseAvailable",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ForcePulseManager": {
+     "script": "ForcePulseManager",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "RiftWalk",
+   "ability": "RiftWalkAbility",
+   "spells": {
+    "RiftWalk": {
+     "script": "RiftWalk",
+     "name": "Riftwalk",
+     "cooldown": [5, 5, 3.5, 2, 2, 2, 2],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [270, 270, 270, 270, 270, 270, 270],
+     "dataValues": {
+      "BaseCD": [5, 5, 3.5, 2, 2, 2, 2],
+      "RBaseCost": [40, 40, 40, 40, 40, 40, 40],
+      "RBaseDamage": [80, 80, 95, 110, 110, 110, 110],
+      "StackDamage": [35, 35, 45, 55, 55, 55, 55],
+      "APRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "APStackRatio": [0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07],
+      "RStackDuration": [15, 15, 15, 15, 15, 15, 15],
+      "MaxStacks": [4, 4, 4, 4, 4, 4, 4],
+      "RManaRatio": [2, 2, 2, 2, 2, 2, 2],
+      "RStackManaRatio": [1, 1, 1, 1, 1, 1, 1],
+      "RiftWalkBaseDamage": [70, 70, 90, 110, 110, 110, 110],
+      "CastRange": [500, 500, 500, 500, 500, 500, 500]
+     },
+     "calculations": {
+      "BaseDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "RBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.02,
+         "__type": "AbilityResourceByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BonusDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "StackDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APStackRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.01,
+         "__type": "AbilityResourceByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_RiftWalk_Tooltip",
+      "nameKey": "Spell_RiftWalk_Name",
+      "costKey": null,
+      "levelUp": ["RBaseDamage", "StackDamage", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 10.3,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_Teleport", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "P": {
+   "root": "VoidStone",
+   "ability": "VoidStoneAbility",
+   "spells": {
+    "VoidStone": {
+     "script": "VoidStone",
+     "name": "Void Stone",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "DamageReductionPercent": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_VoidStone_Tooltip",
+      "nameKey": "Spell_VoidStone_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 38,
+ "roles": ["assassin", "mage"]
+}

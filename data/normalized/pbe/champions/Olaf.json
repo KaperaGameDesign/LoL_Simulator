@@ -1,0 +1,738 @@
+{
+ "alias": "Olaf",
+ "name": "Olaf",
+ "stats": {
+  "hp": {
+   "base": 645,
+   "perLevel": 119
+  },
+  "hpRegen": {
+   "base": 1.3,
+   "perLevel": 0.12
+  },
+  "ad": {
+   "base": 68,
+   "perLevel": 4.7
+  },
+  "armor": {
+   "base": 35,
+   "perLevel": 4.2
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 316,
+   "perLevel": 50,
+   "regen": 1.5,
+   "regenPerLevel": 0.12
+  },
+  "moveSpeed": 350,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.72,
+   "ratio": 0.694,
+   "perLevelPercent": 2.7
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.065625,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "OlafBasicAttack2"
+   },
+   {
+    "mAttackName": "OlafBasicAttack3"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.065625,
+    "mAttackName": "OlafCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "OlafCritAttack": {
+   "script": "OlafCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  },
+  "OlafCritAttack2": {
+   "script": "OlafCritAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack3"
+  },
+  "OlafBasicAttack": {
+   "script": "OlafBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  },
+  "OlafBasicAttack3": {
+   "script": "OlafBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack3"
+  },
+  "OlafBasicAttack2": {
+   "script": "OlafBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "OlafAxeThrowCast",
+   "ability": "OlafAxeThrowCastAbility",
+   "spells": {
+    "OlafAxeThrowCast": {
+     "script": "OlafAxeThrowCast",
+     "name": "Undertow",
+     "cooldown": [9, 9, 9, 9, 9, 9, 9],
+     "cost": [0, 50, 55, 60, 65, 70, 70],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [220, 220, 220, 220, 220, 220, 220],
+     "dataValues": {
+      "MinimumRange": [425, 425, 425, 425, 425, 425, 425],
+      "SlowAmount": [0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55],
+      "ShredAmount": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "DebuffDuration": [4, 4, 4, 4, 4, 4, 4],
+      "MinimumCooldown": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "BaseDamage": [20, 70, 120, 170, 220, 270, 320],
+      "MonsterDamage": [-5, 20, 45, 70, 95, 120, 145],
+      "MaxSlowDuration": [3, 3, 3, 3, 3, 3, 3],
+      "MinSlowDuration": [1, 1, 1, 1, 1, 1, 1],
+      "MaxSlowDistance": [800, 800, 800, 800, 800, 800, 800],
+      "MinSlowDistance": [400, 400, 400, 400, 400, 400, 400]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TooltipCDRefund": {
+       "mMultiplier": {
+        "__type": "CooldownMultiplierCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "MinimumCooldown",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_OlafAxeThrowCast_Tooltip",
+      "nameKey": "Spell_OlafAxeThrowCast_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "SlowAmount", "MonsterDamage", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7,
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 90,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 14346,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Target_Area", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "OlafAxeThrow": {
+     "script": "OlafAxeThrow",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [220, 220, 220, 220, 220, 220, 220],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7,
+     "missileSpeed": 1600,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 90,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": 90
+     }
+    },
+    "OlafAxeThrowDamage": {
+     "script": "OlafAxeThrowDamage",
+     "name": null,
+     "cooldown": [],
+     "cost": [0, 60, 60, 60, 60, 60, 60],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [220, 220, 220, 220, 220, 220, 220],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [30, 80, 125, 170, 215, 260, 305],
+      [25, 29, 33, 37, 41, 45, 49],
+      [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7,
+     "missileSpeed": 1600,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 90,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": 90
+     }
+    },
+    "OlafQShred": {
+     "script": "OlafQShred",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "OlafFrenziedStrikes",
+   "ability": "OlafFrenziedStrikesAbility",
+   "spells": {
+    "OlafFrenziedStrikes": {
+     "script": "OlafFrenziedStrikes",
+     "name": "Tough It Out",
+     "cooldown": [16, 16, 15, 14, 13, 12, 11],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "Attackspeed": [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+      "Duration": [5, 5, 5, 5, 5, 5, 5],
+      "ShieldPercMissingHP": [0.175, 0.175, 0.175, 0.175, 0.175, 0.175, 0.175],
+      "ShieldDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "BaseShield": [-20, 10, 40, 70, 100, 130, 160],
+      "ThresholdForMax": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+     },
+     "calculations": {
+      "ShieldCalc": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mExpandedTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseShield",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 16,
+         "mSubpart": {
+          "mStat": 12,
+          "mDataValue": "ShieldPercMissingHP",
+          "__type": "StatByNamedDataValueCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxShieldCalc": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseShield",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mSubpart": {
+          "mPart1": {
+           "mDataValue": "ShieldPercMissingHP",
+           "__type": "NamedDataValueCalculationPart"
+          },
+          "mPart2": {
+           "mSubparts": [
+            {
+             "mNumber": 1,
+             "__type": "NumberCalculationPart"
+            },
+            {
+             "mPart1": {
+              "mNumber": -1,
+              "__type": "NumberCalculationPart"
+             },
+             "mPart2": {
+              "mDataValue": "ThresholdForMax",
+              "__type": "NamedDataValueCalculationPart"
+             },
+             "__type": "ProductOfSubPartsCalculationPart"
+            }
+           ],
+           "__type": "SumOfSubPartsCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_OlafFrenziedStrikes_Tooltip",
+      "nameKey": "Spell_OlafFrenziedStrikes_Name",
+      "costKey": null,
+      "levelUp": ["Attackspeed", "BaseShield", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 13,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mSpellTags": ["PositiveEffect_EmpowerAttack", "Trait_AttackReset", "Trait_Shield", "Trait_AttackBuff_Duration", "Trait_Strike"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "E": {
+   "root": "OlafRecklessStrike",
+   "ability": "OlafRecklessStrikeAbility",
+   "spells": {
+    "OlafRecklessStrike": {
+     "script": "OlafRecklessStrike",
+     "name": "Reckless Swing",
+     "cooldown": [12, 11, 10, 9, 8, 7, 6],
+     "cost": [],
+     "castRange": [325, 325, 325, 325, 325, 325, 325],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "Cast_Time_Base": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "Cast_Time_Min": [0.175, 0.175, 0.175, 0.175, 0.175, 0.175, 0.175],
+      "Cast_Time_Attack_Speed_Cap": [125, 125, 125, 125, 125, 125, 125],
+      "ADRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "BaseHealthCost": [10, 28, 46, 64, 82, 100, 118],
+      "HealthCostADRatio": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "BaseDamage": [25, 70, 115, 160, 205, 250, 295],
+      "HealthCostPercent": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "MonsterRefresh": [2, 2, 2, 2, 2, 2, 2],
+      "ChampionRefresh": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{fcf1daee}": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseHealthCost",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "HealthCostADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "HealthCostCalc": {
+       "mMultiplier": {
+        "mDataValue": "HealthCostPercent",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [
+      [25, 70, 115, 160, 205, 250, 250],
+      [40, 40, 40, 40, 40, 40, 40],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_OlafRecklessStrike_Tooltip",
+      "nameKey": "Spell_OlafRecklessStrike_Name",
+      "costKey": "Spell_OlafRecklessStrike_Cost",
+      "levelUp": ["Effect%dAmount", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 13.825,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility"],
+     "mAnimationName": "Spell3"
+    },
+    "OlafEPassive": {
+     "script": "OlafEPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "OlafRagnarok",
+   "ability": "OlafRagnarokAbility",
+   "spells": {
+    "OlafRagnarok": {
+     "script": "OlafRagnarok",
+     "name": "Ragnarok",
+     "cooldown": [100, 100, 90, 80, 160, 160, 100],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {
+      "Resists": [5, 10, 15, 20, 25, 30, 35],
+      "Duration": [3, 3, 3, 3, 3, 3, 3],
+      "FlatAD": [0, 10, 20, 30, 40, 50, 60],
+      "PercentTotalADAmp": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "HasteDuration": [1, 1, 1, 1, 1, 1, 1],
+      "Haste": [-0.05, 0.2, 0.45, 0.7, 0.95, 1.2, 1.45],
+      "DurationExtension": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5]
+     },
+     "calculations": {
+      "AD": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "FlatAD",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "PercentTotalADAmp",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_OlafRagnarok_Tooltip",
+      "nameKey": "Spell_OlafRagnarok_Name",
+      "costKey": null,
+      "levelUp": ["Resists", "FlatAD", "Haste", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 13,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_Ultimate", "SpecialCase_StasisLocked", "Trait_AttackBuff_Duration", "Trait_CCImmune"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "OlafRagnarokPassiveBuff": {
+     "script": "OlafRagnarokPassiveBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [0, 60, 60, 60, 60, 60, 60],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [220, 220, 220, 220, 220, 220, 220],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [30, 80, 125, 170, 215, 260, 305],
+      [25, 29, 33, 37, 41, 45, 49],
+      [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7,
+     "missileSpeed": 1600,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 90,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": 90
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "OlafBerzerkerRage",
+   "ability": "OlafBerzerkerRageAbility",
+   "spells": {
+    "OlafBerzerkerRage": {
+     "script": "OlafBerzerkerRage",
+     "name": "Berserker Rage",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "AttackSpeedPerMissingHPPerc": [0.009, 0.009, 0.009, 0.009, 0.009, 0.009, 0.009],
+      "MaxStatsThreshold": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+     },
+     "calculations": {
+      "MaxAttackSpeed": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 0.5,
+         "mEndValue": 1,
+         "mScaleByStatProgressionMultiplier": true,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "MaxLifeSteal": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 0.08,
+         "mEndValue": 0.25,
+         "mScaleByStatProgressionMultiplier": true,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "game_character_passiveDescription_Olaf",
+      "nameKey": "game_character_passiveName_Olaf",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mMaxAmmo": [75, 75, 75, 75, 75, 75, 75],
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 2,
+ "roles": ["fighter", "tank"]
+}

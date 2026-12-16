@@ -1,0 +1,18 @@
+{
+  "source": "champion:Smolder",
+  "spell": "P",
+  "controls": [
+    {
+      "id": "stacks",
+      "label": "Dragon Practice stacks",
+      "type": "number",
+      "default": 0,
+      "uiDefault": 0,
+      "max": 999
+    }
+  ],
+  "effects": [],
+  "notModeled": [
+    "stacks gained outside the fight"
+  ]
+}

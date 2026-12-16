@@ -1,0 +1,12 @@
+{
+  "source": "rune:5013",
+  "effects": [
+    {
+      "name": "Tenacity and Slow Resist",
+      "mode": "flat",
+      "stat": ["tenacity", "slowResist"],
+      "value": {"mul": [{"data": "StatGain"}, 0.01]},
+      "basis": "tooltip; test S3 (stacks multiplicatively with items)"
+    }
+  ]
+}

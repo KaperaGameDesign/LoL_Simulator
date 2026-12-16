@@ -1,0 +1,891 @@
+{
+ "alias": "Gnar",
+ "name": "Gnar",
+ "stats": {
+  "hp": {
+   "base": 540,
+   "perLevel": 79
+  },
+  "hpRegen": {
+   "base": 0.9,
+   "perLevel": 0.25
+  },
+  "ad": {
+   "base": 60,
+   "perLevel": 3.2
+  },
+  "armor": {
+   "base": 32,
+   "perLevel": 3.7
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": null,
+   "base": 0,
+   "perLevel": 0,
+   "regen": 0,
+   "regenPerLevel": 0
+  },
+  "moveSpeed": 335,
+  "attackRange": 175,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 6
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.154,
+   "mAttackProbability": 1
+  },
+  "extra": [
+   {
+    "mAttackName": "GnarBasicAttack2"
+   },
+   {
+    "mAttackName": "GnarBasicAttack3"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.154,
+    "mAttackName": "GnarCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "GnarBasicAttack2": {
+   "script": "GnarBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [387.5, 387.5, 387.5, 387.5, 387.5, 387.5, 387.5],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0,
+   "castFrame": 8,
+   "missileSpeed": 1500,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "GnarBasicAttack": {
+   "script": "GnarBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [387.5, 387.5, 387.5, 387.5, 387.5, 387.5, 387.5],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0,
+   "castFrame": 8,
+   "missileSpeed": 1500,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "GnarCritAttack2": {
+   "script": "GnarCritAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [387.5, 387.5, 387.5, 387.5, 387.5, 387.5, 387.5],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0,
+   "castFrame": 8,
+   "missileSpeed": 1500,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Crit2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "GnarCritAttack": {
+   "script": "GnarCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [387.5, 387.5, 387.5, 387.5, 387.5, 387.5, 387.5],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0,
+   "castFrame": 8,
+   "missileSpeed": 1500,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Crit1",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1500,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "GnarQ",
+   "ability": "GnarQAbility",
+   "spells": {
+    "GnarQ": {
+     "script": "GnarQ",
+     "name": "Boomerang Throw / Boulder Toss",
+     "cooldown": [17.5, 16, 14.5, 13, 11.5, 10, 10],
+     "cost": [],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "MiniBaseDamage": [5, 5, 45, 85, 125, 165, 205],
+      "SlowAmount": [0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4],
+      "MiniSubsequentMult": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "MiniCDRefund": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "SlowDuration": [2, 2, 2, 2, 2, 2, 2],
+      "MiniReturnRange": [3000, 3000, 3000, 3000, 3000, 3000, 3000],
+      "MegaBaseDamage": [45, 45, 90, 135, 180, 225, 270],
+      "MegaPickupAndLolipopRadius": [200, 200, 200, 200, 200, 200, 200],
+      "MegaBoulderLifetime": [6, 6, 6, 6, 6, 6, 6],
+      "MegaCDRefund": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      "MegaAoERadius": [280, 280, 280, 280, 280, 280, 280],
+      "MegaSlowAmount": [0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55],
+      "MegaSlowDuration": [2, 2, 2, 2, 2, 2, 2]
+     },
+     "calculations": {
+      "MiniTotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MiniBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 1.35,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{4b371c72}": {
+       "mMultiplier": {
+        "mDataValue": "MiniSubsequentMult",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "MiniTotalDamage",
+       "__type": "GameCalculationModified"
+      },
+      "MegaTotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MegaBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 1.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GnarQ_Tooltip",
+      "nameKey": "Spell_GnarQ_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["MiniBaseDamage", "MegaBaseDamage", "SlowAmount", "MegaSlowAmount", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 1.98,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 55,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_SignatureSpell", "Trait_Ranged_Piercing", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "GnarQMissile": {
+     "script": "GnarQMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1125, 1125, 1125, 1125, 1125, 1125, 1125],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [30, 90, 150, 245, 315, 440, 565],
+      [2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 15,
+     "missileSpeed": 2500,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 55,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "AcceleratingMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": 55
+     }
+    },
+    "GnarQMissileReturn": {
+     "script": "GnarQMissileReturn",
+     "name": null,
+     "cooldown": [11, 11, 11, 11, 11, 11, 11],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [275, 275, 275, 275, 275, 275, 275],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [35, 55, 75, 95, 115, 135, 155],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 60,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 75,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 14346,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "AcceleratingMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": 75
+     }
+    },
+    "GnarQSlow": {
+     "script": "GnarQSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "GnarW",
+   "ability": "GnarWAbility",
+   "spells": {
+    "GnarW": {
+     "script": "GnarW",
+     "name": "Hyper / Wallop",
+     "cooldown": [7, 7, 7, 7, 7, 7, 7],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {
+      "MiniBaseDamage": [0, 0, 10, 20, 30, 40, 50],
+      "MiniPercentHPDamage": [0.04, 0.06, 0.08, 0.1, 0.12, 0.14, 0.16],
+      "MiniHasteDuration": [3, 3, 3, 3, 3, 3, 3],
+      "MiniMarkDuration": [3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5],
+      "MiniMonsterCap": [300, 300, 300, 300, 300, 300, 300],
+      "MegaBaseDamage": [15, 45, 75, 105, 135, 165, 195],
+      "MegaStunDuration": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+      "MegaLength": [550, 550, 550, 550, 550, 550, 550],
+      "MegaWidth": [200, 200, 200, 200, 200, 200, 200],
+      "MiniMaxStacks": [2, 2, 2, 2, 2, 2, 2]
+     },
+     "calculations": {
+      "MiniTotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MiniBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MegaTotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MegaBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GnarW_Tooltip",
+      "nameKey": "Spell_GnarW_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["MiniBaseDamage", "MiniPercentHPDamage", "MegaBaseDamage"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 14346,
+     "mSpellTags": ["Trait_SwapsIntoImmobilizingCCAbility", "Trait_DamageAbility", "Trait_PassiveSlot", "Trait_RecastOrReplaceSpell"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "GnarWBuff": {
+     "script": "GnarWBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "GnarWHit": {
+     "script": "GnarWHit",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "GnarWProc": {
+     "script": "GnarWProc",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "GnarE",
+   "ability": "GnarEAbility",
+   "spells": {
+    "GnarE": {
+     "script": "GnarE",
+     "name": "Hop / Crunch",
+     "cooldown": [24.5, 22, 19.5, 17, 14.5, 12, 12],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [150, 150, 150, 150, 150, 150, 150],
+     "dataValues": {
+      "MinibAS": [0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65],
+      "MiniASDuration": [6, 6, 6, 6, 6, 6, 6],
+      "MiniDamage": [15, 50, 85, 120, 155, 190, 225],
+      "MiniRange": [475, 475, 475, 475, 475, 475, 475],
+      "MiniBounceRange": [525, 525, 525, 525, 525, 525, 525],
+      "MoveSpeedMod": [-0.8, -0.8, -0.8, -0.8, -0.8, -0.8, -0.8],
+      "SlowDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "MegaDamage": [45, 80, 115, 150, 185, 220, 255],
+      "MegaRange": [675, 675, 675, 675, 675, 675, 675],
+      "MegaSlowAoE": [200, 200, 200, 200, 200, 200, 200],
+      "MegaDamageAoE": [375, 375, 375, 375, 375, 375, 375],
+      "TravelTime": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "MiniTotalDamageHPRatio": [0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06],
+      "MegaTotalDamageHPRatio": [0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06]
+     },
+     "calculations": {
+      "MiniTotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MiniDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mDataValue": "MiniTotalDamageHPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MegaTotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MegaDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mDataValue": "MegaTotalDamageHPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GnarE_Tooltip",
+      "nameKey": "Spell_GnarE_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["MiniDamage", "MegaDamage", "MinibAS", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 20.85,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23615,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_Low_Damage"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "GnarEAttackSpeed": {
+     "script": "GnarEAttackSpeed",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "GnarR",
+   "ability": "GnarRAbility",
+   "spells": {
+    "GnarR": {
+     "script": "GnarR",
+     "name": "GNAR!",
+     "cooldown": [0, 90, 60, 30, 0, 0, 0],
+     "cost": [],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "RBaseDamage": [100, 200, 300, 400, 500, 600, 700],
+      "RHyperMovementSpeedPercent": [20, 40, 60, 80, 100, 120, 140],
+      "RCCDuration": [1, 1.25, 1.5, 1.75, 2, 2.25, 2.5],
+      "RAoESize": [475, 475, 475, 475, 475, 475, 475],
+      "RKnockbackDistance": [500, 500, 500, 500, 500, 500, 500],
+      "RSlowPercent": [45, 45, 45, 45, 45, 45, 45],
+      "RWallHitDamageMultiplier": [150, 150, 150, 150, 150, 150, 150]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "RBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "WallDamage": {
+       "mMultiplier": {
+        "mPart1": {
+         "mDataValue": "RWallHitDamageMultiplier",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        "mPart2": {
+         "mNumber": 0.01,
+         "__type": "NumberCalculationPart"
+        },
+        "__type": "ProductOfSubPartsCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "Damage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GnarR_Tooltip",
+      "nameKey": "Spell_GnarR_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["RBaseDamage", "RCCDuration", "RHyperMovementSpeedPercent", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 1.98,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_KnockBack", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "GnarRKnockback": {
+     "script": "GnarRKnockback",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "GnarRKnockbackCC": {
+     "script": "GnarRKnockbackCC",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "GnarPassive",
+   "ability": "GnarPassiveAbility",
+   "spells": {
+    "GnarPassive": {
+     "script": "GnarPassive",
+     "name": "Rage Gene",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "MegaHealthStartingValue": [100, 100, 100, 100, 100, 100, 100],
+      "MegaHealthEndingValue": [831, 831, 831, 831, 831, 831, 831],
+      "TiredDuration": [15, 15, 15, 15, 15, 15, 15]
+     },
+     "calculations": {
+      "TotalAttackRange": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mEndValue": 100,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalMS": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mInitialBonusPerLevel": 1,
+         "mBreakpoints": [
+          {
+           "mLevel": 16,
+           "mBonusPerLevelAtAndAfter": 2,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalAS": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mStartValue": 0.055,
+         "mEndValue": 0.99,
+         "mScaleByStatProgressionMultiplier": true,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "TotalMegaGnarHealth": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "StartDataValue": "MegaHealthStartingValue",
+         "EndDataValue": "MegaHealthEndingValue",
+         "__type": "ByCharLevelInterpolationNamedPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalMegaGnarArmor": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mStartValue": 3.5,
+         "mEndValue": 54.5,
+         "mScaleByStatProgressionMultiplier": true,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalMegaGnarMR": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mStartValue": 3.5,
+         "mEndValue": 63,
+         "mScaleByStatProgressionMultiplier": true,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalMegaGnarAD": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mStartValue": 6,
+         "mEndValue": 48.5,
+         "mScaleByStatProgressionMultiplier": true,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GnarPassive_Tooltip",
+      "nameKey": "Spell_GnarPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "GnarTransform": {
+     "script": "GnarTransform",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "GnarTransformSoon": {
+     "script": "GnarTransformSoon",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "GnarTransformTired": {
+     "script": "GnarTransformTired",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged", "Melee"],
+ "flags": null,
+ "id": 150,
+ "roles": ["fighter", "tank"]
+}

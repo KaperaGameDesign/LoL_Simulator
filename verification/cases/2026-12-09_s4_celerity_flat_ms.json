@@ -1,0 +1,16 @@
+{
+  "source": "Practice Tool PBE, stat panel (C)",
+  "date": "2026-12-09",
+  "patch": "PBE 27.1",
+  "test": "S4: Celerity amplifies all bonus MS, flat (boots) included: (335 + 25 × 1.07) × (1 + 0.01 × 1.07) = 365.6. Without flat it would be 363.9. The HUD truncates MS (365.6 -> 365).",
+  "champion": "Katarina",
+  "shards": [8234, 5007, 5001, 5001],
+  "variants": [
+    { "name": "lvl 1 Boots", "level": 1, "itemsOwned": [1001],
+      "championStats": [ { "stat": "moveSpeed", "expected": 365.5, "tolerance": 0.5, "shown": "365" } ] },
+    { "name": "lvl 18 Boots of Swiftness", "level": 18, "itemsOwned": [3009],
+      "championStats": [ { "stat": "moveSpeed", "expected": 398.5, "tolerance": 0.5, "shown": "398 (exact 398.06)" } ] },
+    { "name": "lvl 18 Swiftness + 2x Aether Wisp (soft cap above 415)", "level": 18, "itemsOwned": [3009, 3113, 3113],
+      "championStats": [ { "stat": "moveSpeed", "expected": 428.5, "tolerance": 0.5, "shown": "428 (exact 428.42, raw 431.8 before the cap)" } ] }
+  ]
+}

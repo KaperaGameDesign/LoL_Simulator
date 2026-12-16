@@ -1,0 +1,1097 @@
+{
+ "alias": "Camille",
+ "name": "Camille",
+ "stats": {
+  "hp": {
+   "base": 650,
+   "perLevel": 99
+  },
+  "hpRegen": {
+   "base": 1.7,
+   "perLevel": 0.16
+  },
+  "ad": {
+   "base": 68,
+   "perLevel": 3.8
+  },
+  "armor": {
+   "base": 35,
+   "perLevel": 4.5
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 375,
+   "perLevel": 52,
+   "regen": 1.63,
+   "regenPerLevel": 0.15
+  },
+  "moveSpeed": 340,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.644,
+   "ratio": 0.644,
+   "perLevelPercent": 2.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.3,
+   "mAttackTotalTime": 1.552,
+   "mAttackProbability": 1
+  },
+  "extra": [
+   {
+    "mAttackName": "CamilleBasicAttack2"
+   },
+   {
+    "mAttackName": "CamilleBasicAttack3"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackName": "CamilleCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "CamilleBasicAttack": {
+   "script": "CamilleBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 9,
+   "missileSpeed": 467,
+   "mMaxAmmo": [0, 0, 0, 0, 0, 0, 0],
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234
+  },
+  "CamilleCritAttack": {
+   "script": "CamilleCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 8,
+   "missileSpeed": 467,
+   "mMaxAmmo": [0, 0, 0, 0, 0, 0, 0],
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Crit"
+  },
+  "CamilleBasicAttack3": {
+   "script": "CamilleBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 9,
+   "missileSpeed": 467,
+   "mMaxAmmo": [0, 0, 0, 0, 0, 0, 0],
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Attack3"
+  },
+  "CamilleBasicAttack2": {
+   "script": "CamilleBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 8,
+   "missileSpeed": 467,
+   "mMaxAmmo": [0, 0, 0, 0, 0, 0, 0],
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Attack2"
+  },
+  "CamilleBasicAttack4": {
+   "script": "CamilleBasicAttack4",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 8,
+   "missileSpeed": 467,
+   "mMaxAmmo": [0, 0, 0, 0, 0, 0, 0],
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Attack4"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "CamilleQ",
+   "ability": "CamilleQAbility",
+   "spells": {
+    "CamilleQ": {
+     "script": "CamilleQ",
+     "name": "Precision Protocol",
+     "cooldown": [9, 9, 8, 7, 6, 5, 5],
+     "cost": [0, 25, 25, 25, 25, 25, 25],
+     "castRange": [325, 325, 325, 325, 325, 325, 325],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "QRampUpTime": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "BonusAARange": [50, 50, 50, 50, 50, 50, 50],
+      "TADRatio": [0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45],
+      "MSBonus": [0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5],
+      "MSDuration": [1, 1, 1, 1, 1, 1, 1],
+      "QEmpoweredAmp": [2, 2, 2, 2, 2, 2, 2],
+      "Q2Duration": [2, 2, 2, 2, 2, 2, 2],
+      "QTotalRecastTime": [3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5]
+     },
+     "calculations": {
+      "DamageConversionPercentage": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.4,
+         "mInitialBonusPerLevel": 0.04,
+         "mBreakpoints": [
+          {
+           "mLevel": 17,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "BonusDamage": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mDataValue": "tADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "EmpoweredBonusDamage": {
+       "mMultiplier": {
+        "mDataValue": "QEmpoweredAmp",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "BonusDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_CamilleQ_Tooltip",
+      "nameKey": "Spell_CamilleQ_Name",
+      "costKey": null,
+      "levelUp": ["TADRatio", "MSBonus", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_AttackReset", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_Strike"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "none"
+    },
+    "CamilleQ2": {
+     "script": "CamilleQ2",
+     "name": null,
+     "cooldown": [9.75, 9, 8.25, 7.5, 6.75, 6, 6],
+     "cost": [],
+     "castRange": [325, 325, 325, 325, 325, 325, 325],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [50, 50, 50, 50, 50, 50, 50],
+      [0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45],
+      [0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45],
+      [1, 1, 1, 1, 1, 1, 1],
+      [0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55],
+      [0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03],
+      [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_AttackReset"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "none"
+    },
+    "CamilleQAttack": {
+     "script": "CamilleQAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [100, 100, 100, 100, 100, 100, 100],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.3245,
+     "castFrame": 8,
+     "missileSpeed": 467,
+     "mCantCancelWhileWindingUp": true,
+     "mMaxAmmo": [0, 0, 0, 0, 0, 0, 0],
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4234,
+     "mSpellTags": ["Trait_FreeRecast"],
+     "mAnimationName": "Spell1"
+    },
+    "CamilleQAttackEmpowered": {
+     "script": "CamilleQAttackEmpowered",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [100, 100, 100, 100, 100, 100, 100],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.32465,
+     "castFrame": 10,
+     "missileSpeed": 467,
+     "mCantCancelWhileWindingUp": true,
+     "mMaxAmmo": [0, 0, 0, 0, 0, 0, 0],
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4234,
+     "mAnimationName": "Spell1_2"
+    },
+    "CamilleQPrimingComplete": {
+     "script": "CamilleQPrimingComplete",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "CamilleQPrimingStart": {
+     "script": "CamilleQPrimingStart",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "CamilleQSpeed": {
+     "script": "CamilleQSpeed",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "CamilleW",
+   "ability": "CamilleWAbility",
+   "spells": {
+    "CamilleW": {
+     "script": "CamilleW",
+     "name": "Tactical Sweep",
+     "cooldown": [12.5, 12, 11.5, 11, 10.5, 10, 9.5],
+     "cost": [0, 50, 55, 60, 65, 70, 75],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [35, 60, 85, 110, 135, 160, 185],
+      "BADRatio": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "SlowDuration": [2, 2, 2, 2, 2, 2, 2],
+      "ChargeDuration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "SlowPercentage": [80, 80, 80, 80, 80, 80, 80],
+      "OuterConeMaxHPDamage": [0.065, 0.07, 0.075, 0.08, 0.085, 0.09, 0.095],
+      "ADRequiredFor1PercentDamage": [40, 40, 40, 40, 40, 40, 40],
+      "ADRequiredTooltipOnly": [0.00025, 0.00025, 0.00025, 0.00025, 0.00025, 0.00025, 0.00025],
+      "MonsterDamageReduction": [50, 50, 50, 50, 50, 50, 50],
+      "OuterConeHealingRatio": [100, 100, 100, 100, 100, 100, 100],
+      "BlastLength": [650, 650, 650, 650, 650, 650, 650],
+      "ConeAngle": [35, 35, 35, 35, 35, 35, 35]
+     },
+     "calculations": {
+      "OuterEdgeTooltip": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "OuterConeMaxHPDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRequiredTooltipOnly",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "BaseDamageTotal": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "BADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MonsterHealthDamageCap": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mNumber": 300,
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_CamilleW_Tooltip",
+      "nameKey": "Spell_CamilleW_Name",
+      "costKey": null,
+      "levelUp": ["Cost", "BaseDamage", "OuterConeMaxHPDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 10,
+     "missileSpeed": 1750,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_ActiveHeal", "Trait_Target_Directional", "Trait_Melee_SmallWindup", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "CamilleWConeSlashCharge": {
+     "script": "CamilleWConeSlashCharge",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "CamilleWConeSlashSlow": {
+     "script": "CamilleWConeSlashSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "CamilleE",
+   "ability": "CamilleEAbility",
+   "spells": {
+    "CamilleE": {
+     "script": "CamilleE",
+     "name": "Hookshot",
+     "cooldown": [16, 16, 15, 14, 13, 12, 12],
+     "cost": [0, 70, 70, 70, 70, 70, 70],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "EMinionMonsterGhostDuration": [3, 3, 3, 3, 3, 3, 3],
+      "KnockupDuration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "ASBuff": [0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65],
+      "BaseDamage": [30, 60, 90, 120, 150, 180, 210],
+      "DashSpeed": [1050, 1050, 1050, 1050, 1050, 1050, 1050],
+      "ASDuration": [5, 5, 5, 5, 5, 5, 5],
+      "WallHangDuration": [1, 1, 1, 1, 1, 1, 1],
+      "E2LongDashRange": [800, 800, 800, 800, 800, 800, 800],
+      "E2ShortDashRange": [400, 400, 400, 400, 400, 400, 400],
+      "ECollisionRange": [130, 130, 130, 130, 130, 130, 130],
+      "BADRatio": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "BADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_CamilleE_Tooltip",
+      "nameKey": "Spell_CamilleE_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "BaseDamage", "ASBuff"]
+     },
+     "mCastTime": 0.25,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCAbility", "PositiveEffect_MoveBlock", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_SignatureSpell"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "CamilleEAttackSpeed": {
+     "script": "CamilleEAttackSpeed",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "CamilleEDash1": {
+     "script": "CamilleEDash1",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "CamilleEDash2": {
+     "script": "CamilleEDash2",
+     "name": null,
+     "cooldown": [17.5, 16, 14.5, 13, 11.5, 10, 10],
+     "cost": [],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [800, 800, 800, 800, 800, 800, 800],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+      [25, 60, 95, 130, 165, 200, 235],
+      [1050, 1050, 1050, 1050, 1050, 1050, 1050],
+      [5, 5, 5, 5, 5, 5, 5],
+      [1, 1, 1, 1, 1, 1, 1],
+      [800, 800, 800, 800, 800, 800, 800],
+      [400, 400, 400, 400, 400, 400, 400],
+      [130, 130, 130, 130, 130, 130, 130],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mAffectsTypeFlags": 14346,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_ImmobilizingCCSpell", "Trait_FreeRecast"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": ""
+    },
+    "CamilleEKnockback2": {
+     "script": "CamilleEKnockback2",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "CamilleELeftMissile": {
+     "script": "CamilleELeftMissile",
+     "name": null,
+     "cooldown": [15.5, 14, 12.5, 11, 9.5, 8, 8],
+     "cost": [],
+     "castRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [15, 40, 65, 90, 115, 140, 165],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 11,
+     "missileSpeed": 1400,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mMaxAmmo": [0, 0, 0, 0, 0, 0, 0],
+     "mLineWidth": 30,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 16384,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1400,
+      "travelTime": null,
+      "width": 30
+     }
+    },
+    "CamilleEMissile": {
+     "script": "CamilleEMissile",
+     "name": null,
+     "cooldown": [15.5, 14, 12.5, 11, 9.5, 8, 8],
+     "cost": [],
+     "castRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [15, 40, 65, 90, 115, 140, 165],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 11,
+     "missileSpeed": 1400,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mMaxAmmo": [0, 0, 0, 0, 0, 0, 0],
+     "mLineWidth": 30,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 16384,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1400,
+      "travelTime": null,
+      "width": 30
+     }
+    },
+    "CamilleEOnWall": {
+     "script": "CamilleEOnWall",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "CamilleERightMissile": {
+     "script": "CamilleERightMissile",
+     "name": null,
+     "cooldown": [15.5, 14, 12.5, 11, 9.5, 8, 8],
+     "cost": [],
+     "castRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [15, 40, 65, 90, 115, 140, 165],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 11,
+     "missileSpeed": 1400,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mMaxAmmo": [0, 0, 0, 0, 0, 0, 0],
+     "mLineWidth": 30,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 16384,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1400,
+      "travelTime": null,
+      "width": 30
+     }
+    },
+    "CamilleEStun": {
+     "script": "CamilleEStun",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "CamilleR",
+   "ability": "CamilleRAbility",
+   "spells": {
+    "CamilleR": {
+     "script": "CamilleR",
+     "name": "The Hextech Ultimatum",
+     "cooldown": [140, 140, 115, 90, 0, 0, 70],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [475, 475, 475, 475, 475, 475, 475],
+     "castRadius": [],
+     "dataValues": {
+      "RPercentCurrentHPDamage": [2, 4, 6, 8, 10, 12, 14],
+      "ROnHitDamage": [],
+      "RDuration": [1.75, 2.5, 3.25, 4, 4.75, 5.5, 6.25],
+      "RCircleRadius": [425, 425, 425, 425, 425, 425, 425]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_CamilleR_Tooltip",
+      "nameKey": "Spell_CamilleR_Name",
+      "costKey": null,
+      "levelUp": ["RPercentCurrentHPDamage", "RDuration", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 20490,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_MoveBlock", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_KnockBack", "Trait_AttackBuff_Duration", "Trait_Untargetable", "Trait_AoE"],
+     "mAnimationName": "Spell4"
+    },
+    "CamilleRRange": {
+     "script": "CamilleRRange",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "CamilleRTether": {
+     "script": "CamilleRTether",
+     "name": null,
+     "cooldown": [120, 110, 100, 90, 0, 0, 0],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [1150, 1150, 1150, 1150, 1150, 1150, 1150],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [75, 200, 325, 450, 0, 0, 125],
+      [70, 70, 70, 70, 0, 0, 0],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "P": {
+   "root": "CamillePassive",
+   "ability": "CamillePassiveAbility",
+   "spells": {
+    "CamillePassive": {
+     "script": "CamillePassive",
+     "name": "Adaptive Defenses",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "ShieldDuration": [2, 2, 2, 2, 2, 2, 2]
+     },
+     "calculations": {
+      "PassiveCooldown": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 14,
+         "mBreakpoints": [
+          {
+           "mLevel": 7,
+           "mAdditionalBonusAtThisLevel": -3,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mAdditionalBonusAtThisLevel": -3,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ShieldAmount": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mStat": 12,
+         "mSubpart": {
+          "mLevel1Value": 0.1,
+          "mBreakpoints": [
+           {
+            "mLevel": 7,
+            "mAdditionalBonusAtThisLevel": 0.05,
+            "__type": "Breakpoint"
+           },
+           {
+            "mLevel": 13,
+            "mAdditionalBonusAtThisLevel": 0.05,
+            "__type": "Breakpoint"
+           },
+           {
+            "mLevel": 19,
+            "mAdditionalBonusAtThisLevel": 0.05,
+            "__type": "Breakpoint"
+           }
+          ],
+          "__type": "ByCharLevelBreakpointsCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_CamillePassive_Tooltip",
+      "nameKey": "Spell_CamillePassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "CamillePassiveCooldown": {
+     "script": "CamillePassiveCooldown",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "CamillePassiveReady": {
+     "script": "CamillePassiveReady",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "CamillePassiveShieldMagic": {
+     "script": "CamillePassiveShieldMagic",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "CamillePassiveShieldPhysical": {
+     "script": "CamillePassiveShieldPhysical",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398600,
+ "id": 164,
+ "roles": ["fighter", "assassin"]
+}

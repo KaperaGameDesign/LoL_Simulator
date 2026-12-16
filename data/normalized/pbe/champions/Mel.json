@@ -1,0 +1,1316 @@
+{
+ "alias": "Mel",
+ "name": "Mel",
+ "stats": {
+  "hp": {
+   "base": 590,
+   "perLevel": 107
+  },
+  "hpRegen": {
+   "base": 1.2,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 52,
+   "perLevel": 3.3
+  },
+  "armor": {
+   "base": 21,
+   "perLevel": 5.4
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 455,
+   "perLevel": 38,
+   "regen": 1.8,
+   "regenPerLevel": 0.18
+  },
+  "moveSpeed": 330,
+  "attackRange": 550,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 2.75
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.144,
+   "mAttackName": "MelBasicAttack"
+  },
+  "extra": [],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.144,
+    "mAttackName": "MelCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "MelBasicAttack": {
+   "script": "MelBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.42815,
+   "castFrame": 7.5,
+   "missileSpeed": 1600,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1600,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "MelBasicAttackEnhanced": {
+   "script": "MelBasicAttackEnhanced",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.42815,
+   "castFrame": 7.5,
+   "missileSpeed": 1600,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "AttackEmp",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1600,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "MelCritAttack": {
+   "script": "MelCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012, 622.700012],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.428125,
+   "castFrame": 7.5,
+   "missileSpeed": 1600,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "AttackEmp",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1600,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "MelQ",
+   "ability": "MelQAbility",
+   "spells": {
+    "MelQ": {
+     "script": "MelQ",
+     "name": "Radiant Barrage",
+     "cooldown": [11, 10, 9, 8, 7, 6, 5],
+     "cost": [0, 60, 65, 70, 75, 80, 85],
+     "castRange": [950, 950, 950, 950, 950, 950, 950],
+     "castRadius": [140, 140, 140, 140, 140, 140, 140],
+     "dataValues": {
+      "Count": [5, 6, 7, 8, 9, 10, 11],
+      "BaseDamageInitial": [60, 60, 60, 60, 60, 60, 60],
+      "BaseDamageSubsequent": [1, 6, 11, 16, 21, 26, 31],
+      "APRatioInitial": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "APRatioSubsuquent": [0.09, 0.09, 0.09, 0.09, 0.09, 0.09, 0.09],
+      "Radius": [200, 200, 200, 200, 200, 200, 200],
+      "PostCastTime": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "InitialDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamageInitial",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatioInitial",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalDamageTT": {
+       "mFormulaParts": [
+        {
+         "mSubparts": [
+          {
+           "mDataValue": "BaseDamageInitial",
+           "__type": "NamedDataValueCalculationPart"
+          },
+          {
+           "mPart1": {
+            "mSubparts": [
+             {
+              "mDataValue": "COUNT",
+              "__type": "NamedDataValueCalculationPart"
+             },
+             {
+              "mNumber": -1,
+              "__type": "NumberCalculationPart"
+             }
+            ],
+            "__type": "SumOfSubPartsCalculationPart"
+           },
+           "mPart2": {
+            "mDataValue": "BaseDamageSubsequent",
+            "__type": "NamedDataValueCalculationPart"
+           },
+           "__type": "ProductOfSubPartsCalculationPart"
+          }
+         ],
+         "__type": "SumOfSubPartsCalculationPart"
+        },
+        {
+         "mSubpart": {
+          "mSubparts": [
+           {
+            "mDataValue": "APRatioInitial",
+            "__type": "NamedDataValueCalculationPart"
+           },
+           {
+            "mPart1": {
+             "mSubparts": [
+              {
+               "mDataValue": "COUNT",
+               "__type": "NamedDataValueCalculationPart"
+              },
+              {
+               "mNumber": -1,
+               "__type": "NumberCalculationPart"
+              }
+             ],
+             "__type": "SumOfSubPartsCalculationPart"
+            },
+            "mPart2": {
+             "mDataValue": "APRatioSubsuquent",
+             "__type": "NamedDataValueCalculationPart"
+            },
+            "__type": "ProductOfSubPartsCalculationPart"
+           }
+          ],
+          "__type": "SumOfSubPartsCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "CDRefundChampHit": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 0.5,
+         "mEndValue": 1,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "mPrecision": 2,
+       "__type": "GameCalculation"
+      },
+      "SubsequentDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamageSubsequent",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatioSubsuquent",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_MelQ_Tooltip",
+      "nameKey": "Spell_MelQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamageSubsequent", "Count", "Cooldown", "Cost"]
+     },
+     "mCastTime": 0.35,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Target_Area", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "MelQMissileBase": {
+     "script": "MelQMissileBase",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 3000,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mDoesntBreakChannels": true,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedSplineMovement",
+      "speed": 3200,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "MelQMissile1": {
+     "script": "MelQMissile1",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 3000,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mDoesntBreakChannels": true,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedSplineMovement",
+      "speed": 3200,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "MelQMissile2": {
+     "script": "MelQMissile2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 3000,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mDoesntBreakChannels": true,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedSplineMovement",
+      "speed": 3200,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "MelQMissile3": {
+     "script": "MelQMissile3",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 3000,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mDoesntBreakChannels": true,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedSplineMovement",
+      "speed": 3200,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "MelQMissile4": {
+     "script": "MelQMissile4",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 3000,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mDoesntBreakChannels": true,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedSplineMovement",
+      "speed": 3200,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "MelQMissile5": {
+     "script": "MelQMissile5",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 3000,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mDoesntBreakChannels": true,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedSplineMovement",
+      "speed": 3200,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "MelQMissile6": {
+     "script": "MelQMissile6",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 3000,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mDoesntBreakChannels": true,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedSplineMovement",
+      "speed": 3200,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "MelQMissile7": {
+     "script": "MelQMissile7",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 3000,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mDoesntBreakChannels": true,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedSplineMovement",
+      "speed": 3200,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "MelQMissile8": {
+     "script": "MelQMissile8",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 3000,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mDoesntBreakChannels": true,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedSplineMovement",
+      "speed": 3200,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "MelQMissile9": {
+     "script": "MelQMissile9",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 3000,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mDoesntBreakChannels": true,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedSplineMovement",
+      "speed": 3200,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "MelQMissile10": {
+     "script": "MelQMissile10",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 3000,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mDoesntBreakChannels": true,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedSplineMovement",
+      "speed": 3200,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "MelW",
+   "ability": "MelWAbility",
+   "spells": {
+    "MelW": {
+     "script": "MelW",
+     "name": "Rebuttal",
+     "cooldown": [31.5, 30, 28.5, 27, 25.5, 24, 22.5],
+     "cost": [0, 100, 75, 50, 25, 0, 0],
+     "castRange": [250, 250, 250, 250, 250, 250, 250],
+     "castRadius": [],
+     "dataValues": {
+      "Duration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "BuffDuration": [2, 2, 2, 2, 2, 2, 2],
+      "Radius": [400, 400, 400, 400, 400, 400, 400],
+      "BaseShield": [10, 50, 90, 130, 170, 210, 250],
+      "BaseDamageInitial": [25, 35, 45, 55, 65, 75, 85],
+      "BaseDamageSubsequent": [0, 5, 10, 15, 20, 25, 30],
+      "MaxRetaliation": [7, 7, 7, 7, 7, 7, 7]
+     },
+     "calculations": {
+      "TotalShield": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseShield",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalMS": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 0.1,
+         "mEndValue": 0.3,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mCoefficient": 0.0004,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "InitialDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamageInitial",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "SubsequentDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamageSubsequent",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.05,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_MelW_Tooltip",
+      "nameKey": "Spell_MelW_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "Cost", "BaseShield", "BaseDamageInitial", "BaseDamageSubsequent"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mSpellTags": ["Trait_ProjectileDestruction", "PositiveEffect_Boon", "Trait_Shield"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2_Idle"
+    },
+    "MelWRetaliationMis1": {
+     "script": "MelWRetaliationMis1",
+     "name": null,
+     "cooldown": [0, 12, 11, 10, 9, 8, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 14.8,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mDoesntBreakChannels": true,
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedSplineMovement",
+      "speed": 3000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "MelWRetaliationMis2": {
+     "script": "MelWRetaliationMis2",
+     "name": null,
+     "cooldown": [0, 12, 11, 10, 9, 8, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 14.8,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mDoesntBreakChannels": true,
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedSplineMovement",
+      "speed": 3000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "MelWRetaliationMis3": {
+     "script": "MelWRetaliationMis3",
+     "name": null,
+     "cooldown": [0, 12, 11, 10, 9, 8, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 14.8,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mDoesntBreakChannels": true,
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedSplineMovement",
+      "speed": 3000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "MelWRetaliationMis4": {
+     "script": "MelWRetaliationMis4",
+     "name": null,
+     "cooldown": [0, 12, 11, 10, 9, 8, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 14.8,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mDoesntBreakChannels": true,
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedSplineMovement",
+      "speed": 3000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "MelWRetaliationMis5": {
+     "script": "MelWRetaliationMis5",
+     "name": null,
+     "cooldown": [0, 12, 11, 10, 9, 8, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 14.8,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mDoesntBreakChannels": true,
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedSplineMovement",
+      "speed": 3000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "MelWAbsorbMis": {
+     "script": "MelWAbsorbMis",
+     "name": null,
+     "cooldown": [0, 12, 11, 10, 9, 8, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 14.8,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "MelWSpeed": {
+     "script": "MelWSpeed",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "MelE",
+   "ability": "MelEAbility",
+   "spells": {
+    "MelE": {
+     "script": "MelE",
+     "name": "Solar Snare",
+     "cooldown": [11, 11, 10.5, 10, 9.5, 9, 9],
+     "cost": [0, 40, 50, 60, 70, 80, 90],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [],
+     "dataValues": {
+      "RootDurationMin": [0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05],
+      "RootDurationMax": [1.45, 1.6, 1.75, 1.9, 2.05, 2.2, 2.35],
+      "BaseDamage": [15, 60, 105, 150, 195, 240, 285],
+      "BaseAreaDamage": [4, 16, 28, 40, 52, 64, 76],
+      "AreaAPRatio": [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08],
+      "AreaSlowAmount": [0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45],
+      "AreaSlowDuration": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "MinionMod": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "MaxAreaRadius": [230, 230, 230, 230, 230, 230, 230],
+      "TimeToMaxRadius": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "AreaTicksPerSecond": [8, 8, 8, 8, 8, 8, 8],
+      "DoTDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.7,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "AreaDamagePerSecond": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseAreaDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "AreaAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MinionModTooltip": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mSubparts": [
+          {
+           "mNumber": 1,
+           "__type": "NumberCalculationPart"
+          },
+          {
+           "mPart1": {
+            "mNumber": -1,
+            "__type": "NumberCalculationPart"
+           },
+           "mPart2": {
+            "mDataValue": "MinionMod",
+            "__type": "NamedDataValueCalculationPart"
+           },
+           "__type": "ProductOfSubPartsCalculationPart"
+          }
+         ],
+         "__type": "SumOfSubPartsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_MelE_Tooltip",
+      "nameKey": "Spell_MelE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "BaseAreaDamage", "Cooldown", "Cost", "AreaSlowAmount", "RootDurationMax"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0.25,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 150,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_DoT", "Trait_Ranged_Piercing", "Trait_AoE", "Trait_ImmobilizingCCSpell"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1100,
+      "travelTime": null,
+      "width": 70
+     }
+    },
+    "MelESlow": {
+     "script": "MelESlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "MelR",
+   "ability": "MelRAbility",
+   "spells": {
+    "MelR": {
+     "script": "MelR",
+     "name": "Golden Eclipse",
+     "cooldown": [150, 120, 90, 60, 30, 15, 10],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "BasePassiveStackDamage": [2, 3, 4, 5, 6, 7, 8],
+      "BasePassiveFlatDamage": [50, 60, 70, 80, 90, 100, 110],
+      "BaseUltStackDamage": [1, 4, 7, 10, 13, 16, 19],
+      "BaseUltFlatDamage": [50, 125, 200, 275, 350, 425, 500],
+      "DisintegrateDelay": [0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9],
+      "FlatMinionMod": [0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55]
+     },
+     "calculations": {
+      "PassiveStackDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BasePassiveStackDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.0075,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "PassiveFlatDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BasePassiveFlatDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "UltStackDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseUltStackDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.04,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "UltFlatDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseUltFlatDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.3,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_MelR_Tooltip",
+      "nameKey": "Spell_MelR_Name",
+      "costKey": null,
+      "levelUp": ["BaseUltFlatDamage", "BaseUltStackDamage", "Cooldown", "BasePassiveFlatDamage", "BasePassiveStackDamage"]
+     },
+     "mCastTime": 0.75,
+     "spellTotalTime": 0.75,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 6146,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "P": {
+   "root": "MelPassive",
+   "ability": "MelPassiveAbility",
+   "spells": {
+    "MelPassive": {
+     "script": "MelPassive",
+     "name": "Searing Brilliance",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "OverwhelmDuration": [5, 5, 5, 5, 5, 5, 5],
+      "BonusAttackDuration": [5, 5, 5, 5, 5, 5, 5],
+      "PassiveBonusMissiles": [3, 3, 3, 3, 3, 3, 3],
+      "MaxPassiveBonusMissiles": [9, 9, 9, 9, 9, 9, 9]
+     },
+     "calculations": {
+      "PassiveBonusMissileDamage": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 4,
+         "mEndValue": 30,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mCoefficient": 0.04,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_MelPassive_Tooltip",
+      "nameKey": "Spell_MelPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "MelPassiveBonusMissileLeft": {
+     "script": "MelPassiveBonusMissileLeft",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 3000,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6826,
+     "mDoesntBreakChannels": true,
+     "mCanMoveWhileChanneling": true,
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedSplineMovement",
+      "speed": 5000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "MelPassiveBonusMissileRight": {
+     "script": "MelPassiveBonusMissileRight",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 3000,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6826,
+     "mDoesntBreakChannels": true,
+     "mCanMoveWhileChanneling": true,
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedSplineMovement",
+      "speed": 5000,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": 8414464,
+ "id": 800,
+ "roles": ["mage", "support"]
+}

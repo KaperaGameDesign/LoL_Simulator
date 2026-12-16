@@ -1,0 +1,1066 @@
+{
+ "alias": "Thresh",
+ "name": "Thresh",
+ "stats": {
+  "hp": {
+   "base": 620,
+   "perLevel": 120
+  },
+  "hpRegen": {
+   "base": 1.4,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 54,
+   "perLevel": 2.2
+  },
+  "armor": {
+   "base": 33,
+   "perLevel": 0
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.55
+  },
+  "resource": {
+   "type": 0,
+   "base": 274,
+   "perLevel": 44,
+   "regen": 1.2,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 330,
+  "attackRange": 450,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 3.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.060417,
+   "mAttackDelayCastOffsetPercentAttackSpeedRatio": 0.25,
+   "mAttackProbability": 1
+  },
+  "extra": [
+   {
+    "mAttackName": "ThreshBasicAttack2"
+   },
+   {
+    "mAttackName": "ThreshBasicAttack1L"
+   },
+   {
+    "mAttackName": "ThreshBasicAttack1M"
+   },
+   {
+    "mAttackName": "ThreshBasicAttack1S"
+   },
+   {
+    "mAttackName": "ThreshBasicAttack1SFast"
+   },
+   {
+    "mAttackName": "ThreshBasicAttack2L"
+   },
+   {
+    "mAttackName": "ThreshBasicAttack2M"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.060417,
+    "mAttackDelayCastOffsetPercentAttackSpeedRatio": 0.25,
+    "mAttackName": "ThreshBasicAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "ThreshBasicAttack": {
+   "script": "ThreshBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "mCastTime": 0.25,
+   "spellCastTime": 0.4236,
+   "castFrame": 11.5,
+   "missileSpeed": 1000,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 512,
+   "mAnimationName": "Attack1_LONG"
+  },
+  "ThreshBasicAttack1M": {
+   "script": "ThreshBasicAttack1M",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4236,
+   "castFrame": 12.5,
+   "missileSpeed": 1000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 512,
+   "mAnimationName": "Attack1_MID_BASE"
+  },
+  "ThreshBasicAttack1S": {
+   "script": "ThreshBasicAttack1S",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4236,
+   "castFrame": 11.5,
+   "missileSpeed": 1000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 512,
+   "mAnimationName": "Attack1_SHORT_BASE"
+  },
+  "ThreshBasicAttack2S": {
+   "script": "ThreshBasicAttack2S",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4236,
+   "castFrame": 11.5,
+   "missileSpeed": 1000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 512,
+   "mAnimationName": "Attack2_SHORT_BASE"
+  },
+  "ThreshBasicAttack2M": {
+   "script": "ThreshBasicAttack2M",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4236,
+   "castFrame": 12.5,
+   "missileSpeed": 1000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 512,
+   "mAnimationName": "Attack2_MID_BASE"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "ThreshQ",
+   "ability": "ThreshQAbility",
+   "spells": {
+    "ThreshQ": {
+     "script": "ThreshQ",
+     "name": "Death Sentence",
+     "cooldown": [19, 19, 16.5, 14, 11.5, 9, 9],
+     "cost": [0, 70, 70, 70, 70, 70, 70],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [50, 100, 150, 200, 250, 300, 350],
+      "APRatio": [0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9],
+      "TauntLength": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "SlowPercent": [75, 75, 75, 75, 75, 75, 75],
+      "HitBonusCooldown": [2, 2, 2, 2, 2, 2, 2]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [100, 100, 100, 100, 100, 100, 100],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [75, 75, 75, 75, 75, 75, 75],
+      [12, 12, 12, 12, 12, 12, 12],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_ThreshQ_Tooltip",
+      "nameKey": "Spell_ThreshQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "mCastTime": 0.5,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 10.5,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_SignatureSpell", "Trait_Ranged_StopsFirstHit"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": ""
+    },
+    "ThreshQInternal": {
+     "script": "ThreshQInternal",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [0.75, 1, 1.25, 1.5, 1.75, 2, 2.25],
+      [50, 80, 110, 140, 170, 200, 230],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.5,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 10.5,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1_IN"
+    },
+    "ThreshQLeap": {
+     "script": "ThreshQLeap",
+     "name": "Deathly Leap",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [30, 60, 90, 120, 150, 180, 210],
+      [0.75, 1, 1.25, 1.5, 1.75, 2, 2.25],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_ThreshQLeap_Tooltip",
+      "nameKey": "Spell_ThreshQLeap_Name",
+      "costKey": "Spell_Cost_Empty",
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_FreeRecast"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": ""
+    },
+    "ThreshQMissile": {
+     "script": "ThreshQMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [30, 60, 90, 120, 150, 180, 210],
+      [1.75, 2, 2.25, 2.5, 2.75, 3, 3.25],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1900,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 70,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1900,
+      "travelTime": null,
+      "width": 70
+     }
+    },
+    "ThreshQPullMissile": {
+     "script": "ThreshQPullMissile",
+     "name": null,
+     "cooldown": [7.5, 7, 6.5, 6, 5.5, 5, 5],
+     "cost": [],
+     "castRange": [2000, 2000, 2000, 2000, 2000, 2000, 2000],
+     "castRadius": [220, 220, 220, 220, 220, 220, 220],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [35, 75, 115, 155, 195, 235, 275],
+      [0, 20, 40, 60, 80, 100, 120],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 85,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1000,
+      "travelTime": null,
+      "width": 85
+     }
+    },
+    "ThreshQSelfRoot": {
+     "script": "ThreshQSelfRoot",
+     "name": null,
+     "cooldown": [14, 14, 14, 14, 14, 14, 14],
+     "cost": [0, 80, 90, 100, 110, 120, 130],
+     "castRange": [625, 625, 625, 625, 625, 625, 625],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2],
+      [25, 60, 95, 130, 165, 200, 235],
+      [4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.2419,
+     "castFrame": 7.5,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "W": {
+   "root": "ThreshW",
+   "ability": "ThreshWAbility",
+   "spells": {
+    "ThreshW": {
+     "script": "ThreshW",
+     "name": "Dark Passage",
+     "cooldown": [21, 21, 20, 19, 18, 17, 16],
+     "cost": [0, 50, 55, 60, 65, 70, 75],
+     "castRange": [950, 950, 950, 950, 950, 950, 950],
+     "castRadius": [350, 350, 350, 350, 350, 350, 350],
+     "dataValues": {
+      "ShieldPerSoul": [2, 2, 2, 2, 2, 2, 2],
+      "LanternDuration": [6, 6, 6, 6, 6, 6, 6],
+      "BaseShieldValue": [30, 50, 70, 90, 110, 130, 150],
+      "ShieldDuration": [4, 4, 4, 4, 4, 4, 4]
+     },
+     "calculations": {
+      "TotalShield": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseShieldValue",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mBuffName": "{5fbfbf13}",
+         "mIconKey": "%i:threshScalingIcon%",
+         "mDataValue": "ShieldPerSoul",
+         "__type": "BuffCounterByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [1, 1, 1, 1, 1, 1, 1],
+      [2, 2, 2, 2, 2, 2, 2],
+      [],
+      [6, 6, 6, 6, 6, 6, 6],
+      [4, 4, 4, 4, 4, 4, 4],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_ThreshW_Tooltip",
+      "nameKey": "Spell_ThreshW_Name",
+      "costKey": null,
+      "levelUp": ["BaseShieldValue", "Cooldown", "Cost"]
+     },
+     "castFrame": 7.5,
+     "missileSpeed": 150,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mSpellTags": ["PositiveEffect_Boon", "Trait_Shield", "Trait_Target_Area", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "ThreshWLanternOut": {
+     "script": "ThreshWLanternOut",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [225, 225, 225, 225, 225, 225, 225],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 800,
+     "mCastType": 1,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23567,
+     "mAnimationName": "Spell2",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.5,
+      "width": 120
+     }
+    },
+    "ThreshWLanternReturn": {
+     "script": "ThreshWLanternReturn",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+     "castRadius": [225, 225, 225, 225, 225, 225, 225],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23567,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.85,
+      "width": 120
+     }
+    },
+    "ThreshWLanternVisibility": {
+     "script": "ThreshWLanternVisibility",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ThreshWShield": {
+     "script": "ThreshWShield",
+     "name": null,
+     "cooldown": [],
+     "cost": [0, 70, 80, 90, 100, 110, 120],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [40, 80, 120, 160, 200, 240, 280],
+      [5, 14, 23, 32, 41, 50, 59],
+      [5, 5, 5, 5, 5, 5, 5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 3.48,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 65,
+     "mSpellTags": ["PositiveEffect_Boon"],
+     "mAnimationName": "Spell3"
+    }
+   }
+  },
+  "E": {
+   "root": "ThreshE",
+   "ability": "ThreshEAbility",
+   "spells": {
+    "ThreshE": {
+     "script": "ThreshE",
+     "name": "Flay",
+     "cooldown": [13, 13, 12.25, 11.5, 10.75, 10, 9.25],
+     "cost": [0, 60, 65, 70, 75, 80, 85],
+     "castRange": [20000, 20000, 20000, 20000, 20000, 20000, 20000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "PassiveADRatioTT": [0.6, 0.9, 1.2, 1.5, 1.8, 2.1, 2.4],
+      "PassiveADRatio": [60, 90, 120, 150, 180, 210, 240],
+      "APRatio": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "ActiveBaseDamage": [20, 65, 110, 155, 200, 245, 290],
+      "ActiveSlowPercentage": [20, 20, 25, 30, 35, 40, 45],
+      "SlowDuration": [1, 1, 1, 1, 1, 1, 1],
+      "PassiveDmgPerSoul": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "DmgPerSoul": [1.7, 1.7, 1.7, 1.7, 1.7, 1.7, 1.7],
+      "FullChargeDuration": [10, 10, 10, 10, 10, 10, 10],
+      "Icon1ThresholdPercentage": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "Icon2ThresholdPercentage": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "Icon3ThresholdPercentage": [0.975, 0.975, 0.975, 0.975, 0.975, 0.975, 0.975]
+     },
+     "calculations": {
+      "PAttackDamageMin": {
+       "DamageType": 1,
+       "mFormulaParts": [
+        {
+         "mBuffName": "{5fbfbf13}",
+         "mIconKey": "%i:threshScalingIcon%",
+         "mCoefficient": 1.7,
+         "__type": "BuffCounterByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "PAttackDamageMax": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mBuffName": "{5fbfbf13}",
+         "mIconKey": "%i:threshScalingIcon%",
+         "mCoefficient": 1.7,
+         "__type": "BuffCounterByCoefficientCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "PassiveADRatioTT",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "ActiveBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [75, 75, 120, 165, 210, 255, 300],
+      [20, 20, 25, 30, 35, 40, 45],
+      [80, 80, 110, 140, 170, 200, 225],
+      [1, 1, 1, 1, 1, 1, 1],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [1.7, 1.7, 1.7, 1.7, 1.7, 1.7, 1.7],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_ThreshE_Tooltip",
+      "nameKey": "Spell_ThreshE_Name",
+      "costKey": null,
+      "levelUp": ["PassiveADRatio", "ActiveBaseDamage", "ActiveSlowPercentage", "Cost", "Cooldown"]
+     },
+     "spellCastTime": 0.3889,
+     "spellTotalTime": 1.3334,
+     "castFrame": 30,
+     "missileSpeed": 1100,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_KnockBack", "Trait_Melee_SmallWindup", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "ThreshEMissile1": {
+     "script": "ThreshEMissile1",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1075, 1075, 1075, 1075, 1075, 1075, 1075],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [75, 250, 425, 600, 0, 0, 175],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.375,
+     "spellTotalTime": 1.5,
+     "castFrame": 16,
+     "missileSpeed": 2000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 110,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": 110
+     }
+    },
+    "ThreshEPassive": {
+     "script": "ThreshEPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ThreshEPassive1": {
+     "script": "ThreshEPassive1",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ThreshEPassive2": {
+     "script": "ThreshEPassive2",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ThreshEPassive3": {
+     "script": "ThreshEPassive3",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ThreshEPassive4": {
+     "script": "ThreshEPassive4",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ThreshEStun": {
+     "script": "ThreshEStun",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "ThreshRPenta",
+   "ability": "ThreshRPentaAbility",
+   "spells": {
+    "ThreshRPenta": {
+     "script": "ThreshRPenta",
+     "name": "The Box",
+     "cooldown": [120, 120, 100, 80, 80, 80, 80],
+     "cost": [0, 100, 100, 100, 100, 100, 0],
+     "castRange": [850, 850, 850, 850, 850, 850, 850],
+     "castRadius": [400, 400, 400, 400, 400, 400, 400],
+     "dataValues": {
+      "ThreshRCageRadius": [400, 400, 400, 400, 400, 400, 400],
+      "ThreshRWallThickness": [30, 30, 30, 30, 30, 30, 30],
+      "ThreshRWallLength": [470.227997, 470.227997, 470.227997, 470.227997, 470.227997, 470.227997, 470.227997],
+      "APRatio": [1, 1, 1, 1, 1, 1, 1],
+      "Damage": [50, 200, 350, 500, 650, 800, 950],
+      "SlowDuration": [2, 2, 2, 2, 2, 2, 2],
+      "SlowAmount": [99, 99, 99, 99, 99, 99, 99],
+      "WallDuration": [4, 4, 4, 4, 4, 4, 4]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [2, 2, 2, 2, 2, 2, 2],
+      [99, 99, 99, 99, 99, 99, 99],
+      [4, 4, 4, 4, 4, 4, 4],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_ThreshRPenta_Tooltip",
+      "nameKey": "Spell_ThreshRPenta_Name",
+      "costKey": null,
+      "levelUp": ["Damage", "Cooldown"]
+     },
+     "mCastTime": 0.45,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 15,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "P": {
+   "root": "ThreshPassiveSouls",
+   "ability": "ThreshPassiveSoulsAbility",
+   "spells": {
+    "ThreshPassiveSouls": {
+     "script": "ThreshPassiveSouls",
+     "name": "Damnation",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "StatValuePerSoul": [1, 1, 1, 1, 1, 1, 1],
+      "SoulsToGainOnPickUp": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "CurrentSoulBonus": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mBuffName": "{5fbfbf13}",
+         "mIconKey": "%i:threshScalingIcon%",
+         "mDataValue": "StatValuePerSoul",
+         "__type": "BuffCounterByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ThreshPassiveSouls_Tooltip",
+      "nameKey": "Spell_ThreshPassiveSouls_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ThreshPassiveSoulsGain": {
+     "script": "ThreshPassiveSoulsGain",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 412,
+ "roles": ["support", "tank"]
+}

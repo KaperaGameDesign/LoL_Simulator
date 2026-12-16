@@ -1,0 +1,33 @@
+{
+  "source": "item:3153",
+  "procs": [
+    {
+      "name": "Mist's Edge",
+      "on": "hit",
+      "do": [
+        {
+          "damage": {
+            "mul": [
+              {
+                "ranged": [
+                  {
+                    "data": "MeleeValue"
+                  },
+                  {
+                    "data": "RangedValue"
+                  }
+                ]
+              },
+              {
+                "var": "targetHp"
+              }
+            ]
+          },
+          "damageType": "physical",
+          "onHit": true
+        }
+      ],
+      "basis": "tooltip; items_runes.md (HP before the hit, scaled by on-hit effectiveness)"
+    }
+  ]
+}

@@ -1,0 +1,707 @@
+{
+ "alias": "Nidalee",
+ "name": "Nidalee",
+ "stats": {
+  "hp": {
+   "base": 610,
+   "perLevel": 109
+  },
+  "hpRegen": {
+   "base": 1.2,
+   "perLevel": 0.12
+  },
+  "ad": {
+   "base": 58,
+   "perLevel": 3.5
+  },
+  "armor": {
+   "base": 32,
+   "perLevel": 5
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.45
+  },
+  "resource": {
+   "type": 0,
+   "base": 295,
+   "perLevel": 45,
+   "regen": 1.2,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 335,
+  "attackRange": 525,
+  "attackSpeed": {
+   "base": 0.638,
+   "ratio": 0.638,
+   "perLevelPercent": 3.22
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.15,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.15,
+    "mAttackProbability": 0.5,
+    "mAttackName": "NidaleeBasicAttack2"
+   },
+   {
+    "mAttackDelayCastOffsetPercent": -0.15,
+    "mAttackName": "NidaleeCougarBasicAttack"
+   },
+   {
+    "mAttackDelayCastOffsetPercent": -0.15,
+    "mAttackName": "NidaleeCougarBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.15,
+    "mAttackName": "NidaleeCritAttack"
+   },
+   {
+    "mAttackName": "NidaleeCougarCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "NidaleeBasicAttack2": {
+   "script": "NidaleeBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3821,
+   "castFrame": 17.995001,
+   "missileSpeed": 2500,
+   "mCastType": 1,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "NidaleeCougarBasicAttack": {
+   "script": "NidaleeCougarBasicAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [125, 125, 125, 125, 125, 125, 125],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 9,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  },
+  "NidaleeCougarCritAttack": {
+   "script": "NidaleeCougarCritAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [125, 125, 125, 125, 125, 125, 125],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 9,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  },
+  "NidaleeCritAttack": {
+   "script": "NidaleeCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3821,
+   "castFrame": 6.23,
+   "missileSpeed": 2500,
+   "mCastType": 1,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "NidaleeBasicAttack": {
+   "script": "NidaleeBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3821,
+   "castFrame": 18.290001,
+   "missileSpeed": 2500,
+   "mCastType": 1,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "NidaleeCougarBasicAttack2": {
+   "script": "NidaleeCougarBasicAttack2",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [125, 125, 125, 125, 125, 125, 125],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 9,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "JavelinToss",
+   "ability": "JavelinTossAbility",
+   "spells": {
+    "JavelinToss": {
+     "script": "JavelinToss",
+     "name": "Javelin Toss / Takedown",
+     "cooldown": [6, 6, 6, 6, 6, 6, 6],
+     "cost": [0, 50, 55, 60, 65, 70, 75],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {
+      "TooltipCougarMinimumDamage": [-20, 5, 30, 55, 80, 105, 130],
+      "SpearMinimumAPRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "SpearMinimumDamage": [50, 70, 90, 110, 130, 150, 170],
+      "SpearMaximumDamage": [162.5, 227.5, 292.5, 357.5, 422.5, 487.5, 552.5],
+      "DamageMulti": [3.25, 3.25, 3.25, 3.25, 3.25, 3.25, 3.25],
+      "RangeThreshold": [525, 525, 525, 525, 525, 525, 525]
+     },
+     "calculations": {
+      "HumanMinimumDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "SpearMinimumDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "SpearMinimumAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "HumanMaximumDamage": {
+       "mMultiplier": {
+        "mDataValue": "DamageMulti",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "HumanMinimumDamage",
+       "__type": "GameCalculationModified"
+      },
+      "{38f95809}": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "TooltipCougarMinimumDamage",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [50, 70, 90, 110, 130, 150, 170],
+      [150, 227.5, 292.5, 357.5, 422.5, 487.5, 555],
+      [],
+      [],
+      [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      [1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2],
+      [525, 525, 525, 525, 525, 525, 525],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_JavelinToss_Tooltip",
+      "nameKey": "Spell_JavelinToss_Name",
+      "costKey": null,
+      "levelUp": ["SpearMinimumDamage", "SpearMaximumDamage", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1300,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 40,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Ranged_StopsFirstHit"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1300,
+      "travelTime": null,
+      "width": 40
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "Bushwhack",
+   "ability": "BushwhackAbility",
+   "spells": {
+    "Bushwhack": {
+     "script": "Bushwhack",
+     "name": "Bushwhack / Pounce",
+     "cooldown": [14, 13, 12, 11, 10, 9, 9],
+     "cost": [0, 30, 35, 40, 45, 50, 55],
+     "castRange": [900, 900, 900, 900, 900, 900, 900],
+     "castRadius": [80, 80, 80, 80, 80, 80, 80],
+     "dataValues": {
+      "ModesBonusMaxTraps": [],
+      "DotDuration": [4, 4, 4, 4, 4, 4, 4],
+      "BaseDamagePerTick": [0, 10, 20, 30, 40, 50, 60],
+      "TrapLifetime": [120, 120, 120, 120, 120, 120, 120],
+      "TotalFlatDamage": [0, 40, 80, 120, 160, 200, 240]
+     },
+     "calculations": {
+      "MaxTraps": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 4,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": 2,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": 2,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": 2,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        },
+        {
+         "mDataValue": "ModesBonusMaxTraps",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "DamagePerSecond": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamagePerTick",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.05,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [],
+      [4, 4, 4, 4, 4, 4, 4],
+      [14, 13, 12, 11, 10, 9, 9],
+      [0, 10, 20, 30, 40, 50, 60],
+      [120, 120, 120, 120, 120, 120, 120],
+      [0, 40, 80, 120, 160, 200, 240],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_Bushwhack_Tooltip",
+      "nameKey": "Spell_Bushwhack_Name",
+      "costKey": null,
+      "levelUp": ["TotalFlatDamage", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1450,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoRechargeTime": [-1, -1, -1, -1, -1, -1, -1],
+     "mMaxAmmo": [0, 0, 0, 0, 0, 0, 0],
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mSpellTags": ["Trait_Trap", "Trait_DamageAbility", "Trait_DoT", "Trait_AttackBuff_Duration", "Trait_Target_Area", "Trait_Low_Damage"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "BushwhackDamage": {
+     "script": "BushwhackDamage",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "PrimalSurge",
+   "ability": "PrimalSurgeAbility",
+   "spells": {
+    "PrimalSurge": {
+     "script": "PrimalSurge",
+     "name": "Primal Surge / Swipe",
+     "cooldown": [12, 12, 12, 12, 12, 12, 12],
+     "cost": [0, 50, 55, 60, 65, 70, 75],
+     "castRange": [900, 900, 900, 900, 900, 900, 900],
+     "castRadius": [350, 350, 350, 350, 350, 350, 350],
+     "dataValues": {
+      "BaseHeal": [25, 50, 75, 100, 125, 150, 175],
+      "MaxHealMult": [1, 1, 1, 1, 1, 1, 1],
+      "MaxHealThreshold": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05],
+      "BonusAS": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7],
+      "ASDuration": [7, 7, 7, 7, 7, 7, 7]
+     },
+     "calculations": {
+      "TotalHealing": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseHeal",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.35,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxHealing": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mDataValue": "MaxHealMult",
+          "__type": "NamedDataValueCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalHealing",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_PrimalSurge_Tooltip",
+      "nameKey": "Spell_PrimalSurge_Name",
+      "costKey": null,
+      "levelUp": ["BaseHeal", "BonusAS", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mSpellTags": ["PositiveEffect_Boon", "Trait_ActiveHeal"],
+     "mAnimationName": "Spell3"
+    }
+   }
+  },
+  "R": {
+   "root": "AspectOfTheCougar",
+   "ability": "AspectOfTheCougarAbility",
+   "spells": {
+    "AspectOfTheCougar": {
+     "script": "AspectOfTheCougar",
+     "name": "Aspect Of The Cougar",
+     "cooldown": [3, 3, 3, 3, 3, 3, 3],
+     "cost": [],
+     "castRange": [20, 20, 20, 20, 20, 20, 20],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "PassivePercentMS": [10, 10, 10, 10, 10, 10, 10],
+      "TakedownBaseDamage": [-20, 5, 30, 55, 80, 105, 130],
+      "TakedownADRatio": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "TakedownAPRatio": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "TakedownDamageAmp": [0.75, 1, 1.25, 1.5, 1.75, 2, 2.25],
+      "PounceCooldown": [3.5, 3, 2.5, 2, 1.5, 1.5, 1.5],
+      "PounceDamage": [10, 50, 90, 130, 170, 210, 250],
+      "PounceADRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "PounceAPRatio": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "SwipeDamage": [10, 70, 130, 190, 250, 310, 370],
+      "SwipeADRatio": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      "SwipeAPRatio": [0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55]
+     },
+     "calculations": {
+      "TotalPounceDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "PounceDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "PounceADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "PounceAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalSwipeDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "SwipeDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "SwipeADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "SwipeAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalTakedownDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "TakedownBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "TakedownADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "TakedownAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [6, 6, 6, 6, 6, 6, 6],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_AspectOfTheCougar_Tooltip",
+      "nameKey": "Spell_AspectOfTheCougar_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["TakedownBaseDamage", "TakedownDamageAmp", "PounceDamage", "SwipeDamage", "PounceCooldown"]
+     },
+     "spellCastTime": 0.5287,
+     "missileSpeed": 943.799988,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_Transformation", "Trait_Ultimate", "Trait_RecastOrReplaceSpell"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "P": {
+   "root": "NidaleePassiveHunt",
+   "ability": "NidaleePassiveHuntAbility",
+   "spells": {
+    "NidaleePassiveHunt": {
+     "script": "NidaleePassiveHunt",
+     "name": "Prowl",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [1400, 1400, 1400, 1400, 1400, 1400, 1400],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_NidaleePassiveHunt_Tooltip",
+      "nameKey": "game_character_passiveName_Nidalee",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "NidaleePassiveHunted": {
+     "script": "NidaleePassiveHunted",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "NidaleePassiveHunting": {
+     "script": "NidaleePassiveHunting",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "BrushPassive": {
+     "script": "BrushPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged", "Melee"],
+ "flags": null,
+ "id": 76,
+ "roles": ["assassin", "mage"]
+}

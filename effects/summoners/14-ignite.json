@@ -1,0 +1,15 @@
+{
+  "activeRange": "summoner",
+  "source": "summoner:14",
+  "procs": [
+    {
+      "name": "Ignite",
+      "on": "active",
+      "cooldown": {"data": "Cooldown"},
+      "do": [{"dot": "burn", "perSecond": {"calc": "DamagePerSecond"}, "duration": {"data": "DotDuration"}, "tick": 1, "damageType": "true"}],
+      "note": "true damage over 5 s, one tick per second (the engine's first DoT tick comes 0.1 s after the cast)",
+      "basis": "tooltip"
+    }
+  ],
+  "notModeled": ["Grievous Wounds (the target does not heal)", "vision of the target"]
+}

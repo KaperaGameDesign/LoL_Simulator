@@ -1,0 +1,32 @@
+{
+  "source": "item:3181",
+  "procs": [
+    {
+      "name": "Skipper",
+      "on": "hit",
+      "when": [
+        {
+          "repeat": false
+        },
+        {
+          "every": 5,
+          "id": "attacks",
+          "window": {
+            "data": "SkipperStackDuration"
+          }
+        }
+      ],
+      "do": [
+        {
+          "damage": {
+            "calc": "MaxStackDamage"
+          },
+          "damageType": "physical",
+          "lifeSteal": true
+        }
+      ],
+      "basis": "tooltip; formula",
+      "note": "every fifth hit on a champion within 10 s of each other (Rageblade's extra on-hit not counted); proc damage that benefits from life steal (📖 wiki)"
+    }
+  ]
+}

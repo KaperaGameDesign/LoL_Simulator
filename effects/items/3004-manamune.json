@@ -1,0 +1,42 @@
+{
+  "source": "item:3004",
+  "controls": [
+    {
+      "id": "charged",
+      "type": "number",
+      "label": "Charged mana (transforms at max)",
+      "default": 0,
+      "max": {
+        "data": "MaxMana"
+      },
+      "step": {
+        "data": "ManaPerCharge"
+      },
+      "uiDefault": 0
+    }
+  ],
+  "transform": {
+    "into": 3042,
+    "control": "charged"
+  },
+  "effects": [
+    {
+      "name": "Manaflow: charged mana",
+      "mode": "flat",
+      "stat": "mana",
+      "value": {
+        "var": "charged"
+      },
+      "basis": "tooltip"
+    },
+    {
+      "name": "Awe: AD from mana",
+      "mode": "convert",
+      "stat": "ad",
+      "value": {
+        "calc": "BonusADFromMana"
+      },
+      "basis": "tooltip"
+    }
+  ]
+}

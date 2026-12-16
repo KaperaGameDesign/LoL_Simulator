@@ -1,0 +1,58 @@
+{
+  "source": "item:3179",
+  "controls": [
+    {
+      "id": "unseen",
+      "combat": true,
+      "assume": true,
+      "type": "toggle",
+      "label": "Unseen before the fight (Nightstalker ready)",
+      "default": false
+    }
+  ],
+  "procs": [
+    {
+      "name": "Nightstalker",
+      "on": "hit",
+      "when": [
+        {
+          "tag": "BasicAttack"
+        },
+        {
+          "repeat": false
+        },
+        {
+          "stacksAtLeast": [
+            "nightstalker",
+            1
+          ]
+        }
+      ],
+      "do": [
+        {
+          "damage": {
+            "calc": "ProcDamage"
+          },
+          "damageType": "true",
+          "onHit": true
+        },
+        {
+          "stacks": "nightstalker",
+          "add": -1,
+          "max": 1,
+          "duration": {
+            "data": "AttackReadyDuration"
+          },
+          "control": "unseen",
+          "timeline": "buff",
+          "label": "Nightstalker ready"
+        }
+      ],
+      "note": "after 1 s unseen, the next basic attack on a champion deals 50 + 1.5 per lethality true damage; it stays ready 4 s after an enemy sees you, so the fight (where the target sees you) has 4 s to use it (📖 wiki)",
+      "basis": "tooltip"
+    }
+  ],
+  "notModeled": [
+    "Blackout (wards)"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "source": "champion:Swain",
+  "spell": "P",
+  "controls": [
+    {
+      "id": "fragments",
+      "label": "Soul Fragments",
+      "type": "number",
+      "default": 0,
+      "uiDefault": 0,
+      "max": 300
+    }
+  ],
+  "effects": [
+    {
+      "name": "Ravenous Flock: maximum health",
+      "mode": "flat",
+      "stat": "hp",
+      "value": {
+        "mul": [
+          {
+            "data": "HealthIncrement"
+          },
+          {
+            "var": "fragments"
+          }
+        ]
+      },
+      "basis": "PBE Swain P, wiki"
+    }
+  ],
+  "notModeled": [
+    "Soul Fragments from dying champions"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "source": "item:6698",
+  "activeRange": {"data":"ActiveRadius"},
+  "procs": [
+    {
+      "name": "Heretical Cleave",
+      "on": "active",
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "do": [
+        {
+          "busy": {
+            "var": "attackWindup"
+          }
+        },
+        {
+          "damage": {
+            "calc": "SlashDamageBase"
+          },
+          "damageType": "physical",
+          "delay": {
+            "var": "attackWindup"
+          }
+        },
+        {
+          "damage": {
+            "calc": "SlashDamageBase"
+          },
+          "damageType": "physical",
+          "delay": {
+            "var": "attackWindup"
+          },
+          "other": true
+        }
+      ],
+      "basis": "tooltip",
+      "note": "cast time = your attack windup (📖 wiki); does not reset the attack timer (PBE A74); single target: damage to the primary target only; SlashDamageMax (below 50% HP) is equal on this patch; area around you: the second target too"
+    },
+    {
+      "name": "Cleave",
+      "on": "hit",
+      "when": [
+        {
+          "tag": "BasicAttack"
+        }
+      ],
+      "do": [
+        {
+          "damage": {
+            "calc": "CleaveDamage"
+          },
+          "damageType": "physical",
+          "tags": [
+            "AOE"
+          ],
+          "other": true
+        }
+      ],
+      "note": "basic attacks deal 40% (melee) / 20% (ranged) AD to other enemies near the target: the second target (📖 wiki Tiamat: proc damage, no spell effects)",
+      "basis": "tooltip"
+    }
+  ],
+  "secondTarget": true
+}

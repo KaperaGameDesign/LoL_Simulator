@@ -1,0 +1,17 @@
+{
+  "source": "item:3147",
+  "amps": [
+    {
+      "name": "Madness",
+      "value": {
+        "min": [
+          {"data": "DamageIncreaseMax"},
+          {"mul": [{"data": "DamageIncreasePerSecond"}, {"floor": {"var": "combatTime"}}]}
+        ]
+      },
+      "note": "like Liandry's Suffering (✔ Practice Tool: 2% steps, max 6%); not on true damage (📖 wiki). the wiki says it multiplies with other amplifiers, but the Practice Tool shows it adds (with Coup de Grace: 558 and 568, not 559 and 570)",
+      "basis": "tooltip",
+      "when": [{"damageType": ["magic", "physical"]}]
+    }
+  ]
+}

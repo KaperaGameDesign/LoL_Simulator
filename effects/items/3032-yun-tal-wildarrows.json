@@ -1,0 +1,71 @@
+{
+  "source": "item:3032",
+  "controls": [
+    {"id": "crit", "type": "number", "label": "Crit gained (%)", "default": 0, "max": {"data": "CritMax"}},
+    {"id": "champAttack", "combat": true, "type": "toggle", "label": "After attacking a champion (6 s)", "default": false}
+  ],
+  "effects": [
+    {
+      "name": "Flurry: crit gained",
+      "mode": "flat",
+      "stat": "critChance",
+      "value": {"mul": [{"var": "crit"}, 0.01]},
+      "basis": "tooltip"
+    },
+    {
+      "name": "AS after attacking a champion",
+      "mode": "flat",
+      "stat": "attackSpeed",
+      "value": {"data": "ASMod"},
+      "when": "champAttack",
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Practice Makes Lethal",
+      "on": "attack",
+      "do": [{"addToControl": "crit", "value": {"calc": "CritPerStackCalc"}, "max": {"data": "CritMax"}}],
+      "basis": "tooltip"
+    },
+    {
+      "name": "Flurry (cooldown)",
+      "on": "hit",
+      "when": [{"repeat": false}, {"onCooldown": "item:3032:flurry"}],
+      "do": [
+        {
+          "cooldownReduceBy": {
+            "add": [
+              {"data": "AACDR"},
+              {
+                "mul": [
+                  {"var": "critChance"},
+                  {"add": [{"data": "CritCDR"}, {"mul": [-1, {"data": "AACDR"}]}]}
+                ]
+              }
+            ]
+          },
+          "key": "item:3032:flurry"
+        }
+      ],
+      "note": "crits reduce it more: averaged by crit chance; on hit, also while Flurry is active (📖 wiki: the cooldown starts when the buff starts)",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Flurry",
+      "on": "attack",
+      "cooldown": {"data": "Cooldown"},
+      "cooldownKey": "item:3032:flurry",
+      "do": [
+        {"stacks": "flurry", "add": 1, "max": 1, "duration": {"data": "ASDuration"}, "control": "champAttack", "timeline": "buff"}
+      ],
+      "note": "on attack launch (📖 wiki)",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {"label": "Flurry attack speed", "value": {"data": "ASMod"}, "unit": "%", "note": "for 6 s after attacking a champion"},
+    {"label": "Flurry cooldown", "value": {"data": "Cooldown"}, "unit": "s", "note": "−1 s per hit, −2 s per critical hit"},
+    {"label": "crit per attack", "value": {"div": [{"calc": "CritPerStackCalc"}, 100]}, "unit": "%", "note": "up to 25%"}
+  ]
+}

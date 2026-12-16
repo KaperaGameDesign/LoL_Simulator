@@ -1,0 +1,959 @@
+{
+ "alias": "Lillia",
+ "name": "Lillia",
+ "stats": {
+  "hp": {
+   "base": 605,
+   "perLevel": 105
+  },
+  "hpRegen": {
+   "base": 0.5,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 61,
+   "perLevel": 3.1
+  },
+  "armor": {
+   "base": 24,
+   "perLevel": 4.5
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 1.55
+  },
+  "resource": {
+   "type": 0,
+   "base": 410,
+   "perLevel": 50,
+   "regen": 2.3,
+   "regenPerLevel": 0.19
+  },
+  "moveSpeed": 330,
+  "attackRange": 325,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 2.7
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.25,
+   "mAttackTotalTime": 1.7,
+   "mAttackProbability": 1,
+   "mAttackName": "LilliaBasicAttack1"
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0,
+    "mAttackName": "LilliaBasicAttack2"
+   },
+   {
+    "mAttackProbability": 0,
+    "mAttackName": "LilliaBasicAttack3"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackCastTime": 0.25,
+    "mAttackTotalTime": 1.7,
+    "mAttackDelayCastOffsetPercent": -0.1,
+    "mAttackName": "LilliaCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "LilliaCritAttack": {
+   "script": "LilliaCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.413,
+   "castFrame": 9,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375
+  },
+  "LilliaBasicAttack1": {
+   "script": "LilliaBasicAttack1",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.413,
+   "castFrame": 9,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375
+  },
+  "LilliaBasicAttack3": {
+   "script": "LilliaBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.413,
+   "castFrame": 6.5,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "mAnimationName": "Attack2"
+  },
+  "LilliaBasicAttack2": {
+   "script": "LilliaBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.413,
+   "castFrame": 9,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "mAnimationName": "Attack2"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "LilliaQ",
+   "ability": "LilliaQAbility",
+   "spells": {
+    "LilliaQ": {
+     "script": "LilliaQ",
+     "name": "Blooming Blows",
+     "cooldown": [4, 6, 5.5, 5, 4.5, 4, 4],
+     "cost": [0, 65, 65, 65, 65, 65, 65],
+     "castRange": [500, 500, 500, 500, 500, 500, 500],
+     "castRadius": [],
+     "dataValues": {
+      "CAST_VARS": [],
+      "MinimumRadius": [225, 225, 225, 225, 225, 225, 225],
+      "MaximumRadius": [485, 485, 485, 485, 485, 485, 485],
+      "FlatDamageBase": [25, 35, 45, 55, 65, 75, 85],
+      "FlatDamageTrue": [25, 35, 45, 55, 65, 75, 85],
+      "MinionDamageMod": [1, 1, 1, 1, 1, 1, 1],
+      "PRANCE_VARS": [],
+      "PranceDuration": [6.5, 6.5, 6.5, 6.5, 6.5, 6.5, 6.5],
+      "PranceMaxStacks": [4, 4, 4, 4, 4, 4, 4],
+      "PranceFalloffTime": [1, 1, 1, 1, 1, 1, 1],
+      "PranceBonusPerStack": [0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08],
+      "APRatio": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "FlatDamageBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "PranceSpeed": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "PranceBonusPerStack",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.0003,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "BonusTrueDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "FlatDamageTrue",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_LilliaQ_Tooltip",
+      "nameKey": "Spell_LilliaQ_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "PranceBonusPerStack", "FlatDamageBase", "FlatDamageTrue"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 15,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Melee_SmallWindup", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "LilliaQSpellPassive": {
+     "script": "LilliaQSpellPassive",
+     "name": null,
+     "cooldown": [24, 24, 22, 20, 18, 16, 14],
+     "cost": [0, 25, 25, 25, 25, 25, 25],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {
+      "DodgeDuration": [3, 3, 3, 3, 3, 3, 3],
+      "MSDuration": [3, 3, 3, 3, 3, 3, 3],
+      "MSAmount": [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": ["Cooldown"]
+     },
+     "castFrame": 9.75,
+     "missileSpeed": 700,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 160,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "LilliaPranceStack": {
+     "script": "LilliaPranceStack",
+     "name": null,
+     "cooldown": [24, 24, 22, 20, 18, 16, 14],
+     "cost": [0, 25, 25, 25, 25, 25, 25],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 9.75,
+     "missileSpeed": 700,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 160,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell3"
+    }
+   }
+  },
+  "W": {
+   "root": "LilliaW",
+   "ability": "LilliaWAbility",
+   "spells": {
+    "LilliaW": {
+     "script": "LilliaW",
+     "name": "Watch Out! Eep!",
+     "cooldown": [18, 14, 13, 12, 11, 10, 9],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "FlatDamageBase": [60, 80, 100, 120, 140, 160, 180],
+      "MaximumDistance": [700, 700, 700, 700, 700, 700, 700],
+      "MaxSpeed": [500, 500, 500, 500, 500, 500, 500],
+      "MinimumDistance": [500, 500, 500, 500, 500, 500, 500],
+      "LandingOffset": [150, 150, 150, 150, 150, 150, 150],
+      "MaximumCastTime": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "MinimumCastTime": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "MinimumRadius": [250, 250, 250, 250, 250, 250, 250],
+      "SweetSpotRadius": [65, 65, 65, 65, 65, 65, 65],
+      "SweetSpotBonus": [3, 3, 3, 3, 3, 3, 3],
+      "AnimRangeCutoff": [300, 300, 300, 300, 300, 300, 300],
+      "MinionDamageMod": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "FlatDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "FlatDamageBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.35,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "FlatDamageSweetSpot": {
+       "mMultiplier": {
+        "mDataValue": "SweetSpotBonus",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "FlatDamageBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.35,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_LilliaW_Tooltip",
+      "nameKey": "Spell_LilliaW_Name",
+      "costKey": null,
+      "levelUp": ["FlatDamageBase", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0.25,
+     "castFrame": 15,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "E": {
+   "root": "LilliaE",
+   "ability": "LilliaEAbility",
+   "spells": {
+    "LilliaE": {
+     "script": "LilliaE",
+     "name": "Swirlseed",
+     "cooldown": [12, 12, 12, 12, 12, 12, 12],
+     "cost": [0, 70, 70, 70, 70, 70, 70],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [70, 70, 70, 70, 70, 70, 70],
+     "dataValues": {
+      "SlowAmount": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "SlowDuration": [3, 3, 3, 3, 3, 3, 3],
+      "BounceRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+      "ImpactDamage": [35, 60, 85, 110, 135, 160, 185],
+      "ImpactRangeCheck": [115, 115, 115, 115, 115, 115, 115],
+      "HitboxWidth": [350, 350, 350, 350, 350, 350, 350],
+      "HitboxLength": [200, 200, 200, 200, 200, 200, 200],
+      "AnimCutoffRange": [350, 350, 350, 350, 350, 350, 350],
+      "APRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "ImpactDamageTotal": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "ImpactDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_LilliaE_Tooltip",
+      "nameKey": "Spell_LilliaE_Name",
+      "costKey": null,
+      "levelUp": ["ImpactDamage", "Cooldown"]
+     },
+     "mCastTime": 0.35,
+     "spellCastTime": 0.35,
+     "spellTotalTime": 0,
+     "castFrame": 7.5,
+     "missileSpeed": 1750,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Ranged_StopsFirstHit", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1400,
+      "travelTime": null,
+      "width": 80
+     }
+    },
+    "LilliaERollingMissile": {
+     "script": "LilliaERollingMissile",
+     "name": null,
+     "cooldown": [14, 14, 13, 12, 11, 10, 9],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0,
+     "castFrame": 1.98,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 85,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "Spell2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1150,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "LilliaESpellPassive": {
+     "script": "LilliaESpellPassive",
+     "name": null,
+     "cooldown": [24, 24, 22, 20, 18, 16, 14],
+     "cost": [0, 25, 25, 25, 25, 25, 25],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {
+      "DodgeDuration": [3, 3, 3, 3, 3, 3, 3],
+      "MSDuration": [3, 3, 3, 3, 3, 3, 3],
+      "MSAmount": [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": ["Cooldown"]
+     },
+     "castFrame": 9.75,
+     "missileSpeed": 700,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 160,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell3"
+    }
+   }
+  },
+  "R": {
+   "root": "LilliaR",
+   "ability": "LilliaRAbility",
+   "spells": {
+    "LilliaR": {
+     "script": "LilliaR",
+     "name": "Lilting Lullaby",
+     "cooldown": [150, 150, 130, 110, 110, 110, 110],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [1600, 1600, 1600, 1600, 1600, 1600, 1600],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "DrowsyDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "SleepDuration": [2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75],
+      "ImpactDamage": [25, 25, 25, 25, 25, 25, 25],
+      "BreakDamageBase": [50, 100, 150, 200, 250, 300, 350],
+      "InitialSlow": [-0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1],
+      "SlowIncrement": []
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BreakDamageBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.4,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_LilliaR_Tooltip",
+      "nameKey": "Spell_LilliaR_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "BreakDamageBase", "SleepDuration"]
+     },
+     "mCastTime": 0.4,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 1.98,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 2,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.2,
+      "width": 100
+     }
+    },
+    "LilliaRExpungeMissile": {
+     "script": "LilliaRExpungeMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [19500, 19500, 19500, 19500, 19500, 19500, 19500],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 1,
+     "missileSpeed": 300,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7375,
+     "mDoesntBreakChannels": true,
+     "missile": {
+      "type": "FixedTimeSplineMovement",
+      "speed": null,
+      "travelTime": 0.3,
+      "width": 50
+     }
+    },
+    "LilliaRExpungeMissileTwo": {
+     "script": "LilliaRExpungeMissileTwo",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [19500, 19500, 19500, 19500, 19500, 19500, 19500],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 1,
+     "missileSpeed": 300,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7375,
+     "mDoesntBreakChannels": true,
+     "missile": {
+      "type": "FixedTimeSplineMovement",
+      "speed": null,
+      "travelTime": 0.3,
+      "width": 50
+     }
+    },
+    "LilliaRSleep": {
+     "script": "LilliaRSleep",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "LilliaRSpellPassive": {
+     "script": "LilliaRSpellPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "LilliaP",
+   "ability": "LilliaPAbility",
+   "spells": {
+    "LilliaP": {
+     "script": "LilliaP",
+     "name": "Dream-Laden Bough",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "Duration": [3, 3, 3, 3, 3, 3, 3],
+      "DotDamagePercent": [5, 5, 5, 5, 5, 5, 5],
+      "DotTicks": [6, 6, 6, 6, 6, 6, 6],
+      "MonsterHealingPercent": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "ChampionHealingPercent": [1, 1, 1, 1, 1, 1, 1],
+      "LargeMonsterHealMod": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "SmallMonsterHealMod": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "MultiHealMod": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15]
+     },
+     "calculations": {
+      "DotPercentTotal": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "DotDamagePercent",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.0125,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": -1,
+       "__type": "GameCalculation"
+      },
+      "MonsterDamageCap": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mStartValue": 70,
+         "mEndValue": 180,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{b5d0316f}": {
+       "mFormulaParts": [
+        {
+         "mNumber": 6.5,
+         "__type": "NumberCalculationPart"
+        },
+        {
+         "mCoefficient": 0.025,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{395ffd44}": {
+       "mMultiplier": {
+        "mDataValue": "SmallMonsterHealMod",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "{b5d0316f}",
+       "__type": "GameCalculationModified"
+      },
+      "ChampionHeal": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 1,
+         "mEndValue": 15,
+         "mScaleByStatProgressionMultiplier": true,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mCoefficient": 0.05,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ChampionHealTT": {
+       "mMultiplier": {
+        "mDataValue": "DotTicks",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "ChampionHeal",
+       "__type": "GameCalculationModified"
+      },
+      "MonsterHealTT": {
+       "mMultiplier": {
+        "mDataValue": "DotTicks",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "{b5d0316f}",
+       "__type": "GameCalculationModified"
+      },
+      "{7969ffc2}": {
+       "mMultiplier": {
+        "mPart1": {
+         "mDataValue": "DotTicks",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        "mPart2": {
+         "mDataValue": "SmallMonsterHealMod",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        "__type": "ProductOfSubPartsCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "{b5d0316f}",
+       "__type": "GameCalculationModified"
+      },
+      "DotPercentTooltip": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "DotPercentTotal",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_LilliaP_Tooltip",
+      "nameKey": "Spell_LilliaP_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mSpellTags": ["PositiveEffect_Boon"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "LilliaPDoT": {
+     "script": "LilliaPDoT",
+     "name": "Dream-Laden Bough",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "MonsterHealingMod": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "Duration": [3, 3, 3, 3, 3, 3, 3],
+      "DotDamageFlat": [10, 10, 10, 10, 10, 10, 10],
+      "MultipleHealMod": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "LowHealthMod": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "LowHealthThreshold": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "DotDamagePercent": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05],
+      "BaseHealPercentConversion": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "DotTicks": [6, 6, 6, 6, 6, 6, 6],
+      "AttackSpeedSlow": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "MoveSpeedSlow": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+     },
+     "calculations": {
+      "{77823978}": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 0.05,
+         "mEndValue": 0.11,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "HealPerSecond": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 7,
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        },
+        {
+         "mCoefficient": 0.1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{44c2f9d7}": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "DotDamageFlat",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.05,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{8abdf228}": {
+       "mMultiplier": {
+        "mDataValue": "LowHealthMod",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 10,
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        },
+        {
+         "mCoefficient": 0.1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "DotPercentTotal": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "DotDamagePercent",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "MonsterDamageCap": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 40,
+         "mEndValue": 100,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{18849f10}": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseHealPercentConversion",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.0025,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_LilliaP_Tooltip",
+      "nameKey": "Spell_LilliaP_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mSpellTags": ["PositiveEffect_Boon"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 9446664,
+ "id": 876,
+ "roles": ["fighter", "mage"]
+}

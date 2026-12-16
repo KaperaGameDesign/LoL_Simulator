@@ -1,0 +1,46 @@
+{
+  "source": "champion:Senna",
+  "spell": "P",
+  "controls": [
+    {"id": "souls", "label": "Mist stacks (souls)", "type": "number", "default": 0, "uiDefault": 0, "max": 400}
+  ],
+  "effects": [
+    {
+      "name": "Mist: attack damage",
+      "mode": "flat",
+      "stat": "ad",
+      "value": {"mul": [{"data": "ADPerStack"}, {"var": "souls"}]},
+      "basis": "PBE Senna P, wiki"
+    },
+    {
+      "name": "Mist: attack range per 20 stacks",
+      "mode": "flat",
+      "stat": "attackRange",
+      "value": {"mul": [{"data": "BonusRange"}, {"floor": {"div": [{"var": "souls"}, {"data": "StacksForBonus"}]}}]},
+      "basis": "PBE Senna P, wiki"
+    },
+    {
+      "name": "Mist: critical strike chance per 20 stacks",
+      "mode": "flat",
+      "stat": "critChance",
+      "value": {"mul": [{"data": "BonusCritChance"}, 0.01, {"floor": {"div": [{"var": "souls"}, {"data": "StacksForBonus"}]}}]},
+      "basis": "PBE Senna P, wiki"
+    },
+    {
+      "name": "Absolution: excess critical strike chance as life steal",
+      "mode": "convert",
+      "stat": "lifeSteal",
+      "value": {"mul": [{"data": "CritToLifestealConversionPercent"}, {"max": [0, {"add": [{"stat": "critChance"}, -1]}]}]},
+      "basis": "PBE Senna P, wiki"
+    },
+    {
+      "name": "Absolution: reduced critical strike damage",
+      "mode": "amplify",
+      "stat": "critDamage",
+      "value": {"add": [{"data": "CritDamageMod"}, -1]},
+      "basis": "PBE Senna P (CritDamageMod 0.8), wiki"
+    }
+  ],
+  "notModeled": ["Loose Mist Wraiths", "movement speed of attacks"]
+}
+

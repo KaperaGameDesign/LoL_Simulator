@@ -1,0 +1,18 @@
+{
+  "champion": "Akali",
+  "source": "2026-12-13 10-42-24.mp4",
+  "level": 6,
+  "fps": 144,
+  "sampleEveryFrames": 3,
+  "notes": "Zero-based frames. Each pair is the first sample with the Swinging Kama HUD icon and the first subsequent sample without it. Includes player pauses. Not minimum travel times. No exact distances measured.",
+  "passiveIconWindows": [
+    {"sequence":"Q at long range", "frames":[456,657]},
+    {"sequence":"Q close", "frames":[1110,1311]},
+    {"sequence":"E1 E2 AA", "frames":[1566,1887]},
+    {"sequence":"Q", "frames":[2157,2388]},
+    {"sequence":"R1", "frames":[2589,2889]},
+    {"sequence":"R2", "frames":[2991,3306]},
+    {"sequence":"Q", "frames":[3549,3735]},
+    {"sequence":"Q E1 E2", "frames":[4059,4269]}
+  ]
+}

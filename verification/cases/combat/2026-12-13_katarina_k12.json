@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-13",
+  "source": "PBE video 2026-12-13 09-47-35.mp4",
+  "champion": "Katarina",
+  "level": 6,
+  "fps": 144,
+  "observations": {
+    "K12": [
+      {"frame":720,"after":"Q","total":157},
+      {"frame":721,"after":"E","total":210},
+      {"frame":725,"after":"P","total":320},
+      {"frame":778,"after":"AA","total":391}
+    ]
+  },
+  "notes": "Zero-based video frames of the cumulative dummy counter. Frame 720 samples the total before E. The other frames show the first visible change, not the server timestamps."
+}

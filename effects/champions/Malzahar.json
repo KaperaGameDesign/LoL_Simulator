@@ -1,0 +1,9 @@
+{
+  "source": "champion:Malzahar",
+  "spell": "W",
+  "controls": [
+    {"id": "swarm", "label": "Zz'Rot Swarm stacks at the start", "type": "number", "default": 2, "uiDefault": 2, "max": 2}
+  ],
+  "effects": [],
+  "notModeled": ["Void Shift"]
+}

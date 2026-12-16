@@ -1,0 +1,52 @@
+{
+  "source": "rune:8214",
+  "procs": [
+    {
+      "name": "Summon Aery",
+      "on": "damage",
+      "when": [
+        {
+          "anyTag": [
+            "BasicAttack",
+            "ActiveSpell",
+            "Proc"
+          ]
+        },
+        {
+          "notTag": "Periodic"
+        }
+      ],
+      "do": [
+        {
+          "script": "aery",
+          "amount": {
+            "calc": "DamageCalc"
+          },
+          "damageType": "adaptive"
+        }
+      ],
+      "note": "attacks, abilities and item effects send her (📖 wiki); 0.45 s to the target, 1.63 s there, then the return flight (✔ Practice Tool; timings in combat/scripts/aery.ts)",
+      "basis": "tooltip; wiki; Practice Tool"
+    }
+  ],
+  "notModeled": [
+    "shielding allies"
+  ],
+  "values": [
+    {
+      "label": "Summon Aery",
+      "value": {
+        "calc": "DamageCalc"
+      },
+      "unit": "adaptive"
+    },
+    {
+      "label": "shield",
+      "value": {
+        "calc": "ShieldCalc"
+      },
+      "unit": "shield",
+      "note": "allies"
+    }
+  ]
+}

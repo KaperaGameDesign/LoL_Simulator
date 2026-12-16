@@ -1,0 +1,48 @@
+{
+  "source": "item:3152",
+  "activeRange": 1325,
+  "procs": [
+    {
+      "name": "Supersonic",
+      "on": "active",
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "do": [
+        {
+          "moved": "dash", "toward": 275
+        },
+        {
+          "busy": 0.2
+        },
+        {
+          "damage": {
+            "calc": "FireboltDamage"
+          },
+          "damageType": "magic",
+          "delay": {
+            "add": [
+              0.2,
+              {
+                "div": [
+                  {
+                    "var": "distance"
+                  },
+                  2333
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "resetAttack": true
+        }
+      ],
+      "basis": "tooltip",
+      "note": "assumed reach 1325 (275 dash + 1050 flight). 0.2 s cast, then the rockets fly ~0.45 s to 1050 units (✔ Practice Tool, rounded to 2333 units/s); all missiles hit; resets the attack timer (📖 wiki)"
+    }
+  ],
+  "notModeled": [
+    "dash direction and collision (assumes up to 275 units toward the target)"
+  ]
+}

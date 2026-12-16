@@ -1,0 +1,48 @@
+{
+  "source": "item:4646",
+  "procs": [
+    {
+      "name": "Stormraider",
+      "on": "damage",
+      "do": [
+        {
+          "script": "stormsurge"
+        }
+      ],
+      "note": "counts all damage dealt within WindowDuration (2.5 s), procs included; at 25% of the target's max HP Squall is applied (a big dot on the timeline), its damage lands 2 s later; 30 s cooldown from the application (📖 wiki)",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Squall",
+      "value": {
+        "calc": "SquallDamage"
+      },
+      "unit": "magic",
+      "note": "2 s after dealing 25% of the target's max HP within 2.5 s"
+    },
+    {
+      "label": "Stormraider threshold",
+      "value": {
+        "mul": [
+          {
+            "data": "DamageThreshold"
+          },
+          {
+            "var": "targetMaxHp"
+          }
+        ]
+      },
+      "unit": "damage",
+      "note": "25% of the target's max HP"
+    },
+    {
+      "label": "Stormraider cooldown",
+      "value": {
+        "data": "Cooldown"
+      },
+      "unit": "s"
+    }
+  ]
+}

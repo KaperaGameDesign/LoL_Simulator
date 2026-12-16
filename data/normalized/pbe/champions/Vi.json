@@ -1,0 +1,526 @@
+{
+ "alias": "Vi",
+ "name": "Vi",
+ "stats": {
+  "hp": {
+   "base": 655,
+   "perLevel": 105
+  },
+  "hpRegen": {
+   "base": 2,
+   "perLevel": 0.2
+  },
+  "ad": {
+   "base": 61,
+   "perLevel": 3.9
+  },
+  "armor": {
+   "base": 30,
+   "perLevel": 4.7
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 295,
+   "perLevel": 65,
+   "regen": 1.6,
+   "regenPerLevel": 0.13
+  },
+  "moveSpeed": 340,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.644,
+   "ratio": 0.644,
+   "perLevelPercent": 2
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.36,
+   "mAttackTotalTime": 1.6,
+   "mAttackProbability": 0.4
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.3
+   },
+   {
+    "mAttackProbability": 0.3
+   }
+  ],
+  "crit": [
+   {}
+  ]
+ },
+ "attackSpells": {
+  "ViCritAttack": {
+   "script": "ViCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4236,
+   "castFrame": 9,
+   "missileSpeed": 1000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 512,
+   "mAnimationName": "Crit"
+  },
+  "ViBasicAttack3": {
+   "script": "ViBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4236,
+   "castFrame": 8,
+   "missileSpeed": 1000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 512,
+   "mAnimationName": "Attack3"
+  },
+  "ViBasicAttack2": {
+   "script": "ViBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4236,
+   "castFrame": 8,
+   "missileSpeed": 1000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 512,
+   "mAnimationName": "Attack2"
+  },
+  "ViBasicAttack": {
+   "script": "ViBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4236,
+   "castFrame": 8,
+   "missileSpeed": 1000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 512
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "ViQ",
+   "ability": "ViQAbility",
+   "spells": {
+    "ViQ": {
+     "script": "ViQ",
+     "name": "Vault Breaker",
+     "cooldown": [12, 12, 10.5, 9, 7.5, 6, 6],
+     "cost": [0, 50, 60, 70, 80, 90, 80],
+     "castRange": [250, 250, 250, 250, 250, 250, 250],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {
+      "KnockbackDuration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "MinDamage": [20, 40, 60, 80, 100, 120, 140],
+      "MaxDamageMult": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "MinionDamageMult": [1, 1, 1, 1, 1, 1, 1],
+      "MinDashRange": [250, 250, 250, 250, 250, 250, 250],
+      "ExtraDashRangeAtMaxCharge": [475, 475, 475, 475, 475, 475, 475],
+      "DashWallCheating": [50, 50, 50, 50, 50, 50, 50],
+      "ADRatio": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "CanceledRefundTime": [3, 3, 3, 3, 3, 3, 3],
+      "ManaRefundPercent": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "SelfSlow": [15, 15, 15, 15, 15, 15, 15],
+      "ChargeDuration": [6, 6, 6, 6, 6, 6, 6],
+      "VFXChargeDuration": [5, 5, 5, 5, 5, 5, 5]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MinDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxDamageTooltip": {
+       "mMultiplier": {
+        "mDataValue": "MaxDamageMult",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [
+      [],
+      [],
+      [],
+      [15, 15, 15, 15, 15, 15, 15],
+      [6, 6, 6, 6, 6, 6, 6],
+      [5, 5, 5, 5, 5, 5, 5],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_ViQ_Tooltip",
+      "nameKey": "Spell_ViQ_Name",
+      "costKey": null,
+      "levelUp": ["MinDamage", "MinDamage", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.5,
+     "mChannelDuration": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+     "missileSpeed": 1500,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 55,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_ChannelSpell", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_KnockBack", "Trait_RecastOrReplaceSpell", "Trait_SignatureSpell", "Trait_Strike", "Trait_Melee_BigWindup"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "W": {
+   "root": "ViW",
+   "ability": "ViWAbility",
+   "spells": {
+    "ViW": {
+     "script": "ViW",
+     "name": "Denting Blows",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "ADCoefficient": [0.035, 0.035, 0.035, 0.035, 0.035, 0.035, 0.035],
+      "MaxHealthDamage": [3, 4, 5, 6, 7, 8, 9],
+      "SharedBuffsDuration": [4, 4, 4, 4, 4, 4, 4],
+      "AttackSpeed": [25, 30, 35, 40, 45, 50, 55],
+      "ShredAmount": [20, 20, 20, 20, 20, 20, 20],
+      "MonsterDamageCap": [300, 300, 300, 300, 300, 300, 300],
+      "MarkerBuffDuration": [4, 4, 4, 4, 4, 4, 4],
+      "StacksBeforeEffect": [2, 2, 2, 2, 2, 2, 2]
+     },
+     "calculations": {
+      "TotalDamageTooltip": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "MaxHealthDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADCoefficient",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ViW_Tooltip",
+      "nameKey": "Spell_ViW_Name",
+      "costKey": "Spell_ViW_Cost",
+      "levelUp": ["MaxHealthDamage", "AttackSpeed"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 1.98,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 50,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_PassiveSlot", "Trait_NoCooldown", "Trait_Low_Damage"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "E": {
+   "root": "ViE",
+   "ability": "ViEAbility",
+   "spells": {
+    "ViE": {
+     "script": "ViE",
+     "name": "Relentless Force",
+     "cooldown": [1, 1, 1, 1, 1, 1, 1],
+     "cost": [0, 26, 32, 38, 44, 50, 50],
+     "castRange": [],
+     "castRadius": [350, 350, 350, 350, 350, 350, 350],
+     "dataValues": {
+      "ADRatio": [1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1],
+      "BaseDamage": [-15, 10, 35, 60, 85, 110, 135],
+      "UnnamedEffectAmount0": [],
+      "BonusRange": [50, 50, 50, 50, 50, 50, 50],
+      "AttackBuffDuration": [6, 6, 6, 6, 6, 6, 6],
+      "StaticCooldown": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "TotalDamageTooltip": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{36ebd3cf}": {
+       "mFormulaParts": [
+        {
+         "mStat": 9,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mNumber": -1,
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [],
+      [50, 50, 50, 50, 50, 50, 50],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [6, 6, 6, 6, 6, 6, 6],
+      [1, 1, 1, 1, 1, 1, 1],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_ViE_Tooltip",
+      "nameKey": "Spell_ViE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "AmmoRechargeTime", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 0.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoRechargeTime": [12, 12, 11, 10, 9, 8, 8],
+     "mMaxAmmo": [2, 2, 2, 2, 2, 2, 2],
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mSpellTags": ["Trait_AttackReset", "Trait_DamageAbility", "Trait_Strike", "Trait_Ammo", "Trait_AoE"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "R": {
+   "root": "ViR",
+   "ability": "ViRAbility",
+   "spells": {
+    "ViR": {
+     "script": "ViR",
+     "name": "Cease and Desist",
+     "cooldown": [140, 140, 115, 90, 90, 90, 90],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "RBaseSpeed": [800, 800, 800, 800, 800, 800, 800],
+      "RStunDuration": [1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3],
+      "RBaseDamage": [50, 150, 250, 350, 450, 550, 650],
+      "SecondaryTargetDamageMultiplier": [1, 1, 1, 1, 1, 1, 1],
+      "SecondaryTargetKnockbackDistance": [350, 350, 350, 350, 350, 350, 350],
+      "SecondaryTargetStunDuration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "SecondaryTargetKnockbackDuration": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "RBonusADRatio": [0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "RBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "RBonusADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "SecondaryTargetDamage": {
+       "mMultiplier": {
+        "mDataValue": "SecondaryTargetDamageMultiplier",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "Damage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ViR_Tooltip",
+      "nameKey": "Spell_ViR_Name",
+      "costKey": null,
+      "levelUp": ["RBaseDamage", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1400,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4106,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_MoveBlock", "Trait_ChannelSpell", "Trait_ImmobilizingCCSpell", "Trait_AoE"],
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "P": {
+   "root": "ViPassive",
+   "ability": "ViPassiveAbility",
+   "spells": {
+    "ViPassive": {
+     "script": "ViPassive",
+     "name": "Blast Shield",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "ShieldDuration": [3, 3, 3, 3, 3, 3, 3],
+      "CDReductionOn3Hit": [4, 4, 4, 4, 4, 4, 4]
+     },
+     "calculations": {
+      "TotalShield": {
+       "mFormulaParts": [
+        {
+         "mStat": 12,
+         "mCoefficient": 0.1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ShieldCooldown": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 16,
+         "mInitialBonusPerLevel": -0.5,
+         "mBreakpoints": [
+          {
+           "mLevel": 10,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 19,
+           "mAdditionalBonusAtThisLevel": -6,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ViPassive_Tooltip",
+      "nameKey": "Spell_ViPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 254,
+ "roles": ["fighter", "assassin"]
+}

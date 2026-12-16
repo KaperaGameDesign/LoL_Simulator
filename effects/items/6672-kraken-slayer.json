@@ -1,0 +1,61 @@
+{
+  "source": "item:6672",
+  "procs": [
+    {
+      "name": "Bring It Down (count)",
+      "on": "attack",
+      "when": [{"every": 3, "id": "attacks", "window": {"data": "BuffDuration"}}],
+      "do": [{"arm": "krakenShot", "window": {"data": "BuffDuration"}}],
+      "note": "counts attacks when launched, and Rageblade's extra on-hits; the third one carries the damage (✔ Practice Tool: with Rageblade on the 3rd, 6th, 8th attack, the extra on-hit of the 10th, the 13th)",
+      "basis": "tooltip; formulas"
+    },
+    {
+      "name": "Bring It Down",
+      "on": "hit",
+      "when": [{"repeat": false}, {"armed": "krakenShot"}],
+      "do": [
+        {"consume": "krakenShot"},
+        {
+          "damage": {
+            "mul": [
+              {"calc": "DamageAmount"},
+              {
+                "add": [
+                  1,
+                  {"mul": [{"add": [{"data": "MaxAmpNumber"}, -1]}, {"var": "targetMissingHpPercent"}]}
+                ]
+              }
+            ]
+          },
+          "damageType": "physical",
+          "onHit": true
+        }
+      ],
+      "note": "linear with the target's missing HP before the hit, up to ×1.75 at 0 HP (✔ Practice Tool, Ahri lvl 1: 148, 204, 209 = 120 × (1 + 0.75 × missing); the wiki's 6.67% steps would give 144); each counted attack is forgotten after 4 s (BuffDuration)",
+      "basis": "tooltip; formulas"
+    },
+    {
+      "name": "Bring It Down (extra on-hit)",
+      "on": "hit",
+      "when": [{"repeat": true}, {"every": 3, "id": "attacks", "window": {"data": "BuffDuration"}}],
+      "do": [
+        {
+          "damage": {
+            "mul": [
+              {"calc": "DamageAmount"},
+              {
+                "add": [
+                  1,
+                  {"mul": [{"add": [{"data": "MaxAmpNumber"}, -1]}, {"var": "targetMissingHpPercent"}]}
+                ]
+              }
+            ]
+          },
+          "damageType": "physical",
+          "onHit": true
+        }
+      ],
+      "basis": "tooltip; formulas"
+    }
+  ]
+}

@@ -1,0 +1,1052 @@
+{
+ "alias": "RekSai",
+ "name": "Rek'Sai",
+ "stats": {
+  "hp": {
+   "base": 600,
+   "perLevel": 99
+  },
+  "hpRegen": {
+   "base": 0.5,
+   "perLevel": 0.1
+  },
+  "ad": {
+   "base": 62,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 35,
+   "perLevel": 4.5
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": null,
+   "base": 0,
+   "perLevel": 0,
+   "regen": 0,
+   "regenPerLevel": 0
+  },
+  "moveSpeed": 340,
+  "attackRange": 175,
+  "attackSpeed": {
+   "base": 0.667,
+   "ratio": 0.667,
+   "perLevelPercent": 2
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.3,
+   "mAttackTotalTime": 1.5,
+   "mAttackDelayCastOffsetPercentAttackSpeedRatio": 0.6,
+   "mAttackProbability": 0.166667
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.166667,
+    "mAttackName": "RekSaiBasicAttack2"
+   },
+   {
+    "mAttackProbability": 0.166667,
+    "mAttackName": "RekSaiBasicAttack3"
+   },
+   {
+    "mAttackProbability": 0.166667,
+    "mAttackName": "RekSaiBasicAttack4"
+   },
+   {
+    "mAttackProbability": 0.166667,
+    "mAttackName": "RekSaiBasicAttack5"
+   },
+   {
+    "mAttackProbability": 0.166667,
+    "mAttackName": "RekSaiBasicAttack6"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackCastTime": 0.3,
+    "mAttackTotalTime": 1.5,
+    "mAttackDelayCastOffsetPercentAttackSpeedRatio": 0.6,
+    "mAttackName": "RekSaiCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "RekSaiBasicAttack5": {
+   "script": "RekSaiBasicAttack5",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 10,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack5"
+  },
+  "RekSaiBasicAttack4": {
+   "script": "RekSaiBasicAttack4",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 10,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack4"
+  },
+  "RekSaiBasicAttack6": {
+   "script": "RekSaiBasicAttack6",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 10,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack6"
+  },
+  "RekSaiBasicAttack3": {
+   "script": "RekSaiBasicAttack3",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 10,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack3"
+  },
+  "RekSaiBasicAttack2": {
+   "script": "RekSaiBasicAttack2",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 10,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  },
+  "RekSaiCritAttack": {
+   "script": "RekSaiCritAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 10,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  },
+  "RekSaiBasicAttack": {
+   "script": "RekSaiBasicAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.34615,
+   "castFrame": 10,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "RekSaiQ",
+   "ability": "RekSaiQAbility",
+   "spells": {
+    "RekSaiQ": {
+     "script": "RekSaiQ",
+     "name": "Queen's Wrath / Prey Seeker",
+     "cooldown": [4, 4, 3.5, 3, 2.5, 2, 2],
+     "cost": [],
+     "castRange": [300, 300, 300, 300, 300, 300, 300],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "BuffDuration": [3, 3, 3, 3, 3, 3, 3],
+      "UnburrowedBaseDamage": [0, 5, 10, 15, 20, 25, 30],
+      "UnburrowedADRatio": [0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55],
+      "AoERange": [300, 300, 300, 300, 300, 300, 300],
+      "AttackSpeed": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "____BURROWED_DATA____": [],
+      "BurrowedBaseDamage": [20, 50, 80, 110, 140, 170, 200],
+      "BurrowedBonusADRatio": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "BurrowedAPRatio": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      "BurrowedCooldown": [12.5, 12, 11.5, 11, 10.5, 10, 9.5],
+      "BurrowedAoE": [200, 200, 200, 200, 200, 200, 200],
+      "BurrowedDebuffDuration": [5, 5, 5, 5, 5, 5, 5]
+     },
+     "calculations": {
+      "TotalDamageTooltip": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mDataValue": "UnburrowedADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BurrowDamageTooltip": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BurrowedBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "BurrowedBonusADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "BurrowedAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [],
+      [],
+      [],
+      [12, 12, 11, 10, 9, 8, 8],
+      [5, 5, 5, 5, 5, 5, 5],
+      [3, 3, 3, 3, 3, 3, 3],
+      [300, 300, 300, 300, 300, 300, 300],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_RekSaiQ_Tooltip",
+      "nameKey": "Spell_RekSaiQ_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["UnburrowedADRatio", "Cooldown", "BurrowedBaseDamage"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 14.52,
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 350,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_AttackReset", "Trait_DamageAbility", "Trait_SignatureSpell", "Trait_AoE", "PositiveEffect_EmpowerAttack"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": ""
+    },
+    "RekSaiQAttack": {
+     "script": "RekSaiQAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [250, 250, 250, 250, 250, 250, 250],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 9,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 24575,
+     "mAnimationName": "Spell1"
+    },
+    "RekSaiQAttack2": {
+     "script": "RekSaiQAttack2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [250, 250, 250, 250, 250, 250, 250],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 9,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 24575,
+     "mAnimationName": "Spell1b"
+    },
+    "RekSaiQAttack3": {
+     "script": "RekSaiQAttack3",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [250, 250, 250, 250, 250, 250, 250],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 9,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 24575,
+     "mAnimationName": "Spell1"
+    },
+    "RekSaiQSpellPassive": {
+     "script": "RekSaiQSpellPassive",
+     "name": "Queen's Wrath / Prey Seeker",
+     "cooldown": [4, 4, 4, 4, 4, 4, 4],
+     "cost": [],
+     "castRange": [300, 300, 300, 300, 300, 300, 300],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [15, 20, 25, 30, 35, 40, 45],
+      [],
+      [],
+      [60, 60, 90, 120, 150, 180, 210],
+      [12, 12, 11.5, 11, 10.5, 10, 9.5],
+      [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      [5, 5, 5, 5, 5, 5, 5],
+      [300, 300, 300, 300, 300, 300, 300],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_RekSaiQ_Tooltip",
+      "nameKey": "Spell_RekSaiQ_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["Effect%dAmount", "Effect%dAmount", "Effect%dAmount", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 14.52,
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 350,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_AttackReset"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "W": {
+   "root": "RekSaiW",
+   "ability": "RekSaiWAbility",
+   "spells": {
+    "RekSaiW": {
+     "script": "RekSaiW",
+     "name": "Burrow / Un-burrow",
+     "cooldown": [4, 4, 4, 4, 4, 4, 4],
+     "cost": [],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "BaseDamage": [5, 30, 55, 80, 105, 130, 155],
+      "ADRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "APRatio": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      "KnockupDuration": [1, 1, 1, 1, 1, 1, 1],
+      "KnockupImmunity": [11, 10, 9, 8, 7, 6, 5],
+      "ChampKnockbackRange": [250, 250, 250, 250, 250, 250, 250],
+      "OtherKnockbackRange": [175, 175, 175, 175, 175, 175, 175],
+      "KnockbackDuration": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "Slow": [-0.25, -0.3, -0.35, -0.4, -0.45, -0.5, -0.55],
+      "SlowDuration": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+      "VisionRadiusMod": [-0.65, -0.65, -0.65, -0.65, -0.65, -0.65, -0.65],
+      "KnockupRange": [220, 220, 220, 220, 220, 220, 220],
+      "LockoutTime": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "___TREMOR_SENSE___": [],
+      "SearchRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+      "TremorTickTime": [1, 1, 1, 1, 1, 1, 1],
+      "DistanceCheck": [85, 85, 85, 85, 85, 85, 85],
+      "BurrowedMoveSpeed": [0, 5, 10, 15, 20, 25, 30]
+     },
+     "calculations": {
+      "UnburrowDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+      [],
+      [],
+      [],
+      [1, 1, 1, 1, 1, 1, 1],
+      [10, 10, 10, 10, 10, 10, 10],
+      [250, 250, 250, 250, 250, 250, 250],
+      [175, 175, 175, 175, 175, 175, 175],
+      [3, 3, 3, 3, 3, 3, 3],
+      [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+     ],
+     "tooltip": {
+      "key": "Spell_RekSaiW_Tooltip",
+      "nameKey": "Spell_RekSaiW_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["BaseDamage", "KnockupImmunity", "BurrowedMoveSpeed"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 14.52,
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mSpellTags": ["Trait_SwapsIntoImmobilizingCCAbility", "Trait_RecastOrReplaceSpell"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell3_landing"
+    },
+    "RekSaiWAttack": {
+     "script": "RekSaiWAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 1,
+     "castFrame": 1,
+     "mApplyAttackDamage": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6826,
+     "mAnimationName": ""
+    },
+    "RekSaiWSpellPassive": {
+     "script": "RekSaiWSpellPassive",
+     "name": "Burrow / Un-burrow",
+     "cooldown": [4, 4, 4, 4, 4, 4, 4],
+     "cost": [],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+      [55, 55, 70, 85, 100, 115, 130],
+      [],
+      [],
+      [1, 1, 1, 1, 1, 1, 1],
+      [10, 10, 10, 10, 10, 10, 10],
+      [250, 250, 250, 250, 250, 250, 250],
+      [175, 175, 175, 175, 175, 175, 175],
+      [3, 3, 3, 3, 3, 3, 3],
+      [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+     ],
+     "tooltip": {
+      "key": "Spell_RekSaiW_Tooltip",
+      "nameKey": "Spell_RekSaiW_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["Effect%dAmount"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 14.52,
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mSpellTags": ["Trait_SwapsIntoImmobilizingCCAbility"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell3_landing"
+    },
+    "RekSaiWUnburrowLockout": {
+     "script": "RekSaiWUnburrowLockout",
+     "name": null,
+     "cooldown": [12, 11, 10, 9, 8, 7, 7],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.2667,
+     "castFrame": 8,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 9221,
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "None"
+    }
+   }
+  },
+  "E": {
+   "root": "RekSaiE",
+   "ability": "RekSaiEAbility",
+   "spells": {
+    "RekSaiE": {
+     "script": "RekSaiE",
+     "name": "Furious Bite / Tunnel",
+     "cooldown": [6, 6, 6, 6, 6, 6, 6],
+     "cost": [],
+     "castRange": [225, 225, 225, 225, 225, 225, 225],
+     "castRadius": [250, 250, 250, 250, 250, 250, 250],
+     "dataValues": {
+      "BaseDamage": [45, 70, 95, 120, 145, 170, 195],
+      "BonusAD": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "EmpoweredRatio": [1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2],
+      "_____BURROWED_DATA_____": [],
+      "DashDistance": [850, 850, 850, 850, 850, 850, 850],
+      "MinimumRange": [850, 850, 850, 850, 850, 850, 850],
+      "DashSpeedBase": [500, 500, 500, 500, 500, 500, 500],
+      "DashSpeedMod": [1, 1, 1, 1, 1, 1, 1],
+      "MaximumTunnels": [8, 8, 8, 8, 8, 8, 8],
+      "TunnelDurationMinutes": [10, 10, 10, 10, 10, 10, 10],
+      "TunnelReuseCooldown": [7, 6, 5, 4, 3, 2, 1],
+      "DashCooldown": [19, 18, 17, 16, 15, 14, 13],
+      "TunnelTimeRatio": [0.65, 0.65, 0.65, 0.65, 0.65, 0.65, 0.65]
+     },
+     "calculations": {
+      "BaseDamageCalculation": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "BonusAD",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "EmpoweredDamageCalculation": {
+       "mMultiplier": {
+        "mDataValue": "EmpoweredRatio",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "BaseDamageCalculation",
+       "__type": "GameCalculationModified"
+      },
+      "DashSpeed": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "DashSpeedBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 7,
+         "mDataValue": "DashSpeedMod",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{009db1c8}": {
+       "mMultiplier": {
+        "mNumber": 60,
+        "__type": "NumberCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "TunnelDurationMinutes",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{438d87f9}": {
+       "mMultiplier": {
+        "mDataValue": "TunnelTimeRatio",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "DashSpeed",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_RekSaiE_Tooltip",
+      "nameKey": "Spell_RekSaiE_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["BaseDamage", "BaseDamage", "DashCooldown", "TunnelReuseCooldown"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 8,
+     "missileSpeed": 4000,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Low_Damage"],
+     "mAnimationName": "Spell3"
+    },
+    "RekSaiECooldown": {
+     "script": "RekSaiECooldown",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "RekSaiEReady": {
+     "script": "RekSaiEReady",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "RekSaiESpellPassive": {
+     "script": "RekSaiESpellPassive",
+     "name": "Furious Bite / Tunnel",
+     "cooldown": [12, 12, 12, 12, 12, 12, 12],
+     "cost": [],
+     "castRange": [225, 225, 225, 225, 225, 225, 225],
+     "castRadius": [250, 250, 250, 250, 250, 250, 250],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [8, 8, 8, 8, 8, 8, 8],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_RekSaiE_Tooltip",
+      "nameKey": "Spell_RekSaiE_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 8,
+     "missileSpeed": 4000,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mAnimationName": "Spell3"
+    }
+   }
+  },
+  "R": {
+   "root": "RekSaiR",
+   "ability": "RekSaiRAbility",
+   "spells": {
+    "RekSaiR": {
+     "script": "RekSaiR",
+     "name": "Void Rush",
+     "cooldown": [120, 120, 100, 80, 80, 80, 80],
+     "cost": [],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [0, 300, 300, 300, 0, 0, 0],
+     "dataValues": {
+      "TravelDistancePercent": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "ExtraDistance": [125, 125, 125, 125, 125, 125, 125],
+      "LeapMovementSpeed": [1400, 1400, 1400, 1400, 1400, 1400, 1400],
+      "VODistance": [4000, 4000, 4000, 4000, 4000, 4000, 4000],
+      "DamageCheckRadius": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+      "PreyMarkDuration": [5, 5, 5, 5, 5, 5, 5],
+      "RBaseDamage": [50, 150, 250, 350, 450, 550, 650],
+      "PercentHealthDamage": [10, 15, 20, 25, 30, 35, 40],
+      "CastBuffDuration": [1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1],
+      "ADRatio": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "RBaseDamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "RBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_RekSaiR_Tooltip",
+      "nameKey": "Spell_RekSaiR_Name",
+      "costKey": "Spell_RekSaiR_Cost",
+      "levelUp": ["RBaseDamage", "PercentHealthDamage", "Cooldown"]
+     },
+     "mCastTime": 0.35,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 4106,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_MoveBlock", "Trait_DamageAbility"],
+     "mAnimationName": ""
+    },
+    "RekSaiRWrapper": {
+     "script": "RekSaiRWrapper",
+     "name": "Void Rush",
+     "cooldown": [100, 100, 90, 80, 80, 80, 80],
+     "cost": [],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [0, 300, 300, 300, 0, 0, 0],
+     "dataValues": {
+      "TravelDistancePercent": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "ExtraDistance": [125, 125, 125, 125, 125, 125, 125],
+      "LeapMovementSpeed": [1400, 1400, 1400, 1400, 1400, 1400, 1400],
+      "VODistance": [4000, 4000, 4000, 4000, 4000, 4000, 4000],
+      "DamageCheckRadius": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+      "PreyMarkDuration": [5, 5, 5, 5, 5, 5, 5],
+      "RBaseDamage": [0, 150, 300, 450, 600, 750, 900],
+      "PercentMissingHealthDamage": [20, 25, 30, 35, 40, 45, 50],
+      "CastBuffDuration": [1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1],
+      "ADRatio": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "RBaseDamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "RBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_RekSaiR_Tooltip",
+      "nameKey": "Spell_RekSaiR_Name",
+      "costKey": "Spell_RekSaiR_Cost",
+      "levelUp": ["RBaseDamage", "PercentMissingHealthDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.001,
+     "spellTotalTime": 0.001,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 4106,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_MoveBlock"],
+     "mAnimationName": ""
+    },
+    "RekSaiRPrey": {
+     "script": "RekSaiRPrey",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "RekSaiRSpellPassive": {
+     "script": "RekSaiRSpellPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "RekSaiR2": {
+     "script": "RekSaiR2",
+     "name": null,
+     "cooldown": [110, 100, 90, 80, 10, 10, 10],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [150, 150, 150, 150, 150, 150, 150],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [0, 50, 100, 150, 0, 0, 50],
+      [50, 50, 50, 50, 0, 0, 0],
+      [1, 1.5, 2, 2.5, 0, 0, 0.5],
+      [10, 10, 10, 10, 0, 0, 0],
+      [0.85, 0.85, 0.85, 0.85, 0, 0, 0],
+      [425, 425, 425, 425, 0, 0, 0],
+      [50, 50, 50, 50, 0, 0, 0],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 3.5,
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mAffectsTypeFlags": 15567,
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Idle1"
+    }
+   }
+  },
+  "P": {
+   "root": "RekSaiPassive",
+   "ability": "RekSaiPassiveAbility",
+   "spells": {
+    "RekSaiPassive": {
+     "script": "RekSaiPassive",
+     "name": "Fury of the Xer'Sai",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "FuryFromAttacks": [25, 25, 25, 25, 25, 25, 25],
+      "FuryFromAbilities": [25, 25, 25, 25, 25, 25, 25],
+      "FuryMinionMod": [0.16, 0.16, 0.16, 0.16, 0.16, 0.16, 0.16],
+      "HealDuration": [3, 3, 3, 3, 3, 3, 3],
+      "PauseDuration": [5, 5, 5, 5, 5, 5, 5],
+      "HealPercentStartValue": [0.09, 0.09, 0.09, 0.09, 0.09, 0.09, 0.09],
+      "HealPercentEndValue": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2]
+     },
+     "calculations": {
+      "HealAmount": {
+       "mFormulaParts": [
+        {
+         "mStat": 12,
+         "mSubpart": {
+          "StartDataValue": "HealPercentStartValue",
+          "EndDataValue": "HealPercentEndValue",
+          "__type": "ByCharLevelInterpolationNamedPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [],
+      [],
+      [10, 10, 10, 10, 10, 10, 10],
+      [10, 10, 10, 10, 10, 10, 10],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_RekSaiPassive_Tooltip",
+      "nameKey": "Spell_RekSaiPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "RekSaiPRegen": {
+     "script": "RekSaiPRegen",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion | Special_Void",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 421,
+ "roles": ["fighter", "tank"]
+}

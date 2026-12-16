@@ -1,0 +1,34 @@
+{
+  "source": "item:3116",
+  "procs": [
+    {
+      "name": "Rimefrost",
+      "on": "damage",
+      "when": [
+        {
+          "damageClass": "ability"
+        }
+      ],
+      "do": [
+        {
+          "cc": "slow",
+          "duration": {
+            "data": "SlowDuration"
+          }
+        }
+      ],
+      "note": "ability damage slows 30% for 1 s; each damage-over-time tick slows again (📖 wiki); the slow triggers effects on slows (Bandlepipes, Fimbulwinter for melee)",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Rimefrost slow",
+      "value": {
+        "data": "SlowAmount"
+      },
+      "unit": "%",
+      "note": "1 s, on ability damage"
+    }
+  ]
+}

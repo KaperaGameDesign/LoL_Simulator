@@ -1,0 +1,86 @@
+{
+  "source": "rune:8210",
+  "effects": [
+    {
+      "name": "Transcendence (lvl 5)",
+      "mode": "flat",
+      "stat": "abilityHaste",
+      "value": {
+        "mul": [
+          {
+            "data": "HasteBonus1"
+          },
+          100
+        ]
+      },
+      "when": {
+        "atLeast": [
+          {
+            "var": "level"
+          },
+          {
+            "data": "LevelToTurnOn"
+          }
+        ]
+      },
+      "basis": "tooltip"
+    },
+    {
+      "name": "Transcendence (lvl 8)",
+      "mode": "flat",
+      "stat": "abilityHaste",
+      "value": {
+        "mul": [
+          {
+            "data": "HasteBonus2"
+          },
+          100
+        ]
+      },
+      "when": {
+        "atLeast": [
+          {
+            "var": "level"
+          },
+          {
+            "data": "LevelToTurnOn2"
+          }
+        ]
+      },
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Transcendence: refund",
+      "on": "takedown",
+      "when": [
+        {
+          "atLeast": [
+            {
+              "var": "level"
+            },
+            {
+              "data": "LevelToTurnOn3"
+            }
+          ]
+        }
+      ],
+      "do": [
+        {
+          "abilityCooldownReduce": {
+            "data": "KillCooldownRefund"
+          },
+          "slot": [
+            "Q",
+            "W",
+            "E"
+          ]
+        }
+      ],
+      "mark": "dot",
+      "basis": "tooltip",
+      "note": "from level 11: 20% of the basic abilities' remaining cooldowns on a champion takedown"
+    }
+  ]
+}

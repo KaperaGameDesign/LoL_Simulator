@@ -1,0 +1,23 @@
+{
+  "source": "rune:8236",
+  "effects": [
+    {
+      "name": "Gathering Storm",
+      "mode": "adaptive",
+      "value": {
+        "mul": [
+          {"data": "AdaptiveAP"},
+          {"div": [
+            {"mul": [
+              {"floor": {"div": [{"var": "minute"}, {"data": "UpdateAfterMinutes"}]}},
+              {"add": [{"floor": {"div": [{"var": "minute"}, {"data": "UpdateAfterMinutes"}]}}, 1]}
+            ]},
+            2
+          ]}
+        ]
+      },
+      "note": "every 10 min: AdaptiveAP × 1, 3, 6, 10, 15, 21 (tooltip: 8 / 24 / 48 / 80 / 120 / 168 AP); AD is the usual 60% of it (tooltip: 5 / 14 / 29 / 48 / 72 / 101). DataValue AdaptiveAD (6) is not used by the tooltip",
+      "basis": "tooltip"
+    }
+  ]
+}

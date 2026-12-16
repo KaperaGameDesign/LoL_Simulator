@@ -1,0 +1,31 @@
+{
+  "source": "item:6662",
+  "procs": [
+    {
+      "name": "Spellblade (empowered)",
+      "on": "cast",
+      "when": [{"cooldownReady": "spellblade"}],
+      "do": [{"arm": "spellblade", "window": 10}],
+      "basis": "tooltip; Unique Spellblade: one Spellblade item per build (✔)", "note": "window 10 s (✔ wiki, Practice Tool)"
+    },
+    {
+      "name": "Spellblade",
+      "on": "hit",
+      "when": [{"armed": "spellblade"}],
+      "cooldown": {"data": "SpellbladeCooldown"},
+      "cooldownKey": "spellblade",
+      "do": [
+        {"consume": "spellblade"},
+        {"damage": {"calc": "SpellbladeDamage"}, "damageType": "physical", "onHit": true},
+        {"cc": "slow", "duration": {"data": "SlowFieldDuration"}}
+      ],
+      "note": "the frost field slows the target for its 2 s (it does not move out of it); 25% melee, 12.5% ranged (📖 wiki); the slow triggers effects on slows",
+      "basis": "tooltip; cooldown starts when the empowered attack hits (✔ Practice Tool)"
+    }
+  ],
+  "values": [
+    {"label": "Spellblade", "value": {"calc": "SpellbladeDamage"}, "unit": "physical", "note": "on-hit"},
+    {"label": "frost field slow", "value": {"ranged": [{"calc": "MeleeItemCalcValue"}, {"calc": "RangedItemCalcValue"}]}, "unit": "%", "note": "2 s"},
+    {"label": "Spellblade cooldown", "value": {"data": "SpellbladeCooldown"}, "unit": "s"}
+  ]
+}

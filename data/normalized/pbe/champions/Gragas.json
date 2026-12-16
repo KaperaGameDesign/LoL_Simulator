@@ -1,0 +1,747 @@
+{
+ "alias": "Gragas",
+ "name": "Gragas",
+ "stats": {
+  "hp": {
+   "base": 640,
+   "perLevel": 115
+  },
+  "hpRegen": {
+   "base": 1.1,
+   "perLevel": 0.1
+  },
+  "ad": {
+   "base": 64,
+   "perLevel": 3.5
+  },
+  "armor": {
+   "base": 38,
+   "perLevel": 5
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 400,
+   "perLevel": 47,
+   "regen": 1.2,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 330,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.675,
+   "ratio": 0.625,
+   "perLevelPercent": 2.05
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.05,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "GragasBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.05,
+    "mAttackName": "GragasCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "GragasBasicAttack2": {
+   "script": "GragasBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3439,
+   "castFrame": 13.54,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 8143,
+   "mTargetingTypeData": {
+    "__type": "Area"
+   },
+   "mAnimationName": "Attack2"
+  },
+  "GragasCritAttack": {
+   "script": "GragasCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3439,
+   "castFrame": 21.700001,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 8143,
+   "mTargetingTypeData": {
+    "__type": "Area"
+   },
+   "mAnimationName": "Crit"
+  },
+  "GragasBasicAttack": {
+   "script": "GragasBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3439,
+   "castFrame": 13.54,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 8143,
+   "mTargetingTypeData": {
+    "__type": "Area"
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "GragasQ",
+   "ability": "GragasQAbility",
+   "spells": {
+    "GragasQ": {
+     "script": "GragasQ",
+     "name": "Barrel Roll",
+     "cooldown": [11, 10, 9, 8, 7, 6, 6],
+     "cost": [0, 80, 80, 80, 80, 80, 80],
+     "castRange": [850, 850, 850, 850, 850, 850, 850],
+     "castRadius": [250, 250, 250, 250, 250, 250, 250],
+     "dataValues": {
+      "BaseDamage": [40, 80, 120, 160, 200, 240, 280],
+      "SlowPercent": [35, 40, 45, 50, 55, 60, 65],
+      "SlowDuration": [2, 2, 2, 2, 2, 2, 2],
+      "BarrelMaxDuration": [4, 4, 4, 4, 4, 4, 4],
+      "BarrelCookMaxTime": [2, 2, 2, 2, 2, 2, 2],
+      "BarrelCookMaxAmp": [150, 150, 150, 150, 150, 150, 150],
+      "MinionDamageMod": [70, 70, 70, 70, 70, 70, 70]
+     },
+     "calculations": {
+      "MinDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.8,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxDamage": {
+       "mMultiplier": {
+        "mNumber": 1.5,
+        "__type": "NumberCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "MinDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [
+      [40, 80, 120, 160, 200, 240, 280],
+      [35, 40, 45, 50, 55, 60, 65],
+      [2, 2, 2, 2, 2, 2, 2],
+      [4, 4, 4, 4, 4, 4, 4],
+      [2, 2, 2, 2, 2, 2, 2],
+      [150, 150, 150, 150, 150, 150, 150],
+      [70, 70, 70, 70, 70, 70, 70],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_GragasQ_Tooltip",
+      "nameKey": "Spell_GragasQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "SlowPercent", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1000,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 110,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_SignatureSpell", "Trait_Target_Area", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "GragasQMissile": {
+     "script": "GragasQMissile",
+     "name": null,
+     "cooldown": [13, 12, 11, 10, 9, 8, 8],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 110,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_FreeRecast"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1000,
+      "travelTime": null,
+      "width": 110
+     }
+    },
+    "GragasQSpellPassive": {
+     "script": "GragasQSpellPassive",
+     "name": null,
+     "cooldown": [12, 11, 10, 9, 8, 7, 7],
+     "cost": [0, 60, 65, 70, 75, 80, 85],
+     "castRange": [850, 850, 850, 850, 850, 850, 850],
+     "castRadius": [250, 250, 250, 250, 250, 250, 250],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [40, 80, 120, 160, 200, 240, 280],
+      [35, 40, 45, 50, 55, 60, 65],
+      [2, 2, 2, 2, 2, 2, 2],
+      [4, 4, 4, 4, 4, 4, 4],
+      [2, 2, 2, 2, 2, 2, 2],
+      [150, 150, 150, 150, 150, 150, 150],
+      [70, 70, 70, 70, 70, 70, 70],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1000,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 110,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_FreeRecast"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "GragasQToggle": {
+     "script": "GragasQToggle",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [40, 80, 120, 160, 200, 240, 280]
+     },
+     "calculations": {
+      "MinDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.8,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GragasQToggle_Tooltip",
+      "nameKey": null,
+      "costKey": "Spell_Cost_Empty",
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 15,
+     "missileSpeed": 800,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 110,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 14346,
+     "mSpellTags": ["Trait_FreeRecast"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "W": {
+   "root": "GragasW",
+   "ability": "GragasWAbility",
+   "spells": {
+    "GragasW": {
+     "script": "GragasW",
+     "name": "Drunken Rage",
+     "cooldown": [5, 5, 5, 5, 5, 5, 5],
+     "cost": [0, 30, 30, 30, 30, 30, 30],
+     "castRange": [20, 20, 20, 20, 20, 20, 20],
+     "castRadius": [],
+     "dataValues": {
+      "AttackRangeBuff": [50, 50, 50, 50, 50, 50, 50],
+      "MaxHPPercentDamage": [7, 7, 7, 7, 7, 7, 7],
+      "BaseDamageReduction": [6, 10, 14, 18, 22, 26, 30],
+      "DamageReductionAP": [0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04],
+      "BaseDamage": [-10, 20, 50, 80, 110, 140, 170],
+      "BaseDamageAP": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      "MonsterDamageCap": [300, 300, 300, 300, 300, 300, 300],
+      "DefenseDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "AttackDuration": [5, 5, 5, 5, 5, 5, 5],
+      "TurretDamageMod": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "DamageReduction": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamageReduction",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "DamageReductionAP",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "BaseDamageAP",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GragasW_Tooltip",
+      "nameKey": "Spell_GragasW_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamageReduction", "BaseDamage"]
+     },
+     "mCastTime": 0.001,
+     "spellCastTime": 0.43935,
+     "spellTotalTime": 1.15,
+     "castFrame": 10.29,
+     "mChannelDuration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+     "missileSpeed": 828.5,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Parry", "Trait_Strike", "Trait_Low_Damage", "Trait_AoE", "PositiveEffect_EmpowerAttack"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2_Loop"
+    },
+    "GragasWAttack": {
+     "script": "GragasWAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [25, 75, 125, 175, 225, 275, 325],
+      [5, 8, 11, 14, 17, 20, 23],
+      [80, 80, 80, 80, 80, 80, 80],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 13.6,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mAnimationName": "Attack_Passive"
+    },
+    "GragasWAttackBuff": {
+     "script": "GragasWAttackBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "GragasWSelf": {
+     "script": "GragasWSelf",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "GragasE",
+   "ability": "GragasEAbility",
+   "spells": {
+    "GragasE": {
+     "script": "GragasE",
+     "name": "Body Slam",
+     "cooldown": [14, 14, 13.5, 13, 12.5, 12, 12],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [35, 80, 125, 170, 215, 260, 305],
+      "APRatio": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "CooldownRefund": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "StunDuration": [1, 1, 1, 1, 1, 1, 1],
+      "DashSpeed": [900, 900, 900, 900, 900, 900, 900],
+      "HitboxArea": [180, 180, 180, 180, 180, 180, 180],
+      "ForwardHitbox": [40, 40, 40, 40, 40, 40, 40]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GragasE_Tooltip",
+      "nameKey": "Spell_GragasE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 9,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 50,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_ImmobilizingCCSpell", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "GragasEStun": {
+     "script": "GragasEStun",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "GragasR",
+   "ability": "GragasRAbility",
+   "spells": {
+    "GragasR": {
+     "script": "GragasR",
+     "name": "Explosive Cask",
+     "cooldown": [100, 100, 85, 70, 70, 70, 70],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [1050, 1050, 1050, 1050, 1050, 1050, 1050],
+     "castRadius": [350, 350, 350, 350, 350, 350, 350],
+     "dataValues": {
+      "BaseDamage": [100, 200, 300, 400, 500, 600, 700],
+      "APRatio": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      "KnockbackDistance": [900, 900, 900, 900, 900, 900, 900]
+     },
+     "calculations": {
+      "DamageDone": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GragasR_Tooltip",
+      "nameKey": "Spell_GragasR_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 200,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_KnockBack", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "GragasRBoom": {
+     "script": "GragasRBoom",
+     "name": null,
+     "cooldown": [13, 12, 11, 10, 9, 8, 8],
+     "cost": [],
+     "castRange": [1300, 1300, 1300, 1300, 1300, 1300, 1300],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 30.6,
+     "missileSpeed": 1800,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.5,
+      "width": 120
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "GragasPassive",
+   "ability": "GragasPassiveAbility",
+   "spells": {
+    "GragasPassive": {
+     "script": "GragasPassive",
+     "name": "Happy Hour",
+     "cooldown": [12, 12, 12, 12, 12, 12, 12],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "HealRatio": [0.055, 0.055, 0.055, 0.055, 0.055, 0.055, 0.055],
+      "Level1Value": [12, 12, 12, 12, 12, 12, 12],
+      "AdditionalBonusAtThisLevel": [-2, -2, -2, -2, -2, -2, -2],
+      "BonusPerLevelAtAndAfter": []
+     },
+     "calculations": {
+      "HealAmount": {
+       "mFormulaParts": [
+        {
+         "mStat": 12,
+         "mDataValue": "HealRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "HealCooldown": {
+       "mFormulaParts": [
+        {
+         "{91d404a5}": "Level1Value",
+         "{bbd778a2}": "BonusPerLevelAtAndAfter",
+         "{9823b29a}": [
+          {
+           "level": 6,
+           "{ae9b464d}": "AdditionalBonusAtThisLevel",
+           "{b0d8b2ac}": "BonusPerLevelAtAndAfter",
+           "__type": "{0333530c}"
+          },
+          {
+           "level": 11,
+           "{ae9b464d}": "AdditionalBonusAtThisLevel",
+           "{b0d8b2ac}": "BonusPerLevelAtAndAfter",
+           "__type": "{0333530c}"
+          },
+          {
+           "level": 16,
+           "{ae9b464d}": "AdditionalBonusAtThisLevel",
+           "{b0d8b2ac}": "BonusPerLevelAtAndAfter",
+           "__type": "{0333530c}"
+          }
+         ],
+         "__type": "{4ce08984}"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "game_character_passiveDescription_Gragas",
+      "nameKey": "game_character_passiveName_Gragas",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 79,
+ "roles": ["fighter", "mage"]
+}

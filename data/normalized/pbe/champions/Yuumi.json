@@ -1,0 +1,1119 @@
+{
+ "alias": "Yuumi",
+ "name": "Yuumi",
+ "stats": {
+  "hp": {
+   "base": 500,
+   "perLevel": 69
+  },
+  "hpRegen": {
+   "base": 0,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 49,
+   "perLevel": 3.1
+  },
+  "armor": {
+   "base": 25,
+   "perLevel": 4.2
+  },
+  "mr": {
+   "base": 25,
+   "perLevel": 1.1
+  },
+  "resource": {
+   "type": 0,
+   "base": 440,
+   "perLevel": 45,
+   "regen": 2,
+   "regenPerLevel": 0.08
+  },
+  "moveSpeed": 330,
+  "attackRange": 425,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 1
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.25,
+   "mAttackTotalTime": 1.6,
+   "mAttackProbability": 1
+  },
+  "extra": [
+   {
+    "mAttackName": "YuumiBasicAttackPassive"
+   },
+   {
+    "mAttackName": "YuumiBasicAttack2"
+   },
+   {
+    "mAttackName": "YuumiBasicAttack3"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackName": "YuumiCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "YuumiCritAttack": {
+   "script": "YuumiCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [300, 300, 300, 300, 300, 300, 300],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32575,
+   "castFrame": 7.75,
+   "missileSpeed": 2200,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2200,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "YuumiBasicAttack": {
+   "script": "YuumiBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [300, 300, 300, 300, 300, 300, 300],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "mCastTime": 1,
+   "castFrame": 9,
+   "missileSpeed": 1500,
+   "mCastType": 1,
+   "mLineWidth": 60,
+   "mAffectsTypeFlags": 7375,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1500,
+    "travelTime": null,
+    "width": 60
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "YuumiQ",
+   "ability": "YuumiQAbility",
+   "spells": {
+    "YuumiQ": {
+     "script": "YuumiQ",
+     "name": "Prowling Projectile",
+     "cooldown": [6.5, 6.5, 6.5, 6.5, 6.5, 6.5, 6.5],
+     "cost": [0, 50, 55, 60, 65, 70, 75],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "MissileDamage": [25, 60, 95, 130, 165, 200, 235],
+      "SlowAmount": [20, 20, 20, 20, 20, 20, 20],
+      "SlowDuration": [1, 1, 1, 1, 1, 1, 1],
+      "TimeToAfterburners": [1.35, 1.35, 1.35, 1.35, 1.35, 1.35, 1.35],
+      "MissileLifetime": [1.85, 1.85, 1.85, 1.85, 1.85, 1.85, 1.85],
+      "StartingSpeed": [650, 650, 650, 650, 650, 650, 650],
+      "AfterburnerSpeed": [950, 950, 950, 950, 950, 950, 950],
+      "InitialTimeDelay": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "MissileStartingOffset": [75, 75, 75, 75, 75, 75, 75],
+      "EmpoweredSlowAmount": [47, 50, 53, 56, 59, 62, 65],
+      "EmpoweredSlowDuration": [2, 2, 2, 2, 2, 2, 2],
+      "EmpoweredMissileDamage": [25, 80, 135, 190, 245, 300, 355],
+      "OnHitBase": [8, 10, 12, 14, 16, 18, 20],
+      "AllyCritChanceMaxAmp": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "BuffDuration": [5, 5, 5, 5, 5, 5, 5],
+      "APRatio": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "EmpoweredAPRatio": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+     },
+     "calculations": {
+      "TotalMissileDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MissileDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalMissileDamageEmpowered": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "EmpoweredMissileDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "EmpoweredAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "OnHitDamageCalc": {
+       "mFormulaParts": [
+        {
+         "mCoefficient": 0.05,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mDataValue": "OnHitBase",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_YuumiMagicMissile_Tooltip",
+      "nameKey": "Spell_YuumiMagicMissile_Name",
+      "costKey": null,
+      "levelUp": ["MissileDamage", "EmpoweredMissileDamage", "EmpoweredSlowAmount", "OnHitBase", "Cost"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 100,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 65,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_Ranged_StopsFirstHit", "Trait_ChannelSpell"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1_detached"
+    },
+    "YuumiQCast": {
+     "script": "YuumiQCast",
+     "name": null,
+     "cooldown": [11, 10, 9, 8, 7, 6, 5],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 100,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "mAffectsTypeFlags": 6154,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "TrackMouseMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "YuumiQRelease": {
+     "script": "YuumiQRelease",
+     "name": "Release!",
+     "cooldown": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "MSDuration": [2, 2, 2, 2, 2, 2, 2],
+      "MSAmount": [30, 35, 40, 45, 50, 55, 60],
+      "HealAmountMin": [25, 35, 45, 55, 65, 75, 85],
+      "HealAmountMultiplier": [2, 2, 2, 2, 2, 2, 2],
+      "MaxHealThreshold": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2]
+     },
+     "calculations": {
+      "MinAmountToHeal": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "HealAmountMin",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.2,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_YuumiQRelease_Tooltip",
+      "nameKey": "Spell_YuumiQRelease_Name",
+      "costKey": null,
+      "levelUp": ["MSAmount", "HealAmountMin", "Cost", "AmmoRechargeTime"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mAmmoRechargeTime": [14, 14, 13, 12, 11, 10, 9],
+     "mMaxAmmo": [1, 1, 1, 1, 1, 1, 1],
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["PositiveEffect_Boon"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "None"
+    },
+    "YuumiQSkillShot": {
+     "script": "YuumiQSkillShot",
+     "name": "Prowling Projectile",
+     "cooldown": [11, 10, 9, 8, 7, 6, 5],
+     "cost": [],
+     "castRange": [1150, 1150, 1150, 1150, 1150, 1150, 1150],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_YuumiMagicMissile_Tooltip",
+      "nameKey": "Spell_YuumiMagicMissile_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 100,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 35,
+     "mAffectsTypeFlags": 6154,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 100,
+      "travelTime": null,
+      "width": 35
+     }
+    },
+    "YuumiQSpellPassive": {
+     "script": "YuumiQSpellPassive",
+     "name": null,
+     "cooldown": [14, 13.5, 12, 10.5, 9, 7.5, 6],
+     "cost": [0, 90, 90, 90, 90, 90, 90],
+     "castRange": [1150, 1150, 1150, 1150, 1150, 1150, 1150],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 100,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 65,
+     "mAffectsTypeFlags": 6154,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1_detached"
+    }
+   }
+  },
+  "W": {
+   "root": "YuumiW",
+   "ability": "YuumiWAbility",
+   "spells": {
+    "YuumiW": {
+     "script": "YuumiW",
+     "name": "You and Me!",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "DashSpeed": [1250, 1300, 1350, 1400, 1450, 1500, 1550],
+      "CastForgivenessRange": [200, 200, 200, 200, 200, 200, 200],
+      "CastRange": [700, 700, 700, 700, 700, 700, 700],
+      "MaxBonusHealShieldPower": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "BaseHealthOnHit": [2, 3, 4, 5, 6, 7, 8],
+      "HealAndShieldPower": [0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09],
+      "MinBonusHealShieldPower": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05]
+     },
+     "calculations": {
+      "AttachCooldown": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 10,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": -5,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": -5,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "CCAttachLockout": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mNumber": 5,
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "HealthOnHit": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseHealthOnHit",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.03,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_YuumiHugCast_Tooltip",
+      "nameKey": "Spell_YuumiHugCast_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["BaseHealthOnHit", "HealAndShieldPower"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 16385,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_RecastOrReplaceSpell", "Trait_SignatureSpell"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     },
+     "mAnimationName": "None"
+    },
+    "YuumiWAttach": {
+     "script": "YuumiWAttach",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [],
+     "dataValues": {
+      "DashSpeed": [1100, 1200, 1300, 1400, 1500, 1600, 1700]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mChannelDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mAffectsTypeFlags": 17413,
+     "mSpellTags": ["Trait_ChannelSpell"],
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     },
+     "mAnimationName": "None"
+    },
+    "YuumiWCast": {
+     "script": "YuumiWCast",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [],
+     "dataValues": {
+      "DashSpeed": [1100, 1200, 1300, 1400, 1500, 1600, 1700]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mChannelDuration": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mAffectsTypeFlags": 17413,
+     "mSpellTags": ["Trait_ChannelSpell"],
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     },
+     "mAnimationName": "None"
+    },
+    "YuumiWEndWrapper": {
+     "script": "YuumiWEndWrapper",
+     "name": "Change of Plan",
+     "cooldown": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "CastForgivenessRange": [125, 125, 125, 125, 125, 125, 125],
+      "AdaptiveStatSharing": [0.1, 0.12, 0.14, 0.16, 0.18, 0.2, 0.22],
+      "FlatAdaptiveStats": [10, 12, 14, 16, 18, 20, 22]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_YuumiWEnd_Tooltip",
+      "nameKey": "Spell_YuumiWEnd_Name",
+      "costKey": "Spell_YuumiWEndWrapper_Cost",
+      "levelUp": ["FlatAdaptiveStats", "AdaptiveStatSharing"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 16385,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_PlayerSelectedDashDirection"],
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     },
+     "mAnimationName": "None"
+    },
+    "YuumiWSpellPassive": {
+     "script": "YuumiWSpellPassive",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 16385,
+     "mSpellTags": ["PositiveEffect_MoveBlock"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     },
+     "mAnimationName": "None"
+    },
+    "YuumiWEnd": {
+     "script": "YuumiWEnd",
+     "name": "Change of Plan",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [700, 700, 750, 800, 850, 900, 950],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_YuumiWEnd_Tooltip",
+      "nameKey": "Spell_YuumiWEnd_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mAffectsTypeFlags": 1029,
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     }
+    },
+    "YuumiWAlly": {
+     "script": "YuumiWAlly",
+     "name": "Change of Plan",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [700, 700, 750, 800, 850, 900, 950],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_YuumiWEnd_Tooltip",
+      "nameKey": "Spell_YuumiWEnd_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mAffectsTypeFlags": 1029,
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "YuumiE",
+   "ability": "YuumiEAbility",
+   "spells": {
+    "YuumiE": {
+     "script": "YuumiE",
+     "name": "Zoomies",
+     "cooldown": [],
+     "cost": [0, 80, 90, 100, 110, 120, 130],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "MSDuration": [3, 3, 3, 3, 3, 3, 3],
+      "MSAmount": [20, 20, 20, 20, 20, 20, 20],
+      "AttackSpeedAmount": [22.5, 25, 27.5, 30, 32.5, 35, 37.5],
+      "BaseShielding": [40, 65, 90, 115, 140, 165, 190],
+      "ManaRestore": [16, 20, 24, 28, 32, 36, 40],
+      "MaxManaPercIncrease": [1, 1, 1, 1, 1, 1, 1],
+      "APRatio": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4]
+     },
+     "calculations": {
+      "TotalShielding": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseShielding",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalAttackSpeed": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "AttackSpeedAmount",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.08,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_YuumiSpellShield_Tooltip",
+      "nameKey": "Spell_YuumiSpellShield_Name",
+      "costKey": null,
+      "levelUp": ["BaseShielding", "AttackSpeedAmount", "ManaRestore", "Cost"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mAmmoRechargeTime": [19, 18, 17, 16, 15, 14, 13],
+     "mMaxAmmo": [0, 0, 0, 0, 0, 0, 0],
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["PositiveEffect_Boon", "Trait_Shield"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "None"
+    }
+   }
+  },
+  "R": {
+   "root": "YuumiR",
+   "ability": "YuumiRAbility",
+   "spells": {
+    "YuumiR": {
+     "script": "YuumiR",
+     "name": "Final Chapter",
+     "cooldown": [120, 120, 110, 100, 100, 100, 100],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+     "castRadius": [],
+     "dataValues": {
+      "UltLength": [1300, 1300, 1300, 1300, 1300, 1300, 1300],
+      "BaseMissileDamage": [25, 75, 125, 175, 225, 275, 325],
+      "MultiMissileReduction": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "CCDuration": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+      "UltDuration": [3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5],
+      "NumberOfWaves": [5, 5, 5, 5, 5, 5, 5],
+      "WavesToRoot": [3, 3, 3, 3, 3, 3, 3],
+      "TimeBetweenWaves": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "MissileSlowPercent": [-0.4, -0.4, -0.4, -0.4, -0.4, -0.4, -0.4],
+      "SpaceBehindWave": [200, 200, 200, 200, 200, 200, 200],
+      "BaseHealPerWave": [10, 30, 50, 70, 90, 110, 130],
+      "BaseSlow": [-0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1],
+      "BonusSlowPerWave": [-0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1],
+      "OvershieldBonusDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "DegreesPerTick": [10, 10, 10, 10, 10, 10, 10]
+     },
+     "calculations": {
+      "TotalMissileDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseMissileDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.25,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalSingleTargetDamage": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mPart1": {
+           "mSubparts": [
+            {
+             "mDataValue": "NumberOfWaves",
+             "__type": "NamedDataValueCalculationPart"
+            },
+            {
+             "mNumber": -1,
+             "__type": "NumberCalculationPart"
+            }
+           ],
+           "__type": "SumOfSubPartsCalculationPart"
+          },
+          "mPart2": {
+           "mDataValue": "MultiMissileReduction",
+           "__type": "NamedDataValueCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalMissileDamage",
+       "__type": "GameCalculationModified"
+      },
+      "MultiMissileTotal": {
+       "mMultiplier": {
+        "mDataValue": "MultiMissileReduction",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mModifiedGameCalculation": "TotalMissileDamage",
+       "__type": "GameCalculationModified"
+      },
+      "TotalHealPerWave": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseHealPerWave",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.12,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "EnhancedHealPerWave": {
+       "mMultiplier": {
+        "mSpellCalculationKey": "AllyHealingPerc",
+        "__type": "CalculationReferencePart"
+       },
+       "mModifiedGameCalculation": "TotalHealPerWave",
+       "__type": "GameCalculationModified"
+      },
+      "AllyHealingPerc": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 1.3,
+         "mBreakpoints": [
+          {
+           "mLevel": 7,
+           "mBonusPerLevelAtAndAfter": 0.05,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_YuumiR_Tooltip",
+      "nameKey": "Spell_YuumiR_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "BaseMissileDamage", "BaseHealPerWave"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mChannelDuration": [3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5],
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ChannelSpell", "PositiveEffect_Boon", "Trait_DamageAbility", "Trait_ActiveHeal", "Trait_Shield", "Trait_Low_Damage", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4_In"
+    },
+    "YuumiRMissile": {
+     "script": "YuumiRMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+     "castRadius": [220, 220, 220, 220, 220, 220, 220],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellTotalTime": 0,
+     "missileSpeed": 1900,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 22539,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "None",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 3000,
+      "travelTime": null,
+      "width": 225
+     }
+    },
+    "YuumiRShield": {
+     "script": "YuumiRShield",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "YuumiRSpellPassive": {
+     "script": "YuumiRSpellPassive",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 16385,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "PositiveEffect_Boon"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     },
+     "mAnimationName": "None"
+    }
+   }
+  },
+  "P": {
+   "root": "YuumiP",
+   "ability": "YuumiPAbility",
+   "spells": {
+    "YuumiP": {
+     "script": "YuumiP",
+     "name": "Feline Friendship",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "TakedownCompanionship": [2, 2, 2, 2, 2, 2, 2],
+      "HealDelayTime": [4, 4, 4, 4, 4, 4, 4],
+      "MinionKillCompanionship": [2, 2, 2, 2, 2, 2, 2],
+      "PityTimer": [6, 6, 6, 6, 6, 6, 6]
+     },
+     "calculations": {
+      "PassiveCooldown": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 20,
+         "mInitialBonusPerLevel": -1,
+         "mBreakpoints": [
+          {
+           "mLevel": 14,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{656dde8a}": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 50,
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "HealAmount": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 20,
+         "mEndValue": 110,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mCoefficient": 0.3,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_YuumiPassive_Tooltip",
+      "nameKey": "Spell_YuumiPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mSpellTags": ["PositiveEffect_Boon"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "YuumiPAttack": {
+     "script": "YuumiPAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1800, 1800, 1800, 1800, 1800, 1800, 1800],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 9,
+     "mCantCancelWhileWindingUp": true,
+     "mApplyAttackDamage": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4234,
+     "mAnimationName": "Crit"
+    },
+    "YuumiPHealMis": {
+     "script": "YuumiPHealMis",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [20000, 20000, 20000, 20000, 20000, 20000, 20000],
+     "castRadius": [225, 225, 225, 225, 225, 225, 225],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1500,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "YuumiPMat": {
+     "script": "YuumiPMat",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1800, 1800, 1800, 1800, 1800, 1800, 1800],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 9,
+     "mCantCancelWhileWindingUp": true,
+     "mApplyAttackDamage": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4234,
+     "mAnimationName": "Crit"
+    },
+    "YuumiPShield": {
+     "script": "YuumiPShield",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1800, 1800, 1800, 1800, 1800, 1800, 1800],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 9,
+     "mCantCancelWhileWindingUp": true,
+     "mApplyAttackDamage": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4234,
+     "mAnimationName": "Crit"
+    },
+    "YuumiPShieldBuff": {
+     "script": "YuumiPShieldBuff",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1800, 1800, 1800, 1800, 1800, 1800, 1800],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 9,
+     "mCantCancelWhileWindingUp": true,
+     "mApplyAttackDamage": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4234,
+     "mAnimationName": "Crit"
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 350,
+ "roles": ["support", "mage"]
+}

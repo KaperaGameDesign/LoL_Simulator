@@ -1,0 +1,980 @@
+{
+ "alias": "Briar",
+ "name": "Briar",
+ "stats": {
+  "hp": {
+   "base": 625,
+   "perLevel": 95
+  },
+  "hpRegen": {
+   "base": 0,
+   "perLevel": 0
+  },
+  "ad": {
+   "base": 60,
+   "perLevel": 2.5
+  },
+  "armor": {
+   "base": 30,
+   "perLevel": 4.5
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": null,
+   "base": 0,
+   "perLevel": 0,
+   "regen": 0,
+   "regenPerLevel": 0
+  },
+  "moveSpeed": 340,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.644,
+   "ratio": 0.669,
+   "perLevelPercent": 2
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.3,
+   "mAttackTotalTime": 1.553,
+   "mAttackProbability": 1,
+   "mAttackName": "BriarBasicAttack"
+  },
+  "extra": [
+   {
+    "mAttackName": "BriarBasicAttack2"
+   },
+   {
+    "mAttackName": "BriarBasicAttack3"
+   },
+   {
+    "mAttackName": "BriarBasicAttack4"
+   },
+   {
+    "mAttackName": "BriarBasicAttack5"
+   },
+   {
+    "mAttackName": "BriarBasicAttack6"
+   },
+   {
+    "mAttackName": "BriarBasicAttackFrenzy"
+   },
+   {
+    "mAttackName": "BriarBasicAttackFrenzy2"
+   },
+   {
+    "mAttackName": "BriarBasicAttackFrenzy3"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackProbability": 1,
+    "mAttackName": "BriarCritAttack"
+   },
+   {
+    "mAttackName": "BriarCritAttackFrenzy"
+   }
+  ]
+ },
+ "attackSpells": {
+  "BriarBasicAttackFrenzy3": {
+   "script": "BriarBasicAttackFrenzy3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "mCantCancelWhileWindingUp": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 21711,
+   "mAnimationName": "Attack3_Frenzy"
+  },
+  "BriarBasicAttackFrenzy2": {
+   "script": "BriarBasicAttackFrenzy2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "mCantCancelWhileWindingUp": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 21711,
+   "mAnimationName": "Attack2_Frenzy"
+  },
+  "BriarBasicAttack": {
+   "script": "BriarBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 21711
+  },
+  "BriarCritAttack": {
+   "script": "BriarCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 21711,
+   "mAnimationName": "Crit"
+  },
+  "BriarBasicAttackFrenzy": {
+   "script": "BriarBasicAttackFrenzy",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "mCantCancelWhileWindingUp": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 21711,
+   "mAnimationName": "Attack1_Frenzy"
+  },
+  "BriarBasicAttack6": {
+   "script": "BriarBasicAttack6",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 21711,
+   "mAnimationName": "Attack6"
+  },
+  "BriarBasicAttack5": {
+   "script": "BriarBasicAttack5",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 21711,
+   "mAnimationName": "Attack5"
+  },
+  "BriarBasicAttack4": {
+   "script": "BriarBasicAttack4",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 21711,
+   "mAnimationName": "Attack4"
+  },
+  "BriarBasicAttack3": {
+   "script": "BriarBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 21711,
+   "mAnimationName": "Attack3"
+  },
+  "BriarBasicAttack2": {
+   "script": "BriarBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 21711,
+   "mAnimationName": "Attack2"
+  },
+  "BriarCritAttackFrenzy": {
+   "script": "BriarCritAttackFrenzy",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "mCantCancelWhileWindingUp": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 21711,
+   "mAnimationName": "Crit_Frenzy"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "BriarQ",
+   "ability": "BriarQAbility",
+   "spells": {
+    "BriarQ": {
+     "script": "BriarQ",
+     "name": "Head Rush",
+     "cooldown": [13, 13, 12, 11, 10, 9, 8],
+     "cost": [],
+     "castRange": [475, 475, 475, 475, 475, 475, 475],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [35, 60, 85, 110, 135, 160, 185],
+      "DashSpeedBase": [600, 600, 600, 600, 600, 600, 600],
+      "ExtraDashSpeedBasedOnDistance": [300, 300, 300, 300, 300, 300, 300],
+      "StunDuration": [0.85, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85],
+      "ShredPercent": [0.075, 0.1, 0.125, 0.15, 0.175, 0.2, 0.225],
+      "ShredDuration": [5, 5, 5, 5, 5, 5, 5]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.6,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.6,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_BriarQ_Tooltip",
+      "nameKey": "Spell_BriarQ_Name",
+      "costKey": "Spell_BriarP_Cost",
+      "levelUp": ["BaseDamage", "ShredPercent", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 1500,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 22591,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_ImmobilizingCCSpell", "Trait_AttackReset", "Trait_DamageAbility", "Trait_Strike", "Trait_Low_Damage"],
+     "mAnimationName": "Spell1"
+    }
+   }
+  },
+  "W": {
+   "root": "BriarW",
+   "ability": "BriarWAbility",
+   "spells": {
+    "BriarW": {
+     "script": "BriarW",
+     "name": "Blood Frenzy / Snack Attack",
+     "cooldown": [14, 14, 13, 12, 11, 10, 10],
+     "cost": [],
+     "castRange": [350, 350, 350, 350, 350, 350, 350],
+     "castRadius": [675, 675, 675, 675, 675, 675, 675],
+     "dataValues": {
+      "TauntRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+      "MinDashDistance": [75, 75, 75, 75, 75, 75, 75],
+      "MaxDashDistance": [300, 300, 300, 300, 300, 300, 300],
+      "MaxRangeOverWalls": [650, 650, 650, 650, 650, 650, 650],
+      "DashSpeed": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+      "BerserkDuration": [5, 5, 5, 5, 5, 5, 5],
+      "BerserkAS": [0.45, 0.55, 0.65, 0.75, 0.85, 0.95, 1.05],
+      "BerserkMS": [0.15, 0.24, 0.33, 0.42, 0.51, 0.6, 0.69],
+      "AttackBonusDamage": [-10, 5, 20, 35, 50, 65, 80],
+      "AttackPercentMissingHealth": [9, 9, 9, 9, 9, 9, 9],
+      "AttackHealPercent": [0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44],
+      "MaxMonsterDamage": [400, 400, 400, 400, 400, 400, 400],
+      "AoEAttackRadius": [275, 275, 275, 275, 275, 275, 275],
+      "AoEAttackDamagePercent": [0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1],
+      "MonsterAndMinionPercentMod": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+     },
+     "calculations": {
+      "TotalAttackBonusDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "AttackBonusDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 1.05,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalAoEDamage": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mDataValue": "AoEAttackDamagePercent",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalAttackPercentMissingHealth": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "AttackPercentMissingHealth",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.025,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "AttackMaxHPHeal": {
+       "mFormulaParts": [
+        {
+         "mStat": 12,
+         "mCoefficient": 0.05,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_BriarW_Tooltip",
+      "nameKey": "Spell_BriarW_Name",
+      "costKey": "Spell_BriarP_Cost",
+      "levelUp": ["BerserkAS", "BerserkMS", "AoEAttackDamagePercent", "AttackBonusDamage", "AttackHealPercent", "Cooldown"]
+     },
+     "castFrame": 4.62,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 20490,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "PositiveEffect_EmpowerAttack", "Trait_AttackReset", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_ActiveHeal", "Trait_AttackBuff_Duration", "Trait_Strike", "Trait_SignatureSpell", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "BriarWAttack": {
+     "script": "BriarWAttack",
+     "name": null,
+     "cooldown": [6, 6, 5.5, 5, 4.5, 4, 4],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 16,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 15567,
+     "mCanMoveWhileChanneling": true,
+     "mAnimationName": "Spell2_Attack"
+    },
+    "BriarWAttackSpell": {
+     "script": "BriarWAttackSpell",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 1,
+     "spellCastTime": 1,
+     "spellTotalTime": 2.9334,
+     "castFrame": 1.225,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_AttackReset", "PositiveEffect_EmpowerAttack"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "BriarE",
+   "ability": "BriarEAbility",
+   "spells": {
+    "BriarE": {
+     "script": "BriarE",
+     "name": "Chilling Scream",
+     "cooldown": [16, 16, 16, 16, 16, 16, 16],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {
+      "MaxBaseDamage": [45, 80, 115, 150, 185, 220, 255],
+      "WallHitBaseDamage": [55, 120, 185, 250, 315, 380, 445],
+      "MinMissileRange": [400, 400, 400, 400, 400, 400, 400],
+      "MaxMissileRange": [600, 600, 600, 600, 600, 600, 600],
+      "Width": [380, 380, 380, 380, 380, 380, 380],
+      "RectangleDistanceBehindCaster": [100, 100, 100, 100, 100, 100, 100],
+      "RectangleDistanceInFrontOfCaster": [10, 10, 10, 10, 10, 10, 10],
+      "RKnockupHeight": [2, 2, 2, 2, 2, 2, 2],
+      "RKnockupDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "RKnockTowardsSpeed": [1800, 1800, 1800, 1800, 1800, 1800, 1800],
+      "WallStunDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "KnockbackDistance": [575, 575, 575, 575, 575, 575, 575],
+      "SlowPercent": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      "SlowDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "DRPercent": [35, 35, 35, 35, 35, 35, 35],
+      "HealHPPercent": [0.085, 0.1, 0.115, 0.13, 0.145, 0.16, 0.175]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MaxBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "WallHitDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "WallHitBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 2,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 2.4,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "PercentMaxHPHeal": {
+       "mFormulaParts": [
+        {
+         "mStat": 12,
+         "mDataValue": "HealHPPercent",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_BriarE_Tooltip",
+      "nameKey": "Spell_BriarE_Name",
+      "costKey": "Spell_BriarP_Cost",
+      "levelUp": ["MaxBaseDamage", "WallHitBaseDamage", "HealHPPercent"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mChannelDuration": [1, 1, 1, 1, 1, 1, 1],
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_ChannelSpell", "Trait_DamageAbility", "Trait_KnockBack", "Trait_ActiveHeal", "Trait_Parry", "Trait_Target_Directional", "Trait_Melee_BigWindup", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "None"
+    },
+    "BriarEMis": {
+     "script": "BriarEMis",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.15,
+     "spellTotalTime": 0,
+     "castFrame": 8,
+     "missileSpeed": 2000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mApplyAttackEffect": true,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Crit",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1900,
+      "travelTime": null,
+      "width": 190
+     }
+    },
+    "BriarEMisStrong": {
+     "script": "BriarEMisStrong",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.15,
+     "spellTotalTime": 0,
+     "castFrame": 8,
+     "missileSpeed": 2000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mApplyAttackEffect": true,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Crit",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1900,
+      "travelTime": null,
+      "width": 190
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "BriarR",
+   "ability": "BriarRAbility",
+   "spells": {
+    "BriarR": {
+     "script": "BriarR",
+     "name": "Certain Death",
+     "cooldown": [120, 120, 100, 80, 70, 70, 70],
+     "cost": [],
+     "castRange": [12000, 12000, 12000, 12000, 12000, 12000, 12000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "BaseDamage": [50, 150, 250, 350, 450, 550, 650],
+      "HuntDuration": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+      "FearDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "FleeSlowPercent": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "AoERadius": [575, 575, 575, 575, 575, 575, 575],
+      "MinDashSpeed": [2500, 2500, 2500, 2500, 2500, 2500, 2500],
+      "MaxDashSpeed": [5000, 5000, 5000, 5000, 5000, 5000, 5000],
+      "IdealDashTime": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "LifestealPercent": [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35],
+      "ResistADRatio": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "ExtraMoveSpeedPercent": [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 1.3,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalResists": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mDataValue": "ResistADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_BriarR_Tooltip",
+      "nameKey": "Spell_BriarR_Name",
+      "costKey": "Spell_BriarP_Cost",
+      "levelUp": ["BaseDamage", "LifestealPercent", "ExtraMoveSpeedPercent", "Cooldown"]
+     },
+     "mCastTime": 1,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 2200,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 160,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4106,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ImmobilizingCCSpell", "PositiveEffect_MoveBlock", "Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": 160
+     }
+    },
+    "BriarRVictim": {
+     "script": "BriarRVictim",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "BriarRSelf": {
+     "script": "BriarRSelf",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [475, 475, 475, 475, 475, 475, 475],
+     "castRadius": [750, 750, 750, 750, 750, 750, 750],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 1.25,
+     "spellCastTime": 1.25,
+     "spellTotalTime": 0,
+     "castFrame": 8.5,
+     "missileSpeed": 1500,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 14346,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4_Transform"
+    }
+   }
+  },
+  "P": {
+   "root": "BriarP",
+   "ability": "BriarPAbility",
+   "spells": {
+    "BriarP": {
+     "script": "BriarP",
+     "name": "Crimson Curse",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "BleedDuration": [5, 5, 5, 5, 5, 5, 5],
+      "BleedTickRate": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "HealPercent": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "HealShieldPerMissingHPPercent": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "CurrentHealthPercentCost": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05],
+      "BleedPercentAdd": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "MaxBleedStacks": [5, 5, 5, 5, 5, 5, 5],
+      "PercentOfBleedHealedOnKill": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25]
+     },
+     "calculations": {
+      "{15da76ad}": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 2,
+         "mEndValue": 10,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{f06e5a79}": {
+       "mMultiplier": {
+        "mNumber": 3,
+        "__type": "NumberCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "{15da76ad}",
+       "__type": "GameCalculationModified"
+      },
+      "BleedDamageOverDurationTooltip": {
+       "mMultiplier": {
+        "mDataValue": "BleedDuration",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "{15da76ad}",
+       "__type": "GameCalculationModified"
+      },
+      "BleedMaxDamageOverDurationTooltip": {
+       "mMultiplier": {
+        "mPart1": {
+         "mDataValue": "BleedDuration",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        "mPart2": {
+         "mNumber": 2,
+         "__type": "NumberCalculationPart"
+        },
+        "__type": "ProductOfSubPartsCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "{15da76ad}",
+       "__type": "GameCalculationModified"
+      },
+      "{b38f3487}": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "HealShieldPerMissingHPPercent",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mCoefficient": 0.00025,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalHealPerMissingHPPercentTooltip": {
+       "mMultiplier": {
+        "mNumber": 100,
+        "__type": "NumberCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "{b38f3487}",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_BriarP_Tooltip",
+      "nameKey": "Spell_BriarP_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "BriarPBleed": {
+     "script": "BriarPBleed",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 233,
+ "roles": ["fighter", "assassin"]
+}

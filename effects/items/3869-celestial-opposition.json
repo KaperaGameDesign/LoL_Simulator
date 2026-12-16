@@ -1,0 +1,99 @@
+{
+  "source": "item:3869",
+  "controls": [
+    {
+      "id": "blessed",
+      "combat": true,
+      "type": "toggle",
+      "label": "Blessed",
+      "default": false
+    }
+  ],
+  "effects": [
+    {
+      "name": "Blessing of the Mountain",
+      "mode": "flat",
+      "stat": "damageReduction",
+      "value": {
+        "ranged": [
+          {
+            "data": "MeleeShieldDRPercentage"
+          },
+          {
+            "data": "RangedShieldDRPercentage"
+          }
+        ]
+      },
+      "when": "blessed",
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Blessing of the Mountain",
+      "on": "beforeMitigation",
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "do": [
+        {
+          "stacks": "blessedTime",
+          "add": 1,
+          "max": 1,
+          "duration": {
+            "data": "ShieldLingerAfterInitiallyPopped"
+          },
+          "control": "blessed",
+          "timeline": "buff",
+          "label": "Blessed"
+        },
+        {
+          "cc": "slow",
+          "duration": {
+            "data": "SlowDuration"
+          },
+          "delay": {
+            "data": "ShieldLingerAfterInitiallyPopped"
+          }
+        }
+      ],
+      "note": "taking champion damage: 35% (melee) / 25% (ranged) less champion damage before resistances for 2 s, then enemies within 500 are slowed 50% for 1.5 s; 18 s cooldown (📖 wiki); the first hit is protected, later hits do not extend the window. True damage bypasses reduction (A84); only in survivability (the target's damage)",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Blessing of the Mountain",
+      "value": {
+        "ranged": [
+          {
+            "data": "MeleeShieldDRPercentage"
+          },
+          {
+            "data": "RangedShieldDRPercentage"
+          }
+        ]
+      },
+      "unit": "%",
+      "note": "less physical and magic damage from the first hit for 2 s"
+    },
+    {
+      "label": "Shockwave slow",
+      "value": {
+        "data": "SlowAmount"
+      },
+      "unit": "%",
+      "note": "1.5 s, when it ends"
+    },
+    {
+      "label": "Blessing cooldown",
+      "value": {
+        "data": "Cooldown"
+      },
+      "unit": "s"
+    }
+  ],
+  "notModeled": [
+    "stealth wards"
+  ]
+}

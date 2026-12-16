@@ -1,0 +1,1017 @@
+{
+ "alias": "Lucian",
+ "name": "Lucian",
+ "stats": {
+  "hp": {
+   "base": 641,
+   "perLevel": 100
+  },
+  "hpRegen": {
+   "base": 0.75,
+   "perLevel": 0.13
+  },
+  "ad": {
+   "base": 60,
+   "perLevel": 2.9
+  },
+  "armor": {
+   "base": 28,
+   "perLevel": 4.2
+  },
+  "mr": {
+   "base": 33,
+   "perLevel": 1.1
+  },
+  "resource": {
+   "type": 0,
+   "base": 320,
+   "perLevel": 43,
+   "regen": 1.4,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 335,
+  "attackRange": 500,
+  "attackSpeed": {
+   "base": 0.638,
+   "ratio": 0.638,
+   "perLevelPercent": 2.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.15
+  },
+  "extra": [
+   {
+    "mAttackProbability": 1,
+    "mAttackName": "LucianBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.15,
+    "mAttackName": "LucianCritAttack"
+   },
+   {
+    "mAttackDelayCastOffsetPercent": -0.15,
+    "mAttackName": "LucianCritAttack2"
+   }
+  ]
+ },
+ "attackSpells": {
+  "LucianBasicAttack2": {
+   "script": "LucianBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [552.099976, 552.099976, 552.099976, 552.099976, 552.099976, 552.099976, 552.099976],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 8,
+   "missileSpeed": 2800,
+   "mCastType": 1,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2800,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "LucianBasicAttack": {
+   "script": "LucianBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [552.099976, 552.099976, 552.099976, 552.099976, 552.099976, 552.099976, 552.099976],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 8,
+   "missileSpeed": 2800,
+   "mCastType": 1,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2800,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "LucianCritAttack": {
+   "script": "LucianCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [552.099976, 552.099976, 552.099976, 552.099976, 552.099976, 552.099976, 552.099976],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 8,
+   "missileSpeed": 2800,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2800,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "LucianCritAttack2": {
+   "script": "LucianCritAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [552.099976, 552.099976, 552.099976, 552.099976, 552.099976, 552.099976, 552.099976],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 8,
+   "missileSpeed": 2800,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2800,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "LucianQ",
+   "ability": "LucianQAbility",
+   "spells": {
+    "LucianQ": {
+     "script": "LucianQ",
+     "name": "Piercing Light",
+     "cooldown": [10, 9, 8, 7, 6, 5, 5],
+     "cost": [0, 48, 56, 64, 72, 80, 90],
+     "castRange": [500, 500, 500, 500, 500, 500, 500],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [50, 90, 130, 170, 210, 250, 290],
+      "BonusADRatio": [1, 1, 1, 1, 1, 1, 1],
+      "Range": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+      "Width": [100, 100, 100, 100, 100, 100, 100]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "BonusADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [],
+      [],
+      [0.41, 0.41, 0.41, 0.41, 0.41, 0.41, 0.41],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_LucianQ_Tooltip",
+      "nameKey": "Spell_LucianQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown", "Cost"]
+     },
+     "mCastTime": 0.35,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0.25,
+     "castFrame": 9.5,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 65,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Target_Directional", "Trait_Melee_SmallWindup", "Trait_AoE"],
+     "mAnimationName": "Spell1"
+    },
+    "LucianQDamage": {
+     "script": "LucianQDamage",
+     "name": null,
+     "cooldown": [1, 1, 1, 1, 1, 1, 1],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [40, 80, 120, 160, 200, 240, 280],
+      [45, 60, 75, 90, 105, 120, 135],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.42,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 0.1,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 65,
+     "mAffectsTypeFlags": 6154,
+     "mAnimationName": ""
+    }
+   }
+  },
+  "W": {
+   "root": "LucianW",
+   "ability": "LucianWAbility",
+   "spells": {
+    "LucianW": {
+     "script": "LucianW",
+     "name": "Ardent Blaze",
+     "cooldown": [15, 14, 13, 12, 11, 10, 10],
+     "cost": [0, 60, 60, 60, 60, 60, 60],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [40, 75, 110, 145, 180, 215, 250],
+      "MoveSpeedAmount": [55, 60, 65, 70, 75, 80, 85],
+      "BuffDuration": [1, 1, 1, 1, 1, 1, 1],
+      "VisionBubbleSize": [200, 200, 200, 200, 200, 200, 200],
+      "VisionBubbleDuration": [1, 1, 1, 1, 1, 1, 1],
+      "DebuffDuration": [6, 6, 6, 6, 6, 6, 6],
+      "DebuffMarkerDuration": [1, 1, 1, 1, 1, 1, 1],
+      "ImpactRangeCheck": [700, 700, 700, 700, 700, 700, 700]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.9,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [75, 75, 110, 145, 180, 215, 215],
+      [55, 60, 65, 70, 75, 80, 85],
+      [900, 900, 900, 900, 900, 900, 900],
+      [],
+      [1, 1, 1, 1, 1, 1, 1],
+      [200, 200, 200, 200, 200, 200, 200],
+      [1, 1, 1, 1, 1, 1, 1],
+      [6, 6, 6, 6, 6, 6, 6],
+      [1, 1, 1, 1, 1, 1, 1],
+      [700, 700, 700, 700, 700, 700, 700]
+     ],
+     "tooltip": {
+      "key": "Spell_LucianW_Tooltip",
+      "nameKey": "Spell_LucianW_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "MoveSpeedAmount", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0.25,
+     "castFrame": 9,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "LucianWBuff": {
+     "script": "LucianWBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "LucianWDebuff": {
+     "script": "LucianWDebuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "LucianWMissile": {
+     "script": "LucianWMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [900, 900, 900, 900, 900, 900, 900],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.53,
+     "missileSpeed": 1600,
+     "mCastType": 3,
+     "mLineWidth": 55,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": 55
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "LucianE",
+   "ability": "LucianEAbility",
+   "spells": {
+    "LucianE": {
+     "script": "LucianE",
+     "name": "Relentless Pursuit",
+     "cooldown": [16, 16, 15.5, 15, 14.5, 14, 13.5],
+     "cost": [0, 32, 24, 16, 8, 0, 0],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "CDRefundBase": [1, 1, 1, 1, 1, 1, 1],
+      "CDRefundChampion": [2, 2, 2, 2, 2, 2, 2],
+      "MaxDistance": [425, 425, 425, 425, 425, 425, 425],
+      "MinDistance": [200, 200, 200, 200, 200, 200, 200],
+      "DashSpeed": [1350, 1350, 1350, 1350, 1350, 1350, 1350]
+     },
+     "calculations": {},
+     "effectAmount": [
+      [1, 1, 1, 1, 1, 1, 1],
+      [2, 2, 2, 2, 2, 2, 2],
+      [425, 425, 425, 425, 425, 425, 425],
+      [200, 200, 200, 200, 200, 200, 200],
+      [1350, 1350, 1350, 1350, 1350, 1350, 1350],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_LucianE_Tooltip",
+      "nameKey": "Spell_LucianE_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "Cost"]
+     },
+     "spellCastTime": 0.15,
+     "spellTotalTime": 0.6,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 50,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_AttackReset", "Trait_PlayerSelectedDashDirection"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Run"
+    }
+   }
+  },
+  "R": {
+   "root": "LucianR",
+   "ability": "LucianRAbility",
+   "spells": {
+    "LucianR": {
+     "script": "LucianR",
+     "name": "The Culling",
+     "cooldown": [10, 110, 100, 90, 10, 10, 10],
+     "cost": [0, 100, 100, 100, 0, 0, 0],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [0, 15, 30, 45, 60, 75, 90],
+      "DamageADRatio": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "DamageAPRatio": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "CritValueMod": [1, 1, 1, 1, 1, 1, 1],
+      "PercentDamageAmpToMinions": [200, 200, 200, 200, 200, 200, 200],
+      "NumShots": [22, 22, 22, 22, 22, 22, 22],
+      "Duration": [3, 3, 3, 3, 3, 3, 3],
+      "RecastLockout": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "RangeCheck": [1050, 1050, 1050, 1050, 1050, 1050, 1050],
+      "VisionBubbleRadius": [100, 100, 100, 100, 100, 100, 100],
+      "VisionBubbleDuration": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "DamagePerBullet": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "DamageADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "DamageAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalDamage": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mDataValue": "BaseDamage",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         {
+          "mStat": 2,
+          "mDataValue": "DamageADRatio",
+          "__type": "StatByNamedDataValueCalculationPart"
+         },
+         {
+          "mDataValue": "DamageAPRatio",
+          "__type": "StatByNamedDataValueCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mExpandedTooltipCalculationDisplay": 6,
+       "mModifiedGameCalculation": "TotalNumShots",
+       "__type": "GameCalculationModified"
+      },
+      "TotalNumShots": {
+       "mMultiplier": {
+        "mDataValue": "NumShots",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mExpandedTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mSubparts": [
+          {
+           "mNumber": 1,
+           "__type": "NumberCalculationPart"
+          },
+          {
+           "mPart1": {
+            "mStat": 8,
+            "mDataValue": "CritValueMod",
+            "__type": "StatByNamedDataValueCalculationPart"
+           },
+           "mPart2": {
+            "mSubparts": [
+             {
+              "mStat": 9,
+              "mCoefficient": 1,
+              "__type": "StatByCoefficientCalculationPart"
+             },
+             {
+              "mNumber": -1,
+              "__type": "NumberCalculationPart"
+             }
+            ],
+            "__type": "SumOfSubPartsCalculationPart"
+           },
+           "__type": "ProductOfSubPartsCalculationPart"
+          }
+         ],
+         "__type": "SumOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_LucianR_Tooltip",
+      "nameKey": "Spell_LucianR_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "mCastTime": 0.01,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 60,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_DoT", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": ""
+    },
+    "LucianRDisable": {
+     "script": "LucianRDisable",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 10, 10, 0],
+     "cost": [],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [3, 3, 3, 3, 0, 0, 0],
+      [0, 20, 40, 60, 0, 0, 15],
+      [2, 2.5, 3, 3.5, 0, 0, 0.5],
+      [],
+      [],
+      [],
+      [],
+      [200, 200, 200, 200, 200, 200, 200],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 9.425,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "mAffectsTypeFlags": 9221,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "LucianRMissile": {
+     "script": "LucianRMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "missileSpeed": 2800,
+     "mCastType": 3,
+     "mLineWidth": 110,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2800,
+      "travelTime": null,
+      "width": 110
+     }
+    },
+    "LucianRMissileOffhand": {
+     "script": "LucianRMissileOffhand",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "missileSpeed": 2800,
+     "mCastType": 3,
+     "mLineWidth": 110,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2800,
+      "travelTime": null,
+      "width": 110
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "LucianPassive",
+   "ability": "LucianPassiveAbility",
+   "spells": {
+    "LucianPassive": {
+     "script": "LucianPassive",
+     "name": "Lightslinger",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "PassiveDuration": [3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5],
+      "PassiveDamageBase": [5, 5, 5, 5, 5, 5, 5],
+      "OnhitPassiveDuration": [6, 6, 6, 6, 6, 6, 6],
+      "NumAuto": [2, 2, 2, 2, 2, 2, 2],
+      "MaxAutos": [4, 4, 4, 4, 4, 4, 4],
+      "CCRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mSubpart": {
+          "mLevel1Value": 0.5,
+          "mBreakpoints": [
+           {
+            "mLevel": 7,
+            "mAdditionalBonusAtThisLevel": 0.05,
+            "__type": "Breakpoint"
+           },
+           {
+            "mLevel": 13,
+            "mAdditionalBonusAtThisLevel": 0.05,
+            "__type": "Breakpoint"
+           },
+           {
+            "mLevel": 19,
+            "mAdditionalBonusAtThisLevel": 0.1,
+            "__type": "Breakpoint"
+           },
+           {
+            "mLevel": 25,
+            "mAdditionalBonusAtThisLevel": 0.1,
+            "__type": "Breakpoint"
+           }
+          ],
+          "__type": "ByCharLevelBreakpointsCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "CritDamage": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1.75,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mStat": 9,
+          "mStatFormula": 2,
+          "mCoefficient": 1,
+          "__type": "StatByCoefficientCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      },
+      "MinionDamage": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MinionCritDamage": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1.75,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mStat": 9,
+          "mStatFormula": 2,
+          "mCoefficient": 1,
+          "__type": "StatByCoefficientCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mModifiedGameCalculation": "MinionDamage",
+       "__type": "GameCalculationModified"
+      },
+      "PassiveTotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "PassiveDamageBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 0.15,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_LucianPassive_Tooltip",
+      "nameKey": "Spell_LucianPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "LucianPassiveAttack": {
+     "script": "LucianPassiveAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [552.099976, 552.099976, 552.099976, 552.099976, 552.099976, 552.099976, 552.099976],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 9,
+     "missileSpeed": 2800,
+     "mCastType": 1,
+     "mApplyAttackDamage": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5327,
+     "mAnimationName": "Passive",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2800,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "LucianPassiveBuff": {
+     "script": "LucianPassiveBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "LucianPassiveDamageBuff": {
+     "script": "LucianPassiveDamageBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "LucianPassiveShot": {
+     "script": "LucianPassiveShot",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [950, 950, 950, 950, 950, 950, 950],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "missileSpeed": 2800,
+     "mCastType": 1,
+     "mLineWidth": 50,
+     "mAffectsTypeFlags": 15018,
+     "mAnimationName": "Attack2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2800,
+      "travelTime": null,
+      "width": 50
+     }
+    },
+    "LucianPassiveShotDummy": {
+     "script": "LucianPassiveShotDummy",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [950, 950, 950, 950, 950, 950, 950],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "missileSpeed": 2800,
+     "mCastType": 3,
+     "mLineWidth": 50,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Attack2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2800,
+      "travelTime": null,
+      "width": 50
+     }
+    },
+    "LucianPAttributionMissile": {
+     "script": "LucianPAttributionMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 900,
+     "mCastType": 8,
+     "mAffectsTypeFlags": 1,
+     "mDoesntBreakChannels": true,
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedTimeSplineMovement",
+      "speed": null,
+      "travelTime": 0.425,
+      "width": null
+     }
+    },
+    "LucianPAttributionMissile2": {
+     "script": "LucianPAttributionMissile2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 900,
+     "mCastType": 8,
+     "mAffectsTypeFlags": 1,
+     "mDoesntBreakChannels": true,
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedTimeSplineMovement",
+      "speed": null,
+      "travelTime": 0.425,
+      "width": null
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 236,
+ "roles": ["marksman", "assassin"]
+}

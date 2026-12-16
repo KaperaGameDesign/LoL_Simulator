@@ -1,0 +1,18 @@
+{
+  "source": "sources/screenshots/2026-12-09_practice_g1_g3/katarina_lvl6_E_noitems.png",
+  "date": "2026-12-09",
+  "patch": "PBE 27.1 (17.1.8460050)",
+  "champion": "Katarina",
+  "level": 6,
+  "shards": [5007, 5001, 5001],
+  "notes": "No items. Tooltip E: 'The strike Applies On-Hit Effects.'",
+  "championStats": [
+    { "stat": "ad", "expected": 71, "tolerance": 0.5 },
+    { "stat": "attackSpeed", "expected": 0.73, "tolerance": 0.005 }
+  ],
+  "spells": [
+    { "slot": "E", "rank": 1, "calc": "TotalDamage", "expected": 48, "tolerance": 0.5, "shown": "48 = (20 +25% AP +40% AD)" },
+    { "slot": "E", "rank": 1, "calc": "TooltipDaggerReduction", "expected": 0.84, "tolerance": 0.005, "shown": "(84% = (78% - 96%))" },
+    { "slot": "E", "rank": 1, "field": "cooldown", "expected": 11.11, "tolerance": 0.005, "shown": "11.11s at 8 AH" }
+  ]
+}

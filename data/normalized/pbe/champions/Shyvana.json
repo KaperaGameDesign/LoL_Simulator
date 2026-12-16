@@ -1,0 +1,1002 @@
+{
+ "alias": "Shyvana",
+ "name": "Shyvana",
+ "stats": {
+  "hp": {
+   "base": 625,
+   "perLevel": 95
+  },
+  "hpRegen": {
+   "base": 1.4,
+   "perLevel": 0.13
+  },
+  "ad": {
+   "base": 62,
+   "perLevel": 4
+  },
+  "armor": {
+   "base": 35,
+   "perLevel": 4
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": null,
+   "base": 0,
+   "perLevel": 0,
+   "regen": 0,
+   "regenPerLevel": 0
+  },
+  "moveSpeed": 350,
+  "attackRange": 150,
+  "attackSpeed": {
+   "base": 0.638,
+   "ratio": 0.638,
+   "perLevelPercent": 2
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.25,
+   "mAttackTotalTime": 1.6,
+   "mAttackName": "ShyvanaBasicAttack"
+  },
+  "extra": [
+   {
+    "mAttackName": "ShyvanaBasicAttack2"
+   },
+   {
+    "mAttackName": "ShyvanaDragonBasicAttack"
+   },
+   {
+    "mAttackName": "ShyvanaDragonBasicAttack2"
+   },
+   {
+    "mAttackName": "ShyvanaQAttack"
+   },
+   {
+    "mAttackName": "ShyvanaQAttack2"
+   },
+   {
+    "mAttackName": "ShyvanaQAttackDragon"
+   },
+   {
+    "mAttackName": "ShyvanaQAttackDragon2"
+   },
+   {
+    "mAttackName": "ShyvanaQAttackDragon3"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackName": "ShyvanaCritAttack"
+   },
+   {
+    "mAttackName": "ShyvanaDragonCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "ShyvanaBasicAttack2": {
+   "script": "ShyvanaBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 9,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Attack2"
+  },
+  "ShyvanaDragonBasicAttack": {
+   "script": "ShyvanaDragonBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 11,
+   "missileSpeed": 0,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  },
+  "ShyvanaBasicAttack": {
+   "script": "ShyvanaBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [125, 125, 125, 125, 125, 125, 125],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 9,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234
+  },
+  "ShyvanaCritAttack": {
+   "script": "ShyvanaCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 9,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Crit"
+  },
+  "ShyvanaDragonCritAttack": {
+   "script": "ShyvanaDragonCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 9,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Crit"
+  },
+  "ShyvanaDragonBasicAttack2": {
+   "script": "ShyvanaDragonBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.35,
+   "castFrame": 11.1,
+   "missileSpeed": 0,
+   "mCantCancelWhileChanneling": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "ShyvanaQ",
+   "ability": "ShyvanaQAbility",
+   "spells": {
+    "ShyvanaQ": {
+     "script": "ShyvanaQ",
+     "name": "Emberstrike",
+     "cooldown": [10, 10, 9, 8, 7, 6, 6],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "EnhanceDuration": [6, 6, 6, 6, 6, 6, 6],
+      "RecastDuration": [4, 4, 4, 4, 4, 4, 4],
+      "LockoutDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "Q1Length": [450, 450, 450, 450, 450, 450, 450],
+      "Q2Radius": [275, 275, 275, 275, 275, 275, 275],
+      "Cooldown_Reduction": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "Max_Health_Damage": [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01],
+      "Max_Health_AD_Ratio": [0.00011, 0.00011, 0.00011, 0.00011, 0.00011, 0.00011, 0.00011],
+      "Base_Damage": [5, 10, 15, 20, 25, 30, 35],
+      "Damage_AD_Ratio": [1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1],
+      "Bonus_Attack_Range": [50, 50, 50, 50, 50, 50, 50],
+      "Damage_Monster_Bonus": [10, 10, 10, 10, 10, 10, 10]
+     },
+     "calculations": {
+      "Calc_Max_Health_Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Max_Health_Damage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "Max_Health_AD_Ratio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "Calc_Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BASE_DAMAGE",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "Damage_AD_Ratio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.3,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Calc_Dragon_Form_Damage": {
+       "mMultiplier": {
+        "mNumber": 1.5,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "Calc_Damage",
+       "__type": "GameCalculationModified"
+      },
+      "Calc_Max_Health_Monster_Minimum": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mExpandedTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mNumber": 10,
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Calc_Max_Health_Monster_Maximum": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mNumber": 200,
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Calc_Monster_Bonus": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage_Monster_Bonus",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{aee2a1e8}": {
+       "mFormulaParts": [
+        {
+         "mNumber": 1,
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ShyvanaQ_Tooltip",
+      "nameKey": "Spell_ShyvanaQ_Name",
+      "costKey": "Spell_Shyvana_NoCost",
+      "levelUp": ["Cooldown", "Base_Damage"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_AttackReset", "PositiveEffect_EmpowerAttack", "Trait_DamageAbility", "Trait_Strike", "Trait_SignatureSpell", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell1Cone"
+    },
+    "ShyvanaQ2": {
+     "script": "ShyvanaQ2",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_AttackReset", "PositiveEffect_EmpowerAttack"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell1Round"
+    },
+    "ShyvanaQ3": {
+     "script": "ShyvanaQ3",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_AttackReset", "PositiveEffect_EmpowerAttack"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell1Cone"
+    }
+   }
+  },
+  "W": {
+   "root": "ShyvanaW",
+   "ability": "ShyvanaWAbility",
+   "spells": {
+    "ShyvanaW": {
+     "script": "ShyvanaW",
+     "name": "Inferno Aegis",
+     "cooldown": [13, 13, 12.25, 11.5, 10.75, 10, 10],
+     "cost": [],
+     "castRange": [350, 350, 350, 350, 350, 350, 350],
+     "castRadius": [],
+     "dataValues": {
+      "Duration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "Radius": [350, 350, 350, 350, 350, 350, 350],
+      "Shield": [40, 60, 80, 100, 120, 140, 160],
+      "Shield_Radius": [600, 600, 600, 600, 600, 600, 600],
+      "BaseMoveSpeed": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "BaseDamage": [60, 80, 100, 120, 140, 160, 180],
+      "MissingHealthHealMultiplier": [2, 2, 2, 2, 2, 2, 2],
+      "MoveSpeedAmpTowardsEnemies": [1.75, 1.75, 1.75, 1.75, 1.75, 1.75, 1.75],
+      "ShieldMaxHealth": [0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.65,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MoveSpeed": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseMoveSpeed",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "Calc_Shield": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Shield",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mDataValue": "ShieldMaxHealth",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Calc_Shield_Per_Nearby_Champion": {
+       "mMultiplier": {
+        "mNumber": 0.3,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "Calc_Shield",
+       "__type": "GameCalculationModified"
+      },
+      "Calc_Heal_Min": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 75,
+         "mEndValue": 200,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.1,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 0.05,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Calc_Heal_Max": {
+       "mMultiplier": {
+        "mDataValue": "MissingHealthHealMultiplier",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "Calc_Heal_Min",
+       "__type": "GameCalculationModified"
+      },
+      "MoveSpeedTowardsEnemies": {
+       "mMultiplier": {
+        "mDataValue": "MoveSpeedAmpTowardsEnemies",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mModifiedGameCalculation": "MoveSpeed",
+       "__type": "GameCalculationModified"
+      },
+      "Calc_Missing_Health_Heal": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 0.04,
+         "mEndValue": 0.08,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "Calc_Base_Heal": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 60,
+         "mEndValue": 100,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ShyvanaW_Tooltip",
+      "nameKey": "Spell_ShyvanaW_Name",
+      "costKey": "Spell_Shyvana_NoCost",
+      "levelUp": ["Cooldown", "Shield", "BaseDamage"]
+     },
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_ActiveHeal", "Trait_Shield", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "ShyvanaE",
+   "ability": "ShyvanaEAbility",
+   "spells": {
+    "ShyvanaE": {
+     "script": "ShyvanaE",
+     "name": "Molten Burst",
+     "cooldown": [12, 12, 11, 10, 9, 8, 8],
+     "cost": [],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [35, 50, 65, 80, 95, 110, 125],
+      "BaseDamagePerSecond": [0, 10, 20, 30, 40, 50, 60],
+      "GroundLingerDuration": [2, 2, 2, 2, 2, 2, 2],
+      "GroundRadius": [150, 150, 150, 150, 150, 150, 150],
+      "TrailRadius": [75, 75, 75, 75, 75, 75, 75],
+      "SlowDuration": [2, 2, 2, 2, 2, 2, 2],
+      "SlowAmount": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "DragonGroundRadius": [300, 300, 300, 300, 300, 300, 300],
+      "DragonTrailRadius": [100, 100, 100, 100, 100, 100, 100],
+      "DragonCastRangeScale": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "RepeatExplosionDelay": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "DamageAPRatio": [0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85],
+      "MaxHealthDamage": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05],
+      "DamageDragonMod": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "DamageAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "DamagePerSecond": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 15,
+         "mBreakpoints": [
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": 5,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": 5,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        },
+        {
+         "mCoefficient": 0.05,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Calc_Multihit_Efficacy": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mNumber": 0.4,
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "Calc_Dragon_Damage": {
+       "mMultiplier": {
+        "mNumber": 1.25,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "Damage",
+       "__type": "GameCalculationModified"
+      },
+      "Calc_Slow": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mDataValue": "SlowAmount",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "Calc_Slow_Dragon": {
+       "mMultiplier": {
+        "mNumber": 1,
+        "__type": "NumberCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mModifiedGameCalculation": "Calc_Slow",
+       "__type": "GameCalculationModified"
+      },
+      "Calc_Max_Health_Damage": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mDataValue": "MaxHealthDamage",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "Calc_Max_Health_Dragon_Damage": {
+       "mMultiplier": {
+        "mDataValue": "DamageDragonMod",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 6,
+       "mModifiedGameCalculation": "Calc_Max_Health_Damage",
+       "__type": "GameCalculationModified"
+      },
+      "Calc_Max_Health_Monster_Minimum": {
+       "mFormulaParts": [
+        {
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Calc_Max_Health_Monster_Maximum": {
+       "mFormulaParts": [
+        {
+         "mNumber": 200,
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ShyvanaE_Tooltip",
+      "nameKey": "Spell_ShyvanaE_Name",
+      "costKey": "Spell_Shyvana_NoCost",
+      "levelUp": ["Cooldown", "BaseDamage", "DamageAPRatio"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0.25,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Ranged_StopsFirstHit", "Trait_Ranged_Piercing", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1500,
+      "travelTime": null,
+      "width": 75
+     }
+    },
+    "ShyvanaEDragon": {
+     "script": "ShyvanaEDragon",
+     "name": null,
+     "cooldown": [12, 12, 11, 10, 9, 8, 8],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0.25,
+     "missileSpeed": 1600,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": 90
+     }
+    },
+    "ShyvanaESlow": {
+     "script": "ShyvanaESlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ShyvanaEDragonSlow": {
+     "script": "ShyvanaEDragonSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "ShyvanaR",
+   "ability": "ShyvanaRAbility",
+   "spells": {
+    "ShyvanaR": {
+     "script": "ShyvanaR",
+     "name": "Dragon's Descent",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1050, 1050, 1050, 1050, 1050, 1050, 1050],
+     "castRadius": [],
+     "dataValues": {
+      "MinCastRange": [400, 400, 400, 400, 400, 400, 400],
+      "JumpDelay": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "JumpDampening": [70, 70, 70, 70, 70, 70, 70],
+      "JumpGravity": [25, 25, 25, 25, 25, 25, 25],
+      "JumpForwardMultiplier": [100, 100, 100, 100, 100, 100, 100],
+      "Width": [225, 225, 225, 225, 225, 225, 225],
+      "FuryGain": [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75],
+      "FuryDrainPerSecond": [6.66666, 6.66666, 6.66666, 6.66666, 6.66666, 6.66666, 6.66666],
+      "Fury_Generation": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+      "FuryDragonFormMult": [3, 3, 3, 3, 3, 3, 3],
+      "Fury_AoE_Efficacy": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "FearDuration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "BaseDamage": [50, 150, 250, 350, 450, 550, 650],
+      "BonusHealth": [50, 150, 250, 350, 450, 550, 650],
+      "SizeScaling": [-0.025, 0.05, 0.125, 0.2, 0.275, 0.35, 0.425],
+      "BonusAttackRange": [0, 25, 50, 75, 100, 125, 150],
+      "FuryGainPerUltHaste": [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Calc_Bonus_Health": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BonusHealth",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{57d26a55}": {
+       "mFormulaParts": [
+        {
+         "mNumber": 1050,
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TT_Fury_Mult": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "FuryDragonFormMult",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mNumber": -1,
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "TT_Fury_AoE_Penalty": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mNumber": 1,
+         "__type": "NumberCalculationPart"
+        },
+        {
+         "mPart1": {
+          "mNumber": -1,
+          "__type": "NumberCalculationPart"
+         },
+         "mPart2": {
+          "mDataValue": "Fury_AoE_Efficacy",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_Shyvana_R_Tooltip",
+      "nameKey": "Spell_Shyvana_R_Name",
+      "costKey": "Spell_Shyvana_DragonFury",
+      "levelUp": ["FuryGain", "BaseDamage", "BonusHealth", "SizeScaling", "BonusAttackRange"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_Transformation", "Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "ShyvanaRTransform": {
+     "script": "ShyvanaRTransform",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "ShyvanaPassive",
+   "ability": "ShyvanaPassiveAbility",
+   "spells": {
+    "ShyvanaPassive": {
+     "script": "ShyvanaPassive",
+     "name": "Scalemail",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "BonusArmor": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "BonusMagicResist": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "PassiveScale": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "Stacks_Per_Epic_Monster": [3, 3, 3, 3, 3, 3, 3],
+      "Stacks_Per_Champion": [3, 3, 3, 3, 3, 3, 3],
+      "Stacks_Per_Buff_Monster": [1, 1, 1, 1, 1, 1, 1],
+      "Stacks_Per_Large_Monster": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "Calc_Bonus_Armor": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mBuffName": "{bba88b2a}",
+         "mIconKey": "%i:Shyvana%",
+         "mDataValue": "BonusArmor",
+         "__type": "BuffCounterByNamedDataValueCalculationPart"
+        }
+       ],
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "Calc_Bonus_MR": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mBuffName": "{bba88b2a}",
+         "mIconKey": "%i:Shyvana%",
+         "mDataValue": "BonusMagicResist",
+         "__type": "BuffCounterByNamedDataValueCalculationPart"
+        }
+       ],
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_Shyvana_Passive_Tooltip",
+      "nameKey": "Spell_Shyvana_Passive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398600,
+ "id": 102,
+ "roles": ["fighter", "tank"]
+}

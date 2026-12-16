@@ -1,0 +1,626 @@
+{
+ "alias": "Kennen",
+ "name": "Kennen",
+ "stats": {
+  "hp": {
+   "base": 580,
+   "perLevel": 98
+  },
+  "hpRegen": {
+   "base": 1.1,
+   "perLevel": 0.13
+  },
+  "ad": {
+   "base": 48,
+   "perLevel": 3.75
+  },
+  "armor": {
+   "base": 29,
+   "perLevel": 4.95
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 1,
+   "base": 200,
+   "perLevel": 0,
+   "regen": 10,
+   "regenPerLevel": 0
+  },
+  "moveSpeed": 335,
+  "attackRange": 550,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.69,
+   "perLevelPercent": 3.4
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.1,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "KennenBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.1,
+    "mAttackName": "KennenCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "KennenBasicAttack2": {
+   "script": "KennenBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 12,
+   "missileSpeed": 1700,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1700,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "KennenCritAttack": {
+   "script": "KennenCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 14,
+   "missileSpeed": 1700,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1700,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "KennenBasicAttack": {
+   "script": "KennenBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 14,
+   "missileSpeed": 1700,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1700,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "KennenShurikenHurlMissile1",
+   "ability": "KennenShurikenHurlMissile1Ability",
+   "spells": {
+    "KennenShurikenHurlMissile1": {
+     "script": "KennenShurikenHurlMissile1",
+     "name": "Thundering Shuriken",
+     "cooldown": [9, 7, 6.25, 5.5, 4.75, 4, 4],
+     "cost": [0, 60, 55, 50, 45, 40, 35],
+     "castRange": [1050, 1050, 1050, 1050, 1050, 1050, 1050],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {
+      "BaseDamage": [25, 75, 125, 175, 225, 275, 325]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.75,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_KennenShurikenHurlMissile1_Tooltip",
+      "nameKey": "Spell_KennenShurikenHurlMissile1_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "Cost", "BaseDamage"]
+     },
+     "spellCastTime": 0.175,
+     "spellTotalTime": 0.6,
+     "castFrame": 10.23,
+     "missileSpeed": 1700,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 50,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Ranged_StopsFirstHit"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1700,
+      "travelTime": null,
+      "width": 50
+     }
+    },
+    "KennenShurikenHurl1": {
+     "script": "KennenShurikenHurl1",
+     "name": null,
+     "cooldown": [8, 7, 6, 5, 4, 3, 3],
+     "cost": [0, 65, 60, 55, 50, 45, 40],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [35, 75, 115, 155, 195, 235, 275],
+      [800, 900, 1000, 1100, 1200, 1300, 1400],
+      [5, 20, 35, 50, 65, 80, 95],
+      [25, 75, 125, 175, 225, 250, 300],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.175,
+     "spellTotalTime": 0.6,
+     "castFrame": 5.55,
+     "missileSpeed": 1700,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 50,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    }
+   }
+  },
+  "W": {
+   "root": "KennenBringTheLight",
+   "ability": "KennenBringTheLightAbility",
+   "spells": {
+    "KennenBringTheLight": {
+     "script": "KennenBringTheLight",
+     "name": "Electrical Surge",
+     "cooldown": [13, 13, 11.25, 9.5, 7.75, 6, 6],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [725, 725, 725, 725, 725, 725, 725],
+     "castRadius": [900, 900, 900, 900, 900, 900, 900],
+     "dataValues": {
+      "bADRatio": [0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3],
+      "BaseOnHitDamage": [25, 35, 45, 55, 65, 75, 85],
+      "BaseDamageActive": [45, 70, 95, 120, 145, 170, 195],
+      "APRatioActive": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8]
+     },
+     "calculations": {
+      "TotalDamagePassive": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseOnHitDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.35,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mSubpart": {
+          "mDataValue": "BADRatio",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalDamageActive": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamageActive",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatioActive",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalDamagePassiveCrit": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1.4,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mStat": 9,
+          "mStatFormula": 2,
+          "mCoefficient": 0.4,
+          "__type": "StatByCoefficientCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalDamagePassive",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [
+      [70, 70, 95, 120, 145, 170, 170],
+      [25, 25, 25, 25, 25, 25, 25],
+      [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_KennenBringTheLight_Tooltip",
+      "nameKey": "Spell_KennenBringTheLight_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "bADRatio", "BaseOnHitDamage", "Effect%dAmount"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 14.645,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell5"
+    }
+   }
+  },
+  "E": {
+   "root": "KennenLightningRush",
+   "ability": "KennenLightningRushAbility",
+   "spells": {
+    "KennenLightningRush": {
+     "script": "KennenLightningRush",
+     "name": "Lightning Rush",
+     "cooldown": [10, 10, 9, 8, 7, 6, 6],
+     "cost": [0, 80, 80, 80, 80, 80, 80],
+     "castRange": [200, 200, 200, 200, 200, 200, 200],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "BaseDamage": [40, 80, 120, 160, 200, 240, 280],
+      "EnergyRefund": [40, 40, 40, 40, 40, 40, 40],
+      "defenses": [],
+      "MovementSpeed": [1, 1, 1, 1, 1, 1, 1],
+      "DurationAsBall": [2, 2, 2, 2, 2, 2, 2],
+      "TotalAS": [0.35, 0.5, 0.65, 0.8, 0.95, 1.1, 1.25],
+      "DurationAfterBall": [5, 5, 5, 5, 5, 5, 5],
+      "DamageToMinions": [0.65, 0.65, 0.65, 0.65, 0.65, 0.65, 0.65],
+      "DamageRadius": [200, 200, 200, 200, 200, 200, 200],
+      "linger": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "CritDurationBonus": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.8,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_KennenLightningRush_Tooltip",
+      "nameKey": "Spell_KennenLightningRush_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "BaseDamage", "TotalAS"]
+     },
+     "castFrame": 0.93,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "KennenLightningRushDamage": {
+     "script": "KennenLightningRushDamage",
+     "name": null,
+     "cooldown": [210, 210, 210, 210, 210, 210, 210],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [200, 200, 200, 200, 200, 200, 200],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 25,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "KennenLRCancel": {
+     "script": "KennenLRCancel",
+     "name": "Lightning Rush Cancel",
+     "cooldown": [11, 10, 9, 8, 7, 6, 6],
+     "cost": [],
+     "castRange": [200, 200, 200, 200, 200, 200, 200],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [45, 85, 125, 165, 205, 245, 285],
+      [30, 40, 50, 60, 70, 80, 90],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_KennenLRCancel_Tooltip",
+      "nameKey": "Spell_KennenLRCancel_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 0.93,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "KennenLightningRushBuff": {
+     "script": "KennenLightningRushBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "KennenShurikenStorm",
+   "ability": "KennenShurikenStormAbility",
+   "spells": {
+    "KennenShurikenStorm": {
+     "script": "KennenShurikenStorm",
+     "name": "Slicing Maelstrom",
+     "cooldown": [120, 120, 120, 120, 120, 120, 120],
+     "cost": [],
+     "castRange": [550, 550, 550, 550, 550, 550, 550],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [15, 50, 85, 120, 155, 190, 225],
+      "APRatio": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "DamageAmp": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "KennenRTickRate": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "KennenRDefenses": [0, 25, 50, 75, 100, 125, 150],
+      "KennenRDuration": [3, 3, 3, 3, 3, 3, 3]
+     },
+     "calculations": {
+      "PerTickDamageCalculated": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_KennenShurikenStorm_Tooltip",
+      "nameKey": "Spell_KennenShurikenStorm_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["BaseDamage", "KennenRDefenses", "KennenRDefenses"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0.25,
+     "castFrame": 12.425,
+     "missileSpeed": 779.900024,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_DoT", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "P": {
+   "root": "KennenPassive",
+   "ability": "KennenPassiveAbility",
+   "spells": {
+    "KennenPassive": {
+     "script": "KennenPassive",
+     "name": "Mark of the Storm",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "EnergyRestore": [25, 25, 25, 25, 25, 25, 25],
+      "StunDuration": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+      "ReducedStunDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "MarkDuration": [6, 6, 6, 6, 6, 6, 6],
+      "DiminishingReturnDuration": [6, 6, 6, 6, 6, 6, 6]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_KennenPassive_Tooltip",
+      "nameKey": "Spell_KennenPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mSpellTags": ["Trait_ImmobilizingCCSpell"]
+    },
+    "KennenMoSDiminish": {
+     "script": "KennenMoSDiminish",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "KennenMarkOfStorm": {
+     "script": "KennenMarkOfStorm",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 85,
+ "roles": ["mage"]
+}

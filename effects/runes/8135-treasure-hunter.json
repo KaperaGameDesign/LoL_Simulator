@@ -1,0 +1,43 @@
+{
+  "source": "rune:8135",
+  "controls": [
+    {
+      "id": "bounty",
+      "type": "number",
+      "label": "Bounty Hunter stacks",
+      "default": 0,
+      "max": 5
+    }
+  ],
+  "values": [
+    {
+      "label": "gold on the next Bounty Hunter stack",
+      "value": {
+        "min": [
+          {
+            "data": "TOOLTIPMaxGoldAmount"
+          },
+          {
+            "add": [
+              {
+                "data": "BaseGoldAmount"
+              },
+              {
+                "mul": [
+                  {
+                    "data": "GoldGrowth"
+                  },
+                  {
+                    "var": "bounty"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "unit": "gold",
+      "note": "a stack: the first takedown on each enemy champion; gold is not in the simulation"
+    }
+  ]
+}

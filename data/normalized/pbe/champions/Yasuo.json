@@ -1,0 +1,969 @@
+{
+ "alias": "Yasuo",
+ "name": "Yasuo",
+ "stats": {
+  "hp": {
+   "base": 590,
+   "perLevel": 110
+  },
+  "hpRegen": {
+   "base": 1.3,
+   "perLevel": 0.18
+  },
+  "ad": {
+   "base": 60,
+   "perLevel": 2.5
+  },
+  "armor": {
+   "base": 32,
+   "perLevel": 4.9
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.15
+  },
+  "resource": {
+   "type": null,
+   "base": 0,
+   "perLevel": 0,
+   "regen": 0,
+   "regenPerLevel": 0
+  },
+  "moveSpeed": 345,
+  "attackRange": 175,
+  "attackSpeed": {
+   "base": 0.697,
+   "ratio": 0.67,
+   "perLevelPercent": 3.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.08,
+   "mAttackDelayCastOffsetPercentAttackSpeedRatio": 1,
+   "mAttackProbability": 1
+  },
+  "extra": [
+   {
+    "mAttackName": "YasuoBasicAttack2"
+   },
+   {
+    "mAttackName": "YasuoBasicAttack3"
+   },
+   {
+    "mAttackName": "YasuoBasicAttack4"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercentAttackSpeedRatio": 1,
+    "mAttackName": "YasuoCritAttack"
+   },
+   {
+    "mAttackName": "YasuoCritAttack2"
+   },
+   {
+    "mAttackName": "YasuoCritAttack3"
+   },
+   {
+    "mAttackName": "YasuoCritAttack4"
+   }
+  ]
+ },
+ "attackSpells": {
+  "YasuoBasicAttack": {
+   "script": "YasuoBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 8,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack_First"
+  },
+  "YasuoCritAttack5": {
+   "script": "YasuoCritAttack5",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 8,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack_first"
+  },
+  "YasuoCritAttack4": {
+   "script": "YasuoCritAttack4",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 8,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack4"
+  },
+  "YasuoBasicAttack5": {
+   "script": "YasuoBasicAttack5",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 8,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack_first"
+  },
+  "YasuoBasicAttack4": {
+   "script": "YasuoBasicAttack4",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 8,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack4"
+  },
+  "YasuoBasicAttack6": {
+   "script": "YasuoBasicAttack6",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 8,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack3"
+  },
+  "YasuoCritAttack3": {
+   "script": "YasuoCritAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 8,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack3"
+  },
+  "YasuoCritAttack2": {
+   "script": "YasuoCritAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 8,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  },
+  "YasuoBasicAttack3": {
+   "script": "YasuoBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 8,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack3"
+  },
+  "YasuoBasicAttack2": {
+   "script": "YasuoBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 8,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  },
+  "YasuoCritAttack": {
+   "script": "YasuoCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 8,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack_First"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "YasuoQ1Wrapper",
+   "ability": "YasuoQ1WrapperAbility",
+   "spells": {
+    "YasuoQ1Wrapper": {
+     "script": "YasuoQ1Wrapper",
+     "name": "Steel Tempest",
+     "cooldown": [4, 4, 4, 4, 4, 4, 4],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [400, 400, 400, 400, 400, 400, 400],
+     "dataValues": {
+      "BaseDamage": [-5, 20, 45, 70, 95, 120, 145],
+      "StabRange": [450, 450, 450, 450, 450, 450, 450],
+      "TornadoRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+      "Cooldown": [4, 4, 4, 4, 4, 4, 4],
+      "StabWidth": [80, 80, 80, 80, 80, 80, 80],
+      "SpinWidth": [260, 260, 260, 260, 260, 260, 260],
+      "GatheringStormDuration": [6, 6, 6, 6, 6, 6, 6],
+      "KnockUpDurationTOOLTIPONLY": [1, 1, 1, 1, 1, 1, 1],
+      "ADRatio": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalDamageCrit": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mSubpart": {
+          "mStat": 9,
+          "mDataValue": "ADRatio",
+          "__type": "StatByNamedDataValueCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_YasuoQ1Wrapper_Tooltip",
+      "nameKey": "Spell_YasuoQ1Wrapper_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["BaseDamage"]
+     },
+     "spellCastTime": 0.125,
+     "spellTotalTime": 0.5,
+     "castFrame": 7.5,
+     "missileSpeed": 1500,
+     "mLineWidth": 55,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCAbility", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_Strike", "Trait_Target_Directional", "Trait_AoE", "Trait_NotBenefitFromHaste"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     }
+    },
+    "YasuoQ": {
+     "script": "YasuoQ",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [520, 520, 520, 520, 520, 520, 520],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.35,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 12,
+     "missileSpeed": 8700,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 15,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell1A"
+    },
+    "YasuoQ1": {
+     "script": "YasuoQ1",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [520, 520, 520, 520, 520, 520, 520],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.35,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 12,
+     "missileSpeed": 8700,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 15,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell1A"
+    },
+    "YasuoQ2": {
+     "script": "YasuoQ2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [520, 520, 520, 520, 520, 520, 520],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.35,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 15,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 15,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell1B"
+    },
+    "YasuoQ2Wrapper": {
+     "script": "YasuoQ2Wrapper",
+     "name": null,
+     "cooldown": [4, 4, 4, 4, 4, 4, 4],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [400, 400, 400, 400, 400, 400, 400],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.125,
+     "spellTotalTime": 0.5,
+     "castFrame": 7.5,
+     "missileSpeed": 1500,
+     "mLineWidth": 55,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCAbility"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     }
+    },
+    "YasuoQ3": {
+     "script": "YasuoQ3",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [520, 520, 520, 520, 520, 520, 520],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.35,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 15,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell1C"
+    },
+    "YasuoQ3Mis": {
+     "script": "YasuoQ3Mis",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 1,
+     "missileSpeed": 1200,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 90,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1d",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1200,
+      "travelTime": null,
+      "width": 90
+     }
+    },
+    "YasuoQ3W": {
+     "script": "YasuoQ3W",
+     "name": null,
+     "cooldown": [6.5, 6, 5.5, 5, 4.5, 4, 4],
+     "cost": [],
+     "castRange": [3250, 3250, 3250, 3250, 3250, 3250, 3250],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.125,
+     "spellTotalTime": 0.5,
+     "castFrame": 7.5,
+     "missileSpeed": 1500,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 90,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1d"
+    },
+    "YasuoQ3Wrapper": {
+     "script": "YasuoQ3Wrapper",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.125,
+     "spellTotalTime": 0.5,
+     "castFrame": 7.5,
+     "missileSpeed": 1500,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 90,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1d"
+    },
+    "YasuoQW": {
+     "script": "YasuoQW",
+     "name": null,
+     "cooldown": [6.5, 6, 5.5, 5, 4.5, 4, 4],
+     "cost": [],
+     "castRange": [3250, 3250, 3250, 3250, 3250, 3250, 3250],
+     "castRadius": [400, 400, 400, 400, 400, 400, 400],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [20, 20, 45, 70, 95, 120, 145],
+      [100, 100, 100, 100, 100, 100, 100],
+      [],
+      [4, 4, 4, 4, 4, 4, 4],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.125,
+     "spellTotalTime": 0.5,
+     "castFrame": 7.5,
+     "missileSpeed": 1500,
+     "mLineWidth": 55,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "YasuoW",
+   "ability": "YasuoWAbility",
+   "spells": {
+    "YasuoW": {
+     "script": "YasuoW",
+     "name": "Wind Wall",
+     "cooldown": [27, 25, 23, 21, 19, 17, 15],
+     "cost": [],
+     "castRange": [5000, 5000, 5000, 5000, 5000, 5000, 5000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "WallLife": [4, 4, 4, 4, 4, 4, 4],
+      "Width": [250, 320, 390, 460, 530, 600, 670],
+      "TravelRange": [450, 450, 450, 450, 450, 450, 450],
+      "BubbleRadius": [300, 300, 300, 300, 300, 300, 300],
+      "Thickness": [100, 100, 100, 100, 100, 100, 100]
+     },
+     "calculations": {},
+     "effectAmount": [
+      [10, 15, 20, 25, 30, 35, 40],
+      [30, 60, 90, 120, 150, 180, 210],
+      [0, 3, 6, 9, 12, 15, 18],
+      [250, 300, 350, 400, 450, 500, 550],
+      [250, 320, 390, 460, 530, 600, 670],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_YasuoW_Tooltip",
+      "nameKey": "Spell_YasuoW_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["Width", "Cooldown"]
+     },
+     "mCastTime": 0.013,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.5,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 23759,
+     "mSpellTags": ["Trait_ProjectileDestruction"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "E": {
+   "root": "YasuoE",
+   "ability": "YasuoEAbility",
+   "spells": {
+    "YasuoE": {
+     "script": "YasuoE",
+     "name": "Sweeping Blade",
+     "cooldown": [0.5, 0.5, 0.4, 0.3, 0.2, 0.1, 0.1],
+     "cost": [],
+     "castRange": [475, 475, 475, 475, 475, 475, 475],
+     "castRadius": [],
+     "dataValues": {
+      "MaxStacks": [4, 4, 4, 4, 4, 4, 4],
+      "StackDuration": [5, 5, 5, 5, 5, 5, 5],
+      "BaseDamage": [55, 70, 85, 100, 115, 130, 145],
+      "APRatio": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "ADRatio": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "PerTargetCooldown": [11, 10, 9, 8, 7, 6, 6],
+      "BaseDashSpeed": [750, 750, 750, 750, 750, 750, 750]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BonusDamagePerStack": {
+       "mMultiplier": {
+        "mNumber": 0.25,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [
+      [],
+      [11, 10, 9, 8, 7, 6, 6],
+      [0.5, 0.5, 0.4, 0.3, 0.2, 0.1, 0.1],
+      [],
+      [],
+      [750, 750, 750, 750, 750, 750, 750],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_YasuoE_Tooltip",
+      "nameKey": "Spell_YasuoE_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["BaseDamage", "PerTargetCooldown", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 9,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_DamageAbility", "Trait_Low_Damage", "Trait_NotBenefitFromHaste"],
+     "mAnimationName": "Channel"
+    }
+   }
+  },
+  "R": {
+   "root": "YasuoR",
+   "ability": "YasuoRAbility",
+   "spells": {
+    "YasuoR": {
+     "script": "YasuoR",
+     "name": "Last Breath",
+     "cooldown": [105, 70, 50, 30, 30, 30, 30],
+     "cost": [],
+     "castRange": [1400, 1400, 1400, 1400, 1400, 1400, 1400],
+     "castRadius": [400, 400, 400, 400, 400, 400, 400],
+     "dataValues": {
+      "RBaseDamage": [50, 200, 350, 500, 650, 800, 950],
+      "RPercentArmorPen": [60, 60, 60, 60, 60, 60, 60],
+      "RBuffDuration": [15, 15, 15, 15, 15, 15, 15],
+      "RKnockupDuration": [1, 1, 1, 1, 1, 1, 1],
+      "RRadius": [400, 400, 400, 400, 400, 400, 400],
+      "RCastSearchRadius": [1100, 1100, 1100, 1100, 1100, 1100, 1100]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "RBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_YasuoR_Tooltip",
+      "nameKey": "Spell_YasuoR_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["RBaseDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 9,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_MoveBlock", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_SignatureSpell", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "P": {
+   "root": "YasuoPassive",
+   "ability": "YasuoPassiveAbility",
+   "spells": {
+    "YasuoPassive": {
+     "script": "YasuoPassive",
+     "name": "Way of the Wanderer",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "YasuoCritToAD": [50, 50, 50, 50, 50, 50, 50],
+      "CritChanceMultiplier": [1, 1, 1, 1, 1, 1, 1],
+      "CritDamageMod": [0.95, 0.95, 0.95, 0.95, 0.95, 0.95, 0.95]
+     },
+     "calculations": {
+      "ShieldValue": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 125,
+         "mEndValue": 600,
+         "mScaleByStatProgressionMultiplier": true,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{74ce5438}": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 55,
+         "mBreakpoints": [
+          {
+           "mLevel": 7,
+           "mAdditionalBonusAtThisLevel": -5,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mAdditionalBonusAtThisLevel": -5,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 19,
+           "mAdditionalBonusAtThisLevel": -5,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 25,
+           "mAdditionalBonusAtThisLevel": -5,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "CurrentCritDamage": {
+       "mExpandedTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mStat": 9,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_YasuoPassive_Tooltip",
+      "nameKey": "Spell_YasuoPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398092,
+ "id": 157,
+ "roles": ["fighter", "assassin"]
+}

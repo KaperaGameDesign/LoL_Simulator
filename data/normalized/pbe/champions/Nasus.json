@@ -1,0 +1,560 @@
+{
+ "alias": "Nasus",
+ "name": "Nasus",
+ "stats": {
+  "hp": {
+   "base": 650,
+   "perLevel": 109
+  },
+  "hpRegen": {
+   "base": 1.8,
+   "perLevel": 0.18
+  },
+  "ad": {
+   "base": 67,
+   "perLevel": 4.1
+  },
+  "armor": {
+   "base": 34,
+   "perLevel": 4.7
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 326,
+   "perLevel": 62,
+   "regen": 1.49,
+   "regenPerLevel": 0.1
+  },
+  "moveSpeed": 350,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.638,
+   "ratio": 0.638,
+   "perLevelPercent": 3.48
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.098604,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "NasusBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.098604,
+    "mAttackName": "NasusCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "NasusBasicAttack": {
+   "script": "NasusBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3439,
+   "castFrame": 10,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 8143,
+   "mTargetingTypeData": {
+    "__type": "Area"
+   }
+  },
+  "NasusBasicAttack2": {
+   "script": "NasusBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3439,
+   "castFrame": 10,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 8143,
+   "mTargetingTypeData": {
+    "__type": "Area"
+   },
+   "mAnimationName": "Attack2"
+  },
+  "NasusCritAttack": {
+   "script": "NasusCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3439,
+   "castFrame": 10,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 8143,
+   "mTargetingTypeData": {
+    "__type": "Area"
+   },
+   "mAnimationName": "Crit"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "NasusQ",
+   "ability": "NasusQAbility",
+   "spells": {
+    "NasusQ": {
+     "script": "NasusQ",
+     "name": "Siphoning Strike",
+     "cooldown": [8.5, 7.5, 6.5, 5.5, 4.5, 3.5, 2.5],
+     "cost": [0, 20, 20, 20, 20, 20, 20],
+     "castRange": [255, 255, 255, 255, 255, 255, 255],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BonusRange": [50, 50, 50, 50, 50, 50, 50],
+      "BonusDamage": [10, 30, 50, 70, 90, 110, 130],
+      "BasicStacks": [4, 4, 4, 4, 4, 4, 4],
+      "BigStacks": [10, 10, 10, 10, 10, 10, 10],
+      "BuffDuration": [10, 10, 10, 10, 10, 10, 10]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BonusDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mBuffName": "{1b1d7345}",
+         "mIconKey": "%i:nasusStackIcon%",
+         "mCoefficient": 1,
+         "__type": "BuffCounterByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "CritDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mExpandedTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mStat": 9,
+          "mCoefficient": 1,
+          "__type": "StatByCoefficientCalculationPart"
+         },
+         "mPart2": {
+          "mSubparts": [
+           {
+            "mDataValue": "BonusDamage",
+            "__type": "NamedDataValueCalculationPart"
+           },
+           {
+            "mStat": 2,
+            "mCoefficient": 1,
+            "__type": "StatByCoefficientCalculationPart"
+           }
+          ],
+          "__type": "SumOfSubPartsCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        },
+        {
+         "mBuffName": "{1b1d7345}",
+         "mIconKey": "%i:nasusStackIcon%",
+         "mCoefficient": 1,
+         "__type": "BuffCounterByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_NasusQ_Tooltip",
+      "nameKey": "Spell_NasusQ_Name",
+      "costKey": null,
+      "levelUp": ["BonusDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.52175,
+     "spellTotalTime": 1.5334,
+     "castFrame": 14.55,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["PositiveEffect_EmpowerAttack", "Trait_AttackReset", "Trait_DamageAbility", "Trait_Strike", "Trait_SignatureSpell"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "NasusQAttack": {
+     "script": "NasusQAttack",
+     "name": null,
+     "cooldown": [9, 8, 7, 6, 5, 4, 4],
+     "cost": [],
+     "castRange": [300, 300, 300, 300, 300, 300, 300],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [10, 30, 50, 70, 90, 110, 130],
+      [3, 3, 3, 3, 3, 3, 3],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.52175,
+     "spellTotalTime": 1.5334,
+     "castFrame": 6,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mAnimationName": "Spell1"
+    },
+    "NasusQStacks": {
+     "script": "NasusQStacks",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "SiphoningStrike": {
+     "script": "SiphoningStrike",
+     "name": null,
+     "cooldown": [9, 8, 7, 6, 5, 4, 4],
+     "cost": [0, 20, 25, 30, 35, 40, 45],
+     "castRange": [300, 300, 300, 300, 300, 300, 300],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [10, 30, 50, 70, 90, 110, 130],
+      [3, 3, 3, 3, 3, 3, 3],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.52175,
+     "spellTotalTime": 1.5334,
+     "castFrame": 17.16,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "W": {
+   "root": "NasusW",
+   "ability": "NasusWAbility",
+   "spells": {
+    "NasusW": {
+     "script": "NasusW",
+     "name": "Wither",
+     "cooldown": [16, 15, 14, 13, 12, 11, 11],
+     "cost": [0, 80, 80, 80, 80, 80, 80],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "SlowBase": [35, 35, 35, 35, 35, 35, 35],
+      "SlowPerTick": [0, 3, 6, 9, 12, 15, 18],
+      "MaxSlowTooltipOnly": [35, 47, 59, 71, 83, 95, 107],
+      "AttackSpeedSlowMult": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "Duration": [5, 5, 5, 5, 5, 5, 5]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_NasusW_Tooltip",
+      "nameKey": "Spell_NasusW_Name",
+      "costKey": null,
+      "levelUp": ["MaxSlowTooltipOnly", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 14.82,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4106,
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "E": {
+   "root": "NasusE",
+   "ability": "NasusEAbility",
+   "spells": {
+    "NasusE": {
+     "script": "NasusE",
+     "name": "Spirit Fire",
+     "cooldown": [12, 12, 12, 12, 12, 12, 12],
+     "cost": [0, 60, 70, 80, 90, 100, 100],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [380, 380, 380, 380, 380, 380, 380],
+     "dataValues": {
+      "DamagePerTick": [10, 10, 16, 22, 28, 34, 34],
+      "ArmorShredPercent": [-0.3, -0.3, -0.35, -0.4, -0.45, -0.5, -0.5],
+      "Duration": [5, 5, 5, 5, 5, 5, 5],
+      "InitialHitDamage": [50, 50, 80, 110, 140, 170, 170]
+     },
+     "calculations": {
+      "TotalDotDamage": {
+       "mMultiplier": {
+        "mDataValue": "Duration",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "DamagePerTick",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.12,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "InitialDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "InitialHitDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.6,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [10, 10, 16, 22, 28, 34, 34],
+      [-0.3, -0.3, -0.35, -0.4, -0.45, -0.5, -0.5],
+      [5, 5, 5, 5, 5, 5, 5],
+      [50, 50, 80, 110, 140, 170, 170],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_NasusE_Tooltip",
+      "nameKey": "Spell_NasusE_Name",
+      "costKey": null,
+      "levelUp": ["InitialHitDamage", "DamagePerTick", "ArmorShredPercent", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 15567,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_DoT", "Trait_Target_Area", "Trait_Ranged_Zone", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell3"
+    }
+   }
+  },
+  "R": {
+   "root": "NasusR",
+   "ability": "NasusRAbility",
+   "spells": {
+    "NasusR": {
+     "script": "NasusR",
+     "name": "Fury of the Sands",
+     "cooldown": [120, 120, 100, 80, 80, 80, 80],
+     "cost": [0, 100, 100, 100, 100, 100, 0],
+     "castRange": [],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BonusHealth": [150, 300, 450, 600, 750, 900, 1050],
+      "AttackRangeIncrease": [50, 50, 50, 50, 50, 50, 50],
+      "AOEDamagePercent": [0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08],
+      "TickRate": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "InitialResistGain": [25, 40, 55, 70, 85, 100, 115],
+      "MaxDamageCap": [240, 240, 240, 240, 240, 240, 240],
+      "Duration": [15, 15, 15, 15, 15, 15, 15],
+      "QCDR": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "SizeIncreasePercent": [0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55],
+      "BaseAoERadius": [376, 376, 376, 376, 376, 376, 376],
+      "MinAoERadius": [400, 400, 400, 400, 400, 400, 400]
+     },
+     "calculations": {
+      "DamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "AoeDamagePercent",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.0001,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_NasusR_Tooltip",
+      "nameKey": "Spell_NasusR_Name",
+      "costKey": null,
+      "levelUp": ["BonusHealth", "AOEDamagePercent", "InitialResistGain", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 12.425,
+     "missileSpeed": 779.900024,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_DoT", "Trait_AttackBuff_Duration", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "P": {
+   "root": "NasusPassive",
+   "ability": "NasusPassiveAbility",
+   "spells": {
+    "NasusPassive": {
+     "script": "NasusPassive",
+     "name": "Soul Eater",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {
+      "LifestealTooltip": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 10,
+         "mBreakpoints": [
+          {
+           "mLevel": 7,
+           "mAdditionalBonusAtThisLevel": 5,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mAdditionalBonusAtThisLevel": 5,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_NasusPassive_Tooltip",
+      "nameKey": "Spell_NasusPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 75,
+ "roles": ["fighter", "tank"]
+}

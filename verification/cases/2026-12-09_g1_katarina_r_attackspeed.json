@@ -1,0 +1,26 @@
+{
+  "source": "sources/screenshots/2026-12-09_practice_g1_g3/ (Practice Tool PBE)",
+  "date": "2026-12-09",
+  "patch": "PBE 27.1 (17.1.8460050)",
+  "test": "G1: the bonus AS unit in formulas is a fraction (0.4082 = 40.82%), not attacks/s",
+  "champion": "Katarina",
+  "level": 6,
+  "shards": [5007, 5001, 5001],
+  "itemsOwned": [1038, 3006],
+  "notes": "Shards: AH + 2x Health Scaling (HUD: AH 8, HP 1219). Items: B.F. Sword + Berserker's Greaves. R result: 36.411% bonus AD = 0.16 × (1 + 3.125 × 0.40823). The 'attacks/s' hypothesis would give 11.8 instead of 15.",
+  "championStats": [
+    { "stat": "hp", "expected": 1219, "tolerance": 0.5, "shown": "HUD 1219 (the HUD probably rounds HP up)" },
+    { "stat": "ad", "expected": 111, "tolerance": 0.5 },
+    { "stat": "armor", "expected": 51, "tolerance": 0.5 },
+    { "stat": "mr", "expected": 40, "tolerance": 0.5 },
+    { "stat": "abilityHaste", "expected": 8, "tolerance": 0 },
+    { "stat": "attackSpeed", "expected": 0.93, "tolerance": 0.005 }
+  ],
+  "spells": [
+    { "slot": "R", "rank": 1, "calc": "ADDamageCalc", "expected": 14.5644, "tolerance": 0.0004, "shown": "15 = (36.411% bonus AD), 40 bonus AD" },
+    { "slot": "R", "rank": 1, "calc": "TotalADDamageCalc", "expected": 218.4688, "tolerance": 0.004, "shown": "218 = (546.172% bonus AD)" },
+    { "slot": "R", "rank": 1, "calc": "DamageCalc", "expected": 25, "tolerance": 0.5, "shown": "25 = (25 +19% AP)" },
+    { "slot": "R", "rank": 1, "calc": "TotalDamageCalc", "expected": 375, "tolerance": 0.5, "shown": "375 = (375 +285% AP)" },
+    { "slot": "R", "rank": 1, "field": "cooldown", "expected": 69.44, "tolerance": 0.005, "shown": "69.44s at 8 AH" }
+  ]
+}

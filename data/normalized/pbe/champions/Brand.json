@@ -1,0 +1,788 @@
+{
+ "alias": "Brand",
+ "name": "Brand",
+ "stats": {
+  "hp": {
+   "base": 570,
+   "perLevel": 105
+  },
+  "hpRegen": {
+   "base": 1.1,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 57,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 24,
+   "perLevel": 4.2
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 469,
+   "perLevel": 21,
+   "regen": 2.2,
+   "regenPerLevel": 0.12
+  },
+  "moveSpeed": 340,
+  "attackRange": 550,
+  "attackSpeed": {
+   "base": 0.681,
+   "ratio": 0.625,
+   "perLevelPercent": 2
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.1125,
+   "mAttackProbability": 0.75
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.25,
+    "mAttackName": "BrandBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackName": "BrandCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "BrandBasicAttack": {
+   "script": "BrandBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [625, 625, 625, 625, 625, 625, 625],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4327,
+   "castFrame": 9.5,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "BrandCritAttack": {
+   "script": "BrandCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [625, 625, 625, 625, 625, 625, 625],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4327,
+   "castFrame": 9,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "BrandBasicAttack2": {
+   "script": "BrandBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [625, 625, 625, 625, 625, 625, 625],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4327,
+   "castFrame": 9,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "BrandQ",
+   "ability": "BrandQAbility",
+   "spells": {
+    "BrandQ": {
+     "script": "BrandQ",
+     "name": "Sear",
+     "cooldown": [8.5, 8, 7.5, 7, 6.5, 6, 6],
+     "cost": [0, 70, 70, 70, 70, 70, 70],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "StunDuration": [1.75, 1.75, 1.75, 1.75, 1.75, 1.75, 1.75],
+      "SpellBaseDamage": [40, 70, 100, 130, 160, 190, 220]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "SpellBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.65,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [70, 70, 100, 130, 160, 190, 190],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_BrandQ_Tooltip",
+      "nameKey": "Spell_BrandQ_Name",
+      "costKey": null,
+      "levelUp": ["SpellBaseDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Ranged_StopsFirstHit", "Trait_Low_Damage"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "BrandQMissile": {
+     "script": "BrandQMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [30, 90, 150, 245, 315, 440, 565],
+      [2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1600,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": 60
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "BrandW",
+   "ability": "BrandWAbility",
+   "spells": {
+    "BrandW": {
+     "script": "BrandW",
+     "name": "Pillar of Flame",
+     "cooldown": [10.5, 10, 9.5, 9, 8.5, 8, 8],
+     "cost": [0, 60, 70, 80, 90, 100, 110],
+     "castRange": [900, 900, 900, 900, 900, 900, 900],
+     "castRadius": [240, 240, 240, 240, 240, 240, 240],
+     "dataValues": {
+      "APRatio": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      "BaseDamage": [30, 75, 120, 165, 210, 255, 300],
+      "PDamageBonus": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "EmpoweredDamage": {
+       "mMultiplier": {
+        "mNumber": 1.25,
+        "__type": "NumberCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [
+      [],
+      [0, 20, 40, 60, 80, 100, 120],
+      [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_BrandW_Tooltip",
+      "nameKey": "Spell_BrandW_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Target_Area", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "E": {
+   "root": "BrandE",
+   "ability": "BrandEAbility",
+   "spells": {
+    "BrandE": {
+     "script": "BrandE",
+     "name": "Conflagration",
+     "cooldown": [13, 13, 12, 11, 10, 9, 9],
+     "cost": [0, 90, 90, 90, 90, 90, 90],
+     "castRange": [675, 675, 675, 675, 675, 675, 675],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {
+      "BaseDamage": [30, 55, 80, 105, 130, 155, 180],
+      "APRatio": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6]
+     },
+     "calculations": {
+      "EDamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [375, 375, 375, 375, 375, 375, 375],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_BrandE_Tooltip",
+      "nameKey": "Spell_BrandE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1800,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_AoE"],
+     "mAnimationName": "Spell3"
+    },
+    "BrandEMissile": {
+     "script": "BrandEMissile",
+     "name": null,
+     "cooldown": [11, 10, 9, 8, 7, 6, 6],
+     "cost": [],
+     "castRange": [675, 675, 675, 675, 675, 675, 675],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [40, 90, 140, 190, 240, 290, 340],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 900,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 900,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "BrandR",
+   "ability": "BrandRAbility",
+   "spells": {
+    "BrandR": {
+     "script": "BrandR",
+     "name": "Pyroclasm",
+     "cooldown": [100, 100, 90, 80, 80, 80, 80],
+     "cost": [0, 100, 100, 100, 0, 0, 0],
+     "castRange": [750, 750, 750, 750, 750, 750, 750],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [25, 100, 175, 250, 325, 400, 475],
+      "SlowAmount": [15, 30, 45, 60, 75, 90, 105],
+      "SlowDuration": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "APRatio": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_BrandR_Tooltip",
+      "nameKey": "Spell_BrandR_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "SlowAmount", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 12,
+     "missileSpeed": 1000,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_AoE"],
+     "mAnimationName": "spell4",
+     "missile": {
+      "type": "AcceleratingMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "BrandRMissile": {
+     "script": "BrandRMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [2500, 2500, 2500, 2500, 2500, 2500, 2500],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 90, 130, 170, 215, 260, 300],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 8.7,
+     "missileSpeed": 750,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6155,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "AcceleratingMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "BrandPassive",
+   "ability": "BrandPassiveAbility",
+   "spells": {
+    "BrandPassive": {
+     "script": "BrandPassive",
+     "name": "Blaze",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "MonsterMod": [270, 270, 270, 270, 270, 270, 270],
+      "PercentHealthDamage": [2, 2, 2, 2, 2, 2, 2],
+      "EpicMonsterDPSCap": [80, 80, 80, 80, 80, 80, 80],
+      "JungleMonsterDPSCap": [50, 50, 50, 50, 50, 50, 50],
+      "ManaRestoration": [20, 20, 25, 30, 35, 40, 40]
+     },
+     "calculations": {
+      "ManaRestore": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 20,
+         "mBreakpoints": [
+          {
+           "mLevel": 3,
+           "mAdditionalBonusAtThisLevel": 3.33,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": 3.33,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 9,
+           "mAdditionalBonusAtThisLevel": 3.33,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 12,
+           "mAdditionalBonusAtThisLevel": 3.33,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 15,
+           "mAdditionalBonusAtThisLevel": 3.333,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 18,
+           "mAdditionalBonusAtThisLevel": 3.33,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ExplosionDamage": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mStartValue": 6,
+         "mEndValue": 12,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mCoefficient": 0.02,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 2,
+       "__type": "GameCalculation"
+      },
+      "{4124b2bf}": {
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mDataValue": "EpicMonsterDPSCap",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mNumber": 0.25,
+          "__type": "NumberCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{afbf404a}": {
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mDataValue": "JungleMonsterDPSCap",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mNumber": 0.25,
+          "__type": "NumberCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "JungleMonsterExplosionFlatCap": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mExpandedTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 270,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": 85,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": 85,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": 85,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [20, 20, 25, 30, 35, 40, 40],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_BrandPassive_Tooltip",
+      "nameKey": "Spell_BrandPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "BrandAblaze": {
+     "script": "BrandAblaze",
+     "name": null,
+     "cooldown": [8.5, 8, 7.5, 7, 6.5, 6, 6],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [40, 80, 120, 160, 200, 240, 280],
+      [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     }
+    },
+    "BrandAblazeDetonateMarker": {
+     "script": "BrandAblazeDetonateMarker",
+     "name": null,
+     "cooldown": [8.5, 8, 7.5, 7, 6.5, 6, 6],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [40, 80, 120, 160, 200, 240, 280],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 63,
+ "roles": ["mage", "support"]
+}

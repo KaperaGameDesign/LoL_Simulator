@@ -1,0 +1,180 @@
+{
+  "source": "item:3168",
+  "amps": [
+    {
+      "name": "Now and Forever",
+      "value": {
+        "data": "DamageMod"
+      },
+      "note": "while above half HP: always in damage runs, by HP in survivability; never with the checkbox below half HP",
+      "basis": "tooltip",
+      "when": [
+        {
+          "hpAbove": 0.5
+        },
+        {
+          "atLeast": [
+            0,
+            {
+              "var": "low"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "name": "Slay",
+      "mode": "flat",
+      "stat": "omnivamp",
+      "value": {
+        "min": [
+          {
+            "data": "MaxOmnivamp"
+          },
+          {
+            "mul": [
+              {
+                "ranged": [
+                  {
+                    "data": "OmnivampOnTakedownMelee"
+                  },
+                  {
+                    "data": "OmnivampOnTakedownRanged"
+                  }
+                ]
+              },
+              {
+                "var": "takedowns"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "0.6% (melee) / 0.4% (ranged) per champion takedown, up to 6%: 10 takedowns melee, 15 ranged (PBE data; 📖 wiki says 0.6% for all)",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Now and Forever: healing",
+      "mode": "flat",
+      "stat": "healingReceived",
+      "value": {
+        "data": "HealingMod"
+      },
+      "when": {
+        "atLeast": [
+          {
+            "max": [
+              {
+                "var": "low"
+              },
+              {
+                "var": "hpMissing"
+              }
+            ]
+          },
+          0.5
+        ]
+      },
+      "basis": "tooltip"
+    },
+    {
+      "name": "Now and Forever: shields",
+      "mode": "flat",
+      "stat": "shieldReceived",
+      "value": {
+        "data": "HealingMod"
+      },
+      "when": {
+        "atLeast": [
+          {
+            "max": [
+              {
+                "var": "low"
+              },
+              {
+                "var": "hpMissing"
+              }
+            ]
+          },
+          0.5
+        ]
+      },
+      "basis": "tooltip"
+    }
+  ],
+  "controls": [
+    {
+      "id": "takedowns",
+      "type": "number",
+      "label": "Slay: champion takedowns",
+      "default": 0,
+      "max": {
+        "floor": {
+          "add": [
+            {
+              "div": [
+                {
+                  "data": "MaxOmnivamp"
+                },
+                {
+                  "ranged": [
+                    {
+                      "data": "OmnivampOnTakedownMelee"
+                    },
+                    {
+                      "data": "OmnivampOnTakedownRanged"
+                    }
+                  ]
+                }
+              ]
+            },
+            0.001
+          ]
+        }
+      }
+    },
+    {
+      "id": "low",
+      "combat": true,
+      "assume": true,
+      "type": "toggle",
+      "label": "below half HP",
+      "default": false
+    }
+  ],
+  "values": [
+    {
+      "label": "Slay",
+      "value": {
+        "ranged": [
+          {
+            "data": "OmnivampOnTakedownMelee"
+          },
+          {
+            "data": "OmnivampOnTakedownRanged"
+          }
+        ]
+      },
+      "unit": "%",
+      "note": "omnivamp per takedown, up to 6%"
+    },
+    {
+      "label": "Now and Forever",
+      "value": {
+        "data": "DamageMod"
+      },
+      "unit": "%",
+      "note": "more damage above half HP"
+    },
+    {
+      "label": "Now and Forever (below half)",
+      "value": {
+        "data": "HealingMod"
+      },
+      "unit": "%",
+      "note": "more healing, shields and regen received"
+    }
+  ]
+}

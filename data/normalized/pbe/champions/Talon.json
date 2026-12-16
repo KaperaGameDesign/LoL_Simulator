@@ -1,0 +1,936 @@
+{
+ "alias": "Talon",
+ "name": "Talon",
+ "stats": {
+  "hp": {
+   "base": 658,
+   "perLevel": 109
+  },
+  "hpRegen": {
+   "base": 1.7,
+   "perLevel": 0.15
+  },
+  "ad": {
+   "base": 68,
+   "perLevel": 3.1
+  },
+  "armor": {
+   "base": 30,
+   "perLevel": 4.7
+  },
+  "mr": {
+   "base": 36,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 400,
+   "perLevel": 37,
+   "regen": 1.52,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 335,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 2.9
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.198,
+   "mAttackTotalTime": 1.6,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "TalonBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackName": "TalonCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "TalonBasicAttack": {
+   "script": "TalonBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.41305,
+   "castFrame": 6.5,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375
+  },
+  "TalonBasicAttack2": {
+   "script": "TalonBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.41305,
+   "castFrame": 9,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "mAnimationName": "Attack2"
+  },
+  "TalonCritAttack": {
+   "script": "TalonCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.41305,
+   "castFrame": 9,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "mAnimationName": "Crit"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "TalonQ",
+   "ability": "TalonQAbility",
+   "spells": {
+    "TalonQ": {
+     "script": "TalonQ",
+     "name": "Noxian Diplomacy",
+     "cooldown": [8, 8, 7.5, 7, 6.5, 6, 6],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [575, 575, 575, 575, 575, 575, 575],
+     "castRadius": [250, 250, 250, 250, 250, 250, 250],
+     "dataValues": {
+      "BaseDamage": [45, 65, 85, 105, 125, 145, 165],
+      "BonusADRatio": [1, 1, 1, 1, 1, 1, 1],
+      "EnhancedDamageMod": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "CooldownRefund": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "TotalHealing": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 9,
+         "mEndValue": 55,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "LeapDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "BonusADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "CriticalDamage": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mDataValue": "EnhancedDamageMod",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         {
+          "mStat": 9,
+          "mStatFormula": 2,
+          "mCoefficient": 1,
+          "__type": "StatByCoefficientCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mModifiedGameCalculation": "LeapDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TalonQ_Tooltip",
+      "nameKey": "Spell_TalonQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.52175,
+     "spellTotalTime": 1.5334,
+     "castFrame": 9.57,
+     "missileSpeed": 2000,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_AttackReset", "Trait_DamageAbility", "Trait_ActiveHeal", "Trait_Strike"],
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "TalonQAttack": {
+     "script": "TalonQAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [170, 170, 170, 170, 170, 170, 170],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "castFrame": 12,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 22538,
+     "mSpellTags": [""],
+     "mAnimationName": "Spell1"
+    },
+    "TalonQDashAttack": {
+     "script": "TalonQDashAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [575, 575, 575, 575, 575, 575, 575],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "missileSpeed": 0,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mCanMoveWhileChanneling": true,
+     "mAnimationName": "Spell1"
+    }
+   }
+  },
+  "W": {
+   "root": "TalonW",
+   "ability": "TalonWAbility",
+   "spells": {
+    "TalonW": {
+     "script": "TalonW",
+     "name": "Rake",
+     "cooldown": [9, 9, 8.5, 8, 7.5, 7, 7],
+     "cost": [0, 50, 55, 60, 65, 70, 75],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "InitialBaseDamage": [40, 50, 60, 70, 80, 90, 100],
+      "ReturnBaseDamage": [30, 60, 90, 120, 150, 180, 210],
+      "MovespeedSlow": [0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65],
+      "SlowDuration": [1, 1, 1, 1, 1, 1, 1],
+      "ReturnDelay": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      "MonsterDamageMod": [1, 1, 1, 1, 1, 1, 1],
+      "InitialBonusADRatio": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "ReturnBonusADRatio": [0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9]
+     },
+     "calculations": {
+      "TotalInitialDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "InitialBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "InitialBonusADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalReturnDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "ReturnBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ReturnBonusADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TalonW_Tooltip",
+      "nameKey": "Spell_TalonW_Name",
+      "costKey": null,
+      "levelUp": ["Cost", "InitialBaseDamage", "ReturnBaseDamage", "MovespeedSlow", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 12,
+     "missileSpeed": 902,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 700,
+     "mAffectsTypeFlags": 23759,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Ranged_Piercing", "Trait_Melee_SmallWindup", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Cone"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "TalonWMissileOne": {
+     "script": "TalonWMissileOne",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 15.075,
+     "missileSpeed": 2500,
+     "mCastType": 3,
+     "mLineWidth": 75,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Attack2",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.35,
+      "width": 75
+     }
+    },
+    "TalonWMissileTwo": {
+     "script": "TalonWMissileTwo",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [5000, 5000, 5000, 5000, 5000, 20000, 20000],
+     "castRadius": [8000, 8000, 8000, 8000, 8000, 8000, 8000],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 90, 130, 170, 215, 260, 300],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 20,
+     "missileSpeed": 3000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 75,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 3000,
+      "travelTime": null,
+      "width": 75
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "TalonE",
+   "ability": "TalonEAbility",
+   "spells": {
+    "TalonE": {
+     "script": "TalonE",
+     "name": "Assassin's Path",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [6000, 6000, 6000, 6000, 6000, 6000, 6000],
+     "castRadius": [],
+     "dataValues": {
+      "WallCD": [185, 160, 135, 110, 85, 60, 35],
+      "WallJumpDistance": [625, 625, 625, 625, 625, 625, 625],
+      "WallLockoutWidth": [1250, 1250, 1250, 1250, 1250, 1250, 1250],
+      "DisplayCD": [2, 2, 2, 2, 2, 2, 2]
+     },
+     "calculations": {},
+     "effectAmount": [
+      [],
+      [],
+      [625, 625, 625, 625, 625, 625, 625],
+      [1250, 1250, 1250, 1250, 1250, 1250, 1250],
+      [2, 2, 2, 2, 2, 2, 2],
+      [185, 160, 135, 110, 85, 60, 60],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_TalonE_Tooltip",
+      "nameKey": "Spell_TalonE_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["WallCD"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 25.85,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_NoCooldown"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "TalonE2": {
+     "script": "TalonE2",
+     "name": null,
+     "cooldown": [13, 12, 11, 10, 9, 8, 8],
+     "cost": [],
+     "castRange": [100, 100, 100, 100, 100, 100, 100],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [1, 1, 1, 1, 1, 1, 1],
+      [],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [99, 99, 99, 99, 99, 99, 99],
+      [],
+      [],
+      [15, 40, 65, 90, 115, 140, 165],
+      [200, 200, 200, 200, 200, 200, 200],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 25.85,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoRechargeTime": [50, 45, 40, 35, 30, 25, 25],
+     "mMaxAmmo": [4, 4, 4, 4, 4, 4, 4],
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9152,
+     "mSpellTags": ["PositiveEffect_MoveBlock"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "TalonEHop": {
+     "script": "TalonEHop",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [99, 99, 99, 99, 99, 99, 99],
+      [30, 35, 40, 45, 50, 55, 60],
+      [10.5, 10, 9.5, 9, 8.5, 8, 8],
+      [15, 40, 65, 90, 115, 140, 165],
+      [200, 200, 200, 200, 200, 200, 200],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 25.85,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["PositiveEffect_MoveBlock"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "R": {
+   "root": "TalonR",
+   "ability": "TalonRAbility",
+   "spells": {
+    "TalonR": {
+     "script": "TalonR",
+     "name": "Shadow Assault",
+     "cooldown": [100, 100, 80, 60, 60, 60, 60],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [550, 550, 550, 550, 550, 550, 550],
+     "castRadius": [650, 650, 650, 650, 650, 650, 650],
+     "dataValues": {
+      "BaseDamage": [45, 90, 135, 180, 225, 270, 315],
+      "MoveSpeed": [0.25, 0.4, 0.55, 0.7, 0.85, 1, 1.15],
+      "Duration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TalonR_Tooltip",
+      "nameKey": "Spell_TalonR_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "MoveSpeed", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 17,
+     "missileSpeed": 902,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_Invisibility", "Trait_Untargetable", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "TalonRToggle": {
+     "script": "TalonRToggle",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [90, 90, 135, 180, 180, 180, 180],
+      [0.4, 0.4, 0.55, 0.7, 0.7, 0.7, 0.7],
+      [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.52175,
+     "spellTotalTime": 1.5334,
+     "castFrame": 9.57,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_Ultimate"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "TalonRHaste": {
+     "script": "TalonRHaste",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.1,
+     "castFrame": 2,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8191,
+     "mAnimationName": "Crit"
+    },
+    "TalonRMisOne": {
+     "script": "TalonRMisOne",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 15.075,
+     "missileSpeed": 2400,
+     "mCastType": 3,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 140,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Attack2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2400,
+      "travelTime": null,
+      "width": 140
+     }
+    },
+    "TalonRMisTwo": {
+     "script": "TalonRMisTwo",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [20000, 20000, 20000, 20000, 20000, 20000, 20000],
+     "castRadius": [8000, 8000, 8000, 8000, 8000, 8000, 8000],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 90, 130, 170, 215, 260, 300],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 20,
+     "missileSpeed": 4000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 140,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 4000,
+      "travelTime": null,
+      "width": 140
+     }
+    },
+    "TalonRStealth": {
+     "script": "TalonRStealth",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.1,
+     "castFrame": 2,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8191,
+     "mAnimationName": "Crit"
+    }
+   }
+  },
+  "P": {
+   "root": "TalonPassive",
+   "ability": "TalonPassiveAbility",
+   "spells": {
+    "TalonPassive": {
+     "script": "TalonPassive",
+     "name": "Blade's End",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "MonsterMod": [1, 1, 1, 1, 1, 1, 1],
+      "StackDuration": [6, 6, 6, 6, 6, 6, 6],
+      "BleedDuration": [2, 2, 2, 2, 2, 2, 2],
+      "BonusADRatio": [2.1, 2.1, 2.1, 2.1, 2.1, 2.1, 2.1]
+     },
+     "calculations": {
+      "BleedDamage": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 80,
+         "mEndValue": 280,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "BonusADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [25, 80, 135, 190, 245, 300, 355],
+      [10, 15, 20, 25, 30, 35, 40],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "game_buff_tooltip_TalonPassive",
+      "nameKey": "Spell_TalonPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 15.12,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mAnimationName": ""
+    },
+    "TalonPassiveAttack": {
+     "script": "TalonPassiveAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [200, 200, 200, 200, 200, 200, 200],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.3161,
+     "castFrame": 8,
+     "missileSpeed": 347.799988,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5327,
+     "mAnimationName": "Crit"
+    },
+    "TalonPassiveBleed": {
+     "script": "TalonPassiveBleed",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.1,
+     "castFrame": 2,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8191,
+     "mAnimationName": "Crit"
+    },
+    "TalonPassiveCooldown": {
+     "script": "TalonPassiveCooldown",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TalonPassiveStack": {
+     "script": "TalonPassiveStack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.1,
+     "castFrame": 2,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8191,
+     "mAnimationName": "Crit"
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8414472,
+ "id": 91,
+ "roles": ["assassin"]
+}

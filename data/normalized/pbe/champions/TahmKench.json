@@ -1,0 +1,661 @@
+{
+ "alias": "TahmKench",
+ "name": "Tahm Kench",
+ "stats": {
+  "hp": {
+   "base": 640,
+   "perLevel": 103
+  },
+  "hpRegen": {
+   "base": 1.3,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 56,
+   "perLevel": 3.2
+  },
+  "armor": {
+   "base": 39,
+   "perLevel": 4.7
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 325,
+   "perLevel": 50,
+   "regen": 1.6,
+   "regenPerLevel": 0.2
+  },
+  "moveSpeed": 335,
+  "attackRange": 175,
+  "attackSpeed": {
+   "base": 0.658,
+   "ratio": 0.658,
+   "perLevelPercent": 2.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.38,
+   "mAttackTotalTime": 1.519,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "TahmKenchBasicAttack2"
+   },
+   {
+    "mAttackName": "TahmKenchBasicAttack3"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackName": "TahmKenchCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "TahmKenchBasicAttack3": {
+   "script": "TahmKenchBasicAttack3",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 10,
+   "mAnimationName": "Attack3"
+  },
+  "TahmKenchBasicAttack2": {
+   "script": "TahmKenchBasicAttack2",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 10,
+   "mAnimationName": "Attack2"
+  },
+  "TahmKenchCritAttack": {
+   "script": "TahmKenchCritAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 10,
+   "mAnimationName": "Crit"
+  },
+  "TahmKenchBasicAttack": {
+   "script": "TahmKenchBasicAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 10
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "TahmKenchQ",
+   "ability": "TahmKenchQAbility",
+   "spells": {
+    "TahmKenchQ": {
+     "script": "TahmKenchQ",
+     "name": "Tongue Lash",
+     "cooldown": [7.5, 7, 6.5, 6, 5.5, 5, 4.5],
+     "cost": [0, 50, 46, 42, 38, 34, 30],
+     "castRange": [900, 900, 900, 900, 900, 900, 900],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [30, 75, 120, 165, 210, 255, 300],
+      "SlowAmount": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "SlowDuration": [2, 2, 2, 2, 2, 2, 2],
+      "StunDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "PercentHealthHealing": [0.045, 0.05, 0.055, 0.06, 0.065, 0.07, 0.075],
+      "BaseHeal": [0, 10, 20, 30, 40, 50, 60]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TahmKenchQ_Tooltip",
+      "nameKey": "Spell_TahmKenchQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "BaseHeal", "PercentHealthHealing", "Cooldown", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "spellTotalTime": 0,
+     "castFrame": 7.5,
+     "missileSpeed": 2000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 70,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_ActiveHeal", "Trait_SignatureSpell"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2800,
+      "travelTime": null,
+      "width": 70
+     }
+    },
+    "TahmKenchQSlow": {
+     "script": "TahmKenchQSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TahmKenchQStun": {
+     "script": "TahmKenchQStun",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TahmKenchQSkinSizePassive": {
+     "script": "TahmKenchQSkinSizePassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "TahmKenchW",
+   "ability": "TahmKenchWAbility",
+   "spells": {
+    "TahmKenchW": {
+     "script": "TahmKenchW",
+     "name": "Abyssal Dive",
+     "cooldown": [22, 21, 20, 19, 18, 17, 16],
+     "cost": [0, 60, 75, 90, 105, 120, 135],
+     "castRange": [900, 1000, 1050, 1100, 1150, 1200, 1250],
+     "castRadius": [250, 250, 250, 250, 250, 250, 250],
+     "dataValues": {
+      "BaseDamage": [65, 100, 135, 170, 205, 240, 275],
+      "KnockUpDuration": [1, 1, 1, 1, 1, 1, 1],
+      "AoEDelayFromChannelStart": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "TotalTime": [2, 2, 2, 2, 2, 2, 2],
+      "ChannelTime": [1.35, 1.35, 1.35, 1.35, 1.35, 1.35, 1.35],
+      "EnemyWarningDelayFromChannelStart": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "ChampRefund": [0.375, 0.4, 0.425, 0.45, 0.475, 0.5, 0.525]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 1.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TahmKenchW_Tooltip",
+      "nameKey": "Spell_TahmKenchW_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "BaseDamage", "CastRange", "Cost", "ChampRefund"]
+     },
+     "spellCastTime": 0,
+     "mChannelDuration": [1.35, 1.35, 1.35, 1.35, 1.35, 1.35, 1.35],
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_ImmobilizingCCSpell", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_Target_Area", "Trait_Ranged_StopsFirstHit"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "E": {
+   "root": "TahmKenchE",
+   "ability": "TahmKenchEAbility",
+   "spells": {
+    "TahmKenchE": {
+     "script": "TahmKenchE",
+     "name": "Thick Skin",
+     "cooldown": [3, 3, 3, 3, 3, 3, 3],
+     "cost": [],
+     "castRange": [2400, 2400, 2400, 2400, 2400, 2400, 2400],
+     "castRadius": [],
+     "dataValues": {
+      "ShieldDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "OOCTimer": [4, 4, 4, 4, 4, 4, 4],
+      "GreyHealthRatio": [0.07, 0.15, 0.23, 0.31, 0.39, 0.47, 0.55],
+      "MaxHPHealRatio": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "GreyHealthRatioEnhanced": [0.4, 0.42, 0.44, 0.46, 0.48, 0.5, 0.52],
+      "EnhancedThreshold": [2, 2, 2, 2, 2, 2, 2],
+      "ThresholdRadius": [2400, 2400, 2400, 2400, 2400, 2400, 2400]
+     },
+     "calculations": {
+      "GreyHealthHealingRatio": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 0.6,
+         "mEndValue": 1,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "GreyHealthMaximum": {
+       "mFormulaParts": [
+        {
+         "mStat": 12,
+         "mCoefficient": 3,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TahmKenchE_Tooltip",
+      "nameKey": "Spell_TahmKenchE_Name",
+      "costKey": null,
+      "levelUp": ["GreyHealthRatio", "GreyHealthRatioEnhanced"]
+     },
+     "mCastTime": 0.25,
+     "castFrame": 7.5,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["PositiveEffect_Boon", "Trait_Shield"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "TahmKenchEShield": {
+     "script": "TahmKenchEShield",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "TahmKenchRWrapper",
+   "ability": "TahmKenchRWrapperAbility",
+   "spells": {
+    "TahmKenchRWrapper": {
+     "script": "TahmKenchRWrapper",
+     "name": "Devour",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "EnemyDuration": [3, 3, 3, 3, 3, 3, 3],
+      "BaseDamage": [-50, 100, 250, 400, 550, 700, 850],
+      "AllyDuration": [3, 3, 3, 3, 3, 3, 3],
+      "BaseShield": [500, 650, 800, 950, 1100, 1250, 1400],
+      "SlowAmount": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "BasePercentHPDamage": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "DataCooldown": [140, 120, 100, 80, 60, 40, 20],
+      "DataManaCost": [100, 100, 100, 100, 100, 100, 100],
+      "SpitOutRangeAlly": [300, 300, 300, 300, 300, 300, 300],
+      "SpitOutRangeEnemy": [300, 300, 300, 300, 300, 300, 300],
+      "CastTime": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "MinimumAllyDuration": [1, 1, 1, 1, 1, 1, 1],
+      "AllySpeedAmount": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "ShieldDecayPerSecond": [200, 200, 200, 200, 200, 200, 200]
+     },
+     "calculations": {
+      "PercentHPDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BasePercentHPDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.0007,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "TotalShield": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseShield",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "CDCalc": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mDataValue": "DataCooldown",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "__type": "CooldownMultiplierCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TahmKenchR_Tooltip",
+      "nameKey": "Spell_TahmKenchR_Name",
+      "costKey": "Spell_TahmKenchRWrapper_Cost",
+      "levelUp": ["BaseDamage", "BaseShield", "DataCooldown"]
+     },
+     "spellCastTime": 0,
+     "castFrame": 7.5,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 16387,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Shield"],
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     },
+     "mAnimationName": ""
+    },
+    "TahmKenchR": {
+     "script": "TahmKenchR",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [300, 300, 300, 300, 300, 300, 300],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "castFrame": 8,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 16387,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ImmobilizingCCSpell"],
+     "mAnimationName": ""
+    },
+    "TahmKenchR2": {
+     "script": "TahmKenchR2",
+     "name": "Regurgitate",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [300, 300, 300, 300, 300, 300, 300],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TahmKenchR2_Tooltip",
+      "nameKey": "Spell_TahmKenchR2_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "castFrame": 7.5,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_Ultimate", "Trait_FreeRecast"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "Spit"
+    },
+    "TahmKenchRTargetAlly": {
+     "script": "TahmKenchRTargetAlly",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": ""
+    },
+    "TahmKenchRTargetEnemy": {
+     "script": "TahmKenchRTargetEnemy",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TahmKenchRShield": {
+     "script": "TahmKenchRShield",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "TahmKenchPassive",
+   "ability": "TahmKenchPassiveAbility",
+   "spells": {
+    "TahmKenchPassive": {
+     "script": "TahmKenchPassive",
+     "name": "An Acquired Taste",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "Duration": [5, 5, 5, 5, 5, 5, 5],
+      "MaxStacks": [3, 3, 3, 3, 3, 3, 3],
+      "PerStackDecayTimer": [1, 1, 1, 1, 1, 1, 1],
+      "APRatioPer100BonusHP": [0.0125, 0.0125, 0.0125, 0.0125, 0.0125, 0.0125, 0.0125]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "DamageType": 1,
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 5,
+         "mInitialBonusPerLevel": 5,
+         "mBreakpoints": [
+          {
+           "mLevel": 12,
+           "mAdditionalBonusAtThisLevel": 5,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mCoefficient": 0.04,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mSubpart": {
+          "mPart1": {
+           "mStat": 12,
+           "mStatFormula": 2,
+           "mDataValue": "APRatioPer100BonusHP",
+           "__type": "StatByNamedDataValueCalculationPart"
+          },
+          "mPart2": {
+           "mNumber": 0.01,
+           "__type": "NumberCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TahmKenchPassive_Tooltip",
+      "nameKey": "Spell_TahmKenchPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 223,
+ "roles": ["tank", "support"]
+}

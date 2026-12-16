@@ -1,0 +1,11 @@
+{
+  "source": "item:6675",
+  "procs": [
+    {
+      "name": "Transcendence",
+      "on": "attack",
+      "do": [{"script": "reduceAbilityCooldowns", "fraction": {"data": "CDRAmount"}}],
+      "basis": "tooltip"
+    }
+  ]
+}

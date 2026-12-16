@@ -1,0 +1,24 @@
+{
+  "source": "rune:8347",
+  "effects": [
+    {
+      "name": "Cosmic Insight",
+      "mode": "flat",
+      "stat": "summonerHaste",
+      "value": {
+        "data": "SummonerHaste"
+      },
+      "basis": "tooltip"
+    },
+    {
+      "name": "Cosmic Insight",
+      "mode": "flat",
+      "stat": "itemHaste",
+      "value": {
+        "data": "ItemHaste"
+      },
+      "basis": "tooltip",
+      "note": "shortens item cooldowns, passives as well as actives (📖 wiki Haste)"
+    }
+  ]
+}

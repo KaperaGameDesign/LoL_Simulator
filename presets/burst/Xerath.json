@@ -1,0 +1,12 @@
+[
+  {
+    "name": "W Q E R",
+    "description": "Open with a center hit from W, then Q, E and all R shots.",
+    "timeline": [{"do":"W","center":true}, {"do":"Q"}, {"do":"E"}, {"do":"R"}]
+  },
+  {
+    "name": "E W Q R",
+    "description": "E, W on the target (center), Q, R (all shots)",
+    "timeline": [{"do": "E"}, {"do": "W", "center": true}, {"do": "Q"}, {"do": "R"}]
+  }
+]

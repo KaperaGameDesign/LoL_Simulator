@@ -1,0 +1,108 @@
+{
+  "source": "rune:9923",
+  "controls": [
+    {
+      "id": "active",
+      "combat": true,
+      "type": "number",
+      "label": "Empowered attacks left (0–3)",
+      "default": 0,
+      "max": {
+        "data": "NumHits"
+      }
+    }
+  ],
+  "effects": [
+    {
+      "name": "Hail of Blades: AS",
+      "mode": "flat",
+      "stat": "attackSpeed",
+      "value": {
+        "ranged": [
+          {
+            "data": "ASBoost"
+          },
+          {
+            "data": "ASBoostRanged"
+          }
+        ]
+      },
+      "when": "active",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Hail of Blades: AS cap",
+      "mode": "asCap",
+      "value": 90,
+      "when": "active",
+      "basis": "wiki (Attack speed: cap 90)"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Hail of Blades",
+      "on": "attack",
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "do": [
+        {
+          "stacks": "active",
+          "add": {
+            "data": "NumHits"
+          },
+          "max": {
+            "data": "NumHits"
+          },
+          "duration": {
+            "data": "Duration"
+          },
+          "control": "active",
+          "timeline": "buff",
+          "label": "Hail of Blades"
+        }
+      ],
+      "note": "the attack that triggers it is the first of the 3; its own attack timer is already set, so the AS helps from the second attack",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Hail of Blades: damage",
+      "on": "hit",
+      "when": [
+        {
+          "repeat": false
+        },
+        {
+          "stacksAtLeast": [
+            "active",
+            1
+          ]
+        }
+      ],
+      "do": [
+        {
+          "damage": {
+            "calc": "BonusDamage"
+          },
+          "damageType": "true",
+          "onHit": true
+        },
+        {
+          "stacks": "active",
+          "add": -1,
+          "max": {
+            "data": "NumHits"
+          },
+          "duration": {
+            "data": "Duration"
+          },
+          "control": "active",
+          "timeline": "buff",
+          "label": "Hail of Blades"
+        }
+      ],
+      "note": "3 empowered attacks; MaxBonusHits (2) is for attack resets during it (📖 wiki), which the engine does not use yet",
+      "basis": "tooltip"
+    }
+  ]
+}

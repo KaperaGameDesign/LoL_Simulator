@@ -1,0 +1,51 @@
+{
+  "source": "item:3085",
+  "secondTarget": true,
+  "procs": [
+    {
+      "name": "Wind's Fury",
+      "on": "attack",
+      "when": [
+        {
+          "tag": "BasicAttack"
+        }
+      ],
+      "do": [
+        {
+          "script": "runaan",
+          "targets": {"calc": "ChampRange"},
+          "bolt": {
+            "mul": [
+              {
+                "calc": "BoltDamage"
+              },
+              {
+                "var": "critMult"
+              }
+            ]
+          }
+        }
+      ],
+      "note": "Bolts apply on-hit effects to their direct targets. With Fishbones they inherit the rocket multiplier and explode (✔ J7). Only targets in the selected rocket group can overlap. An assumed nearby dummy is outside this group.",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Wind's Fury bolt",
+      "value": {
+        "calc": "BoltDamage"
+      },
+      "unit": "physical",
+      "note": "per bolt plus on-hit effects. Crits with the attack."
+    },
+    {
+      "label": "Up to",
+      "value": {
+        "calc": "ChampRange"
+      },
+      "unit": "targets",
+      "note": "near the primary enemy. One bolt per extra target."
+    }
+  ]
+}

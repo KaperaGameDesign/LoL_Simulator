@@ -1,0 +1,35 @@
+{
+  "source": "champion:Viktor",
+  "spell": "P",
+  "controls": [
+    {
+      "id": "augQ",
+      "label": "Q augment: Turbocharge (bigger shield)",
+      "type": "toggle",
+      "default": false
+    },
+    {
+      "id": "augW",
+      "label": "W augment: Magnetize",
+      "type": "toggle",
+      "default": false
+    },
+    {
+      "id": "augE",
+      "label": "E augment: Aftershock",
+      "type": "toggle",
+      "default": false
+    },
+    {
+      "id": "augR",
+      "label": "R augment: Perfect Storm",
+      "type": "toggle",
+      "default": false
+    }
+  ],
+  "effects": [],
+  "notModeled": [
+    "Hex Fragments gained in the fight",
+    "W and R augments change nothing in the model"
+  ]
+}

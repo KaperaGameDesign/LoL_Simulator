@@ -1,0 +1,151 @@
+{
+  "source": "item:2523",
+  "amps": [
+    {
+      "name": "Magnification",
+      "value": {
+        "mul": [
+          {
+            "data": "MaxDamageAmp"
+          },
+          {
+            "min": [
+              1,
+              {
+                "div": [
+                  {
+                    "floor": {
+                      "add": [
+                        {
+                          "mul": [
+                            {
+                              "div": [
+                                {
+                                  "var": "distance"
+                                },
+                                {
+                                  "data": "MaxRange"
+                                }
+                              ]
+                            },
+                            10
+                          ]
+                        },
+                        1e-09
+                      ]
+                    }
+                  },
+                  10
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "when": [
+        {
+          "damageClass": "basic"
+        }
+      ],
+      "note": "✔ M1 uses distance at impact after a mid-flight Flash. +1% per full 50 units, 10% at 500 (📖 wiki).",
+      "basis": "tooltip"
+    }
+  ],
+  "controls": [
+    {
+      "id": "aim",
+      "combat": true,
+      "assume": true,
+      "type": "toggle",
+      "label": "Arcane Aim at the start (8 s, after a takedown)",
+      "default": false
+    }
+  ],
+  "effects": [
+    {
+      "name": "Arcane Aim: attack range",
+      "mode": "flat",
+      "stat": "attackRange",
+      "value": {
+        "data": "ExtraRange"
+      },
+      "when": "aim",
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Arcane Aim",
+      "on": "takedown",
+      "do": [
+        {
+          "stacks": "aim",
+          "add": 1,
+          "max": 1,
+          "duration": {
+            "data": "Duration"
+          },
+          "control": "aim",
+          "timeline": "buff",
+          "label": "Arcane Aim"
+        }
+      ],
+      "note": "a takedown within 3 s of damaging the champion gives +100 attack range for 8 s (📖 wiki); the checkbox starts the fight with it (after a takedown just before); the fight ends with the target's death, so a takedown in the fight changes nothing",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Magnification",
+      "value": {
+        "mul": [
+          {
+            "data": "MaxDamageAmp"
+          },
+          {
+            "min": [
+              1,
+              {
+                "div": [
+                  {
+                    "floor": {
+                      "add": [
+                        {
+                          "mul": [
+                            {
+                              "div": [
+                                {
+                                  "var": "distance"
+                                },
+                                {
+                                  "data": "MaxRange"
+                                }
+                              ]
+                            },
+                            10
+                          ]
+                        },
+                        1e-09
+                      ]
+                    }
+                  },
+                  10
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "unit": "%",
+      "note": "basic damage at the target's distance, up to 10% at 500"
+    },
+    {
+      "label": "Arcane Aim",
+      "value": {
+        "data": "ExtraRange"
+      },
+      "unit": "range",
+      "note": "for 8 s after a takedown"
+    }
+  ]
+}

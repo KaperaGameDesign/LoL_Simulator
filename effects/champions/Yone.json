@@ -1,0 +1,89 @@
+{
+  "source": "champion:Yone",
+  "spell": "P",
+  "controls": [
+    {
+      "id": "ms",
+      "label": "Soul Unbound",
+      "type": "number",
+      "internal": true,
+      "combat": true,
+      "combatMax": false,
+      "default": 0,
+      "max": 1
+    }
+  ],
+  "effects": [
+    {
+      "name": "Way of the Hunter: doubled critical strike chance",
+      "mode": "amplify",
+      "stat": "critChance",
+      "value": {
+        "data": "CritChanceMultiplier"
+      },
+      "basis": "PBE Yone P, wiki"
+    },
+    {
+      "name": "Way of the Hunter: excess critical strike chance as attack damage",
+      "mode": "convert",
+      "stat": "ad",
+      "value": {
+        "mul": [
+          {
+            "data": "YoneCritToAD"
+          },
+          {
+            "max": [
+              0,
+              {
+                "add": [
+                  {
+                    "mul": [
+                      {
+                        "stat": "critChance"
+                      },
+                      {
+                        "add": [
+                          1,
+                          {
+                            "data": "CritChanceMultiplier"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  -1
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "basis": "PBE Yone P (0.5 AD per 1% above 100%), wiki"
+    },
+    {
+      "name": "Way of the Hunter: reduced critical strike damage",
+      "mode": "amplify",
+      "stat": "critDamage",
+      "value": {
+        "add": [
+          {
+            "data": "CritDamageMod"
+          },
+          -1
+        ]
+      },
+      "basis": "PBE Yone P (CritDamageMod 0.95), wiki"
+    },
+    {
+      "name": "Soul Unbound: movement speed",
+      "mode": "flat",
+      "stat": "moveSpeedPercent",
+      "value": {
+        "var": "ms"
+      },
+      "basis": "PBE Yone E, wiki"
+    }
+  ],
+  "notModeled": []
+}

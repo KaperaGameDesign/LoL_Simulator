@@ -1,0 +1,746 @@
+{
+ "alias": "Seraphine",
+ "name": "Seraphine",
+ "stats": {
+  "hp": {
+   "base": 570,
+   "perLevel": 95
+  },
+  "hpRegen": {
+   "base": 1.3,
+   "perLevel": 0.12
+  },
+  "ad": {
+   "base": 50,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 26,
+   "perLevel": 4.2
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 360,
+   "perLevel": 40,
+   "regen": 2.3,
+   "regenPerLevel": 0.19
+  },
+  "moveSpeed": 330,
+  "attackRange": 525,
+  "attackSpeed": {
+   "base": 0.669,
+   "ratio": 0.625,
+   "perLevelPercent": 2
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.113
+  },
+  "extra": [],
+  "crit": []
+ },
+ "attackSpells": {
+  "SeraphineCritAttack": {
+   "script": "SeraphineCritAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 10,
+   "mCastType": 1,
+   "mApplyAttackDamage": true,
+   "mAffectsTypeFlags": 6154,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1800,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "SeraphineBasicAttack": {
+   "script": "SeraphineBasicAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 5,
+   "mCastType": 1,
+   "mApplyAttackDamage": true,
+   "mAffectsTypeFlags": 6154,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1800,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "SeraphineBasicAttack2": {
+   "script": "SeraphineBasicAttack2",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 5,
+   "mCastType": 1,
+   "mApplyAttackDamage": true,
+   "mAffectsTypeFlags": 6154,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1800,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "SeraphineQ",
+   "ability": "SeraphineQAbility",
+   "spells": {
+    "SeraphineQ": {
+     "script": "SeraphineQ",
+     "name": "High Note",
+     "cooldown": [8, 8, 7.5, 7, 6.5, 6, 6],
+     "cost": [0, 60, 70, 80, 90, 100, 100],
+     "castRange": [900, 900, 900, 900, 900, 900, 900],
+     "castRadius": [350, 350, 350, 350, 350, 350, 350],
+     "dataValues": {
+      "BaseDamage": [35, 60, 85, 110, 135, 160, 185],
+      "APRatio": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "ExecuteThreshold": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "DamageAmp": [75, 75, 75, 75, 75, 75, 75]
+     },
+     "calculations": {
+      "ExplosionDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalEmpoweredDamage": {
+       "mMultiplier": {
+        "mNumber": 1.75,
+        "__type": "NumberCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "ExplosionDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SeraphineQ_Tooltip",
+      "nameKey": "Spell_SeraphineQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "none"
+    },
+    "SeraphineQCast": {
+     "script": "SeraphineQCast",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 8192,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "SeraphineQCastEcho": {
+     "script": "SeraphineQCastEcho",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 8192,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "P_Spell1"
+    },
+    "SeraphineQInitialMissile": {
+     "script": "SeraphineQInitialMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 14347,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1300,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "SeraphineQSecondaryMissile": {
+     "script": "SeraphineQSecondaryMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [350, 350, 350, 350, 350, 350, 350],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 400,
+     "mCastType": 7,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "none",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 600,
+      "travelTime": null,
+      "width": 50
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "SeraphineW",
+   "ability": "SeraphineWAbility",
+   "spells": {
+    "SeraphineW": {
+     "script": "SeraphineW",
+     "name": "Surround Sound",
+     "cooldown": [22, 22, 22, 22, 22, 22, 22],
+     "cost": [0, 70, 75, 80, 85, 90, 90],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [],
+     "dataValues": {
+      "ShieldDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "ShieldStrength": [40, 60, 80, 100, 120, 140, 160],
+      "ShieldAPRatio": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "WMSBonus": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "WMSBonusAPRatio": [0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002],
+      "HasteValueForAllies": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "WMissingHPBase": [6, 8, 10, 12, 14, 16, 18],
+      "WMissingHPPer100AP": [],
+      "WHealSplitDelay": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "ShieldAmpForSeraphine": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "TotalShieldStrength": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "ShieldStrength",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "ShieldAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "WMSBonusTotal": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "WMSBonus",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "WMSBonusAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "WMissingHPHeal": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "WMissingHPBase",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "HasteValueAllies": {
+       "mMultiplier": {
+        "mDataValue": "HasteValueForAllies",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "WMSBonusTotal",
+       "__type": "GameCalculationModified"
+      },
+      "ShieldValueSeraphine": {
+       "mMultiplier": {
+        "mDataValue": "ShieldAmpForSeraphine",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mModifiedGameCalculation": "TotalShieldStrength",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SeraphineW_Tooltip",
+      "nameKey": "Spell_SeraphineW_Name",
+      "costKey": null,
+      "levelUp": ["ShieldStrength", "WMissingHPBase", "Cost"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["PositiveEffect_Boon", "Trait_DamageAbility", "Trait_ActiveHeal", "Trait_Shield", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "none"
+    }
+   }
+  },
+  "E": {
+   "root": "SeraphineE",
+   "ability": "SeraphineEAbility",
+   "spells": {
+    "SeraphineE": {
+     "script": "SeraphineE",
+     "name": "Beat Drop",
+     "cooldown": [11, 11, 11, 11, 11, 11, 11],
+     "cost": [0, 60, 60, 60, 60, 60, 60],
+     "castRange": [1300, 1300, 1300, 1300, 1300, 1300, 1300],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [40, 70, 100, 130, 160, 190, 220],
+      "APRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "SlowValue": [99, 99, 99, 99, 99, 99, 99],
+      "SlowDuration": [1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6],
+      "MinionDamageMod": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7]
+     },
+     "calculations": {
+      "FinalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SeraphineE_Tooltip",
+      "nameKey": "Spell_SeraphineE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "SlowDuration"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Ranged_Piercing", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "none"
+    },
+    "SeraphineEMissile": {
+     "script": "SeraphineEMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1300, 1300, 1300, 1300, 1300, 1300, 1300],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "mAffectsTypeFlags": 6154,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "none",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1200,
+      "travelTime": null,
+      "width": 70
+     }
+    },
+    "SeraphineECast": {
+     "script": "SeraphineECast",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1300, 1300, 1300, 1300, 1300, 1300, 1300],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "SeraphineECastEcho": {
+     "script": "SeraphineECastEcho",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1300, 1300, 1300, 1300, 1300, 1300, 1300],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 6154,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "P_Spell3"
+    },
+    "SeraphineEPassive": {
+     "script": "SeraphineEPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "SeraphineERoot": {
+     "script": "SeraphineERoot",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "SeraphineESlow": {
+     "script": "SeraphineESlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "SeraphineEStun": {
+     "script": "SeraphineEStun",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "SeraphineR",
+   "ability": "SeraphineRAbility",
+   "spells": {
+    "SeraphineR": {
+     "script": "SeraphineR",
+     "name": "Encore",
+     "cooldown": [160, 160, 140, 120, 120, 120, 120],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [500, 500, 500, 500, 500, 500, 500],
+     "dataValues": {
+      "RChannelDuration": [1, 1.25, 1.5, 1.75, 2, 2.25, 2.5],
+      "R1BaseDamage": [100, 150, 200, 250, 300, 350, 400],
+      "R1APRatio": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "RRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+      "RMinSlow": [-0.4, -0.4, -0.4, -0.4, -0.4, -0.4, -0.4],
+      "RMaxSlow": [-0.99, -0.99, -0.99, -0.99, -0.99, -0.99, -0.99]
+     },
+     "calculations": {
+      "R1TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "R1BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "R1APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SeraphineR_Tooltip",
+      "nameKey": "Spell_SeraphineR_Name",
+      "costKey": null,
+      "levelUp": ["R1BaseDamage", "RChannelDuration", "Cooldown"]
+     },
+     "mCastTime": 0.5,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 22539,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "Spell4_start",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": 160
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "SeraphinePassive",
+   "ability": "SeraphinePassiveAbility",
+   "spells": {
+    "SeraphinePassive": {
+     "script": "SeraphinePassive",
+     "name": "Stage Presence",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [],
+     "dataValues": {
+      "EchoCastDelay": [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01],
+      "AutoAPRatio": [0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075],
+      "MaxNotes": [4, 4, 4, 4, 4, 4, 4],
+      "AllyNoteDamagePercent": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "NoteDuration": [6, 6, 6, 6, 6, 6, 6],
+      "BonusAARange": [25, 25, 25, 25, 25, 25, 25],
+      "DelayBetweenNoteCasts": [0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075],
+      "NoteRadius": [100, 100, 100, 100, 100, 100, 100],
+      "DelayBetweenNoteCastsDecayRate": [0.95, 0.95, 0.95, 0.95, 0.95, 0.95, 0.95],
+      "MinionDamageMultiplier": [1, 1, 1, 1, 1, 1, 1],
+      "NoteAPRatio": [0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04]
+     },
+     "calculations": {
+      "AutoDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mStartValue": 4,
+         "mEndValue": 25,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mDataValue": "NoteAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SeraphinePassive_Tooltip",
+      "nameKey": "Spell_SeraphinePassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": 9446656,
+ "id": 147,
+ "roles": ["support", "mage"]
+}

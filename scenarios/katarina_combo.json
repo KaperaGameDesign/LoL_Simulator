@@ -1,0 +1,42 @@
+{
+  "name": "Katarina lvl 11: E, W, AA, Q, pick up the W dagger, E to the Q dagger, R on 2 targets",
+  "champion": "Katarina",
+  "level": 11,
+  "ranks": {
+    "Q": 5,
+    "W": 1,
+    "E": 3,
+    "R": 2
+  },
+  "items": [
+    3020,
+    3100,
+    4645
+  ],
+  "runes": [
+    8112,
+    8139,
+    8138,
+    8135,
+    5008,
+    5008,
+    5001
+  ],
+  "targets": [
+    {
+      "name": "carry",
+      "hp": 3000,
+      "armor": 70,
+      "mr": 50
+    },
+    {
+      "name": "support",
+      "hp": 2500,
+      "armor": 65,
+      "mr": 50
+    }
+  ],
+  "distance": 125,
+  "burst": "E W AA Q pickup E R",
+  "marginal": true
+}

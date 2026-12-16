@@ -1,0 +1,718 @@
+{
+ "alias": "Ahri",
+ "name": "Ahri",
+ "stats": {
+  "hp": {
+   "base": 590,
+   "perLevel": 104
+  },
+  "hpRegen": {
+   "base": 0.5,
+   "perLevel": 0.12
+  },
+  "ad": {
+   "base": 53,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 21,
+   "perLevel": 4.2
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 418,
+   "perLevel": 25,
+   "regen": 1.6,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 330,
+  "attackRange": 550,
+  "attackSpeed": {
+   "base": 0.668,
+   "ratio": 0.625,
+   "perLevelPercent": 2.2
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.1,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "AhriBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.1,
+    "mAttackName": "AhriCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "AhriBasicAttack": {
+   "script": "AhriBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3821,
+   "castFrame": 9,
+   "missileSpeed": 1750,
+   "mCastType": 1,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1750,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "AhriBasicAttack2": {
+   "script": "AhriBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3821,
+   "castFrame": 9,
+   "missileSpeed": 1750,
+   "mCastType": 1,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1750,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "AhriCritAttack": {
+   "script": "AhriCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3821,
+   "castFrame": 10,
+   "missileSpeed": 1750,
+   "mCastType": 1,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1750,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "AhriQ",
+   "ability": "AhriQAbility",
+   "spells": {
+    "AhriQ": {
+     "script": "AhriQ",
+     "name": "Orb of Deception",
+     "cooldown": [7, 7, 7, 7, 7, 7, 7],
+     "cost": [0, 55, 65, 75, 85, 95, 95],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [275, 275, 275, 275, 275, 275, 275],
+     "dataValues": {
+      "BaseDamage": [10, 35, 60, 85, 110, 135, 160]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AhriOrbofDeception_Tooltip",
+      "nameKey": "Spell_AhriOrbofDeception_Name",
+      "costKey": null,
+      "levelUp": ["Cost", "BaseDamage"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "missileSpeed": 1100,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Target_Directional", "Trait_Melee_SmallWindup", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "AhriQMissile": {
+     "script": "AhriQMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [275, 275, 275, 275, 275, 275, 275],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [20, 50, 80, 110, 140, 170, 200],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 2500,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "AcceleratingMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": 100
+     }
+    },
+    "AhriQReturnMissile": {
+     "script": "AhriQReturnMissile",
+     "name": null,
+     "cooldown": [11, 11, 11, 11, 11, 11, 11],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [275, 275, 275, 275, 275, 275, 275],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [35, 55, 75, 95, 115, 135, 155],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 60,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 14346,
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     },
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "AcceleratingMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": 100
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "AhriW",
+   "ability": "AhriWAbility",
+   "spells": {
+    "AhriW": {
+     "script": "AhriW",
+     "name": "Fox-Fire",
+     "cooldown": [9, 9, 8, 7, 6, 5, 4],
+     "cost": [0, 30, 30, 30, 30, 30, 30],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "dataValues": {
+      "MovementSpeed": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "MovementSpeedDuration": [2, 2, 2, 2, 2, 2, 2],
+      "MinionBonusDamageMultiplier": [2, 2, 2, 2, 2, 2, 2],
+      "MinionBonusDamageThreshold": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "BaseDamage": [20, 40, 60, 80, 100, 120, 140],
+      "RepeatDamageMod": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "AcquisitionRange": [550, 550, 550, 550, 550, 550, 550],
+      "BonusAcquisitionRange": [725, 725, 725, 725, 725, 725, 725],
+      "InitialDelay": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "SecondaryDelay": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "FlameDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "OrbitRadius": [150, 150, 150, 150, 150, 150, 150],
+      "APRatio": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4]
+     },
+     "calculations": {
+      "SingleFireDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MultiFireDamage": {
+       "mMultiplier": {
+        "mDataValue": "RepeatDamageMod",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mModifiedGameCalculation": "SingleFireDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AhriFoxFire_Tooltip",
+      "nameKey": "Spell_AhriFoxFire_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 15,
+     "missileSpeed": 1800,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 2048,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Low_Damage"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": ""
+    },
+    "AhriWDamageMissile": {
+     "script": "AhriWDamageMissile",
+     "name": null,
+     "cooldown": [11, 10, 9, 8, 7, 6, 6],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1400,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "ParametricMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "AhriWMissile": {
+     "script": "AhriWMissile",
+     "name": null,
+     "cooldown": [10, 9, 8, 7, 6, 5, 5],
+     "cost": [],
+     "castRange": [300, 300, 300, 300, 300, 300, 300],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [40, 90, 140, 190, 240, 290, 340],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 900,
+     "mCastType": 4,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "CircleMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "AhriE",
+   "ability": "AhriEAbility",
+   "spells": {
+    "AhriE": {
+     "script": "AhriE",
+     "name": "Charm",
+     "cooldown": [12, 12, 12, 12, 12, 12, 12],
+     "cost": [0, 60, 60, 60, 60, 60, 60],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [40, 80, 120, 160, 200, 240, 280],
+      "SlowPercent": [-0.65, -0.65, -0.65, -0.65, -0.65, -0.65, -0.65],
+      "CharmDuration": [1.05, 1.2, 1.35, 1.5, 1.65, 1.8, 1.95],
+      "APRatio": [0.85, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AhriSeduce_Tooltip",
+      "nameKey": "Spell_AhriSeduce_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "CharmDuration"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_SignatureSpell", "Trait_DamageAbility", "Trait_Ranged_StopsFirstHit"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "AhriEMissile": {
+     "script": "AhriEMissile",
+     "name": null,
+     "cooldown": [12, 12, 12, 12, 12, 12, 12],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [25, 80, 135, 190, 245, 300, 355],
+      [1.75, 2, 2.25, 2.5, 2.75, 3, 3.25],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1550,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1550,
+      "travelTime": null,
+      "width": 60
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "AhriR",
+   "ability": "AhriRAbility",
+   "spells": {
+    "AhriR": {
+     "script": "AhriR",
+     "name": "Spirit Rush",
+     "cooldown": [140, 140, 120, 100, 100, 100, 100],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {
+      "RBaseDamage": [25, 75, 125, 175, 225, 275, 325],
+      "RMaxTargetsPerCast": [3, 3, 3, 3, 3, 3, 3],
+      "RMaxCasts": [3, 3, 3, 3, 3, 3, 3],
+      "RDashDistance": [500, 500, 500, 500, 500, 500, 500],
+      "RBaseDashSpeed": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+      "RRecastWindow": [15, 15, 15, 15, 15, 15, 15],
+      "RAcquisitionRange": [600, 600, 600, 600, 600, 600, 600],
+      "RDashCooldown": [1, 1, 1, 1, 1, 1, 1],
+      "RAPCoefficient": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "RResetCasts": [1, 1, 1, 1, 1, 1, 1],
+      "PDurationExtension": [10, 10, 10, 10, 10, 10, 10]
+     },
+     "calculations": {
+      "RCalculatedDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "RBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "rAPCoefficient",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AhriTumble_Tooltip",
+      "nameKey": "Spell_AhriTumble_Name",
+      "costKey": null,
+      "levelUp": ["RBaseDamage", "Cooldown"]
+     },
+     "castFrame": 15,
+     "missileSpeed": 2200,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_MoveBlock", "Trait_PlayerSelectedDashDirection", "Trait_RecastOrReplaceSpell", "Trait_Ammo", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "AhriRMissile": {
+     "script": "AhriRMissile",
+     "name": null,
+     "cooldown": [11, 10, 9, 8, 7, 6, 6],
+     "cost": [],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [40, 90, 140, 190, 240, 290, 340],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1400,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1400,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "AhriPassive",
+   "ability": "AhriPassiveAbility",
+   "spells": {
+    "AhriPassive": {
+     "script": "AhriPassive",
+     "name": "Essence Theft",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "TakedownWindow": [3, 3, 3, 3, 3, 3, 3],
+      "MaxStacks": [9, 9, 9, 9, 9, 9, 9]
+     },
+     "calculations": {
+      "ChampionHeal": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 75,
+         "mEndValue": 165,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mCoefficient": 0.3,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MinionHeal": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 35,
+         "mEndValue": 95,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mCoefficient": 0.2,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Buff_AhriP_Tooltip",
+      "nameKey": "Buff_AhriP_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": 9446656,
+ "id": 103,
+ "roles": ["mage", "assassin"]
+}

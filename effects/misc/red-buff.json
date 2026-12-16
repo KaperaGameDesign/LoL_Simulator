@@ -1,0 +1,25 @@
+{
+  "source": "misc:red",
+  "name": "Crest of Cinders",
+  "data": {"MinTick": 5, "SlowDuration": 3},
+  "procs": [
+    {
+      "name": "Burn",
+      "on": "hit",
+      "do": [
+        {"cc": "slow", "duration": {"data": "SlowDuration"}},
+        {
+          "dot": "burn",
+          "perSecond": {"max": [{"data": "MinTick"}, {"var": "level"}]},
+          "duration": 2,
+          "firstTick": 0,
+          "tick": 1,
+          "damageType": "true"
+        }
+      ],
+      "note": "On-hit, including Ezreal Q. Three ticks at 0/1/2 s, 5 damage each until level 6, then one per level. Hits during the burn refresh duration only.",
+      "basis": "wiki Crest of Cinders, PBE A58"
+    }
+  ],
+  "notModeled": ["slow magnitude (melee 10/15/25%, ranged 5/7.5/12.5% at levels 1/6/11)", "HP regen out of combat"]
+}

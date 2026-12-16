@@ -1,0 +1,21 @@
+{
+  "source": "rune:9105",
+  "controls": [
+    {
+      "id": "legend",
+      "type": "number",
+      "label": "Legend stacks",
+      "default": 0,
+      "max": {"data": "MaxLegendStacks"}
+    }
+  ],
+  "effects": [
+    {
+      "name": "Legend: Haste",
+      "mode": "flat",
+      "stat": "basicHaste",
+      "value": {"add": [{"data": "HasteBase"}, {"mul": [{"data": "HastePerStack"}, {"var": "legend"}]}]},
+      "basis": "tooltip"
+    }
+  ]
+}

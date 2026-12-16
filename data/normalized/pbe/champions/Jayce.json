@@ -1,0 +1,631 @@
+{
+ "alias": "Jayce",
+ "name": "Jayce",
+ "stats": {
+  "hp": {
+   "base": 590,
+   "perLevel": 109
+  },
+  "hpRegen": {
+   "base": 1.2,
+   "perLevel": 0.12
+  },
+  "ad": {
+   "base": 59,
+   "perLevel": 4.25
+  },
+  "armor": {
+   "base": 22,
+   "perLevel": 5
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 375,
+   "perLevel": 45,
+   "regen": 1.2,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 335,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.658,
+   "ratio": 0.658,
+   "perLevelPercent": 3
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.205,
+   "mAttackDelayCastOffsetPercentAttackSpeedRatio": 0.005,
+   "mAttackProbability": 0.5
+  },
+  "extra": [],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.205,
+    "mAttackDelayCastOffsetPercentAttackSpeedRatio": 0.005,
+    "mAttackName": "JayceCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "JayceRangedCritAttack": {
+   "script": "JayceRangedCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [485.600006, 485.600006, 485.600006, 485.600006, 485.600006, 485.600006, 284.600006],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "mCastTime": 0.1067,
+   "castFrame": 3.6,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 21711,
+   "mAnimationName": "ranged_crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "JayceCritAttack": {
+   "script": "JayceCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [485.600006, 485.600006, 485.600006, 485.600006, 485.600006, 485.600006, 284.600006],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "mCastTime": 0.1067,
+   "spellCastTime": 0.475,
+   "castFrame": 10,
+   "missileSpeed": 2500,
+   "mCastType": 1,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "JayceBasicAttack2": {
+   "script": "JayceBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  },
+  "JayceBasicAttack": {
+   "script": "JayceBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "JayceToTheSkies",
+   "ability": "JayceToTheSkiesAbility",
+   "spells": {
+    "JayceToTheSkies": {
+     "script": "JayceToTheSkies",
+     "name": "To the Skies! / Shock Blast",
+     "cooldown": [18, 16, 14, 12, 10, 8, 6],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [600, 600, 600, 600, 600, 600, 600],
+     "dataValues": {
+      "BaseDamage": [10, 60, 110, 160, 210, 260, 310],
+      "Slow": [-0.3, -0.35, -0.4, -0.45, -0.5, -0.55, -0.6],
+      "SlowDuration": [2, 2, 2, 2, 2, 2, 2],
+      "MonsterBonusDamage": [10, 10, 10, 10, 10, 10, 10]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1.35,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_JayceToTheSkies_Tooltip",
+      "nameKey": "Spell_JayceToTheSkies_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown", "Slow"]
+     },
+     "spellCastTime": 0.125,
+     "spellTotalTime": 0.5,
+     "castFrame": 7.5,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_DamageAbility", "Trait_SignatureSpell", "Trait_AoE"],
+     "mAnimationName": "Spell1"
+    }
+   }
+  },
+  "W": {
+   "root": "JayceStaticField",
+   "ability": "JayceStaticFieldAbility",
+   "spells": {
+    "JayceStaticField": {
+     "script": "JayceStaticField",
+     "name": "Lightning Field / Hyper Charge",
+     "cooldown": [],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [285, 285, 285, 285, 285, 285, 285],
+     "castRadius": [200, 200, 200, 200, 200, 200, 200],
+     "dataValues": {
+      "ManaGain": [13, 15, 17, 19, 21, 23, 25],
+      "BaseDamage": [80, 140, 200, 260, 320, 380, 440],
+      "Duration": [4, 4, 4, 4, 4, 4, 4]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_JayceStaticField_Tooltip",
+      "nameKey": "Spell_JayceStaticField_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "ManaGain"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.935,
+     "missileSpeed": 1500,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 200,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_DoT", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "JayceStaticFieldPassive": {
+     "script": "JayceStaticFieldPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "JayceThunderingBlow",
+   "ability": "JayceThunderingBlowAbility",
+   "spells": {
+    "JayceThunderingBlow": {
+     "script": "JayceThunderingBlow",
+     "name": "Thundering Blow / Acceleration Gate",
+     "cooldown": [20, 20, 18, 16, 14, 12, 10],
+     "cost": [0, 55, 55, 55, 55, 55, 55],
+     "castRange": [240, 240, 240, 240, 240, 240, 240],
+     "castRadius": [260, 260, 260, 260, 260, 260, 260],
+     "dataValues": {
+      "MonsterCap": [100, 200, 300, 400, 500, 600, 700],
+      "PercHPDamage": [0.052, 0.08, 0.108, 0.136, 0.164, 0.192, 0.22],
+      "KnockbackDistance": [600, 600, 600, 600, 600, 600, 600],
+      "KnockbackDuration": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35]
+     },
+     "calculations": {
+      "FlatDamage": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_JayceThunderingBlow_Tooltip",
+      "nameKey": "Spell_JayceThunderingBlow_Name",
+      "costKey": null,
+      "levelUp": ["PercHPDamage", "Cooldown", "MonsterCap"]
+     },
+     "mCastTime": 0.25,
+     "castFrame": 7.5,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_KnockBack"],
+     "mAnimationName": "Spell3"
+    }
+   }
+  },
+  "R": {
+   "root": "JayceStanceHtG",
+   "ability": "JayceStanceHtGAbility",
+   "spells": {
+    "JayceStanceHtG": {
+     "script": "JayceStanceHtG",
+     "name": "Mercury Cannon / Mercury Hammer",
+     "cooldown": [6, 6, 6, 6, 6, 6, 6],
+     "cost": [],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [500, 500, 500, 500, 500, 500, 500],
+     "dataValues": {
+      "RangedFormRangeIncrease": [375, 375, 375, 375, 375, 375, 375],
+      "ShredDuration": [5, 5, 5, 5, 5, 5, 5],
+      "ADRatio": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+     },
+     "calculations": {
+      "RangedFormShred": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.2,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": 0.05,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": 0.05,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": 0.05,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 25,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": 35,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": 35,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": 35,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Resists": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 5,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": 7,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": 7,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": 7,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.075,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_JayceStanceHtG_Tooltip",
+      "nameKey": "Spell_JayceStanceHtG_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": []
+     },
+     "spellCastTime": 0.125,
+     "spellTotalTime": 0.5,
+     "castFrame": 3,
+     "missileSpeed": 1500,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Transformation", "Trait_Ultimate", "Trait_RecastOrReplaceSpell", "Trait_Melee_SmallWindup"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "JayceStanceGtH": {
+     "script": "JayceStanceGtH",
+     "name": "Mercury Hammer / Mercury Cannon",
+     "cooldown": [6, 6, 6, 6, 6, 6, 6],
+     "cost": [],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [500, 500, 500, 500, 500, 500, 500],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_JayceStanceGtH_Tooltip",
+      "nameKey": "Spell_JayceStanceGtH_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": []
+     },
+     "spellCastTime": 0.125,
+     "spellTotalTime": 0.5,
+     "castFrame": 3,
+     "missileSpeed": 1500,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "P": {
+   "root": "JaycePassive",
+   "ability": "JaycePassiveAbility",
+   "spells": {
+    "JaycePassive": {
+     "script": "JaycePassive",
+     "name": "Hextech Capacitor",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "FlatMovementSpeed": [30, 30, 30, 30, 30, 30, 30],
+      "MovementSpeedDuration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_JaycePassive_Tooltip",
+      "nameKey": "Spell_JaycePassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "JaycePassiveHaste": {
+     "script": "JaycePassiveHaste",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "JaycePassiveMeleeAttack": {
+     "script": "JaycePassiveMeleeAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 12],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [175, 175, 175, 175, 175, 175, 175],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [25, 75, 125, 175, 225, 275, 0],
+      [5, 8, 11, 14, 17, 20, 0],
+      [80, 80, 80, 80, 80, 80, 80],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.4533,
+     "castFrame": 9,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6794,
+     "mAnimationName": "Crit"
+    },
+    "JaycePassiveRangedAttack": {
+     "script": "JaycePassiveRangedAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [485.600006, 485.600006, 485.600006, 485.600006, 485.600006, 485.600006, 284.600006],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.1067,
+     "castFrame": 3.6,
+     "missileSpeed": 2000,
+     "mCastType": 1,
+     "mApplyAttackDamage": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5327,
+     "mAnimationName": "ranged_attack2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "JaycePassiveShred": {
+     "script": "JaycePassiveShred",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged", "Melee"],
+ "flags": null,
+ "id": 126,
+ "roles": ["fighter", "marksman"]
+}

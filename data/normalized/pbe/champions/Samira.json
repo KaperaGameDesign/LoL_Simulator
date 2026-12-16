@@ -1,0 +1,810 @@
+{
+ "alias": "Samira",
+ "name": "Samira",
+ "stats": {
+  "hp": {
+   "base": 630,
+   "perLevel": 108
+  },
+  "hpRegen": {
+   "base": 0.65,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 57,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 26,
+   "perLevel": 4.7
+  },
+  "mr": {
+   "base": 33,
+   "perLevel": 1.1
+  },
+  "resource": {
+   "type": 0,
+   "base": 349,
+   "perLevel": 38,
+   "regen": 1.64,
+   "regenPerLevel": 0.14
+  },
+  "moveSpeed": 335,
+  "attackRange": 500,
+  "attackSpeed": {
+   "base": 0.658,
+   "ratio": 0.658,
+   "perLevelPercent": 3.3
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.15,
+   "mAttackProbability": 0.5,
+   "mAttackName": "SamiraBasicAttack"
+  },
+  "extra": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.15,
+    "mAttackProbability": 0.5,
+    "mAttackName": "SamiraBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.15,
+    "mAttackName": "SamiraCritAttack"
+   },
+   {
+    "mAttackDelayCastOffsetPercent": -0.15,
+    "mAttackName": "SamiraCritAttack2"
+   }
+  ]
+ },
+ "attackSpells": {
+  "SamiraBasicAttack2": {
+   "script": "SamiraBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [552.099976, 552.099976, 552.099976, 552.099976, 552.099976, 552.099976, 552.099976],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 8,
+   "missileSpeed": 2800,
+   "mCastType": 1,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2_Gun",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2800,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "SamiraCritAttackMelee": {
+   "script": "SamiraCritAttackMelee",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [552.099976, 552.099976, 552.099976, 552.099976, 552.099976, 552.099976, 552.099976],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 8,
+   "missileSpeed": 2800,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2800,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "SamiraBasicAttackMelee": {
+   "script": "SamiraBasicAttackMelee",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [552.099976, 552.099976, 552.099976, 552.099976, 552.099976, 552.099976, 552.099976],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 8,
+   "missileSpeed": 2800,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack1_Sword",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2800,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "SamiraCritAttack": {
+   "script": "SamiraCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [552.099976, 552.099976, 552.099976, 552.099976, 552.099976, 552.099976, 552.099976],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 8,
+   "missileSpeed": 2800,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2800,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "SamiraBasicAttack": {
+   "script": "SamiraBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [552.099976, 552.099976, 552.099976, 552.099976, 552.099976, 552.099976, 552.099976],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 8,
+   "missileSpeed": 2800,
+   "mCastType": 1,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack1_Gun",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2800,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "SamiraBasicAttackMelee2": {
+   "script": "SamiraBasicAttackMelee2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [552.099976, 552.099976, 552.099976, 552.099976, 552.099976, 552.099976, 552.099976],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 8,
+   "missileSpeed": 2800,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2_Sword",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2800,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "SamiraQ",
+   "ability": "SamiraQAbility",
+   "spells": {
+    "SamiraQ": {
+     "script": "SamiraQ",
+     "name": "Flair",
+     "cooldown": [6, 6, 5, 4, 3, 2, 2],
+     "cost": [0, 30, 30, 30, 30, 30, 30],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [-5, 0, 5, 10, 15, 20, 25],
+      "CheatingThreshold": [20, 20, 20, 20, 20, 20, 20],
+      "CritDamageMod": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "LifestealMod": [1, 1, 1, 1, 1, 1, 1],
+      "QADRatio": [1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1]
+     },
+     "calculations": {
+      "DamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "QADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "CriticalDamageCalc": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mPart1": {
+           "mDataValue": "CritDamageMod",
+           "__type": "NamedDataValueCalculationPart"
+          },
+          "mPart2": {
+           "mSubparts": [
+            {
+             "mStat": 9,
+             "mCoefficient": 1,
+             "__type": "StatByCoefficientCalculationPart"
+            },
+            {
+             "mNumber": -1,
+             "__type": "NumberCalculationPart"
+            }
+           ],
+           "__type": "SumOfSubPartsCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mModifiedGameCalculation": "DamageCalc",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SamiraQ_Tooltip",
+      "nameKey": "Spell_SamiraQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0.25,
+     "castFrame": 9,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_SignatureSpell", "Trait_Ranged_StopsFirstHit", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "SamiraQBufferedSword": {
+     "script": "SamiraQBufferedSword",
+     "name": "Blade Whirl",
+     "cooldown": [22, 22, 19, 16, 13, 10, 7],
+     "cost": [0, 30, 30, 30, 30, 30, 30],
+     "castRange": [325, 325, 325, 325, 325, 325, 325],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [60, 90, 120, 150, 180, 210, 240]
+     },
+     "calculations": {
+      "DamageCalc": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SamiraW_Tooltip",
+      "nameKey": "Spell_SamiraW_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.05,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0.25,
+     "castFrame": 9.5,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 65,
+     "mAffectsTypeFlags": 8193,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell1_During_Dash"
+    },
+    "SamiraQGun": {
+     "script": "SamiraQGun",
+     "name": null,
+     "cooldown": [8, 8, 7, 6, 5, 4, 3],
+     "cost": [],
+     "castRange": [950, 950, 950, 950, 950, 950, 950],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [-5, 5, 15, 25, 35, 45, 55],
+      "CDRefund": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "CDRefundUrf": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "AttackSpeed": [0.3, 0.45, 0.6, 0.75, 0.9, 1.05, 1.2]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 0.15,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 1.98,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mApplyAttackEffect": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1_Gun",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2600,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "SamiraQSword": {
+     "script": "SamiraQSword",
+     "name": null,
+     "cooldown": [22, 22, 19, 16, 13, 10, 7],
+     "cost": [],
+     "castRange": [325, 325, 325, 325, 325, 325, 325],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [60, 90, 120, 150, 180, 210, 240]
+     },
+     "calculations": {
+      "DamageCalc": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0.25,
+     "castFrame": 9.5,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 65,
+     "mAffectsTypeFlags": 8193,
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell1_Sword"
+    }
+   }
+  },
+  "W": {
+   "root": "SamiraW",
+   "ability": "SamiraWAbility",
+   "spells": {
+    "SamiraW": {
+     "script": "SamiraW",
+     "name": "Blade Whirl",
+     "cooldown": [30, 30, 28, 26, 24, 22, 20],
+     "cost": [0, 60, 60, 60, 60, 60, 60],
+     "castRange": [325, 325, 325, 325, 325, 325, 325],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [5, 20, 35, 50, 65, 80, 95],
+      "SlashDuration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75]
+     },
+     "calculations": {
+      "DamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SamiraW_Tooltip",
+      "nameKey": "Spell_SamiraW_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "mCastTime": 0.01,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0.25,
+     "castFrame": 9.5,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 65,
+     "mAffectsTypeFlags": 8193,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_ProjectileDestruction", "Trait_Low_Damage", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "E": {
+   "root": "SamiraE",
+   "ability": "SamiraEAbility",
+   "spells": {
+    "SamiraE": {
+     "script": "SamiraE",
+     "name": "Wild Rush",
+     "cooldown": [22, 20, 18, 16, 14, 12, 10],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [40, 50, 60, 70, 80, 90, 100],
+      "BonusAttackSpeed": [0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45],
+      "DashSpeed": [1600, 1600, 1600, 1600, 1600, 1600, 1600],
+      "DashTotalDistance": [650, 650, 650, 650, 650, 650, 650],
+      "AttackSpeedDuration": [5, 5, 5, 5, 5, 5, 5]
+     },
+     "calculations": {
+      "DashDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.2,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SamiraE_Tooltip",
+      "nameKey": "Spell_SamiraE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown", "BonusAttackSpeed"]
+     },
+     "spellCastTime": 0.15,
+     "spellTotalTime": 0.6,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 50,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 16386,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_AttackReset", "Trait_DamageAbility", "Trait_Low_Damage"],
+     "mDoesntBreakChannels": true,
+     "mAnimationName": "Run"
+    }
+   }
+  },
+  "R": {
+   "root": "SamiraR",
+   "ability": "SamiraRAbility",
+   "spells": {
+    "SamiraR": {
+     "script": "SamiraR",
+     "name": "Inferno Trigger",
+     "cooldown": [5, 5, 5, 5, 5, 5, 5],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [0, 20, 40, 60, 80, 100, 120],
+      "BaseMSBonus": [0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02],
+      "LifestealMod": [1, 1, 1, 1, 1, 1, 1],
+      "MinionDamageMod": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "ADRatio": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+     },
+     "calculations": {
+      "DamageCalc": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "CriticalDamageCalc": {
+       "mMultiplier": {
+        "mStat": 9,
+        "mCoefficient": 1,
+        "__type": "StatByCoefficientCalculationPart"
+       },
+       "mModifiedGameCalculation": "DamageCalc",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SamiraR_Tooltip",
+      "nameKey": "Spell_SamiraR_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0.25,
+     "castFrame": 9,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_DoT", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "SamiraRMissile": {
+     "script": "SamiraRMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [950, 950, 950, 950, 950, 950, 950],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "missileSpeed": 2800,
+     "mCastType": 1,
+     "mLineWidth": 50,
+     "mAffectsTypeFlags": 15018,
+     "mAnimationName": "Attack2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2800,
+      "travelTime": null,
+      "width": 50
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "SamiraPassive",
+   "ability": "SamiraPassiveAbility",
+   "spells": {
+    "SamiraPassive": {
+     "script": "SamiraPassive",
+     "name": "Daredevil Impulse",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "SwordRange": [200, 200, 200, 200, 200, 200, 200],
+      "VisualBonusRange": [400, 400, 400, 400, 400, 400, 400],
+      "DurationTOOLTIP": [6, 6, 6, 6, 6, 6, 6]
+     },
+     "calculations": {
+      "QueenMaxDashRange": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 650,
+         "mBreakpoints": [
+          {
+           "mLevel": 4,
+           "mAdditionalBonusAtThisLevel": 75,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 8,
+           "mAdditionalBonusAtThisLevel": 75,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 12,
+           "mAdditionalBonusAtThisLevel": 75,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": 75,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BonusMeleeDamage": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 2,
+         "mInitialBonusPerLevel": 1,
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mSubpart": {
+          "mStartValue": 0.035,
+          "mEndValue": 0.105,
+          "__type": "ByCharLevelInterpolationCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "EmpoweredMeleeDamageTooltip": {
+       "mMultiplier": {
+        "mNumber": 2,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "BonusMeleeDamage",
+       "__type": "GameCalculationModified"
+      },
+      "MSBonusNew": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.0275,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": 0.0025,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": 0.0025,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": 0.0025,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SamiraPassive_Tooltip",
+      "nameKey": "Spell_SamiraPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 360,
+ "roles": ["marksman", "assassin"]
+}

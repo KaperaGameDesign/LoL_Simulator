@@ -1,0 +1,111 @@
+{
+  "source": "item:3091",
+  "controls": [
+    {"id":"missing","type":"number","label":"Pact of Mania: missing HP (%)","default":0,"max":100,"step":1,"uiDefault":0},
+    {"id":"mania","combat":true,"type":"toggle","label":"Pact of Mania: move speed (2 s after a hit)","default":false}
+  ],
+  "effects": [
+    {
+      "name": "Pact of Mania: move speed",
+      "mode": "flat",
+      "stat": "moveSpeedPercent",
+      "value": {"add": [
+        {"data": "MinMS"},
+        {"mul": [
+          {"add": [{"data": "MaxMS"}, {"mul": [-1, {"data": "MinMS"}]}]},
+          {"min": [1, {"div": [
+            {"max": [{"var": "hpMissing"}, {"div": [{"var": "missing"}, 100]}]},
+            {"add": [1, {"mul": [-1, {"data": "LowCurrentHealthThreshold"}]}]}
+          ]}]}
+        ]}
+      ]},
+      "when": "mania",
+      "basis": "PBE A76",
+      "note": "7% at full HP, rising to 15% at 30% HP. Linear fit to the same observations as on-hit damage."
+    }
+  ],
+  "procs": [
+    {
+      "name": "Pact of Mania",
+      "on": "hit",
+      "do": [
+        {
+          "damage": {"add": [
+            {"calc": "MinOnHitScaling"},
+            {"mul": [
+              {"add": [{"calc": "MaxOnHitScaling"}, {"mul": [-1, {"calc": "MinOnHitScaling"}]}]},
+              {"min": [1, {"div": [
+                {"max": [{"var": "hpMissing"}, {"div": [{"var": "missing"}, 100]}]},
+                {"add": [1, {"mul": [-1, {"data": "LowCurrentHealthThreshold"}]}]}
+              ]}]}
+            ]}
+          ]},
+          "damageType": "magic",
+          "onHit": true
+        },
+        {"stacks":"mania","add":1,"max":1,"duration":{"data":"MSDuration"},"control":"mania","timeline":"buff","label":"Pact of Mania: move speed"}
+      ],
+      "note": "Scales with missing HP up to 70% missing. Use the higher of actual and selected missing HP. The 80% HP start suggested by HighCurrentHealthThreshold underestimates both intermediate A76 hits. Scaling near full HP is extrapolated.",
+      "basis": "PBE MinOnHitScaling, MaxOnHitScaling, LowCurrentHealthThreshold and A76"
+    }
+  ],
+  "values": [
+    {
+      "label": "Pact of Mania",
+      "value": {"add": [
+        {"calc": "MinOnHitScaling"},
+        {"mul": [
+          {"add": [{"calc": "MaxOnHitScaling"}, {"mul": [-1, {"calc": "MinOnHitScaling"}]}]},
+          {"min": [1, {"div": [
+            {"max": [{"var": "hpMissing"}, {"div": [{"var": "missing"}, 100]}]},
+            {"add": [1, {"mul": [-1, {"data": "LowCurrentHealthThreshold"}]}]}
+          ]}]}
+        ]}
+      ]},
+      "unit": "magic",
+      "note": "on-hit, at the missing HP set"
+    },
+    {
+      "label": "Pact of Mania range",
+      "range": [{"calc": "MinOnHitScaling"}, {"calc": "MaxOnHitScaling"}],
+      "unit": "magic",
+      "note": "estimated from full HP down to 30% HP"
+    },
+    {
+      "label": "move speed",
+      "value": {"add": [
+        {"data": "MinMS"},
+        {"mul": [
+          {"add": [{"data": "MaxMS"}, {"mul": [-1, {"data": "MinMS"}]}]},
+          {"min": [1, {"div": [
+            {"max": [{"var": "hpMissing"}, {"div": [{"var": "missing"}, 100]}]},
+            {"add": [1, {"mul": [-1, {"data": "LowCurrentHealthThreshold"}]}]}
+          ]}]}
+        ]}
+      ]},
+      "unit": "%",
+      "note": "for 2 s after a hit"
+    },
+    {
+      "label": "move speed",
+      "value": {"div": [
+        {"mul": [
+          {"add": [
+            {"data": "MinMS"},
+            {"mul": [
+              {"add": [{"data": "MaxMS"}, {"mul": [-1, {"data": "MinMS"}]}]},
+              {"min": [1, {"div": [
+                {"max": [{"var": "hpMissing"}, {"div": [{"var": "missing"}, 100]}]},
+                {"add": [1, {"mul": [-1, {"data": "LowCurrentHealthThreshold"}]}]}
+              ]}]}
+            ]}
+          ]},
+          {"stat": "moveSpeed"}
+        ]},
+        {"add": [1, {"stat": "moveSpeedPercent"}]}
+      ]},
+      "unit": "MS",
+      "note": "flat, before the soft cap"
+    }
+  ]
+}

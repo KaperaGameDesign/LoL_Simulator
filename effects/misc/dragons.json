@@ -1,0 +1,79 @@
+{
+  "source": "misc:dragons",
+  "name": "Dragons",
+  "data": {
+    "InfernalPerStack": 0.03, "MountainPerStack": 0.05, "HextechHastePerStack": 5, "HextechASPerStack": 0.05,
+    "ChemtechPerStack": 0.06, "CloudPerStack": 0.05,
+    "InfernalSoulBase": 100, "InfernalSoulBonusAD": 0.225, "InfernalSoulAP": 0.135, "InfernalSoulBonusHP": 0.0275, "InfernalSoulCooldown": 3,
+    "HextechSoulLevel1": 25, "HextechSoulLevel18": 50, "HextechSoulCooldown": 8,
+    "ChemtechSoulAmp": 0.13
+  },
+  "controls": [
+    {"id": "infernal", "type": "number", "label": "Infernal drakes", "max": 4, "default": 0},
+    {"id": "mountain", "type": "number", "label": "Mountain drakes", "max": 4, "default": 0},
+    {"id": "ocean", "type": "number", "label": "Ocean drakes", "max": 4, "default": 0},
+    {"id": "cloud", "type": "number", "label": "Cloud drakes", "max": 4, "default": 0},
+    {"id": "hextech", "type": "number", "label": "Hextech drakes", "max": 4, "default": 0},
+    {"id": "chemtech", "type": "number", "label": "Chemtech drakes", "max": 4, "default": 0},
+    {"id": "infernalSoul", "type": "toggle", "label": "Infernal Soul", "default": false},
+    {"id": "mountainSoul", "type": "toggle", "label": "Mountain Soul", "default": false},
+    {"id": "oceanSoul", "type": "toggle", "label": "Ocean Soul", "default": false},
+    {"id": "cloudSoul", "type": "toggle", "label": "Cloud Soul", "default": false},
+    {"id": "hextechSoul", "type": "toggle", "label": "Hextech Soul", "default": false},
+    {"id": "chemtechSoul", "type": "toggle", "label": "Chemtech Soul", "default": false},
+    {"id": "lowHp", "type": "toggle", "label": "Below 50% HP (Chemtech Soul)", "default": false}
+  ],
+  "effects": [
+    {"name": "Infernal: AD and AP", "mode": "amplify", "stat": ["ad", "ap"], "value": {"mul": [{"data": "InfernalPerStack"}, {"var": "infernal"}]}, "basis": "wiki"},
+    {"name": "Mountain: armor and MR", "mode": "amplify", "stat": ["armor", "mr"], "value": {"mul": [{"data": "MountainPerStack"}, {"var": "mountain"}]}, "basis": "wiki"},
+    {"name": "Hextech: ability haste", "stat": "abilityHaste", "value": {"mul": [{"data": "HextechHastePerStack"}, {"var": "hextech"}]}, "basis": "wiki"},
+    {"name": "Hextech: attack speed", "stat": "attackSpeed", "value": {"mul": [{"data": "HextechASPerStack"}, {"var": "hextech"}]}, "basis": "wiki"},
+    {"name": "Chemtech: tenacity and heal/shield power", "stat": ["tenacity", "healShieldPower"], "value": {"mul": [{"data": "ChemtechPerStack"}, {"var": "chemtech"}]}, "basis": "wiki"},
+    {"name": "Cloud: slow resist", "stat": "slowResist", "value": {"mul": [{"data": "CloudPerStack"}, {"var": "cloud"}]}, "basis": "wiki"}
+  ],
+  "procs": [
+    {
+      "name": "Infernal Soul",
+      "on": "damage",
+      "when": [{"atLeast": [{"var": "infernalSoul"}, 1]}, {"damageClass": "attackOrAbility"}],
+      "cooldown": {"data": "InfernalSoulCooldown"},
+      "do": [
+        {
+          "damage": {"add": [
+            {"data": "InfernalSoulBase"},
+            {"mul": [{"data": "InfernalSoulBonusAD"}, {"stat": "ad", "part": "bonus"}]},
+            {"mul": [{"data": "InfernalSoulAP"}, {"stat": "ap"}]},
+            {"mul": [{"data": "InfernalSoulBonusHP"}, {"stat": "hp", "part": "bonus"}]}
+          ]},
+          "damageType": "adaptive",
+          "tags": ["AOE"]
+        }
+      ],
+      "note": "explosion on the target (nearby enemies are not modeled)",
+      "basis": "wiki"
+    },
+    {
+      "name": "Hextech Soul",
+      "on": "damage",
+      "when": [{"atLeast": [{"var": "hextechSoul"}, 1]}, {"damageClass": "attackOrAbility"}],
+      "cooldown": {"data": "HextechSoulCooldown"},
+      "do": [{"damage": {"byLevel": [{"data": "HextechSoulLevel1"}, {"data": "HextechSoulLevel18"}]}, "damageType": "true"}],
+      "note": "25 at level 1, 50 at 18, 52.94 at 20 (wiki); the slow and the chain to 3 enemies are not modeled",
+      "basis": "wiki"
+    }
+  ],
+  "amps": [
+    {
+      "name": "Chemtech Soul",
+      "value": {"data": "ChemtechSoulAmp"},
+      "when": [{"atLeast": [{"var": "chemtechSoul"}, 1]}, {"atLeast": [{"var": "lowHp"}, 1]}],
+      "note": "+13% damage below 50% HP; the HP state is a toggle (the champion takes no damage in the sim)",
+      "basis": "wiki"
+    }
+  ],
+  "notModeled": [
+    "at most 4 drakes in total (UI: docs/UI_LISTS.md L3)",
+    "Ocean drakes: missing HP regen", "Cloud drakes: out-of-combat MS",
+    "Mountain Soul shield", "Ocean Soul heal", "Cloud Soul MS", "Chemtech Soul damage reduction", "Hextech Soul slow"
+  ]
+}

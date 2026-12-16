@@ -1,0 +1,42 @@
+{
+  "source": "item:6660",
+  "procs": [
+    {
+      "name": "Immolate",
+      "on": "damage",
+      "do": [
+        {
+          "dot": "immolate",
+          "within": {"data": "Range"},
+          "perSecond": {
+            "calc": "DPS"
+          },
+          "duration": {
+            "data": "AuraDuration"
+          },
+          "tick": {
+            "div": [
+              1,
+              {
+                "data": "TicksPerSecond"
+              }
+            ]
+          },
+          "damageType": "magic"
+        }
+      ],
+      "note": "only within 300 units of the target's centre (📖 wiki: 325 + bonus size, edge of the aura to the target's centre): at a longer fight distance it does nothing; ticks once a second; Immolate keeps itself burning, the engine stops it 3 s after your last other damage",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Immolate",
+      "value": {
+        "calc": "DPS"
+      },
+      "unit": "magic",
+      "note": "per second, within 300 of the target"
+    }
+  ]
+}

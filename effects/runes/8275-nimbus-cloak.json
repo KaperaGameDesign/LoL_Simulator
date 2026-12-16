@@ -1,0 +1,220 @@
+{
+  "source": "rune:8275",
+  "controls": [
+    {
+      "id": "ms",
+      "combat": true,
+      "type": "number",
+      "label": "Nimbus Cloak: move speed (%)",
+      "default": 0,
+      "max": {
+        "mul": [
+          {
+            "data": "HighCDMSBoost"
+          },
+          100
+        ]
+      }
+    }
+  ],
+  "effects": [
+    {
+      "name": "Nimbus Cloak",
+      "mode": "flat",
+      "stat": "moveSpeedPercent",
+      "value": {
+        "div": [
+          {
+            "var": "ms"
+          },
+          100
+        ]
+      },
+      "basis": "tooltip",
+      "note": "A70 brackets: unnamed data values 100 and 250 s, compared with the cooldown after summoner haste (📖 wiki: haste can drop Flash to the middle bracket); Teleport always the top one. The bonus decays over 2 s (in 0.25 s steps)"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Nimbus Cloak (short cooldown)",
+      "on": "summoner",
+      "when": [
+        {
+          "atLeast": [
+            {
+              "data": "{2fd68801}"
+            },
+            {
+              "var": "summonerCooldown"
+            }
+          ]
+        }
+      ],
+      "do": [
+        {
+          "stacks": "ms",
+          "add": {
+            "mul": [
+              {
+                "data": "LowCDMSBoost"
+              },
+              100
+            ]
+          },
+          "max": {
+            "mul": [
+              {
+                "data": "HighCDMSBoost"
+              },
+              100
+            ]
+          },
+          "duration": {
+            "data": "Duration"
+          },
+          "control": "ms",
+          "timeline": "buff",
+          "label": "Nimbus Cloak: move speed",
+          "decay": "strongest"
+        }
+      ],
+      "basis": "tooltip; wiki"
+    },
+    {
+      "name": "Nimbus Cloak (medium cooldown)",
+      "on": "summoner",
+      "when": [
+        {
+          "atLeast": [
+            {
+              "var": "summonerCooldown"
+            },
+            {
+              "add": [
+                {
+                  "data": "{2fd68801}"
+                },
+                0.001
+              ]
+            }
+          ]
+        },
+        {
+          "atLeast": [
+            {
+              "data": "{b0d06764}"
+            },
+            {
+              "var": "summonerCooldown"
+            }
+          ]
+        }
+      ],
+      "do": [
+        {
+          "stacks": "ms",
+          "add": {
+            "mul": [
+              {
+                "data": "{1c32110c}"
+              },
+              100
+            ]
+          },
+          "max": {
+            "mul": [
+              {
+                "data": "HighCDMSBoost"
+              },
+              100
+            ]
+          },
+          "duration": {
+            "data": "Duration"
+          },
+          "control": "ms",
+          "timeline": "buff",
+          "label": "Nimbus Cloak: move speed",
+          "decay": "strongest"
+        }
+      ],
+      "basis": "tooltip; wiki"
+    },
+    {
+      "name": "Nimbus Cloak (long cooldown)",
+      "on": "summoner",
+      "when": [
+        {
+          "atLeast": [
+            {
+              "var": "summonerCooldown"
+            },
+            {
+              "add": [
+                {
+                  "data": "{b0d06764}"
+                },
+                0.001
+              ]
+            }
+          ]
+        }
+      ],
+      "do": [
+        {
+          "stacks": "ms",
+          "add": {
+            "mul": [
+              {
+                "data": "HighCDMSBoost"
+              },
+              100
+            ]
+          },
+          "max": {
+            "mul": [
+              {
+                "data": "HighCDMSBoost"
+              },
+              100
+            ]
+          },
+          "duration": {
+            "data": "Duration"
+          },
+          "control": "ms",
+          "timeline": "buff",
+          "label": "Nimbus Cloak: move speed",
+          "decay": "strongest"
+        }
+      ],
+      "basis": "tooltip; wiki"
+    }
+  ],
+  "values": [
+    {
+      "label": "move speed",
+      "range": [
+        {
+          "data": "LowCDMSBoost"
+        },
+        {
+          "data": "HighCDMSBoost"
+        }
+      ],
+      "unit": "%",
+      "note": "after a summoner spell: 15% (cooldown ≤ 100 s), 35% (≤ 250 s), 45% (longer)"
+    },
+    {
+      "label": "duration",
+      "value": {
+        "data": "Duration"
+      },
+      "unit": "s",
+      "note": "decays to 0"
+    }
+  ],
+  "notModeled": [
+    "ghosting (passing through units)"
+  ]
+}

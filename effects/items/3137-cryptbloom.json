@@ -1,0 +1,13 @@
+{
+  "source": "item:3137",
+  "values": [
+    {
+      "label": "Life from Death",
+      "value": {
+        "calc": "TotalHealAmount"
+      },
+      "unit": "heal",
+      "note": "on a champion takedown (damaged within 3 s): a nova heals you and allies, 60 s cooldown; not in the fight"
+    }
+  ]
+}

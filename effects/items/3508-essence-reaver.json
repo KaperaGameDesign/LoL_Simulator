@@ -1,0 +1,53 @@
+{
+  "source": "item:3508",
+  "procs": [
+    {
+      "name": "Spellblade (empowered)",
+      "on": "cast",
+      "when": [
+        {
+          "cooldownReady": "spellblade"
+        }
+      ],
+      "do": [
+        {
+          "arm": "spellblade",
+          "window": 10
+        }
+      ],
+      "basis": "tooltip; Unique Spellblade: one Spellblade item per build (✔)",
+      "note": "window 10 s (✔ wiki, Practice Tool)"
+    },
+    {
+      "name": "Spellblade",
+      "on": "hit",
+      "when": [
+        {
+          "armed": "spellblade"
+        }
+      ],
+      "cooldown": {
+        "data": "SpellbladeCooldown"
+      },
+      "cooldownKey": "spellblade",
+      "do": [
+        {
+          "consume": "spellblade"
+        },
+        {
+          "damage": {
+            "calc": "SpellbladeDamage"
+          },
+          "damageType": "physical",
+          "onHit": true
+        },
+        {
+          "mana": {
+            "calc": "TotalManaRefund"
+          }
+        }
+      ],
+      "basis": "tooltip; cooldown starts when the empowered attack hits (✔ Practice Tool); mana: 50% of the damage (tooltip, 📖 wiki)"
+    }
+  ]
+}

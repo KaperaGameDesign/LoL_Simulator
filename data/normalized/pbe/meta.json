@@ -1,0 +1,142 @@
+{
+ "label": "pbe",
+ "version": "17.1.8483856+branch.main.content.beta",
+ "statEnum": {
+  "0": {
+   "stat": "ap",
+   "confidence": "certain"
+  },
+  "1": {
+   "stat": "armor",
+   "confidence": "certain"
+  },
+  "2": {
+   "stat": "ad",
+   "confidence": "certain"
+  },
+  "3": {
+   "stat": "stat3",
+   "confidence": "?"
+  },
+  "4": {
+   "stat": "attackSpeed",
+   "confidence": "probable"
+  },
+  "5": {
+   "stat": "stat5",
+   "confidence": "?"
+  },
+  "6": {
+   "stat": "mr",
+   "confidence": "certain"
+  },
+  "7": {
+   "stat": "moveSpeed",
+   "confidence": "probable"
+  },
+  "8": {
+   "stat": "critChance",
+   "confidence": "probable"
+  },
+  "9": {
+   "stat": "critDamage",
+   "confidence": "probable"
+  },
+  "10": {
+   "stat": "abilityHaste",
+   "confidence": "probable"
+  },
+  "11": {
+   "stat": "stat11",
+   "confidence": "?"
+  },
+  "12": {
+   "stat": "hp",
+   "confidence": "certain"
+  },
+  "13": {
+   "stat": "stat13",
+   "confidence": "?"
+  },
+  "14": {
+   "stat": "currentHp",
+   "confidence": "probable"
+  },
+  "15": {
+   "stat": "stat15",
+   "confidence": "?"
+  },
+  "16": {
+   "stat": "missingHp",
+   "confidence": "?"
+  },
+  "17": {
+   "stat": "stat17",
+   "confidence": "?"
+  },
+  "18": {
+   "stat": "stat18",
+   "confidence": "?"
+  },
+  "29": {
+   "stat": "lethality",
+   "confidence": "probable"
+  },
+  "31": {
+   "stat": "attackRange",
+   "confidence": "probable"
+  }
+ },
+ "statFormula": {
+  "0": "total",
+  "1": "base",
+  "2": "bonus"
+ },
+ "typeAliases": {
+  "{e9a3c91d}": "GameCalculation",
+  "{f3cbe7b2}": "CalculationReferencePart",
+  "{ee18a47b}": "ByCharLevelInterpolationNamedPart",
+  "{0a0eddc9}": "PerRankValues"
+ },
+ "itemStatFields": {
+  "mFlatHPPoolMod": "hp",
+  "mFlatHPRegenMod": "hpRegen",
+  "mPercentBaseHPRegenMod": "baseHpRegenPercent",
+  "flatMPPoolMod": "mana",
+  "flatMPRegenMod": "manaRegen",
+  "percentBaseMPRegenMod": "baseManaRegenPercent",
+  "mFlatPhysicalDamageMod": "ad",
+  "mFlatMagicDamageMod": "ap",
+  "mFlatArmorMod": "armor",
+  "mFlatSpellBlockMod": "mr",
+  "mPercentAttackSpeedMod": "attackSpeed",
+  "mPercentMultiplicativeAttackSpeedMod": "attackSpeedMultiplicative",
+  "mFlatCritChanceMod": "critChance",
+  "mFlatCritDamageMod": "critDamage",
+  "mFlatMovementSpeedMod": "moveSpeedFlat",
+  "mPercentMovementSpeedMod": "moveSpeedPercent",
+  "mAbilityHasteMod": "abilityHaste",
+  "mPercentCooldownMod": "cooldownReductionLegacy",
+  "PhysicalLethality": "lethality",
+  "mFlatArmorPenetrationMod": "armorPenFlat",
+  "mPercentArmorPenetrationMod": "armorPenPercent",
+  "mFlatMagicPenetrationMod": "magicPenFlat",
+  "mPercentMagicPenetrationMod": "magicPenPercent",
+  "mPercentLifeStealMod": "lifeSteal",
+  "PercentOmnivampMod": "omnivamp",
+  "mPercentHealingAmountMod": "healShieldPower",
+  "mPercentTenacityItemMod": "tenacity",
+  "mPercentSlowResistMod": "slowResist",
+  "mFlatAttackRangeMod": "attackRange"
+ },
+ "counts": {
+  "items": 445,
+  "perks": 107,
+  "summoners": 10,
+  "champions": 173,
+  "strings": 4447,
+  "hashCandidates": 24181,
+  "unresolvedHashes": 344,
+  "unknownPartTypes": 5
+ }
+}

@@ -1,0 +1,85 @@
+{
+  "source": "item:3008",
+  "controls": [
+    {
+      "id": "takedowns",
+      "type": "number",
+      "label": "Slay: champion takedowns",
+      "default": 0,
+      "max": {
+        "floor": {
+          "add": [
+            {
+              "div": [
+                {
+                  "data": "MaxOmnivamp"
+                },
+                {
+                  "ranged": [
+                    {
+                      "data": "OmnivampOnTakedownMelee"
+                    },
+                    {
+                      "data": "OmnivampOnTakedownRanged"
+                    }
+                  ]
+                }
+              ]
+            },
+            0.001
+          ]
+        }
+      }
+    }
+  ],
+  "effects": [
+    {
+      "name": "Slay",
+      "mode": "flat",
+      "stat": "omnivamp",
+      "value": {
+        "min": [
+          {
+            "data": "MaxOmnivamp"
+          },
+          {
+            "mul": [
+              {
+                "ranged": [
+                  {
+                    "data": "OmnivampOnTakedownMelee"
+                  },
+                  {
+                    "data": "OmnivampOnTakedownRanged"
+                  }
+                ]
+              },
+              {
+                "var": "takedowns"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "0.6% (melee) / 0.4% (ranged) per champion takedown, up to 6%: 10 takedowns melee, 15 ranged (PBE data; 📖 wiki says 0.6% for all)",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Slay",
+      "value": {
+        "ranged": [
+          {
+            "data": "OmnivampOnTakedownMelee"
+          },
+          {
+            "data": "OmnivampOnTakedownRanged"
+          }
+        ]
+      },
+      "unit": "%",
+      "note": "omnivamp per takedown, up to 6%"
+    }
+  ]
+}

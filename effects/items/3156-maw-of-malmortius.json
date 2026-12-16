@@ -1,0 +1,107 @@
+{
+  "source": "item:3156",
+  "controls": [
+    {
+      "id": "lifeline",
+      "combat": true,
+      "type": "number",
+      "label": "Lifeline omnivamp",
+      "default": 0,
+      "max": 1
+    }
+  ],
+  "effects": [
+    {
+      "name": "Lifeline: omnivamp",
+      "mode": "flat",
+      "stat": "omnivamp",
+      "value": {
+        "mul": [
+          {
+            "data": "BuffVamp"
+          },
+          {
+            "var": "lifeline"
+          }
+        ]
+      },
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Lifeline",
+      "on": "beforeHurt",
+      "when": [
+        {
+          "damageType": "magic"
+        },
+        {
+          "hpBelow": {
+            "data": "LowHealthThreshold"
+          }
+        }
+      ],
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "cooldownKey": "lifeline",
+      "do": [
+        {
+          "shield": {
+            "ranged": [
+              {
+                "calc": "MeleeItemCalcValue"
+              },
+              {
+                "calc": "RangedItemCalcValue"
+              }
+            ]
+          },
+          "duration": {
+            "data": "ShieldDuration"
+          },
+          "against": "magic"
+        },
+        {
+          "stacks": "vamp",
+          "add": 1,
+          "max": 1,
+          "duration": {
+            "data": "BuffDuration"
+          },
+          "control": "lifeline",
+          "timeline": "buff",
+          "label": "omnivamp"
+        }
+      ],
+      "basis": "tooltip",
+      "note": "Unique Lifeline: one cooldown for all Lifeline items; the shield can absorb the damage that would take HP below 30% (A66)"
+    },
+    {
+      "name": "Lifeline: omnivamp lasts",
+      "on": "hurt",
+      "when": [
+        {
+          "stacksAtLeast": [
+            "vamp",
+            1
+          ]
+        }
+      ],
+      "do": [
+        {
+          "stacks": "vamp",
+          "add": 1,
+          "max": 1,
+          "duration": {
+            "data": "BuffDuration"
+          },
+          "control": "lifeline"
+        }
+      ],
+      "basis": "tooltip",
+      "note": "\"until end of combat\": the buff is renewed while the champion keeps taking damage"
+    }
+  ]
+}

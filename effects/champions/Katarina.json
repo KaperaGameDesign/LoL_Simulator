@@ -1,0 +1,29 @@
+{
+  "source": "champion:Katarina",
+  "spell": "P",
+  "procs": [
+    {
+      "name": "Voracity: takedown",
+      "on": "takedown",
+      "do": [
+        {
+          "script": "reduceAbilityCooldowns",
+          "seconds": {
+            "data": "ResetCDR"
+          },
+          "slots": [
+            "Q",
+            "W",
+            "E",
+            "R"
+          ]
+        }
+      ],
+      "note": "a champion takedown within 3 s of damaging it; all abilities, R too (✔ A55)",
+      "basis": "tooltip; wiki; ✔ A55"
+    }
+  ],
+  "notModeled": [
+    "dagger damage, E cooldown reduction on pickup: in the combat kit (engine/src/combat/kits/Katarina.ts)"
+  ]
+}

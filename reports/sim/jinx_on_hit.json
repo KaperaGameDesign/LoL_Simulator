@@ -1,0 +1,6050 @@
+{
+ "scenario": {
+  "name": "Jinx lvl 13, on-hit build: 8 minigun attacks (Rev'd up)",
+  "champion": "Jinx",
+  "level": 13,
+  "ranks": {
+   "Q": 5,
+   "W": 5,
+   "E": 1,
+   "R": 2
+  },
+  "items": [
+   3006,
+   6672,
+   3124,
+   3153
+  ],
+  "runes": [
+   8008,
+   9104,
+   8017,
+   5005,
+   5008,
+   5001
+  ],
+  "target": {
+   "hp": 2600,
+   "armor": 100,
+   "mr": 60
+  },
+  "distance": 500,
+  "timeline": [
+   {
+    "do": "AA"
+   },
+   {
+    "do": "AA"
+   },
+   {
+    "do": "AA"
+   },
+   {
+    "do": "AA"
+   },
+   {
+    "do": "AA"
+   },
+   {
+    "do": "AA"
+   },
+   {
+    "do": "AA"
+   },
+   {
+    "do": "AA"
+   }
+  ],
+  "marginal": true
+ },
+ "result": {
+  "name": "Jinx lvl 13, on-hit build: 8 minigun attacks (Rev'd up)",
+  "dataVersion": "17.1.8460050+branch.main.content.beta",
+  "targetDamage": {
+   "all": 2008.4810939102763,
+   "champions": 2008.4810939102763,
+   "breakdown": [
+    {
+     "target": 0,
+     "damage": 2008.481093910276,
+     "sources": [
+      {
+       "key": "champion:Jinx:AA",
+       "label": "AA (minigun)",
+       "damage": 891.4499999999999,
+       "hits": 8
+      },
+      {
+       "key": "item:3153",
+       "label": "Blade of The Ruined King: Mist's Edge",
+       "damage": 555.1795965205605,
+       "hits": 9
+      },
+      {
+       "key": "item:6672",
+       "label": "Kraken Slayer: Bring It Down",
+       "damage": 283.4769168750097,
+       "hits": 3
+      },
+      {
+       "key": "item:3124",
+       "label": "Guinsoo's Rageblade: Wrath",
+       "damage": 174.75,
+       "hits": 9
+      },
+      {
+       "key": "rune:8008",
+       "label": "Lethal Tempo",
+       "damage": 103.62458051470588,
+       "hits": 3
+      }
+     ]
+    }
+   ]
+  },
+  "totalDamage": 2008.4810939102763,
+  "duration": 3.340571,
+  "measurementStart": 0,
+  "pendingStart": false,
+  "countedDamages": [
+   {
+    "t": 0.297961,
+    "key": "champion:Jinx:AA",
+    "label": "AA (minigun)",
+    "type": "physical",
+    "raw": 212.25,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 114.615,
+    "parts": [
+     {
+      "key": "champion:Jinx:AA",
+      "label": "AA (minigun)",
+      "value": 106.125
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 8.49
+     }
+    ],
+    "tags": [
+     "BasicAttack"
+    ],
+    "launchDistance": 500,
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 500,
+    "hpAfter": 2485.385,
+    "activation": 0,
+    "target": 0,
+    "instance": 1,
+    "cause": [],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 0.297961,
+    "key": "item:3124",
+    "label": "Guinsoo's Rageblade: Wrath",
+    "type": "magic",
+    "raw": 30,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.625,
+    "final": 20.25,
+    "parts": [
+     {
+      "key": "item:3124",
+      "label": "Guinsoo's Rageblade: Wrath",
+      "value": 18.75
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 1.5
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 500,
+    "hpAfter": 2465.135,
+    "activation": 0,
+    "target": 0,
+    "instance": 1,
+    "cause": [
+     "item:3124"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 0.297961,
+    "key": "item:3153",
+    "label": "Blade of The Ruined King: Mist's Edge",
+    "type": "physical",
+    "raw": 182.00000000000003,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 98.28000000000002,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: Mist's Edge",
+      "value": 91.00000000000001
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 7.280000000000001
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 500,
+    "hpAfter": 2366.855,
+    "activation": 0,
+    "target": 0,
+    "instance": 1,
+    "cause": [
+     "item:3153"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 0.925749,
+    "key": "champion:Jinx:AA",
+    "label": "AA (minigun)",
+    "type": "physical",
+    "raw": 212.25,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 114.615,
+    "parts": [
+     {
+      "key": "champion:Jinx:AA",
+      "label": "AA (minigun)",
+      "value": 106.125
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 8.49
+     }
+    ],
+    "tags": [
+     "BasicAttack"
+    ],
+    "launchDistance": 500,
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 500,
+    "hpAfter": 2252.24,
+    "activation": 1,
+    "target": 0,
+    "instance": 2,
+    "cause": [],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 0.925749,
+    "key": "item:3124",
+    "label": "Guinsoo's Rageblade: Wrath",
+    "type": "magic",
+    "raw": 30,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.625,
+    "final": 20.25,
+    "parts": [
+     {
+      "key": "item:3124",
+      "label": "Guinsoo's Rageblade: Wrath",
+      "value": 18.75
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 1.5
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 500,
+    "hpAfter": 2231.99,
+    "activation": 1,
+    "target": 0,
+    "instance": 2,
+    "cause": [
+     "item:3124"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 0.925749,
+    "key": "item:3153",
+    "label": "Blade of The Ruined King: Mist's Edge",
+    "type": "physical",
+    "raw": 165.67985000000002,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 89.46711900000001,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: Mist's Edge",
+      "value": 82.83992500000001
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 6.627194000000001
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 500,
+    "hpAfter": 2142.522881,
+    "activation": 1,
+    "target": 0,
+    "instance": 2,
+    "cause": [
+     "item:3153"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 1.412162,
+    "key": "champion:Jinx:AA",
+    "label": "AA (minigun)",
+    "type": "physical",
+    "raw": 212.25,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 114.615,
+    "parts": [
+     {
+      "key": "champion:Jinx:AA",
+      "label": "AA (minigun)",
+      "value": 106.125
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 8.49
+     }
+    ],
+    "tags": [
+     "BasicAttack"
+    ],
+    "launchDistance": 500,
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 500,
+    "hpAfter": 2027.907881,
+    "activation": 2,
+    "target": 0,
+    "instance": 3,
+    "cause": [],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 1.412162,
+    "key": "item:6672",
+    "label": "Kraken Slayer: Bring It Down",
+    "type": "physical",
+    "raw": 158.47503749807692,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 85.57652024896153,
+    "parts": [
+     {
+      "key": "item:6672",
+      "label": "Kraken Slayer: Bring It Down",
+      "value": 79.23751874903846
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 6.339001499923077
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 500,
+    "hpAfter": 1942.3313607510386,
+    "activation": 2,
+    "target": 0,
+    "instance": 3,
+    "cause": [
+     "item:6672"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 1.412162,
+    "key": "item:3124",
+    "label": "Guinsoo's Rageblade: Wrath",
+    "type": "magic",
+    "raw": 30,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.625,
+    "final": 20.25,
+    "parts": [
+     {
+      "key": "item:3124",
+      "label": "Guinsoo's Rageblade: Wrath",
+      "value": 18.75
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 1.5
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 500,
+    "hpAfter": 1922.0813607510386,
+    "activation": 2,
+    "target": 0,
+    "instance": 3,
+    "cause": [
+     "item:3124"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 1.412162,
+    "key": "item:3153",
+    "label": "Blade of The Ruined King: Mist's Edge",
+    "type": "physical",
+    "raw": 149.97660167,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 80.9873649018,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: Mist's Edge",
+      "value": 74.988300835
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 5.999064066800001
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 500,
+    "hpAfter": 1841.0939958492386,
+    "activation": 2,
+    "target": 0,
+    "instance": 3,
+    "cause": [
+     "item:3153"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 1.83959,
+    "key": "champion:Jinx:AA",
+    "label": "AA (minigun)",
+    "type": "physical",
+    "raw": 212.25,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 114.615,
+    "parts": [
+     {
+      "key": "champion:Jinx:AA",
+      "label": "AA (minigun)",
+      "value": 106.125
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 8.49
+     }
+    ],
+    "tags": [
+     "BasicAttack"
+    ],
+    "launchDistance": 500,
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 500,
+    "hpAfter": 1726.4789958492383,
+    "activation": 3,
+    "target": 0,
+    "instance": 4,
+    "cause": [],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 1.83959,
+    "key": "item:3124",
+    "label": "Guinsoo's Rageblade: Wrath",
+    "type": "magic",
+    "raw": 30,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.625,
+    "final": 20.25,
+    "parts": [
+     {
+      "key": "item:3124",
+      "label": "Guinsoo's Rageblade: Wrath",
+      "value": 18.75
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 1.5
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 500,
+    "hpAfter": 1706.2289958492383,
+    "activation": 3,
+    "target": 0,
+    "instance": 4,
+    "cause": [
+     "item:3124"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 1.83959,
+    "key": "item:3153",
+    "label": "Blade of The Ruined King: Mist's Edge",
+    "type": "physical",
+    "raw": 128.8765797094467,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 69.59335304310122,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: Mist's Edge",
+      "value": 64.43828985472335
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 5.155063188377868
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 500,
+    "hpAfter": 1636.6356428061372,
+    "activation": 3,
+    "target": 0,
+    "instance": 4,
+    "cause": [
+     "item:3153"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 2.225541,
+    "key": "champion:Jinx:AA",
+    "label": "AA (minigun)",
+    "type": "physical",
+    "raw": 212.25,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 114.615,
+    "parts": [
+     {
+      "key": "champion:Jinx:AA",
+      "label": "AA (minigun)",
+      "value": 106.125
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 8.49
+     }
+    ],
+    "tags": [
+     "BasicAttack"
+    ],
+    "launchDistance": 500,
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 500,
+    "hpAfter": 1522.0206428061372,
+    "activation": 4,
+    "target": 0,
+    "instance": 5,
+    "cause": [],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 2.225541,
+    "key": "item:3124",
+    "label": "Guinsoo's Rageblade: Wrath",
+    "type": "magic",
+    "raw": 30,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.625,
+    "final": 18.75,
+    "parts": [
+     {
+      "key": "item:3124",
+      "label": "Guinsoo's Rageblade: Wrath",
+      "value": 18.75
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 1503.2706428061372,
+    "activation": 4,
+    "target": 0,
+    "instance": 5,
+    "cause": [
+     "item:3124"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 2.225541,
+    "key": "item:3153",
+    "label": "Blade of The Ruined King: Mist's Edge",
+    "type": "physical",
+    "raw": 114.56449499642962,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 57.28224749821481,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: Mist's Edge",
+      "value": 57.28224749821481
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 1445.9883953079225,
+    "activation": 4,
+    "target": 0,
+    "instance": 5,
+    "cause": [
+     "item:3153"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 2.601135,
+    "key": "champion:Jinx:AA",
+    "label": "AA (minigun)",
+    "type": "physical",
+    "raw": 212.25,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 106.125,
+    "parts": [
+     {
+      "key": "champion:Jinx:AA",
+      "label": "AA (minigun)",
+      "value": 106.125
+     }
+    ],
+    "tags": [
+     "BasicAttack"
+    ],
+    "launchDistance": 500,
+    "distance": 500,
+    "hpAfter": 1339.8633953079225,
+    "activation": 5,
+    "target": 0,
+    "instance": 6,
+    "cause": [],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 2.601135,
+    "key": "item:6672",
+    "label": "Kraken Slayer: Bring It Down",
+    "type": "physical",
+    "raw": 186.60431480487236,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 93.30215740243618,
+    "parts": [
+     {
+      "key": "item:6672",
+      "label": "Kraken Slayer: Bring It Down",
+      "value": 93.30215740243618
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 1246.5612379054862,
+    "activation": 5,
+    "target": 0,
+    "instance": 6,
+    "cause": [
+     "item:6672"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 2.601135,
+    "key": "item:3124",
+    "label": "Guinsoo's Rageblade: Wrath",
+    "type": "magic",
+    "raw": 30,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.625,
+    "final": 18.75,
+    "parts": [
+     {
+      "key": "item:3124",
+      "label": "Guinsoo's Rageblade: Wrath",
+      "value": 18.75
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 1227.8112379054862,
+    "activation": 5,
+    "target": 0,
+    "instance": 6,
+    "cause": [
+     "item:3124"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 2.601135,
+    "key": "item:3153",
+    "label": "Blade of The Ruined King: Mist's Edge",
+    "type": "physical",
+    "raw": 101.21918767155458,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 50.60959383577729,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: Mist's Edge",
+      "value": 50.60959383577729
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 1177.201644069709,
+    "activation": 5,
+    "target": 0,
+    "instance": 6,
+    "cause": [
+     "item:3153"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 2.601135,
+    "key": "rune:8008",
+    "label": "Lethal Tempo",
+    "type": "physical",
+    "raw": 69.08305367647058,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 34.54152683823529,
+    "parts": [
+     {
+      "key": "rune:8008",
+      "label": "Lethal Tempo",
+      "value": 34.54152683823529
+     }
+    ],
+    "tags": [
+     "Proc",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 1142.6601172314736,
+    "activation": 5,
+    "target": 0,
+    "instance": 6,
+    "cause": [
+     "rune:8008"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 2.940725,
+    "key": "item:3124",
+    "label": "Guinsoo's Rageblade: Wrath",
+    "type": "magic",
+    "raw": 30,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.625,
+    "final": 18.75,
+    "parts": [
+     {
+      "key": "item:3124",
+      "label": "Guinsoo's Rageblade: Wrath",
+      "value": 18.75
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 1123.9101172314736,
+    "activation": 6,
+    "target": 0,
+    "instance": 8,
+    "cause": [
+     "item:3124"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 2.940725,
+    "key": "item:3153",
+    "label": "Blade of The Ruined King: Mist's Edge",
+    "type": "physical",
+    "raw": 79.98620820620316,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 39.99310410310158,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: Mist's Edge",
+      "value": 39.99310410310158
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 1083.917013128372,
+    "activation": 6,
+    "target": 0,
+    "instance": 8,
+    "cause": [
+     "item:3153"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 2.972543,
+    "key": "champion:Jinx:AA",
+    "label": "AA (minigun)",
+    "type": "physical",
+    "raw": 212.25,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 106.125,
+    "parts": [
+     {
+      "key": "champion:Jinx:AA",
+      "label": "AA (minigun)",
+      "value": 106.125
+     }
+    ],
+    "tags": [
+     "BasicAttack"
+    ],
+    "launchDistance": 500,
+    "distance": 500,
+    "hpAfter": 977.792013128372,
+    "activation": 6,
+    "target": 0,
+    "instance": 7,
+    "cause": [],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 2.972543,
+    "key": "item:3124",
+    "label": "Guinsoo's Rageblade: Wrath",
+    "type": "magic",
+    "raw": 30,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.625,
+    "final": 18.75,
+    "parts": [
+     {
+      "key": "item:3124",
+      "label": "Guinsoo's Rageblade: Wrath",
+      "value": 18.75
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 959.042013128372,
+    "activation": 6,
+    "target": 0,
+    "instance": 7,
+    "cause": [
+     "item:3124"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 2.972543,
+    "key": "item:3153",
+    "label": "Blade of The Ruined King: Mist's Edge",
+    "type": "physical",
+    "raw": 75.87419091898605,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 37.93709545949302,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: Mist's Edge",
+      "value": 37.93709545949302
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 921.1049176688789,
+    "activation": 6,
+    "target": 0,
+    "instance": 7,
+    "cause": [
+     "item:3153"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 2.972543,
+    "key": "rune:8008",
+    "label": "Lethal Tempo",
+    "type": "physical",
+    "raw": 69.08305367647058,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 34.54152683823529,
+    "parts": [
+     {
+      "key": "rune:8008",
+      "label": "Lethal Tempo",
+      "value": 34.54152683823529
+     }
+    ],
+    "tags": [
+     "Proc",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 886.5633908306436,
+    "activation": 6,
+    "target": 0,
+    "instance": 7,
+    "cause": [
+     "rune:8008"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 3.340571,
+    "key": "champion:Jinx:AA",
+    "label": "AA (minigun)",
+    "type": "physical",
+    "raw": 212.25,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 106.125,
+    "parts": [
+     {
+      "key": "champion:Jinx:AA",
+      "label": "AA (minigun)",
+      "value": 106.125
+     }
+    ],
+    "tags": [
+     "BasicAttack"
+    ],
+    "launchDistance": 500,
+    "distance": 500,
+    "hpAfter": 780.4383908306436,
+    "activation": 7,
+    "target": 0,
+    "instance": 9,
+    "cause": [],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 3.340571,
+    "key": "item:6672",
+    "label": "Kraken Slayer: Bring It Down",
+    "type": "physical",
+    "raw": 209.196478447224,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 104.598239223612,
+    "parts": [
+     {
+      "key": "item:6672",
+      "label": "Kraken Slayer: Bring It Down",
+      "value": 104.598239223612
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 675.8401516070317,
+    "activation": 7,
+    "target": 0,
+    "instance": 9,
+    "cause": [
+     "item:6672"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 3.340571,
+    "key": "item:3124",
+    "label": "Guinsoo's Rageblade: Wrath",
+    "type": "magic",
+    "raw": 30,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.625,
+    "final": 18.75,
+    "parts": [
+     {
+      "key": "item:3124",
+      "label": "Guinsoo's Rageblade: Wrath",
+      "value": 18.75
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 657.0901516070317,
+    "activation": 7,
+    "target": 0,
+    "instance": 9,
+    "cause": [
+     "item:3124"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 3.340571,
+    "key": "item:3153",
+    "label": "Blade of The Ruined King: Mist's Edge",
+    "type": "physical",
+    "raw": 62.059437358145054,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 31.029718679072527,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: Mist's Edge",
+      "value": 31.029718679072527
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 626.060432927959,
+    "activation": 7,
+    "target": 0,
+    "instance": 9,
+    "cause": [
+     "item:3153"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 3.340571,
+    "key": "rune:8008",
+    "label": "Lethal Tempo",
+    "type": "physical",
+    "raw": 69.08305367647058,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 34.54152683823529,
+    "parts": [
+     {
+      "key": "rune:8008",
+      "label": "Lethal Tempo",
+      "value": 34.54152683823529
+     }
+    ],
+    "tags": [
+     "Proc",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 591.5189060897237,
+    "activation": 7,
+    "target": 0,
+    "instance": 9,
+    "cause": [
+     "rune:8008"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   }
+  ],
+  "movement": {
+   "mode": "approach",
+   "reactionMs": 0,
+   "initial": 500,
+   "distance": 500,
+   "walked": 0,
+   "segments": [],
+   "energy": []
+  },
+  "combatStartAt": null,
+  "dps": 601.2388582401859,
+  "byType": {
+   "physical": 1833.7310939102763,
+   "magic": 174.75,
+   "true": 0
+  },
+  "targetHp": {
+   "max": 2600,
+   "left": 591.5189060897237
+  },
+  "targets": [
+   {
+    "name": "target",
+    "secondary": false,
+    "max": 2600,
+    "left": 591.5189060897237,
+    "damage": 2008.4810939102763
+   }
+  ],
+  "killedAt": null,
+  "mana": {
+   "start": 807.5,
+   "spent": 0,
+   "left": 807.5
+  },
+  "stats": {
+   "hp": 1889.75,
+   "mana": 807.5,
+   "ad": 212.25,
+   "ap": 30,
+   "attackSpeed": 2.7171874999999996
+  },
+  "bySource": [
+   {
+    "key": "champion:Jinx:AA",
+    "label": "Basic attacks",
+    "damage": 849,
+    "share": 0.4227074890444186
+   },
+   {
+    "key": "item:3153",
+    "label": "Blade of The Ruined King",
+    "damage": 530.1182752653826,
+    "share": 0.26393988814368413
+   },
+   {
+    "key": "item:6672",
+    "label": "Kraken Slayer",
+    "damage": 277.1379153750866,
+    "share": 0.1379838307740959
+   },
+   {
+    "key": "item:3124",
+    "label": "Guinsoo's Rageblade",
+    "damage": 168.75,
+    "share": 0.08401871469522454
+   },
+   {
+    "key": "rune:8008",
+    "label": "Lethal Tempo",
+    "damage": 103.62458051470588,
+    "share": 0.05159350557438458
+   },
+   {
+    "key": "rune:8017",
+    "label": "Cut Down",
+    "damage": 79.85032275510095,
+    "share": 0.03975657176819213
+   }
+  ],
+  "spans": [
+   {
+    "activation": 0,
+    "row": "AA",
+    "name": "AA (minigun)",
+    "free": 0,
+    "start": 0,
+    "distance": 500,
+    "busyEnd": 0.11614265218282435,
+    "casts": []
+   },
+   {
+    "activation": 1,
+    "row": "AA",
+    "name": "AA (minigun)",
+    "free": 0.11614265218282435,
+    "start": 0.6558721049395368,
+    "waited": "attack timer",
+    "distance": 500,
+    "busyEnd": 0.7439311569985889,
+    "casts": []
+   },
+   {
+    "activation": 2,
+    "row": "AA",
+    "name": "AA (minigun)",
+    "free": 0.7439311569985889,
+    "start": 1.1531526022200342,
+    "waited": "attack timer",
+    "distance": 500,
+    "busyEnd": 1.2303437205962773,
+    "casts": []
+   },
+   {
+    "activation": 3,
+    "row": "AA",
+    "name": "AA (minigun)",
+    "free": 1.2303437205962773,
+    "start": 1.589060516673106,
+    "waited": "attack timer",
+    "distance": 500,
+    "busyEnd": 1.657771563114236,
+    "casts": []
+   },
+   {
+    "activation": 4,
+    "row": "AA",
+    "name": "AA (minigun)",
+    "free": 1.657771563114236,
+    "start": 1.9770804026922644,
+    "waited": "attack timer",
+    "distance": 500,
+    "busyEnd": 2.043722764211728,
+    "casts": []
+   },
+   {
+    "activation": 5,
+    "row": "AA",
+    "name": "AA (minigun)",
+    "free": 2.043722764211728,
+    "start": 2.3534181658346847,
+    "waited": "attack timer",
+    "distance": 500,
+    "busyEnd": 2.419316526109135,
+    "casts": []
+   },
+   {
+    "activation": 6,
+    "row": "AA",
+    "name": "AA (minigun)",
+    "free": 2.419316526109135,
+    "start": 2.7255544607526985,
+    "waited": "attack timer",
+    "distance": 500,
+    "busyEnd": 2.790725248561784,
+    "casts": []
+   },
+   {
+    "activation": 7,
+    "row": "AA",
+    "name": "AA (minigun)",
+    "free": 2.790725248561784,
+    "start": 3.0935820628228536,
+    "waited": "attack timer",
+    "distance": 500,
+    "busyEnd": 3.1587528506319393,
+    "casts": []
+   }
+  ],
+  "buffs": [],
+  "forms": [
+   {
+    "form": "minigun",
+    "start": 0,
+    "end": 10.658753
+   }
+  ],
+  "statSamples": [
+   {
+    "t": 0,
+    "stats": {
+     "ad": 212.25,
+     "ap": 30,
+     "armor": 71.99,
+     "mr": 45.045,
+     "hp": 1889.75,
+     "attackSpeed": 1.525,
+     "abilityHaste": 0,
+     "moveSpeed": 384.8,
+     "critChance": 0,
+     "lethality": 0,
+     "magicPenFlat": 0,
+     "magicPenPercent": 0,
+     "armorPenPercent": 0,
+     "attackRange": 525
+    }
+   },
+   {
+    "t": 0.116143,
+    "stats": {
+     "ad": 212.25,
+     "ap": 30,
+     "armor": 71.99,
+     "mr": 45.045,
+     "hp": 1889.75,
+     "attackSpeed": 2.011,
+     "abilityHaste": 0,
+     "moveSpeed": 384.8,
+     "critChance": 0,
+     "lethality": 0,
+     "magicPenFlat": 0,
+     "magicPenPercent": 0,
+     "armorPenPercent": 0,
+     "attackRange": 525
+    }
+   },
+   {
+    "t": 0.743931,
+    "stats": {
+     "ad": 212.25,
+     "ap": 30,
+     "armor": 71.99,
+     "mr": 45.045,
+     "hp": 1889.75,
+     "attackSpeed": 2.294,
+     "abilityHaste": 0,
+     "moveSpeed": 384.8,
+     "critChance": 0,
+     "lethality": 0,
+     "magicPenFlat": 0,
+     "magicPenPercent": 0,
+     "armorPenPercent": 0,
+     "attackRange": 525
+    }
+   },
+   {
+    "t": 1.230344,
+    "stats": {
+     "ad": 212.25,
+     "ap": 30,
+     "armor": 71.99,
+     "mr": 45.045,
+     "hp": 1889.75,
+     "attackSpeed": 2.577,
+     "abilityHaste": 0,
+     "moveSpeed": 384.8,
+     "critChance": 0,
+     "lethality": 0,
+     "magicPenFlat": 0,
+     "magicPenPercent": 0,
+     "armorPenPercent": 0,
+     "attackRange": 525
+    }
+   },
+   {
+    "t": 1.657772,
+    "stats": {
+     "ad": 212.25,
+     "ap": 30,
+     "armor": 71.99,
+     "mr": 45.045,
+     "hp": 1889.75,
+     "attackSpeed": 2.657,
+     "abilityHaste": 0,
+     "moveSpeed": 384.8,
+     "critChance": 0,
+     "lethality": 0,
+     "magicPenFlat": 0,
+     "magicPenPercent": 0,
+     "armorPenPercent": 0,
+     "attackRange": 525
+    }
+   },
+   {
+    "t": 2.043723,
+    "stats": {
+     "ad": 212.25,
+     "ap": 30,
+     "armor": 71.99,
+     "mr": 45.045,
+     "hp": 1889.75,
+     "attackSpeed": 2.687,
+     "abilityHaste": 0,
+     "moveSpeed": 384.8,
+     "critChance": 0,
+     "lethality": 0,
+     "magicPenFlat": 0,
+     "magicPenPercent": 0,
+     "armorPenPercent": 0,
+     "attackRange": 525
+    }
+   },
+   {
+    "t": 2.419317,
+    "stats": {
+     "ad": 212.25,
+     "ap": 30,
+     "armor": 71.99,
+     "mr": 45.045,
+     "hp": 1889.75,
+     "attackSpeed": 2.717,
+     "abilityHaste": 0,
+     "moveSpeed": 384.8,
+     "critChance": 0,
+     "lethality": 0,
+     "magicPenFlat": 0,
+     "magicPenPercent": 0,
+     "armorPenPercent": 0,
+     "attackRange": 525
+    }
+   },
+   {
+    "t": 5.658753,
+    "stats": {
+     "ad": 212.25,
+     "ap": 30,
+     "armor": 71.99,
+     "mr": 45.045,
+     "hp": 1889.75,
+     "attackSpeed": 2.514,
+     "abilityHaste": 0,
+     "moveSpeed": 384.8,
+     "critChance": 0,
+     "lethality": 0,
+     "magicPenFlat": 0,
+     "magicPenPercent": 0,
+     "armorPenPercent": 0,
+     "attackRange": 525
+    }
+   },
+   {
+    "t": 7.158753,
+    "stats": {
+     "ad": 212.25,
+     "ap": 30,
+     "armor": 71.99,
+     "mr": 45.045,
+     "hp": 1889.75,
+     "attackSpeed": 2.314,
+     "abilityHaste": 0,
+     "moveSpeed": 384.8,
+     "critChance": 0,
+     "lethality": 0,
+     "magicPenFlat": 0,
+     "magicPenPercent": 0,
+     "armorPenPercent": 0,
+     "attackRange": 525
+    }
+   },
+   {
+    "t": 8.158753,
+    "stats": {
+     "ad": 212.25,
+     "ap": 30,
+     "armor": 71.99,
+     "mr": 45.045,
+     "hp": 1889.75,
+     "attackSpeed": 2.111,
+     "abilityHaste": 0,
+     "moveSpeed": 384.8,
+     "critChance": 0,
+     "lethality": 0,
+     "magicPenFlat": 0,
+     "magicPenPercent": 0,
+     "armorPenPercent": 0,
+     "attackRange": 525
+    }
+   },
+   {
+    "t": 9.158753,
+    "stats": {
+     "ad": 212.25,
+     "ap": 30,
+     "armor": 71.99,
+     "mr": 45.045,
+     "hp": 1889.75,
+     "attackSpeed": 1.931,
+     "abilityHaste": 0,
+     "moveSpeed": 384.8,
+     "critChance": 0,
+     "lethality": 0,
+     "magicPenFlat": 0,
+     "magicPenPercent": 0,
+     "armorPenPercent": 0,
+     "attackRange": 525
+    }
+   },
+   {
+    "t": 10.658753,
+    "stats": {
+     "ad": 212.25,
+     "ap": 30,
+     "armor": 71.99,
+     "mr": 45.045,
+     "hp": 1889.75,
+     "attackSpeed": 1.525,
+     "abilityHaste": 0,
+     "moveSpeed": 384.8,
+     "critChance": 0,
+     "lethality": 0,
+     "magicPenFlat": 0,
+     "magicPenPercent": 0,
+     "armorPenPercent": 0,
+     "attackRange": 525
+    }
+   }
+  ],
+  "endState": {
+   "at": 3.1587528506319393,
+   "wait": {
+    "AA": 0.3028568142610695,
+    "Q": 0,
+    "W": 0,
+    "E": 0,
+    "R": 0,
+    "item:3006": 0,
+    "item:6672": 0,
+    "item:3124": 0,
+    "item:3153": 0
+   },
+   "form": "minigun"
+  },
+  "marginal": [
+   {
+    "key": "item:3153",
+    "label": "Blade of The Ruined King",
+    "metric": "damage",
+    "without": 1282.3773402105483,
+    "delta": 726.103753699728,
+    "share": 0.36151883923691286,
+    "heal": {
+     "metric": "heal",
+     "without": 6.618334185000001,
+     "delta": 240.56275057923312,
+     "share": 0.9732247546720142
+    }
+   },
+   {
+    "key": "item:6672",
+    "label": "Kraken Slayer",
+    "metric": "damage",
+    "without": 1591.3941590219263,
+    "delta": 417.0869348883499,
+    "share": 0.20766286332142203,
+    "heal": {
+     "metric": "heal",
+     "without": 197.89703421263107,
+     "delta": 49.28405055160206,
+     "share": 0.19938439301943467
+    }
+   },
+   {
+    "key": "item:3124",
+    "label": "Guinsoo's Rageblade",
+    "metric": "damage",
+    "without": 1594.3291819368344,
+    "delta": 414.1519119734418,
+    "share": 0.2062015486375014,
+    "heal": {
+     "metric": "heal",
+     "without": 198.25659666742007,
+     "delta": 48.92448809681306,
+     "share": 0.19792974103774297
+    }
+   },
+   {
+    "key": "rune:8008",
+    "label": "Lethal Tempo",
+    "metric": "damage",
+    "without": 1908.219890448668,
+    "delta": 100.2612034616083,
+    "share": 0.049918918214167274,
+    "heal": {
+     "metric": "heal",
+     "without": 235.34127348884016,
+     "delta": 11.839811275392986,
+     "share": 0.0478993418395508
+    }
+   },
+   {
+    "key": "rune:8017",
+    "label": "Cut Down",
+    "metric": "damage",
+    "without": 1941.2054901991867,
+    "delta": 67.27560371108956,
+    "share": 0.033495761506080135,
+    "heal": {
+     "metric": "heal",
+     "without": 239.10801231890238,
+     "delta": 8.073072445330752,
+     "share": 0.03266055917276611
+    }
+   },
+   {
+    "key": "rune:5008",
+    "label": "Adaptive Force",
+    "metric": "damage",
+    "without": 1988.292564353198,
+    "delta": 20.18852955707822,
+    "share": 0.010051640325761557,
+    "heal": {
+     "metric": "heal",
+     "without": 244.75846121738377,
+     "delta": 2.4226235468493695,
+     "share": 0.009801007019449415
+    }
+   },
+   {
+    "key": "item:3006",
+    "label": "Berserker's Greaves",
+    "metric": "damage",
+    "without": 2001.5625519807804,
+    "delta": 6.918541929495831,
+    "share": 0.0034446637065556063,
+    "heal": {
+     "metric": "heal",
+     "without": 246.90609034269366,
+     "delta": 0.27499442153947057,
+     "share": 0.0011125221082420866
+    }
+   },
+   {
+    "key": "rune:5005",
+    "label": "Attack Speed",
+    "metric": "damage",
+    "without": 2006.1749132671107,
+    "delta": 2.3061806431656486,
+    "share": 0.0011482212355187205,
+    "heal": {
+     "metric": "heal",
+     "without": 247.0777066670533,
+     "delta": 0.10337809717983834,
+     "share": 0.0004182281879636651
+    }
+   },
+   {
+    "key": "rune:9104",
+    "label": "Legend: Alacrity",
+    "metric": "damage",
+    "without": 2007.7892397173264,
+    "delta": 0.6918541929500068,
+    "share": 0.00034446637065577157,
+    "heal": {
+     "metric": "heal",
+     "without": 247.1489492060791,
+     "delta": 0.0321355581540436,
+     "share": 0.00013000816055441788
+    }
+   },
+   {
+    "key": "rune:5001",
+    "label": "Health Scaling",
+    "metric": "damage",
+    "without": 2008.4810939102763,
+    "delta": 0,
+    "share": 0,
+    "heal": {
+     "metric": "heal",
+     "without": 247.18108476423313,
+     "delta": 0,
+     "share": 0
+    }
+   }
+  ],
+  "totalHeal": 247.18108476423313,
+  "hps": 73.99366298882231,
+  "healBySource": [
+   {
+    "key": "item:3153",
+    "label": "Blade of The Ruined King",
+    "heal": 241.01773126923317,
+    "share": 0.9750654322887259,
+    "via": [
+     "life steal"
+    ],
+    "effective": 0
+   },
+   {
+    "key": "vamp:regen",
+    "label": "Base health regen",
+    "heal": 6.163353495000001,
+    "share": 0.02493456771127429,
+    "via": [
+     "regen"
+    ],
+    "effective": 0
+   }
+  ],
+  "heals": [
+   {
+    "t": 0.297961,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 13.753799999999998,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 13.753799999999998,
+      "via": "life steal"
+     }
+    ],
+    "activation": 0
+   },
+   {
+    "t": 0.297961,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 2.4299999999999997,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 2.4299999999999997,
+      "via": "life steal"
+     }
+    ],
+    "activation": 0
+   },
+   {
+    "t": 0.297961,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 11.793600000000001,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 11.793600000000001,
+      "via": "life steal"
+     }
+    ],
+    "activation": 0
+   },
+   {
+    "t": 0.925749,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 13.753799999999998,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 13.753799999999998,
+      "via": "life steal"
+     }
+    ],
+    "activation": 1
+   },
+   {
+    "t": 0.925749,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 2.4299999999999997,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 2.4299999999999997,
+      "via": "life steal"
+     }
+    ],
+    "activation": 1
+   },
+   {
+    "t": 0.925749,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 10.736054280000001,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 10.736054280000001,
+      "via": "life steal"
+     }
+    ],
+    "activation": 1
+   },
+   {
+    "t": 1.1531526022200342,
+    "from": 0,
+    "key": "vamp:regen",
+    "label": "Health regen",
+    "kind": "regen",
+    "final": 2.127566551095963,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "vamp:regen",
+      "label": "Base health regen",
+      "value": 2.127566551095963,
+      "via": "regen"
+     }
+    ],
+    "activation": 2
+   },
+   {
+    "t": 1.412162,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 13.753799999999998,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 13.753799999999998,
+      "via": "life steal"
+     }
+    ],
+    "activation": 2
+   },
+   {
+    "t": 1.412162,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 10.269182429875384,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 10.269182429875384,
+      "via": "life steal"
+     }
+    ],
+    "activation": 2
+   },
+   {
+    "t": 1.412162,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 2.4299999999999997,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 2.4299999999999997,
+      "via": "life steal"
+     }
+    ],
+    "activation": 2
+   },
+   {
+    "t": 1.412162,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 9.718483788216,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 9.718483788216,
+      "via": "life steal"
+     }
+    ],
+    "activation": 2
+   },
+   {
+    "t": 1.83959,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 13.753799999999998,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 13.753799999999998,
+      "via": "life steal"
+     }
+    ],
+    "activation": 3
+   },
+   {
+    "t": 1.83959,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 2.4299999999999997,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 2.4299999999999997,
+      "via": "life steal"
+     }
+    ],
+    "activation": 3
+   },
+   {
+    "t": 1.83959,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 8.351202365172146,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 8.351202365172146,
+      "via": "life steal"
+     }
+    ],
+    "activation": 3
+   },
+   {
+    "t": 2.225541,
+    "from": 1.1531526022200342,
+    "key": "vamp:regen",
+    "label": "Health regen",
+    "kind": "regen",
+    "final": 1.9785565939040373,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "vamp:regen",
+      "label": "Base health regen",
+      "value": 1.9785565939040373,
+      "via": "regen"
+     }
+    ],
+    "activation": 5
+   },
+   {
+    "t": 2.225541,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 13.753799999999998,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 13.753799999999998,
+      "via": "life steal"
+     }
+    ],
+    "activation": 4
+   },
+   {
+    "t": 2.225541,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 2.2500000000000004,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 2.2500000000000004,
+      "via": "life steal"
+     }
+    ],
+    "activation": 4
+   },
+   {
+    "t": 2.225541,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 6.873869699785777,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 6.873869699785777,
+      "via": "life steal"
+     }
+    ],
+    "activation": 4
+   },
+   {
+    "t": 2.601135,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 12.735,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 12.735,
+      "via": "life steal"
+     }
+    ],
+    "activation": 5
+   },
+   {
+    "t": 2.601135,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 11.196258888292341,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 11.196258888292341,
+      "via": "life steal"
+     }
+    ],
+    "activation": 5
+   },
+   {
+    "t": 2.601135,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 2.2500000000000004,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 2.2500000000000004,
+      "via": "life steal"
+     }
+    ],
+    "activation": 5
+   },
+   {
+    "t": 2.601135,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 6.073151260293274,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 6.073151260293274,
+      "via": "life steal"
+     }
+    ],
+    "activation": 5
+   },
+   {
+    "t": 2.601135,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 4.144983220588235,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 4.144983220588235,
+      "via": "life steal"
+     }
+    ],
+    "activation": 5
+   },
+   {
+    "t": 2.940725,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 2.2500000000000004,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 2.2500000000000004,
+      "via": "life steal"
+     }
+    ],
+    "activation": 6
+   },
+   {
+    "t": 2.940725,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 4.79917249237219,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 4.79917249237219,
+      "via": "life steal"
+     }
+    ],
+    "activation": 6
+   },
+   {
+    "t": 2.972543,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 12.735,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 12.735,
+      "via": "life steal"
+     }
+    ],
+    "activation": 6
+   },
+   {
+    "t": 2.972543,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 2.2500000000000004,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 2.2500000000000004,
+      "via": "life steal"
+     }
+    ],
+    "activation": 6
+   },
+   {
+    "t": 2.972543,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 4.552451455139162,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 4.552451455139162,
+      "via": "life steal"
+     }
+    ],
+    "activation": 6
+   },
+   {
+    "t": 2.972543,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 4.144983220588235,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 4.144983220588235,
+      "via": "life steal"
+     }
+    ],
+    "activation": 6
+   },
+   {
+    "t": 3.243931,
+    "from": 2.225541,
+    "key": "vamp:regen",
+    "label": "Health regen",
+    "kind": "regen",
+    "final": 1.87892955,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "vamp:regen",
+      "label": "Base health regen",
+      "value": 1.87892955,
+      "via": "regen"
+     }
+    ],
+    "activation": -1
+   },
+   {
+    "t": 3.340571,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 12.735,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 12.735,
+      "via": "life steal"
+     }
+    ],
+    "activation": 7
+   },
+   {
+    "t": 3.340571,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 12.55178870683344,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 12.55178870683344,
+      "via": "life steal"
+     }
+    ],
+    "activation": 7
+   },
+   {
+    "t": 3.340571,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 2.2500000000000004,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 2.2500000000000004,
+      "via": "life steal"
+     }
+    ],
+    "activation": 7
+   },
+   {
+    "t": 3.340571,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 3.723566241488703,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 3.723566241488703,
+      "via": "life steal"
+     }
+    ],
+    "activation": 7
+   },
+   {
+    "t": 3.340571,
+    "key": "vamp:lifeSteal",
+    "label": "Life steal",
+    "kind": "lifeSteal",
+    "final": 4.144983220588235,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: life steal",
+      "value": 4.144983220588235,
+      "via": "life steal"
+     }
+    ],
+    "activation": 7
+   },
+   {
+    "t": 3.340571,
+    "from": 3.243931,
+    "key": "vamp:regen",
+    "label": "Health regen",
+    "kind": "regen",
+    "final": 0.1783008000000005,
+    "effective": 0,
+    "parts": [
+     {
+      "key": "vamp:regen",
+      "label": "Base health regen",
+      "value": 0.1783008000000005,
+      "via": "regen"
+     }
+    ],
+    "activation": -1
+   }
+  ],
+  "self": {
+   "startHp": 1889.8,
+   "minHp": 1889.75,
+   "endHp": 1889.8,
+   "diedAt": null,
+   "damageTaken": 0,
+   "absorbed": 0,
+   "struck": 0,
+   "redirected": 0,
+   "attackReduced": 0,
+   "effectiveHeal": 0,
+   "overheal": 247.18108476423313,
+   "shieldsGiven": 0,
+   "shieldBySource": [],
+   "multipliers": {
+    "selfHeal": 1,
+    "selfShield": 1,
+    "allyHeal": 1,
+    "allyShield": 1
+   }
+  },
+  "ally": {
+   "heal": 0,
+   "shield": 0,
+   "hps": 0,
+   "bySource": [],
+   "effects": []
+  },
+  "shields": [],
+  "hpSamples": [
+   {
+    "t": 0,
+    "hp": 1889.8,
+    "max": 1889.8,
+    "shield": 0
+   }
+  ],
+  "damages": [
+   {
+    "t": 0.297961,
+    "key": "champion:Jinx:AA",
+    "label": "AA (minigun)",
+    "type": "physical",
+    "raw": 212.25,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 114.615,
+    "parts": [
+     {
+      "key": "champion:Jinx:AA",
+      "label": "AA (minigun)",
+      "value": 106.125
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 8.49
+     }
+    ],
+    "tags": [
+     "BasicAttack"
+    ],
+    "launchDistance": 500,
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 500,
+    "hpAfter": 2485.385,
+    "activation": 0,
+    "target": 0,
+    "instance": 1,
+    "cause": [],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 0.297961,
+    "key": "item:3124",
+    "label": "Guinsoo's Rageblade: Wrath",
+    "type": "magic",
+    "raw": 30,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.625,
+    "final": 20.25,
+    "parts": [
+     {
+      "key": "item:3124",
+      "label": "Guinsoo's Rageblade: Wrath",
+      "value": 18.75
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 1.5
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 500,
+    "hpAfter": 2465.135,
+    "activation": 0,
+    "target": 0,
+    "instance": 1,
+    "cause": [
+     "item:3124"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 0.297961,
+    "key": "item:3153",
+    "label": "Blade of The Ruined King: Mist's Edge",
+    "type": "physical",
+    "raw": 182.00000000000003,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 98.28000000000002,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: Mist's Edge",
+      "value": 91.00000000000001
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 7.280000000000001
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 500,
+    "hpAfter": 2366.855,
+    "activation": 0,
+    "target": 0,
+    "instance": 1,
+    "cause": [
+     "item:3153"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 0.925749,
+    "key": "champion:Jinx:AA",
+    "label": "AA (minigun)",
+    "type": "physical",
+    "raw": 212.25,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 114.615,
+    "parts": [
+     {
+      "key": "champion:Jinx:AA",
+      "label": "AA (minigun)",
+      "value": 106.125
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 8.49
+     }
+    ],
+    "tags": [
+     "BasicAttack"
+    ],
+    "launchDistance": 500,
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 500,
+    "hpAfter": 2252.24,
+    "activation": 1,
+    "target": 0,
+    "instance": 2,
+    "cause": [],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 0.925749,
+    "key": "item:3124",
+    "label": "Guinsoo's Rageblade: Wrath",
+    "type": "magic",
+    "raw": 30,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.625,
+    "final": 20.25,
+    "parts": [
+     {
+      "key": "item:3124",
+      "label": "Guinsoo's Rageblade: Wrath",
+      "value": 18.75
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 1.5
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 500,
+    "hpAfter": 2231.99,
+    "activation": 1,
+    "target": 0,
+    "instance": 2,
+    "cause": [
+     "item:3124"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 0.925749,
+    "key": "item:3153",
+    "label": "Blade of The Ruined King: Mist's Edge",
+    "type": "physical",
+    "raw": 165.67985000000002,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 89.46711900000001,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: Mist's Edge",
+      "value": 82.83992500000001
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 6.627194000000001
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 500,
+    "hpAfter": 2142.522881,
+    "activation": 1,
+    "target": 0,
+    "instance": 2,
+    "cause": [
+     "item:3153"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 1.412162,
+    "key": "champion:Jinx:AA",
+    "label": "AA (minigun)",
+    "type": "physical",
+    "raw": 212.25,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 114.615,
+    "parts": [
+     {
+      "key": "champion:Jinx:AA",
+      "label": "AA (minigun)",
+      "value": 106.125
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 8.49
+     }
+    ],
+    "tags": [
+     "BasicAttack"
+    ],
+    "launchDistance": 500,
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 500,
+    "hpAfter": 2027.907881,
+    "activation": 2,
+    "target": 0,
+    "instance": 3,
+    "cause": [],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 1.412162,
+    "key": "item:6672",
+    "label": "Kraken Slayer: Bring It Down",
+    "type": "physical",
+    "raw": 158.47503749807692,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 85.57652024896153,
+    "parts": [
+     {
+      "key": "item:6672",
+      "label": "Kraken Slayer: Bring It Down",
+      "value": 79.23751874903846
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 6.339001499923077
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 500,
+    "hpAfter": 1942.3313607510386,
+    "activation": 2,
+    "target": 0,
+    "instance": 3,
+    "cause": [
+     "item:6672"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 1.412162,
+    "key": "item:3124",
+    "label": "Guinsoo's Rageblade: Wrath",
+    "type": "magic",
+    "raw": 30,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.625,
+    "final": 20.25,
+    "parts": [
+     {
+      "key": "item:3124",
+      "label": "Guinsoo's Rageblade: Wrath",
+      "value": 18.75
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 1.5
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 500,
+    "hpAfter": 1922.0813607510386,
+    "activation": 2,
+    "target": 0,
+    "instance": 3,
+    "cause": [
+     "item:3124"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 1.412162,
+    "key": "item:3153",
+    "label": "Blade of The Ruined King: Mist's Edge",
+    "type": "physical",
+    "raw": 149.97660167,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 80.9873649018,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: Mist's Edge",
+      "value": 74.988300835
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 5.999064066800001
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 500,
+    "hpAfter": 1841.0939958492386,
+    "activation": 2,
+    "target": 0,
+    "instance": 3,
+    "cause": [
+     "item:3153"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 1.83959,
+    "key": "champion:Jinx:AA",
+    "label": "AA (minigun)",
+    "type": "physical",
+    "raw": 212.25,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 114.615,
+    "parts": [
+     {
+      "key": "champion:Jinx:AA",
+      "label": "AA (minigun)",
+      "value": 106.125
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 8.49
+     }
+    ],
+    "tags": [
+     "BasicAttack"
+    ],
+    "launchDistance": 500,
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 500,
+    "hpAfter": 1726.4789958492383,
+    "activation": 3,
+    "target": 0,
+    "instance": 4,
+    "cause": [],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 1.83959,
+    "key": "item:3124",
+    "label": "Guinsoo's Rageblade: Wrath",
+    "type": "magic",
+    "raw": 30,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.625,
+    "final": 20.25,
+    "parts": [
+     {
+      "key": "item:3124",
+      "label": "Guinsoo's Rageblade: Wrath",
+      "value": 18.75
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 1.5
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 500,
+    "hpAfter": 1706.2289958492383,
+    "activation": 3,
+    "target": 0,
+    "instance": 4,
+    "cause": [
+     "item:3124"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 1.83959,
+    "key": "item:3153",
+    "label": "Blade of The Ruined King: Mist's Edge",
+    "type": "physical",
+    "raw": 128.8765797094467,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 69.59335304310122,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: Mist's Edge",
+      "value": 64.43828985472335
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 5.155063188377868
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 500,
+    "hpAfter": 1636.6356428061372,
+    "activation": 3,
+    "target": 0,
+    "instance": 4,
+    "cause": [
+     "item:3153"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 2.225541,
+    "key": "champion:Jinx:AA",
+    "label": "AA (minigun)",
+    "type": "physical",
+    "raw": 212.25,
+    "dealtMult": 1.08,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 114.615,
+    "parts": [
+     {
+      "key": "champion:Jinx:AA",
+      "label": "AA (minigun)",
+      "value": 106.125
+     },
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 8.49
+     }
+    ],
+    "tags": [
+     "BasicAttack"
+    ],
+    "launchDistance": 500,
+    "amplifiers": [
+     {
+      "key": "rune:8017",
+      "label": "Cut Down",
+      "value": 0.08,
+      "bucket": "additive"
+     }
+    ],
+    "distance": 500,
+    "hpAfter": 1522.0206428061372,
+    "activation": 4,
+    "target": 0,
+    "instance": 5,
+    "cause": [],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 2.225541,
+    "key": "item:3124",
+    "label": "Guinsoo's Rageblade: Wrath",
+    "type": "magic",
+    "raw": 30,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.625,
+    "final": 18.75,
+    "parts": [
+     {
+      "key": "item:3124",
+      "label": "Guinsoo's Rageblade: Wrath",
+      "value": 18.75
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 1503.2706428061372,
+    "activation": 4,
+    "target": 0,
+    "instance": 5,
+    "cause": [
+     "item:3124"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 2.225541,
+    "key": "item:3153",
+    "label": "Blade of The Ruined King: Mist's Edge",
+    "type": "physical",
+    "raw": 114.56449499642962,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 57.28224749821481,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: Mist's Edge",
+      "value": 57.28224749821481
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 1445.9883953079225,
+    "activation": 4,
+    "target": 0,
+    "instance": 5,
+    "cause": [
+     "item:3153"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 2.601135,
+    "key": "champion:Jinx:AA",
+    "label": "AA (minigun)",
+    "type": "physical",
+    "raw": 212.25,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 106.125,
+    "parts": [
+     {
+      "key": "champion:Jinx:AA",
+      "label": "AA (minigun)",
+      "value": 106.125
+     }
+    ],
+    "tags": [
+     "BasicAttack"
+    ],
+    "launchDistance": 500,
+    "distance": 500,
+    "hpAfter": 1339.8633953079225,
+    "activation": 5,
+    "target": 0,
+    "instance": 6,
+    "cause": [],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 2.601135,
+    "key": "item:6672",
+    "label": "Kraken Slayer: Bring It Down",
+    "type": "physical",
+    "raw": 186.60431480487236,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 93.30215740243618,
+    "parts": [
+     {
+      "key": "item:6672",
+      "label": "Kraken Slayer: Bring It Down",
+      "value": 93.30215740243618
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 1246.5612379054862,
+    "activation": 5,
+    "target": 0,
+    "instance": 6,
+    "cause": [
+     "item:6672"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 2.601135,
+    "key": "item:3124",
+    "label": "Guinsoo's Rageblade: Wrath",
+    "type": "magic",
+    "raw": 30,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.625,
+    "final": 18.75,
+    "parts": [
+     {
+      "key": "item:3124",
+      "label": "Guinsoo's Rageblade: Wrath",
+      "value": 18.75
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 1227.8112379054862,
+    "activation": 5,
+    "target": 0,
+    "instance": 6,
+    "cause": [
+     "item:3124"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 2.601135,
+    "key": "item:3153",
+    "label": "Blade of The Ruined King: Mist's Edge",
+    "type": "physical",
+    "raw": 101.21918767155458,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 50.60959383577729,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: Mist's Edge",
+      "value": 50.60959383577729
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 1177.201644069709,
+    "activation": 5,
+    "target": 0,
+    "instance": 6,
+    "cause": [
+     "item:3153"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 2.601135,
+    "key": "rune:8008",
+    "label": "Lethal Tempo",
+    "type": "physical",
+    "raw": 69.08305367647058,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 34.54152683823529,
+    "parts": [
+     {
+      "key": "rune:8008",
+      "label": "Lethal Tempo",
+      "value": 34.54152683823529
+     }
+    ],
+    "tags": [
+     "Proc",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 1142.6601172314736,
+    "activation": 5,
+    "target": 0,
+    "instance": 6,
+    "cause": [
+     "rune:8008"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 2.940725,
+    "key": "item:3124",
+    "label": "Guinsoo's Rageblade: Wrath",
+    "type": "magic",
+    "raw": 30,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.625,
+    "final": 18.75,
+    "parts": [
+     {
+      "key": "item:3124",
+      "label": "Guinsoo's Rageblade: Wrath",
+      "value": 18.75
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 1123.9101172314736,
+    "activation": 6,
+    "target": 0,
+    "instance": 8,
+    "cause": [
+     "item:3124"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 2.940725,
+    "key": "item:3153",
+    "label": "Blade of The Ruined King: Mist's Edge",
+    "type": "physical",
+    "raw": 79.98620820620316,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 39.99310410310158,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: Mist's Edge",
+      "value": 39.99310410310158
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 1083.917013128372,
+    "activation": 6,
+    "target": 0,
+    "instance": 8,
+    "cause": [
+     "item:3153"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 2.972543,
+    "key": "champion:Jinx:AA",
+    "label": "AA (minigun)",
+    "type": "physical",
+    "raw": 212.25,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 106.125,
+    "parts": [
+     {
+      "key": "champion:Jinx:AA",
+      "label": "AA (minigun)",
+      "value": 106.125
+     }
+    ],
+    "tags": [
+     "BasicAttack"
+    ],
+    "launchDistance": 500,
+    "distance": 500,
+    "hpAfter": 977.792013128372,
+    "activation": 6,
+    "target": 0,
+    "instance": 7,
+    "cause": [],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 2.972543,
+    "key": "item:3124",
+    "label": "Guinsoo's Rageblade: Wrath",
+    "type": "magic",
+    "raw": 30,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.625,
+    "final": 18.75,
+    "parts": [
+     {
+      "key": "item:3124",
+      "label": "Guinsoo's Rageblade: Wrath",
+      "value": 18.75
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 959.042013128372,
+    "activation": 6,
+    "target": 0,
+    "instance": 7,
+    "cause": [
+     "item:3124"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 2.972543,
+    "key": "item:3153",
+    "label": "Blade of The Ruined King: Mist's Edge",
+    "type": "physical",
+    "raw": 75.87419091898605,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 37.93709545949302,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: Mist's Edge",
+      "value": 37.93709545949302
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 921.1049176688789,
+    "activation": 6,
+    "target": 0,
+    "instance": 7,
+    "cause": [
+     "item:3153"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 2.972543,
+    "key": "rune:8008",
+    "label": "Lethal Tempo",
+    "type": "physical",
+    "raw": 69.08305367647058,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 34.54152683823529,
+    "parts": [
+     {
+      "key": "rune:8008",
+      "label": "Lethal Tempo",
+      "value": 34.54152683823529
+     }
+    ],
+    "tags": [
+     "Proc",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 886.5633908306436,
+    "activation": 6,
+    "target": 0,
+    "instance": 7,
+    "cause": [
+     "rune:8008"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 3.340571,
+    "key": "champion:Jinx:AA",
+    "label": "AA (minigun)",
+    "type": "physical",
+    "raw": 212.25,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 106.125,
+    "parts": [
+     {
+      "key": "champion:Jinx:AA",
+      "label": "AA (minigun)",
+      "value": 106.125
+     }
+    ],
+    "tags": [
+     "BasicAttack"
+    ],
+    "launchDistance": 500,
+    "distance": 500,
+    "hpAfter": 780.4383908306436,
+    "activation": 7,
+    "target": 0,
+    "instance": 9,
+    "cause": [],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 3.340571,
+    "key": "item:6672",
+    "label": "Kraken Slayer: Bring It Down",
+    "type": "physical",
+    "raw": 209.196478447224,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 104.598239223612,
+    "parts": [
+     {
+      "key": "item:6672",
+      "label": "Kraken Slayer: Bring It Down",
+      "value": 104.598239223612
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 675.8401516070317,
+    "activation": 7,
+    "target": 0,
+    "instance": 9,
+    "cause": [
+     "item:6672"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 3.340571,
+    "key": "item:3124",
+    "label": "Guinsoo's Rageblade: Wrath",
+    "type": "magic",
+    "raw": 30,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.625,
+    "final": 18.75,
+    "parts": [
+     {
+      "key": "item:3124",
+      "label": "Guinsoo's Rageblade: Wrath",
+      "value": 18.75
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 657.0901516070317,
+    "activation": 7,
+    "target": 0,
+    "instance": 9,
+    "cause": [
+     "item:3124"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 3.340571,
+    "key": "item:3153",
+    "label": "Blade of The Ruined King: Mist's Edge",
+    "type": "physical",
+    "raw": 62.059437358145054,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 31.029718679072527,
+    "parts": [
+     {
+      "key": "item:3153",
+      "label": "Blade of The Ruined King: Mist's Edge",
+      "value": 31.029718679072527
+     }
+    ],
+    "tags": [
+     "Proc",
+     "Item",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 626.060432927959,
+    "activation": 7,
+    "target": 0,
+    "instance": 9,
+    "cause": [
+     "item:3153"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   },
+   {
+    "t": 3.340571,
+    "key": "rune:8008",
+    "label": "Lethal Tempo",
+    "type": "physical",
+    "raw": 69.08305367647058,
+    "dealtMult": 1,
+    "receivedMult": 1,
+    "resistMult": 0.5,
+    "final": 34.54152683823529,
+    "parts": [
+     {
+      "key": "rune:8008",
+      "label": "Lethal Tempo",
+      "value": 34.54152683823529
+     }
+    ],
+    "tags": [
+     "Proc",
+     "OnHit"
+    ],
+    "distance": 500,
+    "hpAfter": 591.5189060897237,
+    "activation": 7,
+    "target": 0,
+    "instance": 9,
+    "cause": [
+     "rune:8008"
+    ],
+    "targetArmor": 100,
+    "targetMr": 60
+   }
+  ],
+  "log": [
+   {
+    "t": 0,
+    "kind": "action",
+    "text": "AA (minigun)",
+    "activation": 0
+   },
+   {
+    "t": 0.116143,
+    "kind": "stack",
+    "text": "Kraken Slayer: 1/3",
+    "activation": 0,
+    "source": "item:6672"
+   },
+   {
+    "t": 0.116143,
+    "kind": "proc",
+    "text": "Guinsoo's Rageblade: Seething Strike",
+    "activation": 0,
+    "source": "item:3124",
+    "quiet": true
+   },
+   {
+    "t": 0.116143,
+    "kind": "stack",
+    "text": "Seething Strike: 1/4",
+    "activation": 0,
+    "source": "item:3124"
+   },
+   {
+    "t": 0.116143,
+    "kind": "proc",
+    "text": "Lethal Tempo (stack)",
+    "activation": 0,
+    "source": "rune:8008",
+    "quiet": true
+   },
+   {
+    "t": 0.116143,
+    "kind": "stack",
+    "text": "Lethal Tempo: 1/6",
+    "activation": 0,
+    "source": "rune:8008"
+   },
+   {
+    "t": 0.297961,
+    "kind": "damage",
+    "text": "AA (minigun)",
+    "activation": 0,
+    "damage": {
+     "t": 0.297961,
+     "key": "champion:Jinx:AA",
+     "label": "AA (minigun)",
+     "type": "physical",
+     "raw": 212.25,
+     "dealtMult": 1.08,
+     "receivedMult": 1,
+     "resistMult": 0.5,
+     "final": 114.615,
+     "parts": [
+      {
+       "key": "champion:Jinx:AA",
+       "label": "AA (minigun)",
+       "value": 106.125
+      },
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 8.49
+      }
+     ],
+     "tags": [
+      "BasicAttack"
+     ],
+     "launchDistance": 500,
+     "amplifiers": [
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 0.08,
+       "bucket": "additive"
+      }
+     ],
+     "distance": 500,
+     "hpAfter": 2485.385,
+     "activation": 0,
+     "target": 0,
+     "instance": 1,
+     "cause": [],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 0.297961,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 0,
+    "source": "vamp:lifeSteal",
+    "amount": 13.753799999999998
+   },
+   {
+    "t": 0.297961,
+    "kind": "proc",
+    "text": "Guinsoo's Rageblade: Wrath",
+    "activation": 0,
+    "source": "item:3124",
+    "quiet": true
+   },
+   {
+    "t": 0.297961,
+    "kind": "damage",
+    "text": "Guinsoo's Rageblade: Wrath",
+    "activation": 0,
+    "damage": {
+     "t": 0.297961,
+     "key": "item:3124",
+     "label": "Guinsoo's Rageblade: Wrath",
+     "type": "magic",
+     "raw": 30,
+     "dealtMult": 1.08,
+     "receivedMult": 1,
+     "resistMult": 0.625,
+     "final": 20.25,
+     "parts": [
+      {
+       "key": "item:3124",
+       "label": "Guinsoo's Rageblade: Wrath",
+       "value": 18.75
+      },
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 1.5
+      }
+     ],
+     "tags": [
+      "Proc",
+      "Item",
+      "OnHit"
+     ],
+     "amplifiers": [
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 0.08,
+       "bucket": "additive"
+      }
+     ],
+     "distance": 500,
+     "hpAfter": 2465.135,
+     "activation": 0,
+     "target": 0,
+     "instance": 1,
+     "cause": [
+      "item:3124"
+     ],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 0.297961,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 0,
+    "source": "vamp:lifeSteal",
+    "amount": 2.4299999999999997
+   },
+   {
+    "t": 0.297961,
+    "kind": "proc",
+    "text": "Blade of The Ruined King: Mist's Edge",
+    "activation": 0,
+    "source": "item:3153",
+    "quiet": true
+   },
+   {
+    "t": 0.297961,
+    "kind": "damage",
+    "text": "Blade of The Ruined King: Mist's Edge",
+    "activation": 0,
+    "damage": {
+     "t": 0.297961,
+     "key": "item:3153",
+     "label": "Blade of The Ruined King: Mist's Edge",
+     "type": "physical",
+     "raw": 182.00000000000003,
+     "dealtMult": 1.08,
+     "receivedMult": 1,
+     "resistMult": 0.5,
+     "final": 98.28000000000002,
+     "parts": [
+      {
+       "key": "item:3153",
+       "label": "Blade of The Ruined King: Mist's Edge",
+       "value": 91.00000000000001
+      },
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 7.280000000000001
+      }
+     ],
+     "tags": [
+      "Proc",
+      "Item",
+      "OnHit"
+     ],
+     "amplifiers": [
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 0.08,
+       "bucket": "additive"
+      }
+     ],
+     "distance": 500,
+     "hpAfter": 2366.855,
+     "activation": 0,
+     "target": 0,
+     "instance": 1,
+     "cause": [
+      "item:3153"
+     ],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 0.297961,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 0,
+    "source": "vamp:lifeSteal",
+    "amount": 11.793600000000001
+   },
+   {
+    "t": 0.6558721049395368,
+    "kind": "action",
+    "text": "AA (minigun)",
+    "activation": 1
+   },
+   {
+    "t": 0.743931,
+    "kind": "stack",
+    "text": "Kraken Slayer: 2/3",
+    "activation": 1,
+    "source": "item:6672"
+   },
+   {
+    "t": 0.743931,
+    "kind": "proc",
+    "text": "Guinsoo's Rageblade: Seething Strike",
+    "activation": 1,
+    "source": "item:3124",
+    "quiet": true
+   },
+   {
+    "t": 0.743931,
+    "kind": "stack",
+    "text": "Seething Strike: 2/4",
+    "activation": 1,
+    "source": "item:3124"
+   },
+   {
+    "t": 0.743931,
+    "kind": "proc",
+    "text": "Lethal Tempo (stack)",
+    "activation": 1,
+    "source": "rune:8008",
+    "quiet": true
+   },
+   {
+    "t": 0.743931,
+    "kind": "stack",
+    "text": "Lethal Tempo: 2/6",
+    "activation": 1,
+    "source": "rune:8008"
+   },
+   {
+    "t": 0.925749,
+    "kind": "damage",
+    "text": "AA (minigun)",
+    "activation": 1,
+    "damage": {
+     "t": 0.925749,
+     "key": "champion:Jinx:AA",
+     "label": "AA (minigun)",
+     "type": "physical",
+     "raw": 212.25,
+     "dealtMult": 1.08,
+     "receivedMult": 1,
+     "resistMult": 0.5,
+     "final": 114.615,
+     "parts": [
+      {
+       "key": "champion:Jinx:AA",
+       "label": "AA (minigun)",
+       "value": 106.125
+      },
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 8.49
+      }
+     ],
+     "tags": [
+      "BasicAttack"
+     ],
+     "launchDistance": 500,
+     "amplifiers": [
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 0.08,
+       "bucket": "additive"
+      }
+     ],
+     "distance": 500,
+     "hpAfter": 2252.24,
+     "activation": 1,
+     "target": 0,
+     "instance": 2,
+     "cause": [],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 0.925749,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 1,
+    "source": "vamp:lifeSteal",
+    "amount": 13.753799999999998
+   },
+   {
+    "t": 0.925749,
+    "kind": "proc",
+    "text": "Guinsoo's Rageblade: Wrath",
+    "activation": 1,
+    "source": "item:3124",
+    "quiet": true
+   },
+   {
+    "t": 0.925749,
+    "kind": "damage",
+    "text": "Guinsoo's Rageblade: Wrath",
+    "activation": 1,
+    "damage": {
+     "t": 0.925749,
+     "key": "item:3124",
+     "label": "Guinsoo's Rageblade: Wrath",
+     "type": "magic",
+     "raw": 30,
+     "dealtMult": 1.08,
+     "receivedMult": 1,
+     "resistMult": 0.625,
+     "final": 20.25,
+     "parts": [
+      {
+       "key": "item:3124",
+       "label": "Guinsoo's Rageblade: Wrath",
+       "value": 18.75
+      },
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 1.5
+      }
+     ],
+     "tags": [
+      "Proc",
+      "Item",
+      "OnHit"
+     ],
+     "amplifiers": [
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 0.08,
+       "bucket": "additive"
+      }
+     ],
+     "distance": 500,
+     "hpAfter": 2231.99,
+     "activation": 1,
+     "target": 0,
+     "instance": 2,
+     "cause": [
+      "item:3124"
+     ],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 0.925749,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 1,
+    "source": "vamp:lifeSteal",
+    "amount": 2.4299999999999997
+   },
+   {
+    "t": 0.925749,
+    "kind": "proc",
+    "text": "Blade of The Ruined King: Mist's Edge",
+    "activation": 1,
+    "source": "item:3153",
+    "quiet": true
+   },
+   {
+    "t": 0.925749,
+    "kind": "damage",
+    "text": "Blade of The Ruined King: Mist's Edge",
+    "activation": 1,
+    "damage": {
+     "t": 0.925749,
+     "key": "item:3153",
+     "label": "Blade of The Ruined King: Mist's Edge",
+     "type": "physical",
+     "raw": 165.67985000000002,
+     "dealtMult": 1.08,
+     "receivedMult": 1,
+     "resistMult": 0.5,
+     "final": 89.46711900000001,
+     "parts": [
+      {
+       "key": "item:3153",
+       "label": "Blade of The Ruined King: Mist's Edge",
+       "value": 82.83992500000001
+      },
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 6.627194000000001
+      }
+     ],
+     "tags": [
+      "Proc",
+      "Item",
+      "OnHit"
+     ],
+     "amplifiers": [
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 0.08,
+       "bucket": "additive"
+      }
+     ],
+     "distance": 500,
+     "hpAfter": 2142.522881,
+     "activation": 1,
+     "target": 0,
+     "instance": 2,
+     "cause": [
+      "item:3153"
+     ],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 0.925749,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 1,
+    "source": "vamp:lifeSteal",
+    "amount": 10.736054280000001
+   },
+   {
+    "t": 1.1531526022200342,
+    "kind": "heal",
+    "text": "Health regen",
+    "activation": 2,
+    "source": "vamp:regen",
+    "amount": 2.127566551095963
+   },
+   {
+    "t": 1.1531526022200342,
+    "kind": "action",
+    "text": "AA (minigun)",
+    "activation": 2
+   },
+   {
+    "t": 1.230344,
+    "kind": "proc",
+    "text": "Kraken Slayer: Bring It Down (count)",
+    "activation": 2,
+    "source": "item:6672"
+   },
+   {
+    "t": 1.230344,
+    "kind": "proc",
+    "text": "Guinsoo's Rageblade: Seething Strike",
+    "activation": 2,
+    "source": "item:3124",
+    "quiet": true
+   },
+   {
+    "t": 1.230344,
+    "kind": "stack",
+    "text": "Seething Strike: 3/4",
+    "activation": 2,
+    "source": "item:3124"
+   },
+   {
+    "t": 1.230344,
+    "kind": "proc",
+    "text": "Lethal Tempo (stack)",
+    "activation": 2,
+    "source": "rune:8008",
+    "quiet": true
+   },
+   {
+    "t": 1.230344,
+    "kind": "stack",
+    "text": "Lethal Tempo: 3/6",
+    "activation": 2,
+    "source": "rune:8008"
+   },
+   {
+    "t": 1.412162,
+    "kind": "damage",
+    "text": "AA (minigun)",
+    "activation": 2,
+    "damage": {
+     "t": 1.412162,
+     "key": "champion:Jinx:AA",
+     "label": "AA (minigun)",
+     "type": "physical",
+     "raw": 212.25,
+     "dealtMult": 1.08,
+     "receivedMult": 1,
+     "resistMult": 0.5,
+     "final": 114.615,
+     "parts": [
+      {
+       "key": "champion:Jinx:AA",
+       "label": "AA (minigun)",
+       "value": 106.125
+      },
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 8.49
+      }
+     ],
+     "tags": [
+      "BasicAttack"
+     ],
+     "launchDistance": 500,
+     "amplifiers": [
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 0.08,
+       "bucket": "additive"
+      }
+     ],
+     "distance": 500,
+     "hpAfter": 2027.907881,
+     "activation": 2,
+     "target": 0,
+     "instance": 3,
+     "cause": [],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 1.412162,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 2,
+    "source": "vamp:lifeSteal",
+    "amount": 13.753799999999998
+   },
+   {
+    "t": 1.412162,
+    "kind": "proc",
+    "text": "Kraken Slayer: Bring It Down",
+    "activation": 2,
+    "source": "item:6672",
+    "quiet": true
+   },
+   {
+    "t": 1.412162,
+    "kind": "damage",
+    "text": "Kraken Slayer: Bring It Down",
+    "activation": 2,
+    "damage": {
+     "t": 1.412162,
+     "key": "item:6672",
+     "label": "Kraken Slayer: Bring It Down",
+     "type": "physical",
+     "raw": 158.47503749807692,
+     "dealtMult": 1.08,
+     "receivedMult": 1,
+     "resistMult": 0.5,
+     "final": 85.57652024896153,
+     "parts": [
+      {
+       "key": "item:6672",
+       "label": "Kraken Slayer: Bring It Down",
+       "value": 79.23751874903846
+      },
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 6.339001499923077
+      }
+     ],
+     "tags": [
+      "Proc",
+      "Item",
+      "OnHit"
+     ],
+     "amplifiers": [
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 0.08,
+       "bucket": "additive"
+      }
+     ],
+     "distance": 500,
+     "hpAfter": 1942.3313607510386,
+     "activation": 2,
+     "target": 0,
+     "instance": 3,
+     "cause": [
+      "item:6672"
+     ],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 1.412162,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 2,
+    "source": "vamp:lifeSteal",
+    "amount": 10.269182429875384
+   },
+   {
+    "t": 1.412162,
+    "kind": "proc",
+    "text": "Guinsoo's Rageblade: Wrath",
+    "activation": 2,
+    "source": "item:3124",
+    "quiet": true
+   },
+   {
+    "t": 1.412162,
+    "kind": "damage",
+    "text": "Guinsoo's Rageblade: Wrath",
+    "activation": 2,
+    "damage": {
+     "t": 1.412162,
+     "key": "item:3124",
+     "label": "Guinsoo's Rageblade: Wrath",
+     "type": "magic",
+     "raw": 30,
+     "dealtMult": 1.08,
+     "receivedMult": 1,
+     "resistMult": 0.625,
+     "final": 20.25,
+     "parts": [
+      {
+       "key": "item:3124",
+       "label": "Guinsoo's Rageblade: Wrath",
+       "value": 18.75
+      },
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 1.5
+      }
+     ],
+     "tags": [
+      "Proc",
+      "Item",
+      "OnHit"
+     ],
+     "amplifiers": [
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 0.08,
+       "bucket": "additive"
+      }
+     ],
+     "distance": 500,
+     "hpAfter": 1922.0813607510386,
+     "activation": 2,
+     "target": 0,
+     "instance": 3,
+     "cause": [
+      "item:3124"
+     ],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 1.412162,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 2,
+    "source": "vamp:lifeSteal",
+    "amount": 2.4299999999999997
+   },
+   {
+    "t": 1.412162,
+    "kind": "proc",
+    "text": "Blade of The Ruined King: Mist's Edge",
+    "activation": 2,
+    "source": "item:3153",
+    "quiet": true
+   },
+   {
+    "t": 1.412162,
+    "kind": "damage",
+    "text": "Blade of The Ruined King: Mist's Edge",
+    "activation": 2,
+    "damage": {
+     "t": 1.412162,
+     "key": "item:3153",
+     "label": "Blade of The Ruined King: Mist's Edge",
+     "type": "physical",
+     "raw": 149.97660167,
+     "dealtMult": 1.08,
+     "receivedMult": 1,
+     "resistMult": 0.5,
+     "final": 80.9873649018,
+     "parts": [
+      {
+       "key": "item:3153",
+       "label": "Blade of The Ruined King: Mist's Edge",
+       "value": 74.988300835
+      },
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 5.999064066800001
+      }
+     ],
+     "tags": [
+      "Proc",
+      "Item",
+      "OnHit"
+     ],
+     "amplifiers": [
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 0.08,
+       "bucket": "additive"
+      }
+     ],
+     "distance": 500,
+     "hpAfter": 1841.0939958492386,
+     "activation": 2,
+     "target": 0,
+     "instance": 3,
+     "cause": [
+      "item:3153"
+     ],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 1.412162,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 2,
+    "source": "vamp:lifeSteal",
+    "amount": 9.718483788216
+   },
+   {
+    "t": 1.589060516673106,
+    "kind": "action",
+    "text": "AA (minigun)",
+    "activation": 3
+   },
+   {
+    "t": 1.657772,
+    "kind": "stack",
+    "text": "Kraken Slayer: 1/3",
+    "activation": 3,
+    "source": "item:6672"
+   },
+   {
+    "t": 1.657772,
+    "kind": "proc",
+    "text": "Guinsoo's Rageblade: Seething Strike",
+    "activation": 3,
+    "source": "item:3124",
+    "quiet": true
+   },
+   {
+    "t": 1.657772,
+    "kind": "stack",
+    "text": "Seething Strike: 4/4 (max)",
+    "activation": 3,
+    "source": "item:3124",
+    "full": true
+   },
+   {
+    "t": 1.657772,
+    "kind": "proc",
+    "text": "Lethal Tempo (stack)",
+    "activation": 3,
+    "source": "rune:8008",
+    "quiet": true
+   },
+   {
+    "t": 1.657772,
+    "kind": "stack",
+    "text": "Lethal Tempo: 4/6",
+    "activation": 3,
+    "source": "rune:8008"
+   },
+   {
+    "t": 1.83959,
+    "kind": "damage",
+    "text": "AA (minigun)",
+    "activation": 3,
+    "damage": {
+     "t": 1.83959,
+     "key": "champion:Jinx:AA",
+     "label": "AA (minigun)",
+     "type": "physical",
+     "raw": 212.25,
+     "dealtMult": 1.08,
+     "receivedMult": 1,
+     "resistMult": 0.5,
+     "final": 114.615,
+     "parts": [
+      {
+       "key": "champion:Jinx:AA",
+       "label": "AA (minigun)",
+       "value": 106.125
+      },
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 8.49
+      }
+     ],
+     "tags": [
+      "BasicAttack"
+     ],
+     "launchDistance": 500,
+     "amplifiers": [
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 0.08,
+       "bucket": "additive"
+      }
+     ],
+     "distance": 500,
+     "hpAfter": 1726.4789958492383,
+     "activation": 3,
+     "target": 0,
+     "instance": 4,
+     "cause": [],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 1.83959,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 3,
+    "source": "vamp:lifeSteal",
+    "amount": 13.753799999999998
+   },
+   {
+    "t": 1.83959,
+    "kind": "proc",
+    "text": "Guinsoo's Rageblade: Wrath",
+    "activation": 3,
+    "source": "item:3124",
+    "quiet": true
+   },
+   {
+    "t": 1.83959,
+    "kind": "damage",
+    "text": "Guinsoo's Rageblade: Wrath",
+    "activation": 3,
+    "damage": {
+     "t": 1.83959,
+     "key": "item:3124",
+     "label": "Guinsoo's Rageblade: Wrath",
+     "type": "magic",
+     "raw": 30,
+     "dealtMult": 1.08,
+     "receivedMult": 1,
+     "resistMult": 0.625,
+     "final": 20.25,
+     "parts": [
+      {
+       "key": "item:3124",
+       "label": "Guinsoo's Rageblade: Wrath",
+       "value": 18.75
+      },
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 1.5
+      }
+     ],
+     "tags": [
+      "Proc",
+      "Item",
+      "OnHit"
+     ],
+     "amplifiers": [
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 0.08,
+       "bucket": "additive"
+      }
+     ],
+     "distance": 500,
+     "hpAfter": 1706.2289958492383,
+     "activation": 3,
+     "target": 0,
+     "instance": 4,
+     "cause": [
+      "item:3124"
+     ],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 1.83959,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 3,
+    "source": "vamp:lifeSteal",
+    "amount": 2.4299999999999997
+   },
+   {
+    "t": 1.83959,
+    "kind": "proc",
+    "text": "Blade of The Ruined King: Mist's Edge",
+    "activation": 3,
+    "source": "item:3153",
+    "quiet": true
+   },
+   {
+    "t": 1.83959,
+    "kind": "damage",
+    "text": "Blade of The Ruined King: Mist's Edge",
+    "activation": 3,
+    "damage": {
+     "t": 1.83959,
+     "key": "item:3153",
+     "label": "Blade of The Ruined King: Mist's Edge",
+     "type": "physical",
+     "raw": 128.8765797094467,
+     "dealtMult": 1.08,
+     "receivedMult": 1,
+     "resistMult": 0.5,
+     "final": 69.59335304310122,
+     "parts": [
+      {
+       "key": "item:3153",
+       "label": "Blade of The Ruined King: Mist's Edge",
+       "value": 64.43828985472335
+      },
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 5.155063188377868
+      }
+     ],
+     "tags": [
+      "Proc",
+      "Item",
+      "OnHit"
+     ],
+     "amplifiers": [
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 0.08,
+       "bucket": "additive"
+      }
+     ],
+     "distance": 500,
+     "hpAfter": 1636.6356428061372,
+     "activation": 3,
+     "target": 0,
+     "instance": 4,
+     "cause": [
+      "item:3153"
+     ],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 1.83959,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 3,
+    "source": "vamp:lifeSteal",
+    "amount": 8.351202365172146
+   },
+   {
+    "t": 1.9770804026922644,
+    "kind": "action",
+    "text": "AA (minigun)",
+    "activation": 4
+   },
+   {
+    "t": 2.043723,
+    "kind": "stack",
+    "text": "Kraken Slayer: 2/3",
+    "activation": 4,
+    "source": "item:6672"
+   },
+   {
+    "t": 2.043723,
+    "kind": "stack",
+    "text": "Phantom hit: 1/3",
+    "activation": 4,
+    "source": "item:3124"
+   },
+   {
+    "t": 2.043723,
+    "kind": "proc",
+    "text": "Guinsoo's Rageblade: Seething Strike",
+    "activation": 4,
+    "source": "item:3124",
+    "quiet": true
+   },
+   {
+    "t": 2.043723,
+    "kind": "proc",
+    "text": "Lethal Tempo (stack)",
+    "activation": 4,
+    "source": "rune:8008",
+    "quiet": true
+   },
+   {
+    "t": 2.043723,
+    "kind": "stack",
+    "text": "Lethal Tempo: 5/6",
+    "activation": 4,
+    "source": "rune:8008"
+   },
+   {
+    "t": 2.225541,
+    "kind": "heal",
+    "text": "Health regen",
+    "activation": 5,
+    "source": "vamp:regen",
+    "amount": 1.9785565939040373
+   },
+   {
+    "t": 2.225541,
+    "kind": "damage",
+    "text": "AA (minigun)",
+    "activation": 4,
+    "damage": {
+     "t": 2.225541,
+     "key": "champion:Jinx:AA",
+     "label": "AA (minigun)",
+     "type": "physical",
+     "raw": 212.25,
+     "dealtMult": 1.08,
+     "receivedMult": 1,
+     "resistMult": 0.5,
+     "final": 114.615,
+     "parts": [
+      {
+       "key": "champion:Jinx:AA",
+       "label": "AA (minigun)",
+       "value": 106.125
+      },
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 8.49
+      }
+     ],
+     "tags": [
+      "BasicAttack"
+     ],
+     "launchDistance": 500,
+     "amplifiers": [
+      {
+       "key": "rune:8017",
+       "label": "Cut Down",
+       "value": 0.08,
+       "bucket": "additive"
+      }
+     ],
+     "distance": 500,
+     "hpAfter": 1522.0206428061372,
+     "activation": 4,
+     "target": 0,
+     "instance": 5,
+     "cause": [],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 2.225541,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 4,
+    "source": "vamp:lifeSteal",
+    "amount": 13.753799999999998
+   },
+   {
+    "t": 2.225541,
+    "kind": "proc",
+    "text": "Guinsoo's Rageblade: Wrath",
+    "activation": 4,
+    "source": "item:3124",
+    "quiet": true
+   },
+   {
+    "t": 2.225541,
+    "kind": "damage",
+    "text": "Guinsoo's Rageblade: Wrath",
+    "activation": 4,
+    "damage": {
+     "t": 2.225541,
+     "key": "item:3124",
+     "label": "Guinsoo's Rageblade: Wrath",
+     "type": "magic",
+     "raw": 30,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.625,
+     "final": 18.75,
+     "parts": [
+      {
+       "key": "item:3124",
+       "label": "Guinsoo's Rageblade: Wrath",
+       "value": 18.75
+      }
+     ],
+     "tags": [
+      "Proc",
+      "Item",
+      "OnHit"
+     ],
+     "distance": 500,
+     "hpAfter": 1503.2706428061372,
+     "activation": 4,
+     "target": 0,
+     "instance": 5,
+     "cause": [
+      "item:3124"
+     ],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 2.225541,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 4,
+    "source": "vamp:lifeSteal",
+    "amount": 2.2500000000000004
+   },
+   {
+    "t": 2.225541,
+    "kind": "proc",
+    "text": "Blade of The Ruined King: Mist's Edge",
+    "activation": 4,
+    "source": "item:3153",
+    "quiet": true
+   },
+   {
+    "t": 2.225541,
+    "kind": "damage",
+    "text": "Blade of The Ruined King: Mist's Edge",
+    "activation": 4,
+    "damage": {
+     "t": 2.225541,
+     "key": "item:3153",
+     "label": "Blade of The Ruined King: Mist's Edge",
+     "type": "physical",
+     "raw": 114.56449499642962,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.5,
+     "final": 57.28224749821481,
+     "parts": [
+      {
+       "key": "item:3153",
+       "label": "Blade of The Ruined King: Mist's Edge",
+       "value": 57.28224749821481
+      }
+     ],
+     "tags": [
+      "Proc",
+      "Item",
+      "OnHit"
+     ],
+     "distance": 500,
+     "hpAfter": 1445.9883953079225,
+     "activation": 4,
+     "target": 0,
+     "instance": 5,
+     "cause": [
+      "item:3153"
+     ],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 2.225541,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 4,
+    "source": "vamp:lifeSteal",
+    "amount": 6.873869699785777
+   },
+   {
+    "t": 2.3534181658346847,
+    "kind": "action",
+    "text": "AA (minigun)",
+    "activation": 5
+   },
+   {
+    "t": 2.419317,
+    "kind": "proc",
+    "text": "Kraken Slayer: Bring It Down (count)",
+    "activation": 5,
+    "source": "item:6672"
+   },
+   {
+    "t": 2.419317,
+    "kind": "stack",
+    "text": "Phantom hit: 2/3",
+    "activation": 5,
+    "source": "item:3124"
+   },
+   {
+    "t": 2.419317,
+    "kind": "proc",
+    "text": "Guinsoo's Rageblade: Seething Strike",
+    "activation": 5,
+    "source": "item:3124",
+    "quiet": true
+   },
+   {
+    "t": 2.419317,
+    "kind": "proc",
+    "text": "Lethal Tempo (stack)",
+    "activation": 5,
+    "source": "rune:8008",
+    "quiet": true
+   },
+   {
+    "t": 2.419317,
+    "kind": "stack",
+    "text": "Lethal Tempo: 6/6 (max)",
+    "activation": 5,
+    "source": "rune:8008",
+    "full": true
+   },
+   {
+    "t": 2.601135,
+    "kind": "damage",
+    "text": "AA (minigun)",
+    "activation": 5,
+    "damage": {
+     "t": 2.601135,
+     "key": "champion:Jinx:AA",
+     "label": "AA (minigun)",
+     "type": "physical",
+     "raw": 212.25,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.5,
+     "final": 106.125,
+     "parts": [
+      {
+       "key": "champion:Jinx:AA",
+       "label": "AA (minigun)",
+       "value": 106.125
+      }
+     ],
+     "tags": [
+      "BasicAttack"
+     ],
+     "launchDistance": 500,
+     "distance": 500,
+     "hpAfter": 1339.8633953079225,
+     "activation": 5,
+     "target": 0,
+     "instance": 6,
+     "cause": [],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 2.601135,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 5,
+    "source": "vamp:lifeSteal",
+    "amount": 12.735
+   },
+   {
+    "t": 2.601135,
+    "kind": "proc",
+    "text": "Kraken Slayer: Bring It Down",
+    "activation": 5,
+    "source": "item:6672",
+    "quiet": true
+   },
+   {
+    "t": 2.601135,
+    "kind": "damage",
+    "text": "Kraken Slayer: Bring It Down",
+    "activation": 5,
+    "damage": {
+     "t": 2.601135,
+     "key": "item:6672",
+     "label": "Kraken Slayer: Bring It Down",
+     "type": "physical",
+     "raw": 186.60431480487236,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.5,
+     "final": 93.30215740243618,
+     "parts": [
+      {
+       "key": "item:6672",
+       "label": "Kraken Slayer: Bring It Down",
+       "value": 93.30215740243618
+      }
+     ],
+     "tags": [
+      "Proc",
+      "Item",
+      "OnHit"
+     ],
+     "distance": 500,
+     "hpAfter": 1246.5612379054862,
+     "activation": 5,
+     "target": 0,
+     "instance": 6,
+     "cause": [
+      "item:6672"
+     ],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 2.601135,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 5,
+    "source": "vamp:lifeSteal",
+    "amount": 11.196258888292341
+   },
+   {
+    "t": 2.601135,
+    "kind": "proc",
+    "text": "Guinsoo's Rageblade: Wrath",
+    "activation": 5,
+    "source": "item:3124",
+    "quiet": true
+   },
+   {
+    "t": 2.601135,
+    "kind": "damage",
+    "text": "Guinsoo's Rageblade: Wrath",
+    "activation": 5,
+    "damage": {
+     "t": 2.601135,
+     "key": "item:3124",
+     "label": "Guinsoo's Rageblade: Wrath",
+     "type": "magic",
+     "raw": 30,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.625,
+     "final": 18.75,
+     "parts": [
+      {
+       "key": "item:3124",
+       "label": "Guinsoo's Rageblade: Wrath",
+       "value": 18.75
+      }
+     ],
+     "tags": [
+      "Proc",
+      "Item",
+      "OnHit"
+     ],
+     "distance": 500,
+     "hpAfter": 1227.8112379054862,
+     "activation": 5,
+     "target": 0,
+     "instance": 6,
+     "cause": [
+      "item:3124"
+     ],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 2.601135,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 5,
+    "source": "vamp:lifeSteal",
+    "amount": 2.2500000000000004
+   },
+   {
+    "t": 2.601135,
+    "kind": "proc",
+    "text": "Blade of The Ruined King: Mist's Edge",
+    "activation": 5,
+    "source": "item:3153",
+    "quiet": true
+   },
+   {
+    "t": 2.601135,
+    "kind": "damage",
+    "text": "Blade of The Ruined King: Mist's Edge",
+    "activation": 5,
+    "damage": {
+     "t": 2.601135,
+     "key": "item:3153",
+     "label": "Blade of The Ruined King: Mist's Edge",
+     "type": "physical",
+     "raw": 101.21918767155458,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.5,
+     "final": 50.60959383577729,
+     "parts": [
+      {
+       "key": "item:3153",
+       "label": "Blade of The Ruined King: Mist's Edge",
+       "value": 50.60959383577729
+      }
+     ],
+     "tags": [
+      "Proc",
+      "Item",
+      "OnHit"
+     ],
+     "distance": 500,
+     "hpAfter": 1177.201644069709,
+     "activation": 5,
+     "target": 0,
+     "instance": 6,
+     "cause": [
+      "item:3153"
+     ],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 2.601135,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 5,
+    "source": "vamp:lifeSteal",
+    "amount": 6.073151260293274
+   },
+   {
+    "t": 2.601135,
+    "kind": "proc",
+    "text": "Lethal Tempo",
+    "activation": 5,
+    "source": "rune:8008",
+    "quiet": true
+   },
+   {
+    "t": 2.601135,
+    "kind": "damage",
+    "text": "Lethal Tempo",
+    "activation": 5,
+    "damage": {
+     "t": 2.601135,
+     "key": "rune:8008",
+     "label": "Lethal Tempo",
+     "type": "physical",
+     "raw": 69.08305367647058,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.5,
+     "final": 34.54152683823529,
+     "parts": [
+      {
+       "key": "rune:8008",
+       "label": "Lethal Tempo",
+       "value": 34.54152683823529
+      }
+     ],
+     "tags": [
+      "Proc",
+      "OnHit"
+     ],
+     "distance": 500,
+     "hpAfter": 1142.6601172314736,
+     "activation": 5,
+     "target": 0,
+     "instance": 6,
+     "cause": [
+      "rune:8008"
+     ],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 2.601135,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 5,
+    "source": "vamp:lifeSteal",
+    "amount": 4.144983220588235
+   },
+   {
+    "t": 2.7255544607526985,
+    "kind": "action",
+    "text": "AA (minigun)",
+    "activation": 6
+   },
+   {
+    "t": 2.790725,
+    "kind": "stack",
+    "text": "Kraken Slayer: 1/3",
+    "activation": 6,
+    "source": "item:6672"
+   },
+   {
+    "t": 2.790725,
+    "kind": "proc",
+    "text": "Guinsoo's Rageblade: Phantom hit",
+    "activation": 6,
+    "source": "item:3124"
+   },
+   {
+    "t": 2.790725,
+    "kind": "proc",
+    "text": "Guinsoo's Rageblade: Seething Strike",
+    "activation": 6,
+    "source": "item:3124",
+    "quiet": true
+   },
+   {
+    "t": 2.790725,
+    "kind": "proc",
+    "text": "Lethal Tempo (stack)",
+    "activation": 6,
+    "source": "rune:8008",
+    "quiet": true
+   },
+   {
+    "t": 2.940725,
+    "kind": "stack",
+    "text": "Kraken Slayer: 2/3",
+    "activation": 6,
+    "source": "item:6672"
+   },
+   {
+    "t": 2.940725,
+    "kind": "proc",
+    "text": "Guinsoo's Rageblade: Wrath",
+    "activation": 6,
+    "source": "item:3124",
+    "quiet": true
+   },
+   {
+    "t": 2.940725,
+    "kind": "damage",
+    "text": "Guinsoo's Rageblade: Wrath",
+    "activation": 6,
+    "damage": {
+     "t": 2.940725,
+     "key": "item:3124",
+     "label": "Guinsoo's Rageblade: Wrath",
+     "type": "magic",
+     "raw": 30,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.625,
+     "final": 18.75,
+     "parts": [
+      {
+       "key": "item:3124",
+       "label": "Guinsoo's Rageblade: Wrath",
+       "value": 18.75
+      }
+     ],
+     "tags": [
+      "Proc",
+      "Item",
+      "OnHit"
+     ],
+     "distance": 500,
+     "hpAfter": 1123.9101172314736,
+     "activation": 6,
+     "target": 0,
+     "instance": 8,
+     "cause": [
+      "item:3124"
+     ],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 2.940725,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 6,
+    "source": "vamp:lifeSteal",
+    "amount": 2.2500000000000004
+   },
+   {
+    "t": 2.940725,
+    "kind": "proc",
+    "text": "Blade of The Ruined King: Mist's Edge",
+    "activation": 6,
+    "source": "item:3153",
+    "quiet": true
+   },
+   {
+    "t": 2.940725,
+    "kind": "damage",
+    "text": "Blade of The Ruined King: Mist's Edge",
+    "activation": 6,
+    "damage": {
+     "t": 2.940725,
+     "key": "item:3153",
+     "label": "Blade of The Ruined King: Mist's Edge",
+     "type": "physical",
+     "raw": 79.98620820620316,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.5,
+     "final": 39.99310410310158,
+     "parts": [
+      {
+       "key": "item:3153",
+       "label": "Blade of The Ruined King: Mist's Edge",
+       "value": 39.99310410310158
+      }
+     ],
+     "tags": [
+      "Proc",
+      "Item",
+      "OnHit"
+     ],
+     "distance": 500,
+     "hpAfter": 1083.917013128372,
+     "activation": 6,
+     "target": 0,
+     "instance": 8,
+     "cause": [
+      "item:3153"
+     ],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 2.940725,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 6,
+    "source": "vamp:lifeSteal",
+    "amount": 4.79917249237219
+   },
+   {
+    "t": 2.972543,
+    "kind": "damage",
+    "text": "AA (minigun)",
+    "activation": 6,
+    "damage": {
+     "t": 2.972543,
+     "key": "champion:Jinx:AA",
+     "label": "AA (minigun)",
+     "type": "physical",
+     "raw": 212.25,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.5,
+     "final": 106.125,
+     "parts": [
+      {
+       "key": "champion:Jinx:AA",
+       "label": "AA (minigun)",
+       "value": 106.125
+      }
+     ],
+     "tags": [
+      "BasicAttack"
+     ],
+     "launchDistance": 500,
+     "distance": 500,
+     "hpAfter": 977.792013128372,
+     "activation": 6,
+     "target": 0,
+     "instance": 7,
+     "cause": [],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 2.972543,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 6,
+    "source": "vamp:lifeSteal",
+    "amount": 12.735
+   },
+   {
+    "t": 2.972543,
+    "kind": "proc",
+    "text": "Guinsoo's Rageblade: Wrath",
+    "activation": 6,
+    "source": "item:3124",
+    "quiet": true
+   },
+   {
+    "t": 2.972543,
+    "kind": "damage",
+    "text": "Guinsoo's Rageblade: Wrath",
+    "activation": 6,
+    "damage": {
+     "t": 2.972543,
+     "key": "item:3124",
+     "label": "Guinsoo's Rageblade: Wrath",
+     "type": "magic",
+     "raw": 30,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.625,
+     "final": 18.75,
+     "parts": [
+      {
+       "key": "item:3124",
+       "label": "Guinsoo's Rageblade: Wrath",
+       "value": 18.75
+      }
+     ],
+     "tags": [
+      "Proc",
+      "Item",
+      "OnHit"
+     ],
+     "distance": 500,
+     "hpAfter": 959.042013128372,
+     "activation": 6,
+     "target": 0,
+     "instance": 7,
+     "cause": [
+      "item:3124"
+     ],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 2.972543,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 6,
+    "source": "vamp:lifeSteal",
+    "amount": 2.2500000000000004
+   },
+   {
+    "t": 2.972543,
+    "kind": "proc",
+    "text": "Blade of The Ruined King: Mist's Edge",
+    "activation": 6,
+    "source": "item:3153",
+    "quiet": true
+   },
+   {
+    "t": 2.972543,
+    "kind": "damage",
+    "text": "Blade of The Ruined King: Mist's Edge",
+    "activation": 6,
+    "damage": {
+     "t": 2.972543,
+     "key": "item:3153",
+     "label": "Blade of The Ruined King: Mist's Edge",
+     "type": "physical",
+     "raw": 75.87419091898605,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.5,
+     "final": 37.93709545949302,
+     "parts": [
+      {
+       "key": "item:3153",
+       "label": "Blade of The Ruined King: Mist's Edge",
+       "value": 37.93709545949302
+      }
+     ],
+     "tags": [
+      "Proc",
+      "Item",
+      "OnHit"
+     ],
+     "distance": 500,
+     "hpAfter": 921.1049176688789,
+     "activation": 6,
+     "target": 0,
+     "instance": 7,
+     "cause": [
+      "item:3153"
+     ],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 2.972543,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 6,
+    "source": "vamp:lifeSteal",
+    "amount": 4.552451455139162
+   },
+   {
+    "t": 2.972543,
+    "kind": "proc",
+    "text": "Lethal Tempo",
+    "activation": 6,
+    "source": "rune:8008",
+    "quiet": true
+   },
+   {
+    "t": 2.972543,
+    "kind": "damage",
+    "text": "Lethal Tempo",
+    "activation": 6,
+    "damage": {
+     "t": 2.972543,
+     "key": "rune:8008",
+     "label": "Lethal Tempo",
+     "type": "physical",
+     "raw": 69.08305367647058,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.5,
+     "final": 34.54152683823529,
+     "parts": [
+      {
+       "key": "rune:8008",
+       "label": "Lethal Tempo",
+       "value": 34.54152683823529
+      }
+     ],
+     "tags": [
+      "Proc",
+      "OnHit"
+     ],
+     "distance": 500,
+     "hpAfter": 886.5633908306436,
+     "activation": 6,
+     "target": 0,
+     "instance": 7,
+     "cause": [
+      "rune:8008"
+     ],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 2.972543,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 6,
+    "source": "vamp:lifeSteal",
+    "amount": 4.144983220588235
+   },
+   {
+    "t": 3.0935820628228536,
+    "kind": "action",
+    "text": "AA (minigun)",
+    "activation": 7
+   },
+   {
+    "t": 3.158753,
+    "kind": "proc",
+    "text": "Kraken Slayer: Bring It Down (count)",
+    "activation": 7,
+    "source": "item:6672"
+   },
+   {
+    "t": 3.158753,
+    "kind": "stack",
+    "text": "Phantom hit: 1/3",
+    "activation": 7,
+    "source": "item:3124"
+   },
+   {
+    "t": 3.158753,
+    "kind": "proc",
+    "text": "Guinsoo's Rageblade: Seething Strike",
+    "activation": 7,
+    "source": "item:3124",
+    "quiet": true
+   },
+   {
+    "t": 3.158753,
+    "kind": "proc",
+    "text": "Lethal Tempo (stack)",
+    "activation": 7,
+    "source": "rune:8008",
+    "quiet": true
+   },
+   {
+    "t": 3.243931,
+    "kind": "heal",
+    "text": "Health regen",
+    "activation": -1,
+    "source": "vamp:regen",
+    "amount": 1.87892955
+   },
+   {
+    "t": 3.340571,
+    "kind": "damage",
+    "text": "AA (minigun)",
+    "activation": 7,
+    "damage": {
+     "t": 3.340571,
+     "key": "champion:Jinx:AA",
+     "label": "AA (minigun)",
+     "type": "physical",
+     "raw": 212.25,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.5,
+     "final": 106.125,
+     "parts": [
+      {
+       "key": "champion:Jinx:AA",
+       "label": "AA (minigun)",
+       "value": 106.125
+      }
+     ],
+     "tags": [
+      "BasicAttack"
+     ],
+     "launchDistance": 500,
+     "distance": 500,
+     "hpAfter": 780.4383908306436,
+     "activation": 7,
+     "target": 0,
+     "instance": 9,
+     "cause": [],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 3.340571,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 7,
+    "source": "vamp:lifeSteal",
+    "amount": 12.735
+   },
+   {
+    "t": 3.340571,
+    "kind": "proc",
+    "text": "Kraken Slayer: Bring It Down",
+    "activation": 7,
+    "source": "item:6672",
+    "quiet": true
+   },
+   {
+    "t": 3.340571,
+    "kind": "damage",
+    "text": "Kraken Slayer: Bring It Down",
+    "activation": 7,
+    "damage": {
+     "t": 3.340571,
+     "key": "item:6672",
+     "label": "Kraken Slayer: Bring It Down",
+     "type": "physical",
+     "raw": 209.196478447224,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.5,
+     "final": 104.598239223612,
+     "parts": [
+      {
+       "key": "item:6672",
+       "label": "Kraken Slayer: Bring It Down",
+       "value": 104.598239223612
+      }
+     ],
+     "tags": [
+      "Proc",
+      "Item",
+      "OnHit"
+     ],
+     "distance": 500,
+     "hpAfter": 675.8401516070317,
+     "activation": 7,
+     "target": 0,
+     "instance": 9,
+     "cause": [
+      "item:6672"
+     ],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 3.340571,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 7,
+    "source": "vamp:lifeSteal",
+    "amount": 12.55178870683344
+   },
+   {
+    "t": 3.340571,
+    "kind": "proc",
+    "text": "Guinsoo's Rageblade: Wrath",
+    "activation": 7,
+    "source": "item:3124",
+    "quiet": true
+   },
+   {
+    "t": 3.340571,
+    "kind": "damage",
+    "text": "Guinsoo's Rageblade: Wrath",
+    "activation": 7,
+    "damage": {
+     "t": 3.340571,
+     "key": "item:3124",
+     "label": "Guinsoo's Rageblade: Wrath",
+     "type": "magic",
+     "raw": 30,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.625,
+     "final": 18.75,
+     "parts": [
+      {
+       "key": "item:3124",
+       "label": "Guinsoo's Rageblade: Wrath",
+       "value": 18.75
+      }
+     ],
+     "tags": [
+      "Proc",
+      "Item",
+      "OnHit"
+     ],
+     "distance": 500,
+     "hpAfter": 657.0901516070317,
+     "activation": 7,
+     "target": 0,
+     "instance": 9,
+     "cause": [
+      "item:3124"
+     ],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 3.340571,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 7,
+    "source": "vamp:lifeSteal",
+    "amount": 2.2500000000000004
+   },
+   {
+    "t": 3.340571,
+    "kind": "proc",
+    "text": "Blade of The Ruined King: Mist's Edge",
+    "activation": 7,
+    "source": "item:3153",
+    "quiet": true
+   },
+   {
+    "t": 3.340571,
+    "kind": "damage",
+    "text": "Blade of The Ruined King: Mist's Edge",
+    "activation": 7,
+    "damage": {
+     "t": 3.340571,
+     "key": "item:3153",
+     "label": "Blade of The Ruined King: Mist's Edge",
+     "type": "physical",
+     "raw": 62.059437358145054,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.5,
+     "final": 31.029718679072527,
+     "parts": [
+      {
+       "key": "item:3153",
+       "label": "Blade of The Ruined King: Mist's Edge",
+       "value": 31.029718679072527
+      }
+     ],
+     "tags": [
+      "Proc",
+      "Item",
+      "OnHit"
+     ],
+     "distance": 500,
+     "hpAfter": 626.060432927959,
+     "activation": 7,
+     "target": 0,
+     "instance": 9,
+     "cause": [
+      "item:3153"
+     ],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 3.340571,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 7,
+    "source": "vamp:lifeSteal",
+    "amount": 3.723566241488703
+   },
+   {
+    "t": 3.340571,
+    "kind": "proc",
+    "text": "Lethal Tempo",
+    "activation": 7,
+    "source": "rune:8008",
+    "quiet": true
+   },
+   {
+    "t": 3.340571,
+    "kind": "damage",
+    "text": "Lethal Tempo",
+    "activation": 7,
+    "damage": {
+     "t": 3.340571,
+     "key": "rune:8008",
+     "label": "Lethal Tempo",
+     "type": "physical",
+     "raw": 69.08305367647058,
+     "dealtMult": 1,
+     "receivedMult": 1,
+     "resistMult": 0.5,
+     "final": 34.54152683823529,
+     "parts": [
+      {
+       "key": "rune:8008",
+       "label": "Lethal Tempo",
+       "value": 34.54152683823529
+      }
+     ],
+     "tags": [
+      "Proc",
+      "OnHit"
+     ],
+     "distance": 500,
+     "hpAfter": 591.5189060897237,
+     "activation": 7,
+     "target": 0,
+     "instance": 9,
+     "cause": [
+      "rune:8008"
+     ],
+     "targetArmor": 100,
+     "targetMr": 60
+    }
+   },
+   {
+    "t": 3.340571,
+    "kind": "heal",
+    "text": "Life steal",
+    "activation": 7,
+    "source": "vamp:lifeSteal",
+    "amount": 4.144983220588235
+   },
+   {
+    "t": 4.543723,
+    "kind": "heal",
+    "text": "Health regen",
+    "activation": -1,
+    "source": "vamp:regen",
+    "amount": 2.3981162400000002
+   },
+   {
+    "t": 5.657772,
+    "kind": "heal",
+    "text": "Health regen",
+    "activation": -1,
+    "source": "vamp:regen",
+    "amount": 2.0554204049999996
+   },
+   {
+    "t": 6.743931,
+    "kind": "heal",
+    "text": "Health regen",
+    "activation": -1,
+    "source": "vamp:regen",
+    "amount": 2.0039633550000007
+   },
+   {
+    "t": 8.043723,
+    "kind": "heal",
+    "text": "Health regen",
+    "activation": -1,
+    "source": "vamp:regen",
+    "amount": 2.3981162400000002
+   },
+   {
+    "t": 9.158753,
+    "kind": "heal",
+    "text": "Health regen",
+    "activation": -1,
+    "source": "vamp:regen",
+    "amount": 2.057230350000002
+   },
+   {
+    "t": 10.658753,
+    "kind": "heal",
+    "text": "Health regen",
+    "activation": -1,
+    "source": "vamp:regen",
+    "amount": 2.7674999999999996
+   }
+  ],
+  "warnings": [],
+  "notModeled": [
+   "Get Excited! movement speed",
+   "Q toggle while an attack winds up (the timeline switches between actions)",
+   "Jinx: MS from the passive (decaying)",
+   "Jinx: first stack from epic monsters and structures (no such targets)"
+  ]
+ }
+}

@@ -1,0 +1,1345 @@
+{
+ "alias": "Varus",
+ "name": "Varus",
+ "stats": {
+  "hp": {
+   "base": 600,
+   "perLevel": 105
+  },
+  "hpRegen": {
+   "base": 0.7,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 59,
+   "perLevel": 3.4
+  },
+  "armor": {
+   "base": 24,
+   "perLevel": 4
+  },
+  "mr": {
+   "base": 33,
+   "perLevel": 1.1
+  },
+  "resource": {
+   "type": 0,
+   "base": 320,
+   "perLevel": 40,
+   "regen": 1.6,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 330,
+  "attackRange": 575,
+  "attackSpeed": {
+   "base": 0.658,
+   "ratio": 0.658,
+   "perLevelPercent": 3.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.124561,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "VarusBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.124561,
+    "mAttackName": "VarusCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "VarusBasicAttack2": {
+   "script": "VarusBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.485,
+   "castFrame": 8,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "VarusBasicAttack": {
+   "script": "VarusBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.485,
+   "castFrame": 8,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "VarusWBasicAttack": {
+   "script": "VarusWBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.485,
+   "castFrame": 8,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "VarusWBasicAttack2": {
+   "script": "VarusWBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.485,
+   "castFrame": 8,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "VarusCritAttack": {
+   "script": "VarusCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.485,
+   "castFrame": 8,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "VarusQ",
+   "ability": "VarusQAbility",
+   "spells": {
+    "VarusQ": {
+     "script": "VarusQ",
+     "name": "Piercing Arrow",
+     "cooldown": [17, 16, 15, 14, 13, 12, 11],
+     "cost": [0, 50, 55, 60, 65, 70, 75],
+     "castRange": [925, 925, 925, 925, 925, 925, 925],
+     "castRadius": [500, 500, 500, 500, 500, 500, 500],
+     "dataValues": {
+      "BaseDamageMin": [0, 50, 100, 150, 200, 250, 300],
+      "tADRatioMin": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      "MaxChannelAmp": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      "FalloffPercent": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "ManaRefund": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "MaxChannelDuration": [4, 4, 4, 4, 4, 4, 4],
+      "CDRefund": [3, 3, 3, 3, 3, 3, 3],
+      "MoveSpeedMod": [-0.2, -0.2, -0.2, -0.2, -0.2, -0.2, -0.2],
+      "MinDamagePercent": [0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33]
+     },
+     "calculations": {
+      "TotalDamageMin": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamageMin",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "tADRatioMin",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalDamageMax": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mDataValue": "MaxChannelAmp",
+          "__type": "NamedDataValueCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalDamageMin",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_VarusQ_Tooltip",
+      "nameKey": "Spell_VarusQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamageMin", "Cooldown", "BaseCost"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.5,
+     "mChannelDuration": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+     "missileSpeed": 1500,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 75,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ChannelSpell", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_SignatureSpell", "Trait_Ranged_Piercing", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "VarusQMissile": {
+     "script": "VarusQMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [2000, 2000, 2000, 2000, 2000, 2000, 2000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [75, 250, 425, 600, 0, 0, 175],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 15,
+     "missileSpeed": 1900,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 70,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1900,
+      "travelTime": null,
+      "width": 70
+     }
+    },
+    "VarusQLaunch": {
+     "script": "VarusQLaunch",
+     "name": null,
+     "cooldown": [13, 12, 11, 10, 9, 8, 8],
+     "cost": [],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [10, 60, 110, 160, 210, 260, 310],
+      [50, 50, 50, 50, 50, 50, 50],
+      [55, 60, 65, 70, 75, 80, 85],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 1.98,
+     "missileSpeed": 1200,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1200,
+      "travelTime": null,
+      "width": 120
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "VarusW",
+   "ability": "VarusWAbility",
+   "spells": {
+    "VarusW": {
+     "script": "VarusW",
+     "name": "Blighted Quiver",
+     "cooldown": [40, 40, 40, 40, 40, 40, 40],
+     "cost": [],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "VarusWDebuffDuration": [6, 6, 6, 6, 6, 6, 6],
+      "VarusWMaxStacks": [3, 3, 3, 3, 3, 3, 3],
+      "MaxMonsterDamage": [120, 120, 120, 120, 120, 120, 120],
+      "BasePercentHPPerStack": [0.02, 0.025, 0.03, 0.035, 0.04, 0.045, 0.05],
+      "QEmpowerMonsterCap": [360, 360, 360, 360, 360, 360, 360],
+      "VarusWOnHitDamage": [-2, 4, 10, 16, 22, 28, 34],
+      "CDRPerBlightStack": [0.11, 0.11, 0.11, 0.11, 0.11, 0.11, 0.11],
+      "VarusWMaxChargeHPDamage": [1.7, 1.7, 1.7, 1.7, 1.7, 1.7, 1.7],
+      "OnHitRatio": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "OnHitADRatio": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "WQHealthDamage": [0.05, 0.06, 0.07, 0.08, 0.09, 0.1, 0.11],
+      "DebuffDuration": [6, 6, 6, 6, 6, 6, 6],
+      "MaxStacks": [3, 3, 3, 3, 3, 3, 3]
+     },
+     "calculations": {
+      "PercentHPPerStack": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BasePercentHPPerStack",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mSubpart": {
+          "mPart1": {
+           "mNumber": 0.01,
+           "__type": "NumberCalculationPart"
+          },
+          "mPart2": {
+           "mNumber": 0.014,
+           "__type": "NumberCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "QEmpowerPercentHP": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "WQHealthDamage",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "OnHitDamage": {
+       "DamageType": 1,
+       "mFormulaParts": [
+        {
+         "mDataValue": "VarusWOnHitDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "OnHitRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "OnHitADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxPercentHPPerStack": {
+       "mMultiplier": {
+        "mNumber": 3,
+        "__type": "NumberCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "PercentHPPerStack",
+       "__type": "GameCalculationModified"
+      },
+      "MaxQEmpowerPercentHP": {
+       "mMultiplier": {
+        "mDataValue": "VarusWMaxChargeHPDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "QEmpowerPercentHP",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_VarusW_Tooltip",
+      "nameKey": "Spell_VarusW_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["VarusWOnHitDamage", "BasePercentHPPerStack", "WQHealthDamage"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 1.98,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 50,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "E": {
+   "root": "VarusE",
+   "ability": "VarusEAbility",
+   "spells": {
+    "VarusE": {
+     "script": "VarusE",
+     "name": "Hail of Arrows",
+     "cooldown": [18, 18, 16, 14, 12, 10, 10],
+     "cost": [0, 90, 90, 90, 90, 90, 90],
+     "castRange": [925, 925, 925, 925, 925, 925, 925],
+     "castRadius": [270, 270, 270, 270, 270, 270, 270],
+     "dataValues": {
+      "GrievousAmount": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "GrievousDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "BonusADRatio": [0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9],
+      "BaseDamage": [30, 60, 90, 120, 150, 180, 210],
+      "SlowPercent": [-0.25, -0.3, -0.35, -0.4, -0.45, -0.5, -0.55],
+      "AoERange": [300, 300, 300, 300, 300, 300, 300],
+      "DebuffDuration": [4, 4, 4, 4, 4, 4, 4],
+      "GroundDuration": [4, 4, 4, 4, 4, 4, 4]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "BonusADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [],
+      [4, 4, 4, 4, 4, 4, 4],
+      [],
+      [300, 300, 300, 300, 300, 300, 300],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_VarusE_Tooltip",
+      "nameKey": "Spell_VarusE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "SlowPercent", "Cooldown"]
+     },
+     "mCastTime": 0.2419,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1750,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "AreaClamped"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "VarusEMissile": {
+     "script": "VarusEMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23567,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.5,
+      "width": 120
+     }
+    },
+    "VarusEMissileDummy": {
+     "script": "VarusEMissileDummy",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23567,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.65,
+      "width": 120
+     }
+    },
+    "VarusEMissileDummy1": {
+     "script": "VarusEMissileDummy1",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23567,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.52,
+      "width": 120
+     }
+    },
+    "VarusEMissileDummy2": {
+     "script": "VarusEMissileDummy2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23567,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.68,
+      "width": 120
+     }
+    },
+    "VarusEMissileDummy3": {
+     "script": "VarusEMissileDummy3",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23567,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.62,
+      "width": 120
+     }
+    },
+    "VarusEMissileDummy4": {
+     "script": "VarusEMissileDummy4",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23567,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.54,
+      "width": 120
+     }
+    },
+    "VarusEMissileDummy5": {
+     "script": "VarusEMissileDummy5",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23567,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.72,
+      "width": 120
+     }
+    },
+    "VarusEMissileDummy6": {
+     "script": "VarusEMissileDummy6",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23567,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.64,
+      "width": 120
+     }
+    },
+    "VarusEMissileDummy7": {
+     "script": "VarusEMissileDummy7",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23567,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.56,
+      "width": 120
+     }
+    },
+    "VarusEMissileDummy8": {
+     "script": "VarusEMissileDummy8",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23567,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.66,
+      "width": 120
+     }
+    },
+    "VarusEMissileDummyMedium": {
+     "script": "VarusEMissileDummyMedium",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23567,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.65,
+      "width": 120
+     }
+    },
+    "VarusESlow": {
+     "script": "VarusESlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "VarusR",
+   "ability": "VarusRAbility",
+   "spells": {
+    "VarusR": {
+     "script": "VarusR",
+     "name": "Chain of Corruption",
+     "cooldown": [100, 100, 80, 60, 60, 60, 60],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [50, 150, 250, 350, 450, 550, 650],
+      "RootDuration": [2, 2, 2, 2, 2, 2, 2],
+      "VarusRTargetAcquisitionRange": [650, 650, 650, 650, 650, 650, 650],
+      "PassiveStacksAdded": [3, 3, 3, 3, 3, 3, 3],
+      "TimeBetweenStackAddition": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "VarusRTargetLeashRange": [600, 600, 600, 600, 600, 600, 600],
+      "VarusRLeashTimer": [1.75, 1.75, 1.75, 1.75, 1.75, 1.75, 1.75],
+      "VarusWDebuffDuration": [6, 6, 6, 6, 6, 6, 6],
+      "VarusWMaxStacks": [3, 3, 3, 3, 3, 3, 3],
+      "PassiveStacks": [3, 3, 3, 3, 3, 3, 3]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [150, 150, 250, 350, 350, 350, 350],
+      [2, 2, 2, 2, 2, 2, 2],
+      [650, 650, 650, 650, 650, 650, 650],
+      [3, 3, 3, 3, 3, 3, 3],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [600, 600, 600, 600, 600, 600, 600],
+      [1.75, 1.75, 1.75, 1.75, 1.75, 1.75, 1.75],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_VarusR_Tooltip",
+      "nameKey": "Spell_VarusR_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "mCastTime": 0.2419,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 450,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "VarusRMissile": {
+     "script": "VarusRMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1250, 1250, 1250, 1250, 1250, 1250, 1250],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.251,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.53,
+     "missileSpeed": 1950,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4106,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1500,
+      "travelTime": null,
+      "width": 120
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "VarusPassive",
+   "ability": "VarusPassiveAbility",
+   "spells": {
+    "VarusPassive": {
+     "script": "VarusPassive",
+     "name": "Living Vengeance",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {
+      "PassiveAS": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "PassiveASMinion": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "PassiveASRatio": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "PassiveASRatioMinion": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "AStoADMinion": [14, 14, 14, 14, 14, 14, 14],
+      "AStoAPMinion": [14, 14, 14, 14, 14, 14, 14],
+      "AStoADChampion": [42, 42, 42, 42, 42, 42, 42],
+      "AStoAPChampion": [42, 42, 42, 42, 42, 42, 42],
+      "NewASCap": [3.33, 3.33, 3.33, 3.33, 3.33, 3.33, 3.33]
+     },
+     "calculations": {
+      "MinionAS": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.1,
+         "mBreakpoints": [
+          {
+           "mLevel": 7,
+           "mAdditionalBonusAtThisLevel": 0.05,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mAdditionalBonusAtThisLevel": 0.05,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "ChampionAS": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "PassiveAS",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "ASDuration": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 5,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": 2,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": 2,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": 2,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 21,
+           "mAdditionalBonusAtThisLevel": 2,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 26,
+           "mAdditionalBonusAtThisLevel": 2,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MinionAD": {
+       "mFormulaParts": [
+        {
+         "mStat": 4,
+         "mStatFormula": 2,
+         "mDataValue": "AStoADMinion",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MinionAP": {
+       "mFormulaParts": [
+        {
+         "mStat": 4,
+         "mStatFormula": 2,
+         "mDataValue": "AStoAPMinion",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ChampionAD": {
+       "mFormulaParts": [
+        {
+         "mStat": 4,
+         "mStatFormula": 2,
+         "mDataValue": "AStoADChampion",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ChampionAP": {
+       "mFormulaParts": [
+        {
+         "mStat": 4,
+         "mStatFormula": 2,
+         "mDataValue": "AStoAPChampion",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_VarusPassiveBuff_Tooltip",
+      "nameKey": "Spell_VarusPassiveBuff_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.425,
+     "spellTotalTime": 0.8,
+     "castFrame": 13.34,
+     "missileSpeed": 1600,
+     "castConeDistance": 100,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell3"
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 110,
+ "roles": ["marksman", "mage"]
+}

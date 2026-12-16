@@ -1,0 +1,121 @@
+{
+  "source": "rune:8453",
+  "effects": [
+    {
+      "name": "Revitalize",
+      "mode": "flat",
+      "stat": "healShieldPower",
+      "value": {
+        "data": "HealShieldPower"
+      },
+      "basis": "tooltip"
+    },
+    {
+      "name": "Revitalize: below 40% HP (heals)",
+      "mode": "flat",
+      "stat": "healingReceived",
+      "value": {
+        "div": [
+          {
+            "data": "ExtraAmp"
+          },
+          100
+        ]
+      },
+      "when": {
+        "atLeast": [
+          {
+            "max": [
+              {
+                "var": "low"
+              },
+              {
+                "var": "hpMissing"
+              }
+            ]
+          },
+          {
+            "add": [
+              1,
+              {
+                "mul": [
+                  -1,
+                  {
+                    "div": [
+                      {
+                        "data": "HealthCutOff"
+                      },
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "basis": "tooltip",
+      "note": "checkbox on the fight (assume below 40% HP the whole fight), or by the HP tracked in survivability"
+    },
+    {
+      "name": "Revitalize: below 40% HP (shields)",
+      "mode": "flat",
+      "stat": "shieldReceived",
+      "value": {
+        "div": [
+          {
+            "data": "ExtraAmp"
+          },
+          100
+        ]
+      },
+      "when": {
+        "atLeast": [
+          {
+            "max": [
+              {
+                "var": "low"
+              },
+              {
+                "var": "hpMissing"
+              }
+            ]
+          },
+          {
+            "add": [
+              1,
+              {
+                "mul": [
+                  -1,
+                  {
+                    "div": [
+                      {
+                        "data": "HealthCutOff"
+                      },
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "basis": "tooltip",
+      "note": "checkbox on the fight (assume below 40% HP the whole fight), or by the HP tracked in survivability"
+    }
+  ],
+  "notModeled": [
+    "+10% on allies below 40% HP (the ally is not hurt in the simulation)"
+  ],
+  "controls": [
+    {
+      "id": "low",
+      "type": "toggle",
+      "label": "Below 40% HP",
+      "default": false,
+      "combat": true,
+      "assume": true
+    }
+  ]
+}

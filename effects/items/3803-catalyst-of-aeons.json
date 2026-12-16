@@ -1,0 +1,70 @@
+{
+  "source": "item:3803",
+  "procs": [
+    {
+      "name": "Eternity: heal",
+      "on": "manaSpent",
+      "do": [
+        {
+          "heal": {
+            "min": [
+              {
+                "data": "EternityMaxHealPerCast"
+              },
+              {
+                "mul": [
+                  {
+                    "data": "EternityHealthRestore"
+                  },
+                  {
+                    "var": "manaCost"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "note": "25% of the mana an ability costs, at most 20 per cast (📖 wiki)",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Eternity: mana",
+      "on": "hurt",
+      "do": [
+        {
+          "mana": {
+            "mul": [
+              {
+                "data": "EternityManaRestore"
+              },
+              {
+                "var": "damageTakenRaw"
+              }
+            ]
+          }
+        }
+      ],
+      "note": "10% of the damage taken from champions, before resistances (📖 wiki); survivability's target is a champion",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Eternity heal",
+      "value": {
+        "data": "EternityMaxHealPerCast"
+      },
+      "unit": "heal",
+      "note": "25% of the mana spent, at most this per cast"
+    },
+    {
+      "label": "Eternity mana",
+      "value": {
+        "data": "EternityManaRestore"
+      },
+      "unit": "%",
+      "note": "of the damage taken from champions, before resistances"
+    }
+  ]
+}

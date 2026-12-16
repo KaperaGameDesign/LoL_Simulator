@@ -1,0 +1,23 @@
+{
+  "source": "sources/screenshots/2026-12-09_practice_g1_g3/xerath_lvl3_Q_rank2.png",
+  "date": "2026-12-09",
+  "patch": "PBE 27.1 (17.1.8460050)",
+  "test": "G3: Q rank 2",
+  "champion": "Xerath",
+  "level": 3,
+  "shards": [5007, 5001, 5001],
+  "notes": "HP: engine 791.35, HUD 792 -> the HUD rounds HP up (mana 432.45 -> 432, rounded normally). Also fits Katarina (1218.6 -> 1219) and Ryze (1360.78 -> 1361).",
+  "championStats": [
+    { "stat": "hp", "expected": 791.35, "tolerance": 0.05, "shown": "HUD 792 (rounded up)" },
+    { "stat": "mana", "expected": 432, "tolerance": 0.5 },
+    { "stat": "ad", "expected": 59, "tolerance": 0.5 },
+    { "stat": "armor", "expected": 29, "tolerance": 0.5 },
+    { "stat": "mr", "expected": 32, "tolerance": 0.5 },
+    { "stat": "attackSpeed", "expected": 0.67, "tolerance": 0.005 }
+  ],
+  "spells": [
+    { "slot": "Q", "rank": 2, "field": "cost", "expected": 90, "tolerance": 0, "shown": "90 Mana" },
+    { "slot": "Q", "rank": 2, "field": "cooldown", "expected": 7.41, "tolerance": 0.005, "shown": "7.41s at 8 AH" },
+    { "slot": "Q", "rank": 2, "calc": "TooltipTotalDamage", "expected": 110, "tolerance": 0.5, "shown": "110 = (110 +90% AP)" }
+  ]
+}

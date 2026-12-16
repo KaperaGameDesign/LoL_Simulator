@@ -1,0 +1,88 @@
+{
+  "source": "item:3748",
+  "procs": [
+    {
+      "name": "Cleave",
+      "on": "hit",
+      "do": [
+        {
+          "damage": {
+            "calc": "OnHitDamageCalc"
+          },
+          "damageType": "physical",
+          "onHit": true
+        },
+        {
+          "damage": {
+            "calc": "ConeDamageCalc"
+          },
+          "damageType": "physical",
+          "tags": [
+            "AOE"
+          ],
+          "other": true
+        }
+      ],
+      "basis": "tooltip; formula",
+      "when": [
+        {
+          "notArmed": "titanicCrescent"
+        }
+      ]
+    },
+    {
+      "name": "Titanic Crescent",
+      "on": "active",
+      "do": [
+        {
+          "arm": "titanicCrescent",
+          "window": 10
+        },
+        {
+          "resetAttack": true
+        }
+      ],
+      "note": "empowers the next attack within 10 s (📖 wiki) and resets the attack timer. Cooldown starts on the empowered hit (✔ PBE A74, melee Katarina)",
+      "basis": "tooltip",
+      "cooldownKey": "item:3748:crescent"
+    },
+    {
+      "name": "Titanic Crescent hit",
+      "on": "hit",
+      "when": [
+        {
+          "armed": "titanicCrescent"
+        }
+      ],
+      "do": [
+        {
+          "consume": "titanicCrescent"
+        },
+        {
+          "damage": {
+            "calc": "CalcValueC"
+          },
+          "damageType": "physical",
+          "onHit": true
+        },
+        {
+          "damage": {
+            "calc": "CalcValueD"
+          },
+          "damageType": "physical",
+          "tags": [
+            "AOE"
+          ],
+          "other": true
+        }
+      ],
+      "basis": "tooltip; formula",
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "cooldownKey": "item:3748:crescent",
+      "note": "replaces the normal 1% Cleave with 4% (📖 wiki)"
+    }
+  ],
+  "secondTarget": true
+}

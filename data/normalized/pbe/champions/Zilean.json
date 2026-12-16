@@ -1,0 +1,1026 @@
+{
+ "alias": "Zilean",
+ "name": "Zilean",
+ "stats": {
+  "hp": {
+   "base": 574,
+   "perLevel": 96
+  },
+  "hpRegen": {
+   "base": 1.1,
+   "perLevel": 0.1
+  },
+  "ad": {
+   "base": 52,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 24,
+   "perLevel": 5
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 452,
+   "perLevel": 50,
+   "regen": 2.27,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 335,
+  "attackRange": 550,
+  "attackSpeed": {
+   "base": 0.658,
+   "ratio": 0.625,
+   "perLevelPercent": 2.13
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.12,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "ZileanBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.12,
+    "mAttackName": "ZileanCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "ZileanBasicAttack": {
+   "script": "ZileanBasicAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.291,
+   "castFrame": 14.21,
+   "missileSpeed": 1200,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "ZileanCritAttack": {
+   "script": "ZileanCritAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.291,
+   "castFrame": 13.63,
+   "missileSpeed": 1200,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "ZileanBasicAttack2": {
+   "script": "ZileanBasicAttack2",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.291,
+   "castFrame": 14.065,
+   "missileSpeed": 1200,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1500,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "ZileanQ",
+   "ability": "ZileanQAbility",
+   "spells": {
+    "ZileanQ": {
+     "script": "ZileanQ",
+     "name": "Time Bomb",
+     "cooldown": [10.5, 10, 9.5, 9, 8.5, 8, 8],
+     "cost": [0, 60, 65, 70, 75, 80, 85],
+     "castRange": [900, 900, 900, 900, 900, 900, 900],
+     "castRadius": [250, 250, 250, 250, 250, 250, 250],
+     "dataValues": {
+      "BombBaseDamage": [30, 75, 115, 165, 230, 300, 380],
+      "APRatio": [0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9],
+      "StunDuration": [1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6],
+      "FuseDuration": [3, 3, 3, 3, 3, 3, 3]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BombBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [30, 75, 115, 165, 230, 300, 380],
+      [3, 3, 3, 3, 3, 3, 3],
+      [7, 7, 7, 7, 7, 7, 7],
+      [1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_ZileanQ_Tooltip",
+      "nameKey": "Spell_ZileanQ_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "Cost", "BombBaseDamage", "StunDuration"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "castFrame": 10,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Target_Area", "Trait_Ranged_Zone", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "None"
+    },
+    "ZileanQAllyBomb": {
+     "script": "ZileanQAllyBomb",
+     "name": null,
+     "cooldown": [],
+     "cost": [0, 70, 85, 100, 115, 130, 145],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [35, 90, 145, 200, 260, 320, 375],
+      [4, 4, 4, 4, 4, 4, 4],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 11.115,
+     "missileSpeed": 1100,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mAnimationName": "Spell2"
+    },
+    "ZileanQAttachAudio": {
+     "script": "ZileanQAttachAudio",
+     "name": null,
+     "cooldown": [15, 15, 15, 15, 15, 15, 15],
+     "cost": [],
+     "castRange": [25550, 25550, 25550, 25550, 25550, 25550, 25550],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.51525,
+     "spellTotalTime": 1.2666,
+     "castFrame": 20.16,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mAnimationName": "Spell1"
+    },
+    "ZileanQAttachMissile": {
+     "script": "ZileanQAttachMissile",
+     "name": null,
+     "cooldown": [13, 12, 11, 10, 9, 8, 8],
+     "cost": [],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 14.8,
+     "missileSpeed": 2000,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.07,
+      "width": 120
+     }
+    },
+    "ZileanQAttachMissileMinion": {
+     "script": "ZileanQAttachMissileMinion",
+     "name": null,
+     "cooldown": [13, 12, 11, 10, 9, 8, 8],
+     "cost": [],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 14.8,
+     "missileSpeed": 2000,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.07,
+      "width": 120
+     }
+    },
+    "ZileanQAttachMissileShort": {
+     "script": "ZileanQAttachMissileShort",
+     "name": null,
+     "cooldown": [13, 12, 11, 10, 9, 8, 8],
+     "cost": [],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 14.8,
+     "missileSpeed": 2000,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.07,
+      "width": 120
+     }
+    },
+    "ZileanQAttachMissileTall": {
+     "script": "ZileanQAttachMissileTall",
+     "name": null,
+     "cooldown": [13, 12, 11, 10, 9, 8, 8],
+     "cost": [],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 14.8,
+     "missileSpeed": 2000,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.07,
+      "width": 120
+     }
+    },
+    "ZileanQBuffer": {
+     "script": "ZileanQBuffer",
+     "name": null,
+     "cooldown": [10.5, 10, 9.5, 9, 8.5, 8, 8],
+     "cost": [0, 60, 65, 70, 75, 80, 85],
+     "castRange": [900, 900, 900, 900, 900, 900, 900],
+     "castRadius": [250, 250, 250, 250, 250, 250, 250],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [30, 75, 115, 165, 230, 300, 380],
+      [3, 3, 3, 3, 3, 3, 3],
+      [7, 7, 7, 7, 7, 7, 7],
+      [1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 10,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Crit"
+    },
+    "ZileanQEnemyBomb": {
+     "script": "ZileanQEnemyBomb",
+     "name": null,
+     "cooldown": [],
+     "cost": [0, 70, 85, 100, 115, 130, 145],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [35, 90, 145, 200, 260, 320, 375],
+      [4, 4, 4, 4, 4, 4, 4],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 11.115,
+     "missileSpeed": 1100,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mAnimationName": "Spell2"
+    },
+    "ZileanQGround": {
+     "script": "ZileanQGround",
+     "name": null,
+     "cooldown": [8, 8, 8, 8, 8, 8, 8],
+     "cost": [0, 60, 70, 80, 90, 100, 110],
+     "castRange": [825, 825, 825, 825, 825, 825, 825],
+     "castRadius": [250, 250, 250, 250, 250, 250, 250],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [30, 80, 130, 180, 230, 280, 330],
+      [4, 4, 4, 4, 4, 4, 4],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 10,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "ZileanQLandingAudio": {
+     "script": "ZileanQLandingAudio",
+     "name": null,
+     "cooldown": [15, 15, 15, 15, 15, 15, 15],
+     "cost": [],
+     "castRange": [550, 550, 550, 550, 550, 550, 550],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.51525,
+     "spellTotalTime": 1.2666,
+     "castFrame": 20.16,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5135,
+     "mAnimationName": "Spell1"
+    },
+    "ZileanQMissile": {
+     "script": "ZileanQMissile",
+     "name": null,
+     "cooldown": [13, 12, 11, 10, 9, 8, 8],
+     "cost": [],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 14.8,
+     "missileSpeed": 2000,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.45,
+      "width": 120
+     }
+    },
+    "ZileanQMissileImplementor": {
+     "script": "ZileanQMissileImplementor",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [1400, 1400, 1400, 1400, 1400, 1400, 1400],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [30, 60, 90, 120, 150, 180, 210],
+      [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [-0.3, -0.35, -0.4, -0.45, -0.5, -0.55, -0.6],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 11.115,
+     "missileSpeed": 1100,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "W": {
+   "root": "ZileanW",
+   "ability": "ZileanWAbility",
+   "spells": {
+    "ZileanW": {
+     "script": "ZileanW",
+     "name": "Rewind",
+     "cooldown": [16, 14, 12, 10, 8, 6, 6],
+     "cost": [0, 35, 35, 35, 35, 35, 35],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {
+      "CooldownReduction": [10, 10, 10, 10, 10, 10, 10],
+      "UNUSED": [],
+      "ManaCost": [35, 35, 35, 35, 35, 35, 35]
+     },
+     "calculations": {},
+     "effectAmount": [
+      [10, 20, 30, 40, 50, 60, 70],
+      [],
+      [35, 35, 35, 35, 35, 35, 35],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_ZileanW_Tooltip",
+      "nameKey": "Spell_ZileanW_Name",
+      "costKey": "Spell_ZileanW_Cost",
+      "levelUp": ["Cooldown"]
+     },
+     "spellCastTime": 0.5183,
+     "spellTotalTime": 1.025,
+     "castFrame": 12.905,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_SignatureSpell"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "E": {
+   "root": "TimeWarp",
+   "ability": "TimeWarpAbility",
+   "spells": {
+    "TimeWarp": {
+     "script": "TimeWarp",
+     "name": "Time Warp",
+     "cooldown": [15, 15, 15, 15, 15, 15, 15],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [550, 550, 550, 550, 550, 550, 550],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "Duration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "SpeedAmount": [25, 40, 55, 70, 85, 99, 114]
+     },
+     "calculations": {},
+     "effectAmount": [
+      [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      [25, 40, 55, 70, 85, 99, 114],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [8, 8, 8, 8, 8, 8, 8],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_TimeWarp_Tooltip",
+      "nameKey": "Spell_TimeWarp_Name",
+      "costKey": null,
+      "levelUp": ["SpeedAmount", "SpeedAmount"]
+     },
+     "spellCastTime": 0.51525,
+     "spellTotalTime": 1.2666,
+     "castFrame": 20.16,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5135,
+     "mSpellTags": ["PositiveEffect_Boon"],
+     "mAnimationName": "Spell1"
+    }
+   }
+  },
+  "R": {
+   "root": "ChronoShift",
+   "ability": "ChronoShiftAbility",
+   "spells": {
+    "ChronoShift": {
+     "script": "ChronoShift",
+     "name": "Chronoshift",
+     "cooldown": [10, 120, 90, 60, 0, 0, 10],
+     "cost": [0, 125, 150, 175, 0, 0, 0],
+     "castRange": [900, 900, 900, 900, 900, 900, 900],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {
+      "RBaseHeal": [350, 600, 850, 1100, 1350, 1600, 1850],
+      "RDuration": [5, 5, 5, 5, 5, 5, 5],
+      "APRatio": [2, 2, 2, 2, 2, 2, 2],
+      "ReviveStateDuration": [3, 3, 3, 3, 3, 3, 3]
+     },
+     "calculations": {
+      "RTotalHeal": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "RBaseHeal",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ChronoShift_Tooltip",
+      "nameKey": "Spell_ChronoShift_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "Cost", "RBaseHeal"]
+     },
+     "spellCastTime": 0.5183,
+     "spellTotalTime": 1.025,
+     "castFrame": 12.905,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_Boon", "Trait_ActiveHeal"],
+     "mAnimationName": "Spell3"
+    }
+   }
+  },
+  "P": {
+   "root": "HeightenedLearning",
+   "ability": "HeightenedLearningAbility",
+   "spells": {
+    "HeightenedLearning": {
+     "script": "HeightenedLearning",
+     "name": "Time In A Bottle",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [825, 825, 825, 825, 825, 825, 825],
+     "castRadius": [],
+     "dataValues": {
+      "PassiveCooldown": [120, 120, 120, 120, 120, 120, 120],
+      "GamemodeInteger": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "{e359ec0d}": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.8,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": 0.6,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": 0.6,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": 0.4,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 21,
+           "mAdditionalBonusAtThisLevel": 0.6,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 26,
+           "mAdditionalBonusAtThisLevel": 0.6,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 31,
+           "mAdditionalBonusAtThisLevel": 0.6,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalXP": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mBuffName": "{79ba1a32}",
+         "mCoefficient": 1,
+         "__type": "BuffCounterByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "XPPer5": {
+       "mMultiplier": {
+        "mNumber": 2.5,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "{e359ec0d}",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_HeightenedLearning_Tooltip",
+      "nameKey": "Spell_HeightenedLearning_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mAnimationName": ""
+    },
+    "ZileanPAmmo": {
+     "script": "ZileanPAmmo",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ZileanPassiveChannel": {
+     "script": "ZileanPassiveChannel",
+     "name": "Time in a Bottle",
+     "cooldown": [2, 2, 2, 2, 2, 2, 2],
+     "cost": [],
+     "castRange": [875, 875, 875, 875, 875, 875, 875],
+     "castRadius": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [375, 625, 875, 1125, 0, 0, 250],
+      [75, 150, 225, 300, 0, 0, 75],
+      [180, 150, 120, 90, 0, 0, 0],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": "game_spell_displayname_ZileanPassiveChannel",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.5,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 5.17,
+     "missileSpeed": 828.5,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 65,
+     "mAnimationName": "Channel_WNDUP"
+    },
+    "ZileanPLevel": {
+     "script": "ZileanPLevel",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mSpellTags": ["PositiveEffect_Boon"]
+    },
+    "ZileanPRecourseVFX": {
+     "script": "ZileanPRecourseVFX",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 1,
+     "missileSpeed": 0,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7375,
+     "missile": {
+      "type": "AcceleratingMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 26,
+ "roles": ["support", "mage"]
+}

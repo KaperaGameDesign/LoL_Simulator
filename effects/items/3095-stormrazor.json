@@ -1,0 +1,109 @@
+{
+  "source": "item:3095",
+  "controls": [
+    {
+      "id": "charged",
+      "combat": true,
+      "type": "toggle",
+      "label": "Energized when the fight starts",
+      "default": true
+    },
+    {
+      "id": "bolt",
+      "combat": true,
+      "type": "toggle",
+      "label": "Bolt: move speed",
+      "default": false
+    }
+  ],
+  "effects": [
+    {
+      "name": "Bolt: move speed",
+      "mode": "flat",
+      "stat": "moveSpeedPercent",
+      "value": {
+        "data": "BuffStrength"
+      },
+      "when": "bolt",
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Energize (fight start)",
+      "on": "start",
+      "when": [
+        {
+          "atLeast": [
+            {
+              "var": "charged"
+            },
+            1
+          ]
+        }
+      ],
+      "do": [
+        {
+          "script": "energize"
+        }
+      ],
+      "basis": "wiki (Energized); the fight starts charged (✔ Practice Tool)"
+    },
+    {
+      "name": "Energize",
+      "on": "attack",
+      "do": [
+        {
+          "script": "energize"
+        }
+      ],
+      "basis": "wiki (Energized) (✔ Practice Tool)"
+    },
+    {
+      "name": "Energize (hit)",
+      "on": "hit",
+      "do": [
+        {
+          "script": "energize"
+        }
+      ],
+      "note": "announces the Energized attack to all Energized items",
+      "basis": "engine"
+    },
+    {
+      "name": "Bolt",
+      "on": "energized",
+      "do": [
+        {
+          "damage": {
+            "calc": "TotalProcDamage"
+          },
+          "damageType": "magic"
+        },
+        {
+          "stacks": "bolt",
+          "add": 1,
+          "max": 1,
+          "duration": {
+            "data": "BuffDuration"
+          },
+          "control": "bolt",
+          "timeline": "buff",
+          "label": "Bolt: move speed"
+        }
+      ],
+      "basis": "tooltip",
+      "note": "once per Energized attack (not repeated by Rageblade), or per ability hit with Voltaic's Galvanize (✔); 45% move speed for 1.5 s (📖 wiki: no decay)"
+    }
+  ],
+  "values": [
+    {
+      "label": "move speed",
+      "value": {
+        "data": "BuffStrength"
+      },
+      "unit": "%",
+      "note": "for 1.5 s after the Energized attack"
+    }
+  ]
+}

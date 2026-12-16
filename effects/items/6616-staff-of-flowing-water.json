@@ -1,0 +1,68 @@
+{
+  "source": "item:6616",
+  "controls": [
+    {
+      "id": "rapids",
+      "combat": true,
+      "type": "toggle",
+      "label": "Rapids",
+      "default": false
+    }
+  ],
+  "effects": [
+    {
+      "name": "Rapids: AP",
+      "mode": "flat",
+      "stat": "ap",
+      "value": {
+        "data": "APMod"
+      },
+      "when": "rapids",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Rapids: ability haste",
+      "mode": "flat",
+      "stat": "abilityHaste",
+      "value": {
+        "data": "AHMod"
+      },
+      "when": "rapids",
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Rapids",
+      "on": "allyHealed",
+      "do": [
+        {
+          "stacks": "rapidsTime",
+          "add": 1,
+          "max": 1,
+          "duration": {
+            "data": "BuffDuration"
+          },
+          "control": "rapids",
+          "timeline": "buff",
+          "label": "Rapids"
+        },
+        {
+          "allyBuff": "Rapids (40 AP, 15 ability haste)"
+        }
+      ],
+      "note": "healing or shielding an ally (not yourself): 40 AP and 15 ability haste for you and that ally, 6 s (📖 wiki); heals and shields of items count too (PBE A80, Locket and Redemption); your abilities count with the fight's checkbox",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Rapids",
+      "value": {
+        "data": "APMod"
+      },
+      "unit": "AP",
+      "note": "and 15 ability haste, 6 s, for you and the ally"
+    }
+  ]
+}

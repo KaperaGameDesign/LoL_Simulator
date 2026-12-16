@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-12",
+  "source": "PBE Practice Tool, odczyty gracza z rozmowy. Numer buildu PBE niepodany.",
+  "champion": "Jinx",
+  "observations": {
+    "A63": {
+      "items": [3087],
+      "runes": [8021, 8299],
+      "attacks": 20,
+      "energizedAfter": { "2": 15, "7": 90, "8": 100, "10": 15, "16": 100 },
+      "procs": [1, 9, 17],
+      "hp": { "1": [94, 107], "9": [113, 127] },
+      "healOn17": 14,
+      "moveSpeed": [338, 387],
+      "physical": 127,
+      "magic": 66
+    },
+    "M1": {
+      "items": [2523],
+      "lastStand": false,
+      "farWithFleet": 151,
+      "fleetHeal": 13,
+      "farWithoutFleet": 151,
+      "flashIn": 143,
+      "stationaryAfterFlash": 143,
+      "flashOut": 151,
+      "flashOutCrit": 302
+    }
+  },
+  "reconstruction": {
+    "notes": "Przykładowy zestaw odtwarzający obserwacje. Poziom, shardy, ranga Q i dystanse nie były częścią pomiaru. Duże HP celu pozwala wykonać całą serię.",
+    "level": 1,
+    "ranks": { "Q": 1 },
+    "shards": [5008, 5008],
+    "near": 200,
+    "far": 600,
+    "target": { "hp": 50000, "armor": 0, "mr": 0 }
+  }
+}

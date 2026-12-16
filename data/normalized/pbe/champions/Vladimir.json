@@ -1,0 +1,826 @@
+{
+ "alias": "Vladimir",
+ "name": "Vladimir",
+ "stats": {
+  "hp": {
+   "base": 600,
+   "perLevel": 110
+  },
+  "hpRegen": {
+   "base": 1.4,
+   "perLevel": 0.12
+  },
+  "ad": {
+   "base": 55,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 24,
+   "perLevel": 4.5
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 8,
+   "base": 2,
+   "perLevel": 0,
+   "regen": 0,
+   "regenPerLevel": 0
+  },
+  "moveSpeed": 330,
+  "attackRange": 450,
+  "attackSpeed": {
+   "base": 0.658,
+   "ratio": 0.658,
+   "perLevelPercent": 2
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.3,
+   "mAttackTotalTime": 1.52,
+   "mAttackProbability": 0.25
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.25,
+    "mAttackName": "VladimirBasicAttack2"
+   },
+   {
+    "mAttackProbability": 0.25,
+    "mAttackName": "VladimirBasicAttack3"
+   },
+   {
+    "mAttackProbability": 0.25,
+    "mAttackName": "VladimirBasicAttack4"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.072109,
+    "mAttackName": "VladimirCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "VladimirCritAttack": {
+   "script": "VladimirCritAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [402, 402, 402, 402, 402, 402, 402],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 9,
+   "missileSpeed": 1400,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1400,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "VladimirBasicAttack3": {
+   "script": "VladimirBasicAttack3",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [402, 402, 402, 402, 402, 402, 402],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 9,
+   "missileSpeed": 1600,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Attack3",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1600,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "VladimirBasicAttack2": {
+   "script": "VladimirBasicAttack2",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [402, 402, 402, 402, 402, 402, 402],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 9,
+   "missileSpeed": 1600,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1600,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "VladimirBasicAttack4": {
+   "script": "VladimirBasicAttack4",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [402, 402, 402, 402, 402, 402, 402],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 9,
+   "missileSpeed": 1600,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Attack4",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1600,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "VladimirBasicAttack": {
+   "script": "VladimirBasicAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [402, 402, 402, 402, 402, 402, 402],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 9,
+   "missileSpeed": 1600,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1600,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "VladimirQ",
+   "ability": "VladimirQAbility",
+   "spells": {
+    "VladimirQ": {
+     "script": "VladimirQ",
+     "name": "Transfusion",
+     "cooldown": [10.1, 9, 7.9, 6.8, 5.7, 4.6, 3.5],
+     "cost": [],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {
+      "HealAPRatio": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "BaseDamage": [60, 80, 100, 120, 140, 160, 180],
+      "BaseHeal": [15, 20, 25, 30, 35, 40, 45],
+      "Empowered___HealPer100AP_0_1_": [0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04],
+      "DamagePercentAmp": [85, 85, 85, 85, 85, 85, 85],
+      "FrenzyDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "MinionHealPercent": [35, 35, 35, 35, 35, 35, 35]
+     },
+     "calculations": {
+      "BaseDamageTooltip": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.6,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BaseHealTooltip": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseHeal",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "HealAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "EmpoweredDamageTooltip": {
+       "mMultiplier": {
+        "mNumber": 1.85,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "BaseDamageTooltip",
+       "__type": "GameCalculationModified"
+      },
+      "EmpoweredHealPercentTooltip": {
+       "mMultiplier": {
+        "mNumber": 1,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "EmpoweredHealPercent",
+       "__type": "GameCalculationModified"
+      },
+      "{097cda4f}": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 30,
+         "mEndValue": 200,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "EmpoweredHealTooltip": {
+       "mMultiplier": {
+        "mNumber": 1,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "{097cda4f}",
+       "__type": "GameCalculationModified"
+      },
+      "EmpoweredHealPercent": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mNumber": 5,
+         "__type": "NumberCalculationPart"
+        },
+        {
+         "mCoefficient": 0.04,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "MovementSpeedOnQ2": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 10,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": 10,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": 10,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": 10,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 21,
+           "mAdditionalBonusAtThisLevel": 10,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 26,
+           "mAdditionalBonusAtThisLevel": 10,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [60, 80, 100, 120, 140, 160, 180],
+      [15, 20, 25, 30, 35, 40, 45],
+      [],
+      [],
+      [5, 5, 5, 5, 5, 5, 5],
+      [0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04],
+      [85, 85, 85, 85, 85, 85, 85],
+      [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      [35, 35, 35, 35, 35, 35, 35],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_VladimirQ_Tooltip",
+      "nameKey": "Spell_VladimirQ_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["BaseDamage", "BaseHeal", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 8.5,
+     "missileSpeed": 1400,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_ActiveHeal", "Trait_SignatureSpell"],
+     "mTargetingTypeData": {
+      "mCanCompleteCastWithoutTarget": true,
+      "__type": "Target"
+     },
+     "mAnimationName": "Spell1"
+    }
+   }
+  },
+  "W": {
+   "root": "VladimirSanguinePool",
+   "ability": "VladimirSanguinePoolAbility",
+   "spells": {
+    "VladimirSanguinePool": {
+     "script": "VladimirSanguinePool",
+     "name": "Sanguine Pool",
+     "cooldown": [31, 28, 25, 22, 19, 16, 16],
+     "cost": [],
+     "castRange": [1050, 1050, 1050, 1050, 1050, 1050, 1050],
+     "castRadius": [500, 500, 500, 500, 500, 500, 500],
+     "dataValues": {
+      "MinionHealingMod": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "BaseDamage": [25, 80, 135, 190, 245, 300, 355],
+      "HealthCost": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "BonusHealthRatio": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "MoveSpeedMod": [-0.4, -0.4, -0.4, -0.4, -0.4, -0.4, -0.4],
+      "VampPercent": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "HasteBoost": [0.375, 0.375, 0.375, 0.375, 0.375, 0.375, 0.375],
+      "HasteDuration": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mDataValue": "BonusHealthRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalHeal": {
+       "mMultiplier": {
+        "mDataValue": "VampPercent",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_VladimirSanguinePool_Tooltip",
+      "nameKey": "Spell_VladimirSanguinePool_Name",
+      "costKey": "Spell_VladimirSanguinePool_Cost",
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 3,
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_ActiveHeal", "Trait_DoT", "Trait_Untargetable", "Trait_Ranged_Zone", "Trait_Low_Damage", "Trait_AoE"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell2down"
+    }
+   }
+  },
+  "E": {
+   "root": "VladimirE",
+   "ability": "VladimirEAbility",
+   "spells": {
+    "VladimirE": {
+     "script": "VladimirE",
+     "name": "Tides of Blood",
+     "cooldown": [15, 13, 11, 9, 7, 5, 5],
+     "cost": [],
+     "castRange": [550, 550, 550, 550, 550, 550, 550],
+     "castRadius": [550, 550, 550, 550, 550, 550, 550],
+     "dataValues": {
+      "SlowPercent": [35, 40, 45, 50, 55, 60, 65],
+      "MaxHealthCost": [8, 8, 8, 8, 8, 8, 8],
+      "BaseDamage": [15, 30, 45, 60, 75, 90, 105],
+      "TotalMaxHPDamage": [6, 6, 6, 6, 6, 6, 6],
+      "MaxChannelTime": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "TimetoRampMaxDamage": [1, 1, 1, 1, 1, 1, 1],
+      "BaseMaxDamage": [30, 60, 90, 120, 150, 180, 210]
+     },
+     "calculations": {
+      "MinDamageTooltip": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mCoefficient": 0.015,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 0.35,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxDamageTooltip": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseMaxDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mCoefficient": 0.06,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 0.8,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ChargeHealthTooltip": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mStat": 12,
+         "mCoefficient": 0.08,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [8, 8, 8, 8, 8, 8, 8],
+      [15, 30, 45, 60, 75, 90, 105],
+      [6, 6, 6, 6, 6, 6, 6],
+      [150, 150, 150, 150, 150, 150, 150],
+      [],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [1, 1, 1, 1, 1, 1, 1],
+      [35, 40, 45, 50, 55, 60, 65],
+      [30, 60, 90, 120, 150, 180, 210]
+     ],
+     "tooltip": {
+      "key": "Spell_VladimirE_Tooltip",
+      "nameKey": "Spell_VladimirE_Name",
+      "costKey": "Spell_VladimirE_Cost",
+      "levelUp": ["BaseDamage", "BaseMaxDamage", "SlowPercent", "Cooldown"]
+     },
+     "spellCastTime": -2,
+     "spellTotalTime": -8,
+     "castFrame": 7.5,
+     "mChannelDuration": [1, 1, 1, 1, 1, 1, 1],
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_ChannelSpell", "Trait_DamageAbility", "Trait_Ranged_StopsFirstHit", "Trait_AoE", "Trait_Melee_BigWindup"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": ""
+    },
+    "VladimirEMissile": {
+     "script": "VladimirEMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 1,
+     "missileSpeed": 4000,
+     "mCastType": 3,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 4000,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "VladimirESlow": {
+     "script": "VladimirESlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "VladimirHemoplague",
+   "ability": "VladimirHemoplagueAbility",
+   "spells": {
+    "VladimirHemoplague": {
+     "script": "VladimirHemoplague",
+     "name": "Hemoplague",
+     "cooldown": [120, 120, 120, 120, 120, 120, 120],
+     "cost": [],
+     "castRange": [625, 625, 625, 625, 625, 625, 700],
+     "castRadius": [375, 375, 375, 375, 375, 375, 375],
+     "dataValues": {
+      "BaseDamage": [150, 150, 250, 350, 0, 0, 0],
+      "DamageAmp": [10, 10, 10, 10, 10, 10, 10],
+      "VampPercentFirstChamp": [100, 100, 100, 100, 100, 100, 100],
+      "Duration": [4, 4, 4, 4, 0, 0, 0],
+      "VampPercentAdditionalChamp": [40, 40, 40, 40, 40, 40, 40]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.7,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "SecondaryHealingTooltip": {
+       "mMultiplier": {
+        "mNumber": 0.4,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "Damage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [
+      [150, 150, 250, 350, 0, 0, 0],
+      [10, 10, 10, 10, 10, 10, 10],
+      [100, 100, 100, 100, 100, 100, 100],
+      [4, 4, 4, 4, 0, 0, 0],
+      [40, 40, 40, 40, 40, 40, 40],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_VladimirHemoplague_Tooltip",
+      "nameKey": "Spell_VladimirHemoplague_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["BaseDamage"]
+     },
+     "spellCastTime": 0.3889,
+     "spellTotalTime": 1.3334,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 150,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_ActiveHeal", "Trait_AoE"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "P": {
+   "root": "VladimirBloodGorged",
+   "ability": "VladimirBloodGorgedAbility",
+   "spells": {
+    "VladimirBloodGorged": {
+     "script": "VladimirBloodGorged",
+     "name": "Crimson Pact",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "HPforAP": [30, 30, 30, 30, 30, 30, 30],
+      "APRatioBonusHP": [1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6]
+     },
+     "calculations": {
+      "ApproximateAPBonusAvoidingRecursion": {
+       "mMultiplier": {
+        "mNumber": 1.06,
+        "__type": "NumberCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mSubparts": [
+           {
+            "mStat": 12,
+            "mStatFormula": 2,
+            "mCoefficient": 1,
+            "__type": "StatByCoefficientCalculationPart"
+           },
+           {
+            "mPart1": {
+             "mDataValue": "APRatioBonusHP",
+             "__type": "NamedDataValueCalculationPart"
+            },
+            "mPart2": {
+             "mCoefficient": -1,
+             "__type": "StatByCoefficientCalculationPart"
+            },
+            "__type": "ProductOfSubPartsCalculationPart"
+           }
+          ],
+          "__type": "SumOfSubPartsCalculationPart"
+         },
+         "mPart2": {
+          "mPart1": {
+           "mNumber": 0.01,
+           "__type": "NumberCalculationPart"
+          },
+          "mPart2": {
+           "mNumber": 3.333,
+           "__type": "NumberCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ApproximateHPBonusAvoidingRecursion": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mSubparts": [
+           {
+            "mStatFormula": 2,
+            "mCoefficient": 1,
+            "__type": "StatByCoefficientCalculationPart"
+           },
+           {
+            "mPart1": {
+             "mPart1": {
+              "mNumber": 0.01,
+              "__type": "NumberCalculationPart"
+             },
+             "mPart2": {
+              "mNumber": 3.333,
+              "__type": "NumberCalculationPart"
+             },
+             "__type": "ProductOfSubPartsCalculationPart"
+            },
+            "mPart2": {
+             "mStat": 12,
+             "mStatFormula": 2,
+             "mCoefficient": -1,
+             "__type": "StatByCoefficientCalculationPart"
+            },
+            "__type": "ProductOfSubPartsCalculationPart"
+           }
+          ],
+          "__type": "SumOfSubPartsCalculationPart"
+         },
+         "mPart2": {
+          "mPart1": {
+           "mNumber": 1.06,
+           "__type": "NumberCalculationPart"
+          },
+          "mPart2": {
+           "mDataValue": "APRatioBonusHP",
+           "__type": "NamedDataValueCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [30, 30, 30, 30, 30, 30, 30],
+      [1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_VladimirP_Tooltip",
+      "nameKey": "Spell_VladimirP_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": 8398084,
+ "id": 8,
+ "roles": ["mage", "fighter"]
+}

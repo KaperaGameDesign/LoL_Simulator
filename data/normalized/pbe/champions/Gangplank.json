@@ -1,0 +1,887 @@
+{
+ "alias": "Gangplank",
+ "name": "Gangplank",
+ "stats": {
+  "hp": {
+   "base": 630,
+   "perLevel": 114
+  },
+  "hpRegen": {
+   "base": 1.2,
+   "perLevel": 0.12
+  },
+  "ad": {
+   "base": 64,
+   "perLevel": 4.2
+  },
+  "armor": {
+   "base": 31,
+   "perLevel": 5
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.15
+  },
+  "resource": {
+   "type": 0,
+   "base": 280,
+   "perLevel": 60,
+   "regen": 1.6,
+   "regenPerLevel": 0.14
+  },
+  "moveSpeed": 345,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.658,
+   "ratio": 0.69,
+   "perLevelPercent": 3.2
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.25,
+   "mAttackTotalTime": 1.52,
+   "mAttackProbability": 1
+  },
+  "extra": [],
+  "crit": [
+   {
+    "mAttackName": "GangplankCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "GangplankBasicAttack": {
+   "script": "GangplankBasicAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 8.71
+  },
+  "GangplankCritAttack": {
+   "script": "GangplankCritAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 8.71,
+   "mAnimationName": "Crit"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "GangplankQWrapper",
+   "ability": "GangplankQWrapperAbility",
+   "spells": {
+    "GangplankQWrapper": {
+     "script": "GangplankQWrapper",
+     "name": "Parrrley",
+     "cooldown": [4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5],
+     "cost": [0, 50, 45, 40, 35, 30, 30],
+     "castRange": [625, 625, 625, 625, 625, 625, 625],
+     "castRadius": [],
+     "dataValues": {
+      "SpellDamage": [-20, 10, 40, 70, 100, 130, 160],
+      "ADRatio": [1, 1, 1, 1, 1, 1, 1],
+      "CherryRatio": [0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07],
+      "GameModeInteger": [1, 1, 1, 1, 1, 1, 1],
+      "CritDamageMod": [1, 1, 1, 1, 1, 1, 1],
+      "GoldProc": [2, 3, 4, 5, 6, 7, 8],
+      "SSProc": [3, 4, 5, 6, 7, 8, 9],
+      "ManaRefundPercent": [],
+      "PlunderThreshold": [500, 500, 500, 500, 500, 500, 500]
+     },
+     "calculations": {
+      "ShotDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "SpellDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ShotCrit": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mPart1": {
+           "mDataValue": "CritDamageMod",
+           "__type": "NamedDataValueCalculationPart"
+          },
+          "mPart2": {
+           "mSubparts": [
+            {
+             "mStat": 9,
+             "mCoefficient": 1,
+             "__type": "StatByCoefficientCalculationPart"
+            },
+            {
+             "mNumber": -1,
+             "__type": "NumberCalculationPart"
+            }
+           ],
+           "__type": "SumOfSubPartsCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mModifiedGameCalculation": "ShotDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [
+      [10, 10, 40, 70, 100, 130, 145],
+      [3, 3, 4, 5, 6, 7, 8],
+      [],
+      [500, 500, 500, 500, 500, 500, 500],
+      [4, 4, 5, 6, 7, 8, 9],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_GangplankQWrapper_Tooltip",
+      "nameKey": "Spell_GangplankQWrapper_Name",
+      "costKey": null,
+      "levelUp": ["SpellDamage", "GoldProc", "SSProc", "Cost"]
+     },
+     "mAffectsTypeFlags": 6186,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Strike", "Trait_SignatureSpell"]
+    },
+    "GangplankQProceed": {
+     "script": "GangplankQProceed",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [30000, 30000, 30000, 30000, 30000, 30000, 30000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 13,
+     "missileSpeed": 2600,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 6186,
+     "mSpellTags": ["SpecialCase_CastNotTriggerTear"],
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2600,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "GangplankQProceedCrit": {
+     "script": "GangplankQProceedCrit",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [30000, 30000, 30000, 30000, 30000, 30000, 30000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 13,
+     "missileSpeed": 2600,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 6186,
+     "mSpellTags": ["SpecialCase_CastNotTriggerTear"],
+     "mAnimationName": "Spell1_BASE",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2600,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "GangplankW",
+   "ability": "GangplankWAbility",
+   "spells": {
+    "GangplankW": {
+     "script": "GangplankW",
+     "name": "Remove Scurvy",
+     "cooldown": [24, 22, 20, 18, 16, 14, 14],
+     "cost": [0, 60, 70, 80, 90, 100, 110],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {
+      "BaseHeal": [20, 45, 70, 95, 120, 145, 170],
+      "PercentHeal": [13, 13, 13, 13, 13, 13, 13],
+      "BuffDuration_unused": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "HasteAmount": [200, 200, 200, 200, 200, 200, 200],
+      "SteroidAmount_unused": [20, 30, 40, 50, 60, 70, 80]
+     },
+     "calculations": {
+      "BaseHealth": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseHeal",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.9,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [20, 45, 70, 95, 120, 145, 170],
+      [13, 13, 13, 13, 13, 13, 13],
+      [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      [200, 200, 200, 200, 200, 200, 200],
+      [20, 30, 40, 50, 60, 70, 80],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_GangplankW_Tooltip",
+      "nameKey": "Spell_GangplankW_Name",
+      "costKey": null,
+      "levelUp": ["BaseHeal", "Cooldown", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "castFrame": 10,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 15567,
+     "mSpellTags": ["SpecialCase_StasisLocked", "Trait_ActiveHeal"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "E": {
+   "root": "GangplankE",
+   "ability": "GangplankEAbility",
+   "spells": {
+    "GangplankE": {
+     "script": "GangplankE",
+     "name": "Powder Keg",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [325, 325, 325, 325, 325, 325, 325],
+     "dataValues": {
+      "BarrelSlow": [30, 40, 50, 60, 70, 80, 90],
+      "MaxBarrels": [3, 3, 3, 4, 4, 5, 5],
+      "DebuffDuration": [2, 2, 2, 2, 2, 2, 2],
+      "BonusDamageToChampions": [55, 75, 95, 115, 135, 155, 175],
+      "BarrelDuration": [25, 25, 25, 25, 25, 25, 25],
+      "BarrelBaseDecay": [2, 2, 2, 2, 2, 2, 2],
+      "BarrelEnemyGoldBounty": [10, 10, 10, 10, 10, 10, 10],
+      "MinionDamagePercentage": [100, 100, 100, 100, 100, 100, 100],
+      "CooldownBetweenBarrels": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "BarrelArmorPenetration": [40, 40, 40, 40, 40, 40, 40]
+     },
+     "calculations": {
+      "FinalSlowAmount": {
+       "mExpandedTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BarrelSlow",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BarrelDecayTime": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 2,
+         "mBreakpoints": [
+          {
+           "mLevel": 7,
+           "mAdditionalBonusAtThisLevel": -1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mAdditionalBonusAtThisLevel": -0.5,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [3, 3, 3, 4, 4, 5, 5],
+      [2, 2, 2, 2, 2, 2, 2],
+      [75, 75, 95, 115, 135, 155, 175],
+      [40, 40, 50, 60, 70, 80, 90],
+      [25, 25, 25, 25, 25, 25, 25],
+      [2, 2, 2, 2, 2, 2, 2],
+      [10, 10, 10, 10, 10, 10, 10],
+      [100, 100, 100, 100, 100, 100, 100],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [40, 40, 40, 40, 40, 40, 40]
+     ],
+     "tooltip": {
+      "key": "Spell_GangplankE_Tooltip",
+      "nameKey": "Spell_GangplankE_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["BonusDamageToChampions", "MaxBarrels", "BarrelSlow", "AmmoRechargeTime"]
+     },
+     "mCastTime": 0.25,
+     "spellTotalTime": 0,
+     "castFrame": 10,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoRechargeTime": [17, 17, 16, 15, 14, 13, 12],
+     "mMaxAmmo": [3, 3, 3, 4, 4, 5, 5],
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Ammo", "Trait_Ranged_Zone", "Trait_Target_Area", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "GangplankEBarrelActive": {
+     "script": "GangplankEBarrelActive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "GangplankESpellPassive": {
+     "script": "GangplankESpellPassive",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [325, 325, 325, 325, 325, 325, 325],
+     "dataValues": {
+      "ChampionBonusDamage": [80, 80, 105, 130, 155, 180, 205],
+      "SlowAmount": [30, 40, 50, 60, 70, 80, 90]
+     },
+     "calculations": {},
+     "effectAmount": [
+      [3, 3, 3, 3, 3, 3, 3],
+      [2, 2, 2, 2, 2, 2, 2],
+      [80, 80, 105, 130, 155, 180, 205],
+      [30, 40, 50, 60, 70, 80, 90],
+      [25, 25, 25, 25, 25, 25, 25],
+      [2, 2, 2, 2, 2, 2, 2],
+      [10, 10, 10, 10, 10, 10, 10],
+      [100, 100, 100, 100, 100, 100, 100],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [40, 40, 40, 40, 40, 40, 40]
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": ["AmmoRechargeTime", "SlowAmount", "ChampionBonusDamage"]
+     },
+     "mCastTime": 0.25,
+     "spellTotalTime": 0,
+     "castFrame": 10,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoRechargeTime": [20, 18, 16, 14, 12, 10, 10],
+     "mMaxAmmo": [3, 3, 3, 3, 3, 3, 3],
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "GangplankEBarrelFuseMissile": {
+     "script": "GangplankEBarrelFuseMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [30, 90, 150, 245, 315, 440, 565],
+      [2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.251,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.53,
+     "missileSpeed": 2000,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.3,
+      "width": 60
+     }
+    },
+    "GangplankEShred": {
+     "script": "GangplankEShred",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "GangplankESlow": {
+     "script": "GangplankESlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "GangplankR",
+   "ability": "GangplankRAbility",
+   "spells": {
+    "GangplankR": {
+     "script": "GangplankR",
+     "name": "Cannon Barrage",
+     "cooldown": [160, 160, 140, 120, 120, 120, 120],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [30000, 30000, 30000, 30000, 30000, 30000, 30000],
+     "castRadius": [525, 525, 525, 525, 525, 525, 525],
+     "dataValues": {
+      "DamagePerWave": [10, 40, 70, 100, 130, 160, 190],
+      "DeathsDaughterBaseDamage": [30, 120, 210, 300, 390, 480, 570],
+      "RaiseMoraleHaste": [40, 40, 40, 40, 40, 40, 40],
+      "ZoneDuration": [8, 8, 8, 8, 8, 8, 8],
+      "CannonDelay": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "CannonInterval": [2, 2, 2, 2, 2, 2, 2],
+      "SlowPercent": [30, 30, 30, 30, 30, 30, 30],
+      "SlowDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "DeathsDaughterSlow": [75, 75, 75, 75, 75, 75, 75],
+      "DeathsDaughterSlowDuration": [1, 1, 1, 1, 1, 1, 1],
+      "RaiseMoraleHasteDuration": [2, 2, 2, 2, 2, 2, 2],
+      "TotalWavesTooltip": [12, 12, 12, 12, 12, 12, 12]
+     },
+     "calculations": {
+      "OneWaveDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "DamagePerWave",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "DeathsDaughterDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "DeathsDaughterBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.3,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalDamageTooltip": {
+       "mMultiplier": {
+        "mDataValue": "TotalWavesTooltip",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "OneWaveDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [
+      [],
+      [],
+      [],
+      [],
+      [0, 1.5, 0.5, 0.5, 0, 0, 0],
+      [],
+      [300, 300, 300, 300, 300, 300, 300],
+      [75, 75, 75, 75, 75, 75, 75],
+      [1, 1, 1, 1, 1, 1, 1],
+      [40, 40, 40, 40, 40, 40, 40]
+     ],
+     "tooltip": {
+      "key": "Spell_GangplankR_Tooltip",
+      "nameKey": "Spell_GangplankR_Name",
+      "costKey": null,
+      "levelUp": ["DamagePerWave", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "castFrame": 10,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_DoT", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "GangplankRWithRaiseMorale": {
+     "script": "GangplankRWithRaiseMorale",
+     "name": "Cannon Barrage",
+     "cooldown": [160, 160, 140, 120, 120, 120, 120],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [30000, 30000, 30000, 30000, 30000, 30000, 30000],
+     "castRadius": [525, 525, 525, 525, 525, 525, 525],
+     "dataValues": {
+      "DamagePerWave": [10, 40, 70, 100, 130, 160, 190],
+      "DeathsDaughterBaseDamage": [30, 120, 210, 300, 390, 480, 570],
+      "RaiseMoraleHaste": [40, 40, 40, 40, 40, 40, 40],
+      "ZoneDuration": [8, 8, 8, 8, 8, 8, 8],
+      "CannonDelay": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "CannonInterval": [2, 2, 2, 2, 2, 2, 2],
+      "SlowPercent": [30, 30, 30, 30, 30, 30, 30],
+      "SlowDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "DeathsDaughterSlow": [75, 75, 75, 75, 75, 75, 75],
+      "DeathsDaughterSlowDuration": [1, 1, 1, 1, 1, 1, 1],
+      "RaiseMoraleHasteDuration": [2, 2, 2, 2, 2, 2, 2],
+      "TotalWavesTooltip": [12, 12, 12, 12, 12, 12, 12]
+     },
+     "calculations": {
+      "OneWaveDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "DamagePerWave",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "DeathsDaughterDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "DeathsDaughterBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.3,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalDamageTooltip": {
+       "mMultiplier": {
+        "mDataValue": "TotalWavesTooltip",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "OneWaveDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [
+      [],
+      [],
+      [],
+      [],
+      [0, 1.5, 0.5, 0.5, 0, 0, 0],
+      [],
+      [300, 300, 300, 300, 300, 300, 300],
+      [75, 75, 75, 75, 75, 75, 75],
+      [1, 1, 1, 1, 1, 1, 1],
+      [40, 40, 40, 40, 40, 40, 40]
+     ],
+     "tooltip": {
+      "key": "Spell_GangplankR_Tooltip",
+      "nameKey": "Spell_GangplankR_Name",
+      "costKey": null,
+      "levelUp": ["DamagePerWave", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "castFrame": 10,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_Boon"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "GangplankRSpeed": {
+     "script": "GangplankRSpeed",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "GangplankRSlow": {
+     "script": "GangplankRSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "GangplankPassive",
+   "ability": "GangplankPassiveAbility",
+   "spells": {
+    "GangplankPassive": {
+     "script": "GangplankPassive",
+     "name": "Trial by Fire",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "Cooldown": [15, 15, 15, 15, 15, 15, 15],
+      "MoveSpeedDuration": [2, 2, 2, 2, 2, 2, 2],
+      "DoTDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "TurretDamageMult": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "ADRatio": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mExpandedTooltipCalculationDisplay": 0,
+       "mFormulaParts": [
+        {
+         "mStartValue": 50,
+         "mEndValue": 250,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MoveSpeed": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 0.15,
+         "mEndValue": 0.3,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GangplankPassive_Tooltip",
+      "nameKey": "Spell_GangplankPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "GangplankPassiveAttack": {
+     "script": "GangplankPassiveAttack",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "GangplankPassiveAttackCD": {
+     "script": "GangplankPassiveAttackCD",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "GangplankPassiveAttackDOT": {
+     "script": "GangplankPassiveAttackDOT",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "GangplankPassiveHaste": {
+     "script": "GangplankPassiveHaste",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 41,
+ "roles": ["fighter"]
+}

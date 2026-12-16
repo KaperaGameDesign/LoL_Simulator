@@ -1,0 +1,23 @@
+[
+  {
+    "name": "E W Q R AA",
+    "description": "Minefield, Satchel Charge, Bouncing Bomb, Mega Inferno Bomb and a Short Fuse attack.",
+    "timeline": [
+      {
+        "do": "E"
+      },
+      {
+        "do": "W"
+      },
+      {
+        "do": "Q"
+      },
+      {
+        "do": "R"
+      },
+      {
+        "do": "AA"
+      }
+    ]
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-13",
+  "source": "PBE, odczyty gracza z paska HP i liczników run. Dokładne odstępy w seriach nieznane.",
+  "observations": {
+    "A68": {
+      "champion": "Briar", "runes": [8444, 5001],
+      "level1": {
+        "maxHp": 635, "start": 485,
+        "isolatedHits": [
+          { "after": 425, "rate": 1.4, "end": 437, "counter": 10 },
+          { "after": 377, "rate": 1.8, "end": 391, "counter": 22 }
+        ],
+        "seriesHp": [391, 329, 331, 326, 266, 202, 229],
+        "rates": [[329, 2.2], [266, 2.8], [202, 3.3]],
+        "lastRateRange": [3.2, 3.4], "counter": 47
+      },
+      "level2": {
+        "maxHp": 714, "seriesHp": [307, 247, 191, 136, 172],
+        "rates": [[247, 3.4], [191, 3.85], [136, 4.35]],
+        "rateRanges": [[3.4, 3.4], [3.8, 3.9], [4.3, 4.4]], "counter": 81
+      }
+    },
+    "A73": {
+      "champion": "Shen", "level": 6, "bonusHp": 60, "tooltip": [129, 206],
+      "targetHpFraction": 1, "counter": [25, 49, 74, 99, 123, 148],
+      "withoutItems": 4, "thenItems": [3114, 3114, 3114, 3114, 3114, 3114]
+    }
+  },
+  "reconstruction": {
+    "A68": "Dla serii porównujemy tempo przy podanych stanach HP. Bez czasu każdego ataku nie rekonstruujemy końcowego HP z serii. 3,85 i 4,35 to środki zgłoszonych zakresów.",
+    "A73": "Shardy 5008, 5008, 5001 odtwarzają 60 bonusowego HP. Licznik Axiom pasuje do 12% maksymalnej tarczy. Nie znamy faktycznej wartości tarczy na sojuszniku."
+  }
+}

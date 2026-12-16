@@ -1,0 +1,1024 @@
+{
+ "alias": "Graves",
+ "name": "Graves",
+ "stats": {
+  "hp": {
+   "base": 625,
+   "perLevel": 106
+  },
+  "hpRegen": {
+   "base": 1.6,
+   "perLevel": 0.14
+  },
+  "ad": {
+   "base": 66,
+   "perLevel": 4
+  },
+  "armor": {
+   "base": 33,
+   "perLevel": 4.6
+  },
+  "mr": {
+   "base": 33,
+   "perLevel": 1.1
+  },
+  "resource": {
+   "type": 0,
+   "base": 325,
+   "perLevel": 40,
+   "regen": 1.6,
+   "regenPerLevel": 0.14
+  },
+  "moveSpeed": 340,
+  "attackRange": 425,
+  "attackSpeed": {
+   "base": 0.475,
+   "ratio": 0.49,
+   "perLevelPercent": 3
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.295,
+   "mAttackDelayCastOffsetPercentAttackSpeedRatio": 0.1,
+   "mAttackProbability": 1
+  },
+  "extra": [],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.295,
+    "mAttackName": "GravesCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "GravesBasicAttack": {
+   "script": "GravesBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [284.600006, 284.600006, 284.600006, 284.600006, 284.600006, 284.600006, 284.600006],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3821,
+   "castFrame": 7,
+   "missileSpeed": 3000,
+   "mCastType": 1,
+   "mCantCancelWhileWindingUp": true,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 21711,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 3000,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "GravesBasicAttackSpread": {
+   "script": "GravesBasicAttackSpread",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "missileSpeed": 3800,
+   "mCastType": 3,
+   "mLineWidth": 20,
+   "castConeDistance": 10,
+   "mAffectsTypeFlags": 23178,
+   "mSpellTags": ["Trait_MultiTargetAttack"],
+   "mTargetingTypeData": {
+    "__type": "Location"
+   },
+   "mAnimationName": "None",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 3800,
+    "travelTime": null,
+    "width": 20
+   }
+  },
+  "GravesBasicAttackAmmo2": {
+   "script": "GravesBasicAttackAmmo2",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   }
+  },
+  "GravesBasicAttackAmmo1": {
+   "script": "GravesBasicAttackAmmo1",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   }
+  },
+  "GravesBasicAttackClone": {
+   "script": "GravesBasicAttackClone",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [284.600006, 284.600006, 284.600006, 284.600006, 284.600006, 284.600006, 284.600006],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3821,
+   "castFrame": 7,
+   "missileSpeed": 25000,
+   "mCastType": 1,
+   "mCantCancelWhileWindingUp": true,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 21711,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 5000,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "GravesCritAttack": {
+   "script": "GravesCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [284.600006, 284.600006, 284.600006, 284.600006, 284.600006, 284.600006, 284.600006],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3821,
+   "castFrame": 7,
+   "missileSpeed": 3400,
+   "mCastType": 1,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 21711,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 3400,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "GravesQLineSpell",
+   "ability": "GravesQLineSpellAbility",
+   "spells": {
+    "GravesQLineSpell": {
+     "script": "GravesQLineSpell",
+     "name": "End of the Line",
+     "cooldown": [13, 13, 11.25, 9.5, 7.75, 6, 6],
+     "cost": [0, 80, 80, 80, 80, 80, 80],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "BaseDamage": [25, 50, 75, 100, 125, 150, 175],
+      "FirstADRatio": [0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55],
+      "BaseDetonationDamage": [35, 80, 125, 170, 215, 260, 305],
+      "bADDetonationRatio": [0.3, 0.45, 0.6, 0.75, 0.9, 1.05, 1.2],
+      "TerrainCollisionDelay": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "FirstADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalDetonationDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDetonationDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "bADDetonationRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GravesQLineSpell_Tooltip",
+      "nameKey": "Spell_GravesQLineSpell_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "BaseDetonationDamage", "bADDetonationRatio", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 902,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 900,
+     "mAffectsTypeFlags": 23759,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Cone"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "GravesQLineMis": {
+     "script": "GravesQLineMis",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 15.075,
+     "missileSpeed": 3000,
+     "mCastType": 3,
+     "mLineWidth": 40,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 3000,
+      "travelTime": null,
+      "width": 40
+     }
+    },
+    "GravesQZoneSpell": {
+     "script": "GravesQZoneSpell",
+     "name": null,
+     "cooldown": [9, 9, 9, 9, 9, 9, 9],
+     "cost": [0, 50, 55, 60, 65, 70, 75],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [30, 60, 90, 120, 150, 180, 210],
+      [0, 70, 140, 210, 280, 350, 420],
+      [0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4],
+      [50, 50, 50, 50, 50, 50, 50],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 902,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 900,
+     "mAffectsTypeFlags": 23759,
+     "mTargetingTypeData": {
+      "__type": "Cone"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "GravesQReturn": {
+     "script": "GravesQReturn",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [30, 90, 150, 245, 315, 440, 565],
+      [2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.53,
+     "missileSpeed": 1600,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "None",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": 100
+     }
+    },
+    "GravesQZoneMis": {
+     "script": "GravesQZoneMis",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 15.075,
+     "missileSpeed": 3000,
+     "mCastType": 3,
+     "mLineWidth": 40,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "AcceleratingMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": 40
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "GravesSmokeGrenade",
+   "ability": "GravesSmokeGrenadeAbility",
+   "spells": {
+    "GravesSmokeGrenade": {
+     "script": "GravesSmokeGrenade",
+     "name": "Smoke Screen",
+     "cooldown": [26, 26, 24, 22, 20, 18, 18],
+     "cost": [0, 70, 75, 80, 85, 90, 95],
+     "castRange": [950, 950, 950, 950, 950, 950, 950],
+     "castRadius": [225, 225, 225, 225, 225, 225, 225],
+     "dataValues": {
+      "BaseDamage": [10, 60, 110, 160, 210, 260, 310],
+      "SlowAmount": [50, 50, 50, 50, 50, 50, 50],
+      "SmokeRadius": [200, 200, 200, 200, 200, 200, 200],
+      "SmokeDuration": [4, 4, 4, 4, 4, 4, 4],
+      "SlowDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "ImpactDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.6,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [60, 60, 110, 160, 210, 260, 310],
+      [50, 50, 50, 50, 50, 50, 50],
+      [200, 200, 200, 200, 200, 200, 200],
+      [4, 4, 4, 4, 4, 4, 4],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_GravesSmokeGrenade_Tooltip",
+      "nameKey": "Spell_GravesSmokeGrenade_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cost", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 8.5,
+     "missileSpeed": 1650,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Target_Area", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "GravesSmokeCloud": {
+     "script": "GravesSmokeCloud",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "GravesSmokeGrenadeBoom": {
+     "script": "GravesSmokeGrenadeBoom",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23567,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1500,
+      "travelTime": null,
+      "width": 120
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "GravesMove",
+   "ability": "GravesMoveAbility",
+   "spells": {
+    "GravesMove": {
+     "script": "GravesMove",
+     "name": "Quickdraw",
+     "cooldown": [17, 16, 15, 14, 13, 12, 11],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {
+      "ArmorPerStack": [4, 7, 10, 13, 16, 19, 22],
+      "MRGrantPercent": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "BuffDuration": [4, 4, 4, 4, 4, 4, 4],
+      "CooldownPerHit": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "MaxStacks": [8, 8, 8, 8, 8, 8, 8],
+      "DashSpeed": [750, 750, 750, 750, 750, 750, 750],
+      "DashMaxDistance": [375, 375, 375, 375, 375, 375, 375],
+      "DashMinDistance": [275, 275, 275, 275, 275, 275, 275],
+      "DashAngle": [60, 60, 60, 60, 60, 60, 60]
+     },
+     "calculations": {
+      "MRGrant": {
+       "mMultiplier": {
+        "mDataValue": "MRGrantPercent",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mDataValue": "ArmorPerStack",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [20, 30, 40, 50, 60, 70, 80],
+      [4, 4, 4, 4, 4, 4, 4],
+      [15, 20, 25, 30, 35, 40, 45],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [],
+      [750, 750, 750, 750, 750, 750, 750],
+      [375, 375, 375, 375, 375, 375, 375],
+      [275, 275, 275, 275, 275, 275, 275],
+      [60, 60, 60, 60, 60, 60, 60],
+      [8, 8, 8, 8, 8, 8, 8]
+     ],
+     "tooltip": {
+      "key": "Spell_GravesMove_Tooltip",
+      "nameKey": "Spell_GravesMove_Name",
+      "costKey": null,
+      "levelUp": ["ArmorPerStack", "ArmorPerStack", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 25.85,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 50,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_PlayerSelectedDashDirection"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "GravesEGrit": {
+     "script": "GravesEGrit",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "GravesChargeShot",
+   "ability": "GravesChargeShotAbility",
+   "spells": {
+    "GravesChargeShot": {
+     "script": "GravesChargeShot",
+     "name": "Collateral Damage",
+     "cooldown": [100, 100, 80, 60, 60, 60, 60],
+     "cost": [0, 100, 100, 100, 0, 0, 0],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "RBaseDamage": [125, 275, 425, 575, 725, 875, 1025],
+      "RFalloffDamage": [80, 200, 320, 440, 560, 680, 800],
+      "RKnockbackDistance": [400, 400, 400, 400, 400, 400, 400]
+     },
+     "calculations": {
+      "Damage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "RBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "FalloffDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "RFalloffDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1.2,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GravesChargeShot_Tooltip",
+      "nameKey": "Spell_GravesChargeShot_Name",
+      "costKey": null,
+      "levelUp": ["RBaseDamage", "RFalloffDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1400,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "GravesChargeShotFxMissile": {
+     "script": "GravesChargeShotFxMissile",
+     "name": null,
+     "cooldown": [7, 7, 7, 7, 7, 7, 7],
+     "cost": [],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [15, 55, 95, 140, 185, 230, 275],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 2.85,
+     "missileSpeed": 2000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 20,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": 20
+     }
+    },
+    "GravesChargeShotFxMissile2": {
+     "script": "GravesChargeShotFxMissile2",
+     "name": null,
+     "cooldown": [7, 7, 7, 7, 7, 7, 7],
+     "cost": [],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [15, 55, 95, 140, 185, 230, 275],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 2.85,
+     "missileSpeed": 2000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 20,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": 20
+     }
+    },
+    "GravesChargeShotShot": {
+     "script": "GravesChargeShotShot",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [0, 20, 45, 70, 95, 110, 135],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 2100,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2100,
+      "travelTime": null,
+      "width": 100
+     }
+    },
+    "GravesChargeShotXplode": {
+     "script": "GravesChargeShotXplode",
+     "name": null,
+     "cooldown": [6, 6, 6, 6, 6, 6, 6],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [700, 700, 700, 700, 700, 700, 700],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [5, 60, 115, 170, 225, 280, 335],
+      [25, 30, 35, 40, 45, 50, 55],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 18,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 735,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Cone"
+     },
+     "mAnimationName": "Attack2"
+    }
+   }
+  },
+  "P": {
+   "root": "GravesPassive",
+   "ability": "GravesPassiveAbility",
+   "spells": {
+    "GravesPassive": {
+     "script": "GravesPassive",
+     "name": "New Destiny",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "CritDamageRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "StructureDamageReduction": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25]
+     },
+     "calculations": {
+      "SingleBulletDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mSubpart": {
+          "values": [0, 0.700002, 0.711298, 0.723388, 0.736273, 0.749951, 0.764424, 0.779692, 0.795753, 0.812609, 0.830259, 0.848703, 0.867941, 0.887974, 0.908801, 0.930422, 0.952838, 0.976048, 1.000052, 1.02485, 1.050442, 1.076829, 1.10401, 1.131986, 1.160755, 1.190319, 1.220677, 1.251829, 1.283775, 1.316516, 1.350051],
+          "__type": "ByCharLevelFormulaCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MultiBulletDamage": {
+       "mMultiplier": {
+        "mNumber": 0.333,
+        "__type": "NumberCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mModifiedGameCalculation": "SingleBulletDamage",
+       "__type": "GameCalculationModified"
+      },
+      "CritDamageMult": {
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "mDataValue": "CritDamageRatio",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mSubparts": [
+           {
+            "mNumber": -1,
+            "__type": "NumberCalculationPart"
+           },
+           {
+            "mStat": 9,
+            "mCoefficient": 1,
+            "__type": "StatByCoefficientCalculationPart"
+           }
+          ],
+          "__type": "SumOfSubPartsCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "{549cda4d}": {
+       "mFormulaParts": [
+        {
+         "mStat": 9,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_GravesPassive_Tooltip",
+      "nameKey": "Spell_GravesPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "GravesPassiveShotAttack": {
+     "script": "GravesPassiveShotAttack",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 104,
+ "roles": ["marksman"]
+}

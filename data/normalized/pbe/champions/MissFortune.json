@@ -1,0 +1,983 @@
+{
+ "alias": "MissFortune",
+ "name": "Miss Fortune",
+ "stats": {
+  "hp": {
+   "base": 625,
+   "perLevel": 100
+  },
+  "hpRegen": {
+   "base": 0.75,
+   "perLevel": 0.13
+  },
+  "ad": {
+   "base": 55,
+   "perLevel": 2.4
+  },
+  "armor": {
+   "base": 25,
+   "perLevel": 4
+  },
+  "mr": {
+   "base": 33,
+   "perLevel": 1.1
+  },
+  "resource": {
+   "type": 0,
+   "base": 300,
+   "perLevel": 40,
+   "regen": 1.6,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 325,
+  "attackRange": 550,
+  "attackSpeed": {
+   "base": 0.656,
+   "ratio": 0.656,
+   "perLevelPercent": 3
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.151993,
+   "mAttackProbability": 1
+  },
+  "extra": [
+   {
+    "mAttackName": "MissFortuneBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.151993,
+    "mAttackName": "MissFortuneCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "MissFortuneBasicAttack": {
+   "script": "MissFortuneBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [554.099976, 554.099976, 554.099976, 554.099976, 554.099976, 554.099976, 554.099976],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 9,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "MissFortuneBasicAttack2": {
+   "script": "MissFortuneBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [554.099976, 554.099976, 554.099976, 554.099976, 554.099976, 554.099976, 554.099976],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 9,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "MissFortuneCritAttack": {
+   "script": "MissFortuneCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [554.099976, 554.099976, 554.099976, 554.099976, 554.099976, 554.099976, 554.099976],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 9,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2000,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "MissFortuneRicochetShot",
+   "ability": "MissFortuneRicochetShotAbility",
+   "spells": {
+    "MissFortuneRicochetShot": {
+     "script": "MissFortuneRicochetShot",
+     "name": "Double Up",
+     "cooldown": [8, 7, 6, 5, 4, 3, 3],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [550, 550, 550, 550, 550, 550, 550],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {
+      "BaseDamage": [-5, 20, 45, 70, 95, 120, 145],
+      "ADRatio": [1, 1, 1, 1, 1, 1, 1],
+      "APRatio": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "BounceCriticalMod": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "TotalDamageTooltip": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalDamageCrit": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mPart1": {
+           "mDataValue": "BounceCriticalMod",
+           "__type": "NamedDataValueCalculationPart"
+          },
+          "mPart2": {
+           "mSubparts": [
+            {
+             "mStat": 9,
+             "mCoefficient": 1,
+             "__type": "StatByCoefficientCalculationPart"
+            },
+            {
+             "mNumber": -1,
+             "__type": "NumberCalculationPart"
+            }
+           ],
+           "__type": "SumOfSubPartsCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalDamageTooltip",
+       "__type": "GameCalculationModified"
+      },
+      "{5a1fd353}": {
+       "mFormulaParts": [
+        {
+         "mStat": 9,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [0, 20, 45, 70, 95, 120, 120],
+      [],
+      [],
+      [40, 40, 40, 40, 40, 40, 40],
+      [20, 20, 20, 20, 20, 20, 20],
+      [40, 40, 40, 40, 40, 40, 40],
+      [110, 110, 110, 110, 110, 110, 110],
+      [160, 160, 160, 160, 160, 160, 160],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_MissFortuneQ_Tooltip",
+      "nameKey": "Spell_MissFortuneQ_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "BaseDamage"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 8.7,
+     "missileSpeed": 1400,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_MultiTargetAttack", "Trait_DamageAbility", "Trait_Strike", "Trait_SignatureSpell", "Trait_AoE"],
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1400,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "MissFortuneRicochetShotDud": {
+     "script": "MissFortuneRicochetShotDud",
+     "name": null,
+     "cooldown": [8, 7, 6, 5, 4, 3, 3],
+     "cost": [],
+     "castRange": [176, 176, 176, 176, 176, 176, 176],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [0.85, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85],
+      [5, 20, 35, 50, 65, 80, 95],
+      [1, 1, 1, 1, 1, 1, 1],
+      [10, 40, 70, 100, 130, 160, 190],
+      [40, 40, 40, 40, 40, 40, 40],
+      [20, 20, 20, 20, 20, 20, 20],
+      [40, 40, 40, 40, 40, 40, 40],
+      [110, 110, 110, 110, 110, 110, 110],
+      [160, 160, 160, 160, 160, 160, 160],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 8.7,
+     "missileSpeed": 400,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 400,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "MissFortuneRShotExtra": {
+     "script": "MissFortuneRShotExtra",
+     "name": null,
+     "cooldown": [8, 7, 6, 5, 4, 3, 3],
+     "cost": [],
+     "castRange": [575, 575, 575, 575, 575, 575, 575],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 8.7,
+     "missileSpeed": 1400,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1400,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "MissFortuneViciousStrikes",
+   "ability": "MissFortuneViciousStrikesAbility",
+   "spells": {
+    "MissFortuneViciousStrikes": {
+     "script": "MissFortuneViciousStrikes",
+     "name": "Strut",
+     "cooldown": [12, 12, 12, 12, 12, 12, 12],
+     "cost": [0, 45, 45, 45, 45, 45, 45],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "PassiveBaseMS": [25, 30, 35, 40, 45, 50, 55],
+      "PassiveMaxMS": [50, 60, 70, 80, 90, 100, 110],
+      "LoveTapBaseRefund": [2, 2, 2, 2, 2, 2, 2],
+      "ActiveAS": [0.25, 0.4, 0.55, 0.7, 0.85, 1, 1.15],
+      "ActiveDuration": [4, 4, 4, 4, 4, 4, 4],
+      "PassiveBaseMSOOC": [4, 4, 4, 4, 4, 4, 4],
+      "PassiveMaxMSExtraOOC": [3, 3, 3, 3, 3, 3, 3]
+     },
+     "calculations": {
+      "LoveTapRefund": {
+       "mMultiplier": {
+        "__type": "CooldownMultiplierCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "LoveTapBaseRefund",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_MissFortuneW_Tooltip",
+      "nameKey": "Spell_MissFortuneW_Name",
+      "costKey": null,
+      "levelUp": ["ActiveAS", "PassiveBaseMS", "PassiveMaxMS"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 8,
+     "missileSpeed": 1400,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_AttackBuff_Duration"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "MissFortuneStrut": {
+     "script": "MissFortuneStrut",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "MissFortuneStrutManager": {
+     "script": "MissFortuneStrutManager",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "MissFortuneStrutStacks": {
+     "script": "MissFortuneStrutStacks",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "Miss_Fortune_Strut_Cooldown": {
+     "script": "Miss_Fortune_Strut_Cooldown",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "MissFortuneScattershot",
+   "ability": "MissFortuneScattershotAbility",
+   "spells": {
+    "MissFortuneScattershot": {
+     "script": "MissFortuneScattershot",
+     "name": "Make It Rain",
+     "cooldown": [20, 18, 17, 16, 15, 14, 13],
+     "cost": [0, 80, 80, 80, 80, 80, 80],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [350, 350, 350, 350, 350, 350, 350],
+     "dataValues": {
+      "BaseDamagePerSecond": [30, 45, 60, 75, 90, 105, 120],
+      "BaseDuration": [2, 2, 2, 2, 2, 2, 2],
+      "BaseSlowAmount": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "APRatioPerSecond": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "TicksPerSecond": [4, 4, 4, 4, 4, 4, 4],
+      "CastDelay": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "SlowPer100AP": [0.0006, 0.0006, 0.0006, 0.0006, 0.0006, 0.0006, 0.0006]
+     },
+     "calculations": {
+      "TotalDamagePerSecond": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamagePerSecond",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatioPerSecond",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalSlowAmount": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseSlowAmount",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "SlowPer100AP",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "TotalDamage": {
+       "mMultiplier": {
+        "mDataValue": "BaseDuration",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalDamagePerSecond",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_MissFortuneE_Tooltip",
+      "nameKey": "Spell_MissFortuneE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamagePerSecond", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 10,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_DoT", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "AreaClamped"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "MissFortuneScattershotSlow": {
+     "script": "MissFortuneScattershotSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "MissFortuneBulletTime",
+   "ability": "MissFortuneBulletTimeAbility",
+   "spells": {
+    "MissFortuneBulletTime": {
+     "script": "MissFortuneBulletTime",
+     "name": "Bullet Time",
+     "cooldown": [130, 120, 110, 100, 90, 80, 70],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseWaves": [12, 14, 16, 18, 20, 22, 24],
+      "BaseDamage": [10, 20, 30, 40, 50, 60, 70],
+      "tADRatio": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "APRatio": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "CritDamageMultiplier": [0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45],
+      "BaseChannelDuration": [3, 3, 3, 3, 3, 3, 3]
+     },
+     "calculations": {
+      "PhysicalDamagePerWave": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "tADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "CritDamagePerWave": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mPart1": {
+           "mDataValue": "CritDamageMultiplier",
+           "__type": "NamedDataValueCalculationPart"
+          },
+          "mPart2": {
+           "mSubparts": [
+            {
+             "mStat": 9,
+             "mCoefficient": 1,
+             "__type": "StatByCoefficientCalculationPart"
+            },
+            {
+             "mNumber": -1,
+             "__type": "NumberCalculationPart"
+            }
+           ],
+           "__type": "SumOfSubPartsCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mModifiedGameCalculation": "PhysicalDamagePerWave",
+       "__type": "GameCalculationModified"
+      },
+      "TotalPhysicalDamage": {
+       "mMultiplier": {
+        "mDataValue": "BaseWaves",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "PhysicalDamagePerWave",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_MissFortuneR_Tooltip",
+      "nameKey": "Spell_MissFortuneR_Name",
+      "costKey": null,
+      "levelUp": ["BaseWaves", "Cooldown"]
+     },
+     "mCastTime": 0.001,
+     "spellCastTime": 0.3889,
+     "spellTotalTime": 1.3334,
+     "castFrame": 7.85,
+     "missileSpeed": 779.900024,
+     "mCantCancelWhileWindingUp": true,
+     "mApplyAttackDamage": true,
+     "mLineWidth": 100,
+     "castConeDistance": 1400,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ChannelSpell", "Trait_DamageAbility", "Trait_DoT", "Trait_Target_Area", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Cone"
+     },
+     "mAnimationName": ""
+    },
+    "MissFortuneBullets": {
+     "script": "MissFortuneBullets",
+     "name": null,
+     "cooldown": [7, 7, 7, 7, 7, 7, 7],
+     "cost": [],
+     "castRange": [1450, 1450, 1450, 1450, 1450, 1450, 1450],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [15, 55, 95, 140, 185, 230, 275],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 2.85,
+     "missileSpeed": 2000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 20,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": 20
+     }
+    },
+    "MissFortuneBulletSound": {
+     "script": "MissFortuneBulletSound",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "MissFortuneBulletEMPTY": {
+     "script": "MissFortuneBulletEMPTY",
+     "name": null,
+     "cooldown": [130, 120, 110, 100, 20, 18, 18],
+     "cost": [],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [20, 55, 90, 125, 0, 0, 35],
+      [15, 20, 25, 30, 35, 40, 45],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 7.85,
+     "missileSpeed": 2000,
+     "mCastType": 3,
+     "mLineWidth": 100,
+     "castConeDistance": 1500,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Cone"
+     },
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": 100
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "MissFortunePassive",
+   "ability": "MissFortunePassiveAbility",
+   "spells": {
+    "MissFortunePassive": {
+     "script": "MissFortunePassive",
+     "name": "Love Tap",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mSubpart": {
+          "mLevel1Value": 0.5,
+          "mBreakpoints": [
+           {
+            "mLevel": 4,
+            "mAdditionalBonusAtThisLevel": 0.1,
+            "__type": "Breakpoint"
+           },
+           {
+            "mLevel": 7,
+            "mAdditionalBonusAtThisLevel": 0.1,
+            "__type": "Breakpoint"
+           },
+           {
+            "mLevel": 9,
+            "mAdditionalBonusAtThisLevel": 0.1,
+            "__type": "Breakpoint"
+           },
+           {
+            "mLevel": 11,
+            "mAdditionalBonusAtThisLevel": 0.1,
+            "__type": "Breakpoint"
+           },
+           {
+            "mLevel": 13,
+            "mAdditionalBonusAtThisLevel": 0.1,
+            "__type": "Breakpoint"
+           },
+           {
+            "mLevel": 20,
+            "mAdditionalBonusAtThisLevel": 0.1,
+            "__type": "Breakpoint"
+           },
+           {
+            "mLevel": 25,
+            "mAdditionalBonusAtThisLevel": 0.1,
+            "__type": "Breakpoint"
+           },
+           {
+            "mLevel": 30,
+            "mAdditionalBonusAtThisLevel": 0.1,
+            "__type": "Breakpoint"
+           }
+          ],
+          "__type": "ByCharLevelBreakpointsCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MinionDamage": {
+       "mMultiplier": {
+        "mNumber": 0.5,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "TotalDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_MissFortunePassive_Tooltip",
+      "nameKey": "Spell_MissFortunePassive_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mSpellTags": ["Trait_NonPrimaryAttack"]
+    },
+    "MissFortunePassiveAttack": {
+     "script": "MissFortunePassiveAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [554.099976, 554.099976, 554.099976, 554.099976, 554.099976, 554.099976, 554.099976],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 9,
+     "missileSpeed": 2000,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5327,
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "MissFortunePassiveAttack2": {
+     "script": "MissFortunePassiveAttack2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [554.099976, 554.099976, 554.099976, 554.099976, 554.099976, 554.099976, 554.099976],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 9,
+     "missileSpeed": 2000,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5327,
+     "mAnimationName": "Attack2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "MissFortunePassiveAttackCrit": {
+     "script": "MissFortunePassiveAttackCrit",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [554.099976, 554.099976, 554.099976, 554.099976, 554.099976, 554.099976, 554.099976],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 9,
+     "missileSpeed": 2000,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5327,
+     "mAnimationName": "Crit",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "MissFortunePassiveStack": {
+     "script": "MissFortunePassiveStack",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 21,
+ "roles": ["marksman", "mage"]
+}

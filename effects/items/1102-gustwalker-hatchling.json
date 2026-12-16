@@ -1,0 +1,77 @@
+{
+  "source": "item:1102",
+  "values": [
+    {
+      "label": "Companion attack",
+      "value": {
+        "add": [
+          {
+            "byLevel": [
+              20,
+              150
+            ]
+          },
+          {
+            "mul": [
+              0.1,
+              {
+                "stat": "ad",
+                "part": "bonus"
+              }
+            ]
+          },
+          {
+            "mul": [
+              0.16,
+              {
+                "stat": "ap"
+              }
+            ]
+          },
+          {
+            "mul": [
+              0.04,
+              {
+                "stat": "hp",
+                "part": "bonus"
+              }
+            ]
+          },
+          {
+            "mul": [
+              0.25,
+              {
+                "stat": "armor",
+                "part": "bonus"
+              }
+            ]
+          },
+          {
+            "mul": [
+              0.25,
+              {
+                "stat": "mr",
+                "part": "bonus"
+              }
+            ]
+          }
+        ]
+      },
+      "unit": "true",
+      "note": "once a second, only monsters attacking you: companions never attack champions (📖 wiki)"
+    },
+    {
+      "label": "Gustwalker's Gait",
+      "value": {
+        "data": "AvatarCampMoveSpeed"
+      },
+      "unit": "%",
+      "note": "move speed in brush, with the Jungle quest"
+    }
+  ],
+  "notModeled": [
+    "the companion's attacks on monsters (it never attacks champions)",
+    "treats, healing and mana from monsters (jungling is not modeled)",
+    "Gustwalker's Gait: move speed in brush (terrain is not simulated)"
+  ]
+}

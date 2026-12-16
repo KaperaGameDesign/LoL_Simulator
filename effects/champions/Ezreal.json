@@ -1,0 +1,16 @@
+{
+  "source": "champion:Ezreal",
+  "spell": "P",
+  "controls": [
+    {"id": "stacks", "type": "number", "label": "Rising Spell Force stacks", "combat": true, "default": 0, "max": {"data": "MaxStacks"}}
+  ],
+  "effects": [
+    {
+      "name": "Rising Spell Force",
+      "mode": "flat",
+      "stat": "attackSpeed",
+      "value": {"mul": [{"data": "AttackSpeedPerStack"}, {"var": "stacks"}]},
+      "basis": "PBE passive. Kit refreshes the shared timer on ability hits."
+    }
+  ]
+}

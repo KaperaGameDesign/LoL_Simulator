@@ -1,0 +1,713 @@
+{
+ "alias": "Shen",
+ "name": "Shen",
+ "stats": {
+  "hp": {
+   "base": 610,
+   "perLevel": 99
+  },
+  "hpRegen": {
+   "base": 1.7,
+   "perLevel": 0.15
+  },
+  "ad": {
+   "base": 64,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 34,
+   "perLevel": 4.2
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 1,
+   "base": 400,
+   "perLevel": 0,
+   "regen": 10,
+   "regenPerLevel": 0
+  },
+  "moveSpeed": 340,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.751,
+   "ratio": 0.651,
+   "perLevelPercent": 3
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.26666,
+   "mAttackTotalTime": 1.536,
+   "mAttackProbability": 1
+  },
+  "extra": [
+   {
+    "mAttackName": "ShenBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackName": "ShenCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "ShenBasicAttack2": {
+   "script": "ShenBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 8,
+   "mAnimationName": "Attack2"
+  },
+  "ShenCritAttack": {
+   "script": "ShenCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 8,
+   "mAnimationName": "Crit"
+  },
+  "ShenBasicAttack": {
+   "script": "ShenBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 8
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "ShenQ",
+   "ability": "ShenQAbility",
+   "spells": {
+    "ShenQ": {
+     "script": "ShenQ",
+     "name": "Twilight Assault",
+     "cooldown": [8.75, 8, 7.25, 6.5, 5.75, 5, 5],
+     "cost": [0, 140, 130, 120, 110, 100, 90],
+     "castRange": [],
+     "castRadius": [35000, 35000, 35000, 35000, 35000, 35000, 35000],
+     "dataValues": {
+      "QBaseOnHitDamage": [10, 10, 10, 10, 10, 10, 10],
+      "QPerLevelOnHitDamage": [6, 6, 6, 6, 6, 6, 6],
+      "QTowerDamageModifier": [1, 1, 1, 1, 1, 1, 1],
+      "QCollisionRadiusStart": [110, 110, 110, 110, 110, 110, 110],
+      "QCollisionRadiusEnd": [130, 130, 130, 130, 130, 130, 130],
+      "MonsterAmp": [1, 1, 1, 1, 1, 1, 1],
+      "BasePercentDamage": [1.5, 2, 2.5, 3, 3.5, 4, 4.5],
+      "NumEnhancedAttacks": [3, 3, 3, 3, 3, 3, 3],
+      "SlowPercent": [25, 25, 30, 35, 40, 45, 50],
+      "SlowDuration": [2, 2, 2, 2, 2, 2, 2],
+      "EnhancedPercentDamage": [4.5, 5, 5.5, 6, 6.5, 7, 7.5],
+      "MinionDamageCap": [100, 120, 140, 160, 180, 200, 220],
+      "AttackBuffDuration": [8, 8, 8, 8, 8, 8, 8],
+      "SteroidAS": [50, 50, 50, 50, 50, 50, 50],
+      "SteroidDuration": [75, 75, 75, 75, 75, 75, 75]
+     },
+     "calculations": {
+      "BaseFlatDamage": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 10,
+         "mBreakpoints": [
+          {
+           "mLevel": 4,
+           "mAdditionalBonusAtThisLevel": 6,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 7,
+           "mAdditionalBonusAtThisLevel": 6,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 10,
+           "mAdditionalBonusAtThisLevel": 6,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mAdditionalBonusAtThisLevel": 6,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": 6,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BasePercentHealth": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BasePercentDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.015,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "EmpPercentHealth": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "EnhancedPercentDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.02,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "TowerDamageCalc": {
+       "mMultiplier": {
+        "mDataValue": "QTowerDamageModifier",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "BaseFlatDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [
+      [1, 1, 1, 1, 1, 1, 1],
+      [1.5, 2, 2.5, 3, 3.5, 4, 4.5],
+      [3, 3, 3, 3, 3, 3, 3],
+      [25, 25, 30, 35, 40, 45, 50],
+      [2, 2, 2, 2, 2, 2, 2],
+      [4.5, 5, 5.5, 6, 6.5, 7, 7.5],
+      [75, 100, 125, 150, 175, 200, 225],
+      [8, 8, 8, 8, 8, 8, 8],
+      [50, 50, 50, 50, 50, 50, 50],
+      [75, 75, 75, 75, 75, 75, 75]
+     ],
+     "tooltip": {
+      "key": "Spell_ShenQ_Tooltip",
+      "nameKey": "Spell_ShenQ_Name",
+      "costKey": null,
+      "levelUp": ["BasePercentDamage", "EnhancedPercentDamage", "SlowPercent", "Cost", "MinionDamageCap", "Cooldown"]
+     },
+     "mCantCancelWhileWindingUp": true,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    },
+    "ShenQMissile": {
+     "script": "ShenQMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [35000, 35000, 35000, 35000, 35000, 35000, 35000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "missileSpeed": 2000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "mAffectsTypeFlags": 14346,
+     "missile": {
+      "type": "AcceleratingMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": 80
+     }
+    },
+    "ShenQSlow": {
+     "script": "ShenQSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ShenQAttack": {
+     "script": "ShenQAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 8,
+     "mAnimationName": "Spell1_AttackBackup"
+    },
+    "ShenQBuff": {
+     "script": "ShenQBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ShenQBuffStrong": {
+     "script": "ShenQBuffStrong",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ShenQBuffWeak": {
+     "script": "ShenQBuffWeak",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "ShenQTransmitter": {
+     "script": "ShenQTransmitter",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "ShenW",
+   "ability": "ShenWAbility",
+   "spells": {
+    "ShenW": {
+     "script": "ShenW",
+     "name": "Spirit's Refuge",
+     "cooldown": [18.5, 16, 14.5, 13, 11.5, 10, 10],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [],
+     "castRadius": [35000, 35000, 35000, 35000, 35000, 35000, 35000],
+     "dataValues": {
+      "ZoneDuration": [1.75, 1.75, 1.75, 1.75, 1.75, 1.75, 1.75],
+      "ZoneDelay": [2, 2, 2, 2, 2, 2, 2],
+      "UnnamedEffectAmount3": [],
+      "UnnamedEffectAmount4": [],
+      "UnnamedEffectAmount5": [],
+      "UnnamedEffectAmount9": []
+     },
+     "calculations": {},
+     "effectAmount": [
+      [1.75, 1.75, 1.75, 1.75, 1.75, 1.75, 1.75],
+      [2, 2, 2, 2, 2, 2, 2],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_ShenW_Tooltip",
+      "nameKey": "Spell_ShenW_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown"]
+     },
+     "mCantCancelWhileWindingUp": true,
+     "mSpellTags": ["PositiveEffect_Boon"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "ShenE",
+   "ability": "ShenEAbility",
+   "spells": {
+    "ShenE": {
+     "script": "ShenE",
+     "name": "Shadow Dash",
+     "cooldown": [20, 18, 16, 14, 12, 10, 10],
+     "cost": [0, 150, 150, 150, 150, 150, 150],
+     "castRange": [35000, 35000, 35000, 35000, 35000, 35000, 35000],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [35, 60, 85, 110, 135, 160, 185],
+      "BonusHPRatio": [0.11, 0.11, 0.11, 0.11, 0.11, 0.11, 0.11],
+      "CCDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "CollisionPadding": [25, 25, 25, 25, 25, 25, 25],
+      "DepartureCollisionRadius": [125, 125, 125, 125, 125, 125, 125],
+      "ArrivalCollisionRadius": [150, 150, 150, 150, 150, 150, 150],
+      "DashBonusSpeed": [800, 800, 800, 800, 800, 800, 800],
+      "MinimumDistance": [300, 300, 300, 300, 300, 300, 300]
+     },
+     "calculations": {
+      "energyrefund": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 30,
+         "mBreakpoints": [
+          {
+           "mLevel": 4,
+           "mAdditionalBonusAtThisLevel": 10,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 12,
+           "mAdditionalBonusAtThisLevel": 10,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TauntDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mDataValue": "BonusHPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ShenE_Tooltip",
+      "nameKey": "Spell_ShenE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_ImmobilizingCCSpell", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "ShenR",
+   "ability": "ShenRAbility",
+   "spells": {
+    "ShenR": {
+     "script": "ShenR",
+     "name": "Stand United",
+     "cooldown": [200, 200, 180, 160, 160, 160, 160],
+     "cost": [],
+     "castRange": [35000, 35000, 35000, 35000, 35000, 35000, 35000],
+     "castRadius": [],
+     "dataValues": {
+      "ArrivalPersonalSpace": [175, 175, 175, 175, 175, 175, 175],
+      "ArrivalCheckRadiusVisible": [2000, 2000, 2000, 2000, 2000, 2000, 2000],
+      "ArrivalCheckRadiusInvisible": [600, 600, 600, 600, 600, 600, 600],
+      "BaseShieldAmount": [20, 120, 220, 320, 420, 520, 620],
+      "ShieldAPRatio": [1.35, 1.35, 1.35, 1.35, 1.35, 1.35, 1.35],
+      "MaxShieldThreshold": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "MaxShieldMult": [1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6],
+      "ShieldDuration": [5, 5, 5, 5, 5, 5, 5],
+      "ChannelDuration": [3, 3, 3, 3, 3, 3, 3]
+     },
+     "calculations": {
+      "Shield": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseShieldAmount",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mCoefficient": 0.15,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mDataValue": "ShieldAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxShield": {
+       "mMultiplier": {
+        "mDataValue": "MaxShieldMult",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "Shield",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ShenR_Tooltip",
+      "nameKey": "Spell_ShenR_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["BaseShieldAmount", "BaseShieldAmount", "Cooldown"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 10,
+     "mChannelDuration": [3, 3, 3, 3, 3, 3, 3],
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mAffectsTypeFlags": 16385,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ChannelSpell", "PositiveEffect_Teleport", "PositiveEffect_Boon", "Trait_Shield", "Trait_CreateClone"],
+     "mAnimationName": "Spell4_Empty"
+    }
+   }
+  },
+  "P": {
+   "root": "ShenPassive",
+   "ability": "ShenPassiveAbility",
+   "spells": {
+    "ShenPassive": {
+     "script": "ShenPassive",
+     "name": "Ki Barrier",
+     "cooldown": [11, 11, 11, 11, 11, 11, 11],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "ShieldDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "LeashDistanceThreshold": [3500, 3500, 3500, 3500, 3500, 3500, 3500],
+      "LeashPreferredResultDistance": [2250, 2250, 2250, 2250, 2250, 2250, 2250],
+      "DirectionIndicatorMinimumDistance": [150, 150, 150, 150, 150, 150, 150],
+      "PassiveCDFlexAmount": [0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125],
+      "ShieldCooldown": [11, 11, 11, 11, 11, 11, 11],
+      "ShenZedQuestShieldMultiplier": [1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3]
+     },
+     "calculations": {
+      "{58a09e24}": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 47,
+         "mEndValue": 120,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mCoefficient": 0.13,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ShieldCooldownReduction": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 4,
+         "mInitialBonusPerLevel": 0.235,
+         "mBreakpoints": [
+          {
+           "mLevel": 19,
+           "mBonusPerLevelAtAndAfter": 0.125,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "{87290189}": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 47,
+         "mEndValue": 101,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mCoefficient": 0.07,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{7e912bc4}": {
+       "mMultiplier": {
+        "mDataValue": "ShenZedQuestShieldMultiplier",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mSpellCalculationKey": "{58a09e24}",
+         "__type": "CalculationReferencePart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ShieldValue": {
+       "mDefaultGameCalculation": "{58a09e24}",
+       "mConditionalGameCalculation": "{7e912bc4}",
+       "mConditionalCalculationRequirements": {
+        "mBuffName": "{7dfdcd99}",
+        "__type": "HasBuffCastRequirement"
+       },
+       "__type": "GameCalculationConditional"
+      },
+      "{a7305d7f}": {
+       "mMultiplier": {
+        "mDataValue": "ShenZedQuestShieldMultiplier",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mSpellCalculationKey": "{87290189}",
+         "__type": "CalculationReferencePart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{ff986284}": {
+       "mDefaultGameCalculation": "{87290189}",
+       "mConditionalGameCalculation": "{a7305d7f}",
+       "mConditionalCalculationRequirements": {
+        "mBuffName": "{7dfdcd99}",
+        "__type": "HasBuffCastRequirement"
+       },
+       "__type": "GameCalculationConditional"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_ShenPassive_Tooltip",
+      "nameKey": "Spell_ShenPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 98,
+ "roles": ["tank"]
+}

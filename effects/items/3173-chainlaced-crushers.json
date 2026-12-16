@@ -1,0 +1,29 @@
+{
+  "source": "item:3173",
+  "procs": [
+    {
+      "name": "Noxian Persistence",
+      "on": "hurt",
+      "when": [
+        {
+          "damageType": "magic"
+        }
+      ],
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "do": [
+        {
+          "shield": {
+            "calc": "ShieldAmountCalc"
+          },
+          "duration": {
+            "data": "ShieldDuration"
+          },
+          "against": "magic"
+        }
+      ],
+      "basis": "tooltip"
+    }
+  ]
+}

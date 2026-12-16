@@ -1,0 +1,1094 @@
+{
+ "alias": "Ashe",
+ "name": "Ashe",
+ "stats": {
+  "hp": {
+   "base": 610,
+   "perLevel": 101
+  },
+  "hpRegen": {
+   "base": 0.7,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 59,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 26,
+   "perLevel": 4.6
+  },
+  "mr": {
+   "base": 33,
+   "perLevel": 1.1
+  },
+  "resource": {
+   "type": 0,
+   "base": 280,
+   "perLevel": 35,
+   "regen": 1.4,
+   "regenPerLevel": 0.13
+  },
+  "moveSpeed": 325,
+  "attackRange": 600,
+  "attackSpeed": {
+   "base": 0.658,
+   "ratio": 0.658,
+   "perLevelPercent": 3
+  },
+  "critDamageMultiplier": 1,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.080702,
+   "mAttackDelayCastOffsetPercentAttackSpeedRatio": 1,
+   "mAttackProbability": 0.75
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.25,
+    "mAttackName": "AsheBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.080702,
+    "mAttackDelayCastOffsetPercentAttackSpeedRatio": 1,
+    "mAttackName": "AsheCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "AsheBasicAttack2": {
+   "script": "AsheBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.45965,
+   "castFrame": 9,
+   "missileSpeed": 2500,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "AsheBasicAttack": {
+   "script": "AsheBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.45965,
+   "castFrame": 9,
+   "missileSpeed": 2500,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "AsheCritAttack": {
+   "script": "AsheCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.459649,
+   "castFrame": 9,
+   "missileSpeed": 2500,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2500,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "AsheQ",
+   "ability": "AsheQAbility",
+   "spells": {
+    "AsheQ": {
+     "script": "AsheQ",
+     "name": "Ranger's Focus",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [0, 30, 30, 30, 30, 30, 30],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {
+      "DamagePerStrike": [1.05, 1.1, 1.15, 1.2, 1.25, 1.3, 1.35],
+      "ShotsPerStrike": [5, 5, 5, 5, 5, 5, 5],
+      "StackDuration": [4, 4, 4, 4, 4, 4, 4],
+      "MaxStacks": [4, 4, 4, 4, 4, 4, 4],
+      "BuffDuration": [6, 6, 6, 6, 6, 6, 6],
+      "BonusAS": [20, 20, 30, 40, 50, 60, 60],
+      "TimerDuration": [1, 1, 1, 1, 1, 1, 1],
+      "StackFalloffDuration": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "EmpoweredDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mDataValue": "DamagePerStrike",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [4, 4, 4, 4, 4, 4, 4],
+      [4, 4, 4, 4, 4, 4, 4],
+      [6, 6, 6, 6, 6, 6, 6],
+      [20, 20, 30, 40, 50, 60, 60],
+      [],
+      [],
+      [1, 1, 1, 1, 1, 1, 1],
+      [1, 1, 1, 1, 1, 1, 1],
+      [1, 1, 1, 1, 1, 1, 1],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_AsheQ_Tooltip",
+      "nameKey": "Spell_AsheQ_Name",
+      "costKey": null,
+      "levelUp": ["BonusAS", "DamagePerStrike"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "mAffectsTypeFlags": 13327,
+     "mSpellTags": ["Trait_AttackReset", "Trait_DamageAbility", "Trait_AttackBuff_Duration", "Trait_NoCooldown"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "AsheQAttack": {
+     "script": "AsheQAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [15, 30, 45, 60, 75, 90, 105],
+      [5, 6, 7, 8, 9, 10, 11],
+      [1, 1, 1, 1, 1, 1, 1],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 15,
+     "missileSpeed": 2500,
+     "mCastType": 1,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6826,
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2500,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "AsheQAttackNoOnHit": {
+     "script": "AsheQAttackNoOnHit",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [15, 30, 45, 60, 75, 90, 105],
+      [5, 6, 7, 8, 9, 10, 11],
+      [1, 1, 1, 1, 1, 1, 1],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 22.605,
+     "missileSpeed": 2500,
+     "mCastType": 1,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6826,
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2500,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "AsheQBuff": {
+     "script": "AsheQBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "AsheQCastReady": {
+     "script": "AsheQCastReady",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "AsheQManager": {
+     "script": "AsheQManager",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "Volley",
+   "ability": "VolleyAbility",
+   "spells": {
+    "Volley": {
+     "script": "Volley",
+     "name": "Volley",
+     "cooldown": [18, 18, 14.5, 11, 7.5, 4, 4],
+     "cost": [0, 75, 70, 65, 60, 55, 50],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "BaseDamage": [25, 60, 95, 130, 165, 200, 235],
+      "NumberOfArrowsTooltip": [6, 7, 8, 9, 10, 11, 12],
+      "ADRatio": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [3, 5, 7, 9, 11, 13, 15],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_Volley_Tooltip",
+      "nameKey": "Spell_Volley_Name",
+      "costKey": null,
+      "levelUp": ["NumberOfArrowsTooltip", "BaseDamage", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 902,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 1200,
+     "mAffectsTypeFlags": 23759,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Ranged_StopsFirstHit", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Cone"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "VolleyAttack": {
+     "script": "VolleyAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 15.075,
+     "missileSpeed": 1500,
+     "mCastType": 3,
+     "mLineWidth": 20,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Attack2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1500,
+      "travelTime": null,
+      "width": 20
+     }
+    },
+    "VolleyAttackWithSound": {
+     "script": "VolleyAttackWithSound",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 15.075,
+     "missileSpeed": 1500,
+     "mCastType": 3,
+     "mLineWidth": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Attack2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1500,
+      "travelTime": null,
+      "width": 1
+     }
+    },
+    "VolleyCenterAttack": {
+     "script": "VolleyCenterAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 15.075,
+     "missileSpeed": 1500,
+     "mCastType": 3,
+     "mLineWidth": 20,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Attack2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1500,
+      "travelTime": null,
+      "width": 20
+     }
+    },
+    "VolleyLauncher": {
+     "script": "VolleyLauncher",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "VolleyRank2": {
+     "script": "VolleyRank2",
+     "name": null,
+     "cooldown": [18, 18, 14.5, 11, 6.5, 4, 4],
+     "cost": [0, 75, 70, 65, 60, 55, 55],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "BaseDamage": [5, 20, 35, 50, 65, 80, 95]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [3, 5, 7, 9, 11, 13, 15],
+      [0, 20, 40, 60, 80, 100, 120],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 902,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 1200,
+     "mAffectsTypeFlags": 23759,
+     "mTargetingTypeData": {
+      "__type": "Cone"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "VolleyRank3": {
+     "script": "VolleyRank3",
+     "name": null,
+     "cooldown": [18, 18, 14.5, 11, 7.5, 4, 4],
+     "cost": [0, 75, 70, 65, 60, 55, 55],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "BaseDamage": [5, 20, 35, 50, 65, 80, 95]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [3, 5, 7, 9, 11, 13, 15],
+      [0, 20, 40, 60, 80, 100, 120],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 902,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 1200,
+     "mAffectsTypeFlags": 23759,
+     "mTargetingTypeData": {
+      "__type": "Cone"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "VolleyRank4": {
+     "script": "VolleyRank4",
+     "name": null,
+     "cooldown": [18, 18, 14.5, 11, 7.5, 4, 4],
+     "cost": [0, 75, 70, 65, 60, 55, 55],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "BaseDamage": [5, 20, 35, 50, 65, 80, 95]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [3, 5, 7, 9, 11, 13, 15],
+      [0, 20, 40, 60, 80, 100, 120],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 902,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 1200,
+     "mAffectsTypeFlags": 23759,
+     "mTargetingTypeData": {
+      "__type": "Cone"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "VolleyRank5": {
+     "script": "VolleyRank5",
+     "name": null,
+     "cooldown": [18, 18, 14.5, 11, 7.5, 4, 4],
+     "cost": [0, 75, 70, 65, 60, 55, 55],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "BaseDamage": [5, 20, 35, 50, 65, 80, 95]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [3, 5, 7, 9, 11, 13, 15],
+      [0, 20, 40, 60, 80, 100, 120],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 902,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 1200,
+     "mAffectsTypeFlags": 23759,
+     "mTargetingTypeData": {
+      "__type": "Cone"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "VolleyRightAttack": {
+     "script": "VolleyRightAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 15.075,
+     "missileSpeed": 1500,
+     "mCastType": 3,
+     "mLineWidth": 20,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Attack2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1500,
+      "travelTime": null,
+      "width": 20
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "AsheSpiritOfTheHawk",
+   "ability": "AsheSpiritOfTheHawkAbility",
+   "spells": {
+    "AsheSpiritOfTheHawk": {
+     "script": "AsheSpiritOfTheHawk",
+     "name": "Hawkshot",
+     "cooldown": [5, 5, 5, 5, 5, 5, 5],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {
+      "BaseCooldown": [100, 90, 80, 70, 60, 50, 40],
+      "VisionDuration": [5, 5, 5, 5, 5, 5, 5]
+     },
+     "calculations": {
+      "ChargeCooldown": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mPart1": {
+          "__type": "CooldownMultiplierCalculationPart"
+         },
+         "mPart2": {
+          "mDataValue": "BaseCooldown",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [3, 3, 3, 3, 3, 3, 3],
+      [10, 50, 90, 130, 170, 210, 250],
+      [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+      [5, 5, 5, 5, 5, 5, 5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_AsheSpiritOfTheHawk_Tooltip",
+      "nameKey": "Spell_AsheSpiritOfTheHawk_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["AmmoRechargeTime"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 11.31,
+     "missileSpeed": 1400,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoRechargeTime": [100, 90, 80, 70, 60, 50, 50],
+     "mMaxAmmo": [2, 2, 2, 2, 2, 2, 2],
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 16384,
+     "mSpellTags": ["Trait_Ammo"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1400,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "EnchantedCrystalArrow",
+   "ability": "EnchantedCrystalArrowAbility",
+   "spells": {
+    "EnchantedCrystalArrow": {
+     "script": "EnchantedCrystalArrow",
+     "name": "Enchanted Crystal Arrow",
+     "cooldown": [100, 100, 80, 60, 60, 60, 60],
+     "cost": [0, 100, 100, 100, 0, 0, 0],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "RBaseDamage": [0, 200, 400, 600, 800, 1000, 1200],
+      "MinStunDuration": [1, 1, 1, 1, 1, 1, 1],
+      "MaxStunDuration": [3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5],
+      "SlowRadius": [400, 400, 400, 400, 400, 400, 400],
+      "AoECoefficient": [1, 1, 1, 1, 1, 1, 1],
+      "APRatio": [1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2]
+     },
+     "calculations": {
+      "RMainDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "RBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "RAoEDamage": {
+       "mMultiplier": {
+        "mDataValue": "AoeCoefficient",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "RMainDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_EnchantedCrystalArrow_Tooltip",
+      "nameKey": "Spell_EnchantedCrystalArrow_Name",
+      "costKey": null,
+      "levelUp": ["RBaseDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1600,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 130,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4106,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "AcceleratingMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": 130
+     }
+    },
+    "EnchantedCrystalArrowSlow": {
+     "script": "EnchantedCrystalArrowSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "AshePassive",
+   "ability": "AshePassiveAbility",
+   "spells": {
+    "AshePassive": {
+     "script": "AshePassive",
+     "name": "Frost Shot",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "SlowDuration": [2, 2, 2, 2, 2, 2, 2]
+     },
+     "calculations": {
+      "SlowAmount": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mStartValue": 0.2,
+         "mEndValue": 0.3,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "EmpoweredSlowAmount": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mStartValue": 0.4,
+         "mEndValue": 0.6,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "DamageBonus": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mNumber": 1,
+         "__type": "NumberCalculationPart"
+        },
+        {
+         "mStat": 8,
+         "mSubpart": {
+          "mSubparts": [
+           {
+            "mNumber": 1,
+            "__type": "NumberCalculationPart"
+           },
+           {
+            "mStat": 9,
+            "mStatFormula": 2,
+            "mCoefficient": 1,
+            "__type": "StatByCoefficientCalculationPart"
+           }
+          ],
+          "__type": "SumOfSubPartsCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "{da9201cc}": {
+       "mMultiplier": {
+        "mStat": 2,
+        "mCoefficient": 1,
+        "__type": "StatByCoefficientCalculationPart"
+       },
+       "DamageType": 0,
+       "mModifiedGameCalculation": "DamageBonus",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AshePassive_Tooltip",
+      "nameKey": "Spell_AshePassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "AshePassiveNeutralDebuff": {
+     "script": "AshePassiveNeutralDebuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "AshePassiveSlow": {
+     "script": "AshePassiveSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 22,
+ "roles": ["marksman", "support"]
+}

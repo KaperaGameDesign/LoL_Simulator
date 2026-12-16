@@ -1,0 +1,182 @@
+{
+  "source": "item:2512",
+  "controls": [
+    {
+      "id": "afterR",
+      "combat": true,
+      "type": "number",
+      "label": "Empowered attacks left after R (0–3)",
+      "default": 0,
+      "max": {
+        "data": "NumberOfAttacks"
+      }
+    }
+  ],
+  "effects": [
+    {
+      "name": "Ultimate haste",
+      "mode": "flat",
+      "stat": "ultimateHaste",
+      "value": {
+        "data": "UltimateHaste"
+      },
+      "basis": "tooltip"
+    },
+    {
+      "name": "AS after R (3 attacks)",
+      "mode": "flat",
+      "stat": "attackSpeed",
+      "value": {
+        "data": "BonusAS"
+      },
+      "when": "afterR",
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Opening Barrage",
+      "on": "cast",
+      "when": [
+        {
+          "slot": "R"
+        }
+      ],
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "do": [
+        {
+          "stacks": "barrage",
+          "add": {
+            "data": "NumberOfAttacks"
+          },
+          "max": {
+            "data": "NumberOfAttacks"
+          },
+          "duration": {
+            "data": "Duration"
+          },
+          "control": "afterR",
+          "timeline": "buff",
+          "label": "Opening Barrage"
+        }
+      ],
+      "basis": "tooltip"
+    },
+    {
+      "name": "Opening Barrage (attack)",
+      "on": "attack",
+      "when": [
+        {
+          "repeat": false
+        },
+        {
+          "tag": "BasicAttack"
+        },
+        {
+          "stacksAtLeast": [
+            "barrage",
+            1
+          ]
+        }
+      ],
+      "do": [
+        {
+          "mark": "barrage"
+        },
+        {
+          "stacks": "barrage",
+          "add": -1,
+          "policy": "independent",
+          "max": {
+            "data": "NumberOfAttacks"
+          },
+          "duration": {
+            "data": "Duration"
+          },
+          "control": "afterR",
+          "timeline": "buff",
+          "label": "Opening Barrage"
+        }
+      ],
+      "note": "an attack launched after the ultimate's cast takes one of the 3 empowerments when it launches; an attack already in flight at the cast does not (wiki, on-attack, A77)",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Opening Barrage",
+      "on": "hit",
+      "when": [
+        {
+          "repeat": false
+        },
+        {
+          "marked": "barrage"
+        }
+      ],
+      "do": [
+        {
+          "damage": {
+            "mul": [
+              {
+                "stat": "ad"
+              },
+              {
+                "add": [
+                  1,
+                  {
+                    "mul": [
+                      -1,
+                      {
+                        "var": "critChance"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "add": [
+                  {
+                    "mul": [
+                      {
+                        "data": "CritModifier"
+                      },
+                      {
+                        "stat": "critDamage"
+                      }
+                    ]
+                  },
+                  -1
+                ]
+              }
+            ]
+          },
+          "damageType": "physical",
+          "label": "Opening Barrage (extra crit)"
+        },
+        {
+          "damage": {
+            "mul": [
+              {
+                "var": "critChance"
+              },
+              {
+                "data": "BonusTrueDamage"
+              },
+              {
+                "stat": "ad"
+              },
+              {
+                "stat": "critDamage"
+              }
+            ]
+          },
+          "damageType": "true",
+          "label": "Opening Barrage (true)"
+        }
+      ],
+      "note": "non-crits crit for 80%; real crits add 15% of the crit as true damage; both averaged by crit chance (✔ Practice Tool: 77 AD → 123; 136 AD at 100% crit → 272 + 41 true)",
+      "basis": "tooltip"
+    }
+  ]
+}

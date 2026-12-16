@@ -1,0 +1,38 @@
+{
+  "source": "item:3118",
+  "effects": [
+    {
+      "name": "Ultimate haste",
+      "mode": "flat",
+      "stat": "ultimateHaste",
+      "value": {"data": "UltimateHaste"},
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Hatefog",
+      "on": "damage",
+      "when": [{"slot": "R"}],
+      "do": [
+        {
+          "dot": "hatefog",
+          "perSecond": {"calc": "GroundBurnDamagePerTickTooltipOnly"},
+          "duration": {"data": "GroundDuration"},
+          "tick": 0.25,
+          "damageType": "magic"
+        },
+        {
+          "stacks": "hatefog",
+          "add": 1,
+          "max": 1,
+          "duration": {"data": "GroundDuration"},
+          "onTarget": true,
+          "reduce": {"mrFlat": {"calc": "MagicResistanceShred"}}
+        }
+      ],
+      "note": "the target stays in the fog; 4 ticks per second ({8e8f7a34} = 0.25 × damage per second); ultimate damage refreshes the fog (✔ Practice Tool; wiki: one fog per target every 3 s, which a 3 s fog refreshed by every R hit never reaches)",
+      "basis": "tooltip; formulas"
+    }
+  ]
+}

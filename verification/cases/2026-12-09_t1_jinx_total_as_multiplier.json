@@ -1,0 +1,38 @@
+{
+  "source": "Practice Tool PBE, HUD after destroying a tower (1 stack of the Get Excited! passive)",
+  "date": "2026-12-09",
+  "patch": "PBE 27.1 (17.1.8460050)",
+  "test": "T1: 'total attack speed' effects multiply the whole AS: (0.625 × (1 + 1.12)) × 1.25 = 1.656. A plain +25% bonus would give 1.481.",
+  "champion": "Jinx",
+  "level": 18,
+  "shards": [
+    5007,
+    5001,
+    5001
+  ],
+  "itemsOwned": [
+    3006,
+    3046,
+    3031,
+    3072,
+    3036,
+    6676
+  ],
+  "state": { "champion:Jinx": { "excited": 1 } },
+  "notes": "Q has no points (no minigun stacks), runes without AS. Bonus AS: 17% from level + 30% Berserker's + 65% Phantom Dancer. Before the tower: 1.325. Bonus AS in the HUD tooltip stayed at 112% after destroying the tower: the multiplier does not count toward bonus AS.",
+  "championStats": [
+    {
+      "stat": "attackSpeed",
+      "expected": 1.66,
+      "tolerance": 0.005,
+      "shown": "HUD 1.66 with 1 passive stack"
+    },
+    {
+      "stat": "attackSpeed",
+      "formula": "bonus",
+      "expected": 1.12,
+      "tolerance": 0.005,
+      "shown": "Bonus Attack Speed 112% (unchanged with the passive)"
+    }
+  ]
+}

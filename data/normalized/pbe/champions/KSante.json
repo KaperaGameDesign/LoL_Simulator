@@ -1,0 +1,1018 @@
+{
+ "alias": "KSante",
+ "name": "K'Sante",
+ "stats": {
+  "hp": {
+   "base": 625,
+   "perLevel": 120
+  },
+  "hpRegen": {
+   "base": 1.9,
+   "perLevel": 0.2
+  },
+  "ad": {
+   "base": 64,
+   "perLevel": 3.5
+  },
+  "armor": {
+   "base": 36,
+   "perLevel": 5.2
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 2.1
+  },
+  "resource": {
+   "type": 0,
+   "base": 320,
+   "perLevel": 60,
+   "regen": 1.4,
+   "regenPerLevel": 0.2
+  },
+  "moveSpeed": 330,
+  "attackRange": 150,
+  "attackSpeed": {
+   "base": 0.688,
+   "ratio": 0.625,
+   "perLevelPercent": 2.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.104687,
+   "mAttackName": "KSanteBasicAttack"
+  },
+  "extra": [
+   {
+    "mAttackName": "KSanteBasicAttack2"
+   },
+   {
+    "mAttackName": "KSanteBasicAttack3"
+   },
+   {
+    "mAttackName": "KSanteBasicAttack4"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.104687,
+    "mAttackName": "KSanteCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "KSanteBasicAttack": {
+   "script": "KSanteBasicAttack",
+   "name": null,
+   "cooldown": [-100, -100, -100, -100, -100, -100, -100],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.41215,
+   "castFrame": 9,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  },
+  "KSanteBasicAttack3": {
+   "script": "KSanteBasicAttack3",
+   "name": null,
+   "cooldown": [-100, -100, -100, -100, -100, -100, -100],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.41215,
+   "castFrame": 9,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack3"
+  },
+  "KSanteBasicAttack2": {
+   "script": "KSanteBasicAttack2",
+   "name": null,
+   "cooldown": [-100, -100, -100, -100, -100, -100, -100],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.41215,
+   "castFrame": 9,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  },
+  "KSanteBasicAttack4": {
+   "script": "KSanteBasicAttack4",
+   "name": null,
+   "cooldown": [-100, -100, -100, -100, -100, -100, -100],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.41215,
+   "castFrame": 9,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack4"
+  },
+  "KSanteCritAttack": {
+   "script": "KSanteCritAttack",
+   "name": null,
+   "cooldown": [-100, -100, -100, -100, -100, -100, -100],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.41215,
+   "castFrame": 9,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "KSanteQ",
+   "ability": "KSanteQAbility",
+   "spells": {
+    "KSanteQ": {
+     "script": "KSanteQ",
+     "name": "Ntofo Strikes",
+     "cooldown": [3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5],
+     "cost": [0, 20, 20, 20, 20, 20, 20],
+     "castRange": [450, 450, 450, 450, 450, 450, 450],
+     "castRadius": [180, 180, 180, 180, 180, 180, 180],
+     "dataValues": {
+      "FlatDamage": [40, 70, 100, 130, 160, 190, 220],
+      "RectangleWidth": [100, 100, 100, 100, 100, 100, 100],
+      "RectangleLength": [465, 465, 465, 465, 465, 465, 465],
+      "SlowPercent": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      "SlowDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "Range": [700, 700, 700, 700, 700, 700, 700],
+      "RecastWindow": [6, 6, 6, 6, 6, 6, 6],
+      "RecastLockoutAO": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+      "Q3_VARS": [],
+      "KnockupDuration": [0.65, 0.65, 0.65, 0.65, 0.65, 0.65, 0.65],
+      "PullSpeed": [500, 500, 500, 500, 500, 500, 500],
+      "PullDistance": [300, 300, 300, 300, 300, 300, 300],
+      "KnockGrav": [30, 30, 30, 30, 30, 30, 30],
+      "StunDuration": [1, 1, 1, 1, 1, 1, 1],
+      "CAST_TIME_AND_COOLDOWN": [],
+      "MaxCastTime": [0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45],
+      "MinCastTime": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "MinCastTimeQ3": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "BaseCD": [3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5],
+      "MinCD": [2, 2, 2, 2, 2, 2, 2],
+      "RCooldownReduction": [0.33333, 0.33333, 0.33333, 0.33333, 0.33333, 0.33333, 0.33333],
+      "DefenseCapforCooldown": [120, 120, 120, 120, 120, 120, 120],
+      "PullSpeedMin": [110, 110, 110, 110, 110, 110, 110],
+      "PullSpeedMax": [600, 600, 600, 600, 600, 600, 600],
+      "PullDistanceMin": [100, 100, 100, 100, 100, 100, 100],
+      "PullDistanceMax": [400, 400, 400, 400, 400, 400, 400],
+      "LifetimeMax": [0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45],
+      "MissileOffset": []
+     },
+     "calculations": {
+      "BaseDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "FlatDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 1,
+         "mStatFormula": 2,
+         "mCoefficient": 0.4,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mStat": 6,
+         "mStatFormula": 2,
+         "mCoefficient": 0.4,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{9c9367bc}": {
+       "mFormulaParts": [
+        {
+         "mBuffName": "{6244221a}",
+         "mIconKey": "%i:scaleArmor%",
+         "mCoefficient": 1,
+         "__type": "BuffCounterByCoefficientCalculationPart"
+        },
+        {
+         "mBuffName": "{e3b83f84}",
+         "mIconKey": "%i:scaleMR%",
+         "mCoefficient": 1,
+         "__type": "BuffCounterByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_KSanteQ_Tooltip",
+      "nameKey": "Spell_KSanteQ_Name",
+      "costKey": null,
+      "levelUp": ["FlatDamage"]
+     },
+     "mCastTime": 0.35,
+     "castFrame": 8,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "mAffectsTypeFlags": 22538,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_SignatureSpell", "Trait_Target_Directional", "Trait_Melee_SmallWindup", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "KSanteQ3": {
+     "script": "KSanteQ3",
+     "name": "Ntofo Strikes",
+     "cooldown": [4, 4, 4, 4, 4, 4, 4],
+     "cost": [0, 20, 20, 20, 20, 20, 20],
+     "castRange": [450, 450, 450, 450, 450, 450, 450],
+     "castRadius": [180, 180, 180, 180, 180, 180, 180],
+     "dataValues": {
+      "RecastWindow": [6, 6, 6, 6, 6, 6, 6],
+      "DamageOneBase": [0, 15, 30, 45, 60, 75, 90],
+      "SlowDuration": [1, 1, 1, 1, 1, 1, 1],
+      "CooldownOneBase": [4, 4, 4, 4, 4, 4, 4],
+      "RectangleWidth": [125, 125, 125, 125, 125, 125, 125],
+      "RectangleLength": [500, 500, 500, 500, 500, 500, 500],
+      "ShieldDuration": [1, 1, 1, 1, 1, 1, 1],
+      "RDamageBase": [15, 35, 55, 75, 95, 115, 135],
+      "PercentHealthDamage": [0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07],
+      "CritBonus": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "Q2_VARS": [],
+      "ArcRange": [450, 450, 450, 450, 450, 450, 450],
+      "ArcAngle": [80, 80, 80, 80, 80, 80, 80],
+      "ArcSweetSpot": [150, 150, 150, 150, 150, 150, 150],
+      "Q3_VARS": [],
+      "Range": [700, 700, 700, 700, 700, 700, 700],
+      "DashSpeed": [1600, 1600, 1600, 1600, 1600, 1600, 1600],
+      "AttackRangeExtension": [450, 450, 450, 450, 450, 450, 450],
+      "BetweenCastsCD": [4, 4, 4, 4, 4, 4, 4],
+      "SlowPercent": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "LeapWindow": [4, 4, 4, 4, 4, 4, 4],
+      "StrikeWidth": [200, 200, 200, 200, 200, 200, 200],
+      "StrikeRange": [600, 600, 600, 600, 600, 600, 600],
+      "EdgeDamagePercent": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "MinCastTime": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "MaxCastTime": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "BonusHPToMinCastTime": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+      "EmpoweredDashSpeed": [300, 300, 300, 300, 300, 300, 300],
+      "StunDuration": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      "KickoffSpeed": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+      "KickoffDistance": [350, 350, 350, 350, 350, 350, 350],
+      "DashThroughDistance": [350, 350, 350, 350, 350, 350, 350],
+      "AllOutPercentHealth": [0.05, 0.06, 0.07, 0.08, 0.09, 0.1, 0.11],
+      "AllOutPercentHealthValor": [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001],
+      "SweetSpotWidth": [100, 100, 100, 100, 100, 100, 100],
+      "DefenseCapforCooldown": [250, 250, 250, 250, 250, 250, 250],
+      "HealthCapForCastTime": [1800, 1800, 1800, 1800, 1800, 1800, 1800]
+     },
+     "calculations": {
+      "{04324da6}": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "DamageOneBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{cdd991ce}": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "CooldownOneBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mCoefficient": -0.001,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "RDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "RDamageBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "EmpoweredAttackDamage": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mNumber": 20,
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BonusPercentHealth": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "PercentHealthDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mBuffName": "{93574dbd}",
+         "mIconKey": "%i:kindredPassiveIcon%",
+         "mDataValue": "AllOutPercentHealthValor",
+         "__type": "BuffCounterByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": -1,
+       "__type": "GameCalculation"
+      },
+      "BonusResistsTooltip": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mStat": 1,
+         "mStatFormula": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mStat": 6,
+         "mStatFormula": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BonusHealthTooltip": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_KSanteQ_Tooltip",
+      "nameKey": "Spell_KSanteQ_Name",
+      "costKey": null,
+      "levelUp": ["DamageOneBase", "PercentHealthDamage"]
+     },
+     "mCastTime": 0.45,
+     "castFrame": 8,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_AttackReset", "Trait_DamageAbility"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1c"
+    },
+    "KSanteQ3Missile": {
+     "script": "KSanteQ3Missile",
+     "name": null,
+     "cooldown": [4, 4, 4, 4, 4, 4, 4],
+     "cost": [],
+     "castRange": [825, 825, 825, 825, 825, 825, 825],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mEffectIndex": 1,
+         "__type": "EffectValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": ["Effect%dAmount", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 4.545,
+     "missileSpeed": 1800,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": 70
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "KSanteW",
+   "ability": "KSanteWAbility",
+   "spells": {
+    "KSanteW": {
+     "script": "KSanteW",
+     "name": "Path Maker",
+     "cooldown": [16, 14, 13, 12, 11, 10, 12],
+     "cost": [0, 45, 45, 45, 45, 45, 45],
+     "castRange": [250, 250, 250, 250, 250, 250, 250],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {
+      "BaseDamage": [5, 45, 85, 125, 165, 205, 245],
+      "MaxHealthDamage": [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08],
+      "MaxHealthDamageResistRatio": [0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002],
+      "MaxDuration": [1, 1, 1, 1, 1, 1, 1],
+      "TimeToFullCharge": [0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9],
+      "DashSpeedBase": [1400, 1400, 1400, 1400, 1400, 1400, 1400],
+      "DashSpeedAO": [1800, 1800, 1800, 1800, 1800, 1800, 1800],
+      "VictimDashMod": [1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3],
+      "MinKnockbackDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "MaxKnockbackDuration": [1.75, 1.75, 1.75, 1.75, 1.75, 1.75, 1.75],
+      "KnockbackSpeed": [800, 800, 800, 800, 800, 800, 800],
+      "KnockbackDist": [125, 125, 125, 125, 125, 125, 125],
+      "KnockbackDistOnTopOfMod": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "MinDashBase": [100, 100, 100, 100, 100, 100, 100],
+      "MaxDashBase": [450, 450, 450, 450, 450, 450, 450],
+      "MinDurationTOOLTIP": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "AOMinDurationTOOLTIP": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "HexflashBugfixLockout": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "MinChargeTime": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "RDamageIncreaseMin": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "RDamageIncreaseMax": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "MinimumMinionDamage": [30, 80, 130, 180, 230, 280, 330],
+      "DamageReduction": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "RDamageReduction": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      "MaxMonsterDamage": [100, 180, 260, 340, 420, 500, 580]
+     },
+     "calculations": {
+      "TotalMaxHealthDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MaxHealthDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 1,
+         "mStatFormula": 2,
+         "mDataValue": "MaxHealthDamageResistRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 6,
+         "mStatFormula": 2,
+         "mDataValue": "MaxHealthDamageResistRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": -1,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_KSanteW_Tooltip",
+      "nameKey": "Spell_KSanteW_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.5,
+     "mChannelDuration": [1, 1, 1, 1, 1, 1, 1],
+     "missileSpeed": 1500,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 55,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_ChannelSpell", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_KnockBack", "Trait_Parry", "Trait_Target_Directional", "Trait_Melee_BigWindup", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "E": {
+   "root": "KSanteE",
+   "ability": "KSanteEAbility",
+   "spells": {
+    "KSanteE": {
+     "script": "KSanteE",
+     "name": "Footwork",
+     "cooldown": [10, 10, 9.5, 9, 8.5, 8, 8],
+     "cost": [0, 45, 50, 55, 60, 65, 70],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [600, 600, 600, 600, 600, 600, 600],
+     "dataValues": {
+      "DashDistance": [550, 550, 550, 550, 550, 550, 550],
+      "TargetingForgiveness": [150, 150, 150, 150, 150, 150, 150],
+      "ShieldDuration": [2, 2, 2, 2, 2, 2, 2],
+      "BASE_FORM": [],
+      "FreeTargetRangeBase": [250, 250, 250, 250, 250, 250, 250],
+      "FreeTargetSpeedBase": [550, 550, 550, 550, 550, 550, 550],
+      "AllySpeedBase": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+      "ULT_FORM": [],
+      "FreeTargetRangeAO": [400, 400, 400, 400, 400, 400, 400],
+      "FreeTargetSpeedAO": [1250, 1250, 1250, 1250, 1250, 1250, 1250],
+      "AllySpeedAO": [1400, 1400, 1400, 1400, 1400, 1400, 1400],
+      "ShieldBaseAmountFast": [27.5, 70, 112.5, 155, 197.5, 240, 282.5],
+      "DashArrivial": [500, 500, 500, 500, 500, 500, 500],
+      "ShieldHealthRatio": [0.135, 0.135, 0.135, 0.135, 0.135, 0.135, 0.135],
+      "CooldownModAO": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "TotalShield": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "ShieldBaseAmountFast",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mDataValue": "ShieldHealthRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_KSanteE_Tooltip",
+      "nameKey": "Spell_KSanteE_Name",
+      "costKey": null,
+      "levelUp": ["ShieldBaseAmountFast", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0.4,
+     "spellTotalTime": 0.5,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 160,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 17413,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_PlayerSelectedDashDirection", "Trait_Shield"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     },
+     "mAnimationName": ""
+    },
+    "KSanteEAllyDash": {
+     "script": "KSanteEAllyDash",
+     "name": null,
+     "cooldown": [8, 6, 6, 6, 6, 6, 6],
+     "cost": [],
+     "castRange": [550, 550, 550, 550, 550, 550, 550],
+     "castRadius": [700, 700, 700, 700, 700, 700, 700],
+     "dataValues": {
+      "DashRange": [700, 700, 700, 700, 700, 700, 700],
+      "DashSpeed": [1400, 1400, 1400, 1400, 1400, 1400, 1400],
+      "KnockbackSpeed": [1600, 1600, 1600, 1600, 1600, 1600, 1600],
+      "KnockupDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "KnockbackRange": [325, 325, 325, 325, 325, 325, 325],
+      "BaseDamage": [60, 60, 60, 60, 60, 60, 60],
+      "CoolddownRefund": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "TargetingForgiveness": [150, 150, 150, 150, 150, 150, 150],
+      "SlowLinger": [1, 1, 1, 1, 1, 1, 1],
+      "SlowAmount": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      "ShieldDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "ShieldAmountBase": [50, 90, 130, 170, 210, 250, 290],
+      "ALL_OUT_DASH": [],
+      "FreeTargetRange": [250, 250, 250, 250, 250, 250, 250],
+      "FreeTargetSpeed": [1400, 1400, 1400, 1400, 1400, 1400, 1400],
+      "FixedTravelTime": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "FreeTargetRangeAO": [400, 400, 400, 400, 400, 400, 400],
+      "FreeTargetSpeedAO": [1600, 1600, 1600, 1600, 1600, 1600, 1600],
+      "SlowDecayFactor": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75]
+     },
+     "calculations": {
+      "TotalShield": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "ShieldAmountBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mBuffName": "{7a26bd77}",
+         "mIconKey": "%i:scaleHealth%",
+         "mCoefficient": 0.1,
+         "__type": "BuffCounterByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": ["Cooldown", "ShieldAmountBase"]
+     },
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 160,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 1045,
+     "mSpellTags": ["PositiveEffect_MoveBlock"],
+     "mDoesntBreakChannels": true,
+     "mAnimationName": ""
+    }
+   }
+  },
+  "R": {
+   "root": "KSanteR",
+   "ability": "KSanteRAbility",
+   "spells": {
+    "KSanteR": {
+     "script": "KSanteR",
+     "name": "All Out",
+     "cooldown": [120, 120, 100, 80, 80, 80, 80],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [350, 350, 350, 350, 350, 350, 350],
+     "castRadius": [200, 200, 200, 200, 200, 200, 200],
+     "dataValues": {
+      "AllOutDuration": [15, 15, 15, 15, 15, 15, 15],
+      "BaseDamage": [45, 80, 115, 150, 185, 220, 255],
+      "SlamDownStrikeDamage": [45, 80, 115, 150, 185, 220, 255],
+      "WallStunDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "NoWallStunDuration": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "MaxSuppressTime": [10, 10, 10, 10, 10, 10, 10],
+      "MOVEMENT_VARS": [],
+      "TackleRange": [300, 300, 300, 300, 300, 300, 300],
+      "TackleSpeed": [2000, 2000, 2000, 2000, 2000, 2000, 2000],
+      "CarrySpeed": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+      "MaxWallCarry": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+      "MaxWallCarrySR": [5000, 5000, 5000, 5000, 5000, 5000, 5000],
+      "WallCheckDist": [-25, -25, -25, -25, -25, -25, -25],
+      "KSanteLandingOffset": [250, 250, 250, 250, 250, 250, 250],
+      "WallBuffer": [350, 350, 350, 350, 350, 350, 350],
+      "STAT_CHANGE_VARS": [],
+      "HealthLost": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "DefensesLost": [0.85, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85],
+      "Omnivamp": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "AttackSpeed": [0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4],
+      "ArmorPenPercent": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "KsanteArrivesFirstBySec": [1, 1, 1, 1, 1, 1, 1],
+      "AfterImageArrivesFirstBySec": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "ManaRegenPercent": [5, 5, 5, 5, 5, 5, 5],
+      "KnockGrav": [14, 14, 14, 14, 14, 14, 14],
+      "TimeToLast": [0.18, 0.18, 0.18, 0.18, 0.18, 0.18, 0.18],
+      "TackleRangeOverstatedNoWall": [3000, 3000, 3000, 3000, 3000, 3000, 3000],
+      "CarrySpeedUnderstatedNoWall": [1600, 1600, 1600, 1600, 1600, 1600, 1600],
+      "CarrySpeedNoWall": [800, 800, 800, 800, 800, 800, 800],
+      "KsanteAnimLockWall": [1, 1, 1, 1, 1, 1, 1],
+      "KsanteAnimLockNoWall": [],
+      "DistanceTriggerFasterCarrySpeed": [1400, 1400, 1400, 1400, 1400, 1400, 1400],
+      "FasterCarrySpeed": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+      "AuraOffset": [200, 200, 200, 200, 200, 200, 200],
+      "LingeringPerceptionPostStun": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "DelayToStartSlamDown": [],
+      "WallLookAhead": [100, 100, 100, 100, 100, 100, 100],
+      "VfxInWallPerDistance": [200, 200, 200, 200, 200, 200, 200],
+      "DebugWallExplosions": [],
+      "AnimationDashTime": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "DistanceRatioMin": [600, 600, 600, 600, 600, 600, 600],
+      "DistanceRatioMax": [2000, 2000, 2000, 2000, 2000, 2000, 2000],
+      "CarrySpeedRatioMin": [900, 900, 900, 900, 900, 900, 900],
+      "CarrySpeedRatioMax": [1700, 1700, 1700, 1700, 1700, 1700, 1700],
+      "CameraHoldRatioMin": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "CameraHoldRatioMax": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      "InitialAnimHoldMin": [],
+      "InitialAnimHoldMax": [0.27, 0.27, 0.27, 0.27, 0.27, 0.27, 0.27],
+      "CastTime": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "WallBufferFailCase": [100, 100, 100, 100, 100, 100, 100],
+      "VictimCameraZoomMin": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "VictimCameraZoomMax": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8]
+     },
+     "calculations": {
+      "TotalDamageSlamDown": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "SlamDownStrikeDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mCoefficient": 0.05,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_KSanteR_Tooltip",
+      "nameKey": "Spell_KSanteR_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "SlamDownStrikeDamage", "Cooldown", "AttackSpeed"]
+     },
+     "mCastTime": 0.4,
+     "spellCastTime": 0.4,
+     "spellTotalTime": 0.5,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 160,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 16386,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_Ultimate", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_KnockBack", "Trait_CCImmune"],
+     "mDoesntBreakChannels": true,
+     "mAnimationName": ""
+    },
+    "KSanteREndEarly": {
+     "script": "KSanteREndEarly",
+     "name": "All Out",
+     "cooldown": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+     "cost": [],
+     "castRange": [20, 20, 20, 20, 20, 20, 20],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [6, 6, 6, 6, 6, 6, 6],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_KSanteREndEarly_Tooltip",
+      "nameKey": "Spell_KSanteREndEarly_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": []
+     },
+     "spellCastTime": 0.529,
+     "missileSpeed": 943.799988,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_Ultimate"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "P": {
+   "root": "KSanteP",
+   "ability": "KSantePAbility",
+   "spells": {
+    "KSanteP": {
+     "script": "KSanteP",
+     "name": "Dauntless Instinct",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "MarkDuration": [4, 4, 4, 4, 4, 4, 4],
+      "BonusRange": [],
+      "RecoveryPercent": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      "ArmorMRMultiplier": [0.002, 0.002, 0.002, 0.002, 0.002, 0.002, 0.002],
+      "PassiveStartingDamage": [0.0035, 0.0035, 0.0035, 0.0035, 0.0035, 0.0035, 0.0035],
+      "MaxHealthDamagePercentBase": [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01],
+      "MaxHealthDamageResistRatio": [0.0001, 0.0001, 0.0001, 0.0001, 0.0001, 0.0001, 0.0001],
+      "FlatDamage": [12, 12, 12, 12, 12, 12, 12],
+      "MarkDamagePercentMin": [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01],
+      "MarkDamagePercentMax": [0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02]
+     },
+     "calculations": {
+      "{281dd874}": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.1,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": 0.03,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": 0.03,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": 0.03,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": -1,
+       "__type": "GameCalculation"
+      },
+      "PercentHealthDamage": {
+       "mFormulaParts": [
+        {
+         "StartDataValue": "MarkDamagePercentMin",
+         "EndDataValue": "MarkDamagePercentMax",
+         "__type": "ByCharLevelInterpolationNamedPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": -1,
+       "__type": "GameCalculation"
+      },
+      "MaxHealthDamagePercent": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MaxHealthDamagePercentBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 1,
+         "mStatFormula": 2,
+         "mDataValue": "MaxHealthDamageResistRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 6,
+         "mStatFormula": 2,
+         "mDataValue": "MaxHealthDamageResistRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 2,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_KSanteP_Tooltip",
+      "nameKey": "Spell_KSanteP_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mAnimationName": "Attack3"
+    },
+    "KSantePDoubleAttack": {
+     "script": "KSantePDoubleAttack",
+     "name": null,
+     "cooldown": [-100, -100, -100, -100, -100, -100, -100],
+     "cost": [],
+     "castRange": [200, 200, 200, 200, 200, 200, 200],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.41215,
+     "castFrame": 9,
+     "missileSpeed": 0,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5327,
+     "mAnimationName": "Attack_Passive_AllOut"
+    },
+    "KSantePAttack": {
+     "script": "KSantePAttack",
+     "name": null,
+     "cooldown": [-100, -100, -100, -100, -100, -100, -100],
+     "cost": [],
+     "castRange": [200, 200, 200, 200, 200, 200, 200],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.41215,
+     "castFrame": 9,
+     "missileSpeed": 0,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5327,
+     "mAnimationName": "Attack_Passive"
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 897,
+ "roles": ["tank", "fighter"]
+}

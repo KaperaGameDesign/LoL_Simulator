@@ -1,0 +1,505 @@
+{
+ "alias": "Alistar",
+ "name": "Alistar",
+ "stats": {
+  "hp": {
+   "base": 685,
+   "perLevel": 120
+  },
+  "hpRegen": {
+   "base": 1.7,
+   "perLevel": 0.17
+  },
+  "ad": {
+   "base": 62,
+   "perLevel": 3.75
+  },
+  "armor": {
+   "base": 40,
+   "perLevel": 4.7
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 350,
+   "perLevel": 40,
+   "regen": 1.7,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 335,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 2.125
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "AlistarBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackName": "AlistarCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "AlistarCritAttack": {
+   "script": "AlistarCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3439,
+   "castFrame": 10,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 8143,
+   "mTargetingTypeData": {
+    "__type": "Area"
+   },
+   "mAnimationName": "Crit"
+  },
+  "AlistarBasicAttack": {
+   "script": "AlistarBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3439,
+   "castFrame": 10,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 8143,
+   "mTargetingTypeData": {
+    "__type": "Area"
+   }
+  },
+  "AlistarBasicAttack2": {
+   "script": "AlistarBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002, 49.400002],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3439,
+   "castFrame": 10,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 8143,
+   "mTargetingTypeData": {
+    "__type": "Area"
+   },
+   "mAnimationName": "Attack2"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "Pulverize",
+   "ability": "PulverizeAbility",
+   "spells": {
+    "Pulverize": {
+     "script": "Pulverize",
+     "name": "Pulverize",
+     "cooldown": [15, 14, 13, 12, 11, 10, 9],
+     "cost": [0, 50, 55, 60, 65, 70, 75],
+     "castRange": [330, 330, 330, 330, 330, 330, 330],
+     "castRadius": [365, 365, 365, 365, 365, 365, 365],
+     "dataValues": {
+      "BaseDamage": [20, 60, 100, 140, 180, 220, 260],
+      "APRatio": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      "AoERadius": [375, 375, 375, 375, 375, 375, 375],
+      "KnockupDuration": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_Pulverize_Tooltip",
+      "nameKey": "Spell_Pulverize_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "Cost", "BaseDamage"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 11.78,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 14346,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_SignatureSpell", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell1"
+    }
+   }
+  },
+  "W": {
+   "root": "Headbutt",
+   "ability": "HeadbuttAbility",
+   "spells": {
+    "Headbutt": {
+     "script": "Headbutt",
+     "name": "Headbutt",
+     "cooldown": [15, 14, 13, 12, 11, 10, 10],
+     "cost": [0, 50, 55, 60, 65, 70, 75],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "KnockBackDistance": [700, 700, 700, 700, 700, 700, 700],
+      "Damage": [0, 55, 110, 165, 220, 275, 330],
+      "StunDuration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "KnockUpDuration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "APRatio": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [],
+      [700, 700, 700, 700, 700, 700, 700],
+      [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_Headbutt_Tooltip",
+      "nameKey": "Spell_Headbutt_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "Cost", "Damage"]
+     },
+     "spellCastTime": 0.5056,
+     "spellTotalTime": 0.9,
+     "castFrame": 23.004999,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_KnockBack"],
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "E": {
+   "root": "AlistarE",
+   "ability": "AlistarEAbility",
+   "spells": {
+    "AlistarE": {
+     "script": "AlistarE",
+     "name": "Trample",
+     "cooldown": [12.5, 12, 11.5, 11, 10.5, 10, 9.5],
+     "cost": [0, 50, 55, 60, 65, 70, 75],
+     "castRange": [350, 350, 350, 350, 350, 350, 350],
+     "castRadius": [575, 575, 575, 575, 575, 575, 575],
+     "dataValues": {
+      "APRatio": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      "TrampleDamage": [80, 80, 110, 140, 170, 200, 230],
+      "BonusAARange": [50, 50, 50, 50, 50, 50, 50],
+      "Duration": [5, 5, 5, 5, 5, 5, 5],
+      "Radius": [350, 350, 350, 350, 350, 350, 350],
+      "MaxStacks": [5, 5, 5, 5, 5, 5, 5],
+      "StunDuration": [1, 1, 1, 1, 1, 1, 1],
+      "ProcDamageBase": [20, 20, 20, 20, 20, 20, 20],
+      "ProcDamageScale": [15, 15, 15, 15, 15, 15, 15],
+      "FullChargeDuration": [5, 5, 5, 5, 5, 5, 5]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "TrampleDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "AttackBonusDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 20,
+         "mInitialBonusPerLevel": 15,
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [80, 80, 110, 140, 170, 200, 230],
+      [50, 50, 50, 50, 50, 50, 50],
+      [5, 5, 5, 5, 5, 5, 5],
+      [350, 350, 350, 350, 350, 350, 350],
+      [5, 5, 5, 5, 5, 5, 5],
+      [1, 1, 1, 1, 1, 1, 1],
+      [5, 5, 5, 5, 5, 5, 5],
+      [20, 20, 20, 20, 20, 20, 20],
+      [15, 15, 15, 15, 15, 15, 15],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_AlistarE_Tooltip",
+      "nameKey": "Spell_AlistarE_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "Cost", "TrampleDamage"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 20.76,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_DoT", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell3"
+    }
+   }
+  },
+  "R": {
+   "root": "FerociousHowl",
+   "ability": "FerociousHowlAbility",
+   "spells": {
+    "FerociousHowl": {
+     "script": "FerociousHowl",
+     "name": "Unbreakable Will",
+     "cooldown": [120, 120, 100, 80, 120, 120, 120],
+     "cost": [0, 100, 100, 100, 0, 0, 0],
+     "castRange": [1, 1, 1, 1, 1, 1, 1],
+     "castRadius": [],
+     "dataValues": {
+      "RDuration": [7, 7, 7, 7, 7, 7, 7],
+      "RDamageReduction": [45, 55, 65, 75, 85, 95, 105]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_FerociousHowl_Tooltip",
+      "nameKey": "Spell_FerociousHowl_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "RDamageReduction"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 20.799999,
+     "missileSpeed": 828.5,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "SpecialCase_StasisLocked", "Trait_Parry"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "None"
+    }
+   }
+  },
+  "P": {
+   "root": "AlistarPassive",
+   "ability": "AlistarPassiveAbility",
+   "spells": {
+    "AlistarPassive": {
+     "script": "AlistarPassive",
+     "name": "Triumphant Roar",
+     "cooldown": [3, 3, 3, 3, 3, 3, 3],
+     "cost": [],
+     "castRange": [950, 950, 950, 950, 950, 950, 950],
+     "castRadius": [],
+     "dataValues": {
+      "AlistarPassiveHealRatio": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05],
+      "AlistarPassiveAllyHealRatio": [1.4, 1.4, 1.4, 1.4, 1.4, 1.4, 1.4],
+      "PassiveCooldown": [3, 3, 3, 3, 3, 3, 3],
+      "PassiveMaxStacks": [7, 7, 7, 7, 7, 7, 7],
+      "PassiveStacksChampionKill": [7, 7, 7, 7, 7, 7, 7],
+      "PassiveAllyNumHeal": [15, 15, 15, 15, 15, 15, 15]
+     },
+     "calculations": {
+      "BaseHeal": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mStat": 12,
+         "mDataValue": "AlistarPassiveHealRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "AllyHeal": {
+       "mMultiplier": {
+        "mDataValue": "AlistarPassiveAllyHealRatio",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mModifiedGameCalculation": "BaseHeal",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AlistarPassive_Tooltip",
+      "nameKey": "Spell_AlistarPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mSpellTags": ["PositiveEffect_Boon"]
+    },
+    "AlistarPassiveHeal": {
+     "script": "AlistarPassiveHeal",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["PositiveEffect_Boon"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "AlistarPassiveHealMis": {
+     "script": "AlistarPassiveHealMis",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [5000, 5000, 5000, 5000, 5000, 5000, 5000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "missileSpeed": 700,
+     "mCastType": 1,
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 700,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "AlistarPassiveStacks": {
+     "script": "AlistarPassiveStacks",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 12,
+ "roles": ["tank", "support"]
+}

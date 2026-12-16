@@ -1,0 +1,1136 @@
+{
+ "alias": "Ambessa",
+ "name": "Ambessa",
+ "stats": {
+  "hp": {
+   "base": 630,
+   "perLevel": 110
+  },
+  "hpRegen": {
+   "base": 1.7,
+   "perLevel": 0.15
+  },
+  "ad": {
+   "base": 63,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 35,
+   "perLevel": 4.9
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 1,
+   "base": 200,
+   "perLevel": 0,
+   "regen": 10,
+   "regenPerLevel": 0
+  },
+  "moveSpeed": 335,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 2.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.25,
+   "mAttackTotalTime": 1.6,
+   "mAttackName": "AmbessaBasicAttack"
+  },
+  "extra": [
+   {
+    "mAttackName": "AmbessaBasicAttack2"
+   },
+   {
+    "mAttackName": "AmbessaBasicAttackChained1"
+   },
+   {
+    "mAttackName": "AmbessaBasicAttackChained2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackName": "AmbessaCritAttack"
+   },
+   {
+    "mAttackName": "AmbessaCritAttack2"
+   },
+   {
+    "mAttackName": "AmbessaCritAttackChained1"
+   },
+   {
+    "mAttackName": "AmbessaCritAttackChained2"
+   }
+  ]
+ },
+ "attackSpells": {
+  "AmbessaCritAttack": {
+   "script": "AmbessaCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [125, 125, 125, 125, 125, 125, 125],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 8,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Crit1"
+  },
+  "AmbessaBasicAttackChained2": {
+   "script": "AmbessaBasicAttackChained2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [250, 250, 250, 250, 250, 250, 250],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 8,
+   "missileSpeed": 467,
+   "mCantCancelWhileWindingUp": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6826,
+   "mAnimationName": "Attack2Chained",
+   "mOverrideAttackTime": {
+    "mTotalAttackTimeSecs": {
+     "mFormulaParts": [
+      {
+       "mLevel1Value": 0.35,
+       "mBreakpoints": [
+        {
+         "mLevel": 7,
+         "mAdditionalBonusAtThisLevel": -0.05,
+         "__type": "Breakpoint"
+        },
+        {
+         "mLevel": 13,
+         "mAdditionalBonusAtThisLevel": -0.05,
+         "__type": "Breakpoint"
+        }
+       ],
+       "__type": "ByCharLevelBreakpointsCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    },
+    "__type": "OverrideAttackTimeData"
+   }
+  },
+  "AmbessaBasicAttackChained1": {
+   "script": "AmbessaBasicAttackChained1",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [250, 250, 250, 250, 250, 250, 250],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.325,
+   "castFrame": 8,
+   "missileSpeed": 467,
+   "mCantCancelWhileWindingUp": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6826,
+   "mAnimationName": "Attack1Chained",
+   "mOverrideAttackTime": {
+    "mTotalAttackTimeSecs": {
+     "mFormulaParts": [
+      {
+       "mLevel1Value": 0.35,
+       "mBreakpoints": [
+        {
+         "mLevel": 7,
+         "mAdditionalBonusAtThisLevel": -0.05,
+         "__type": "Breakpoint"
+        },
+        {
+         "mLevel": 13,
+         "mAdditionalBonusAtThisLevel": -0.05,
+         "__type": "Breakpoint"
+        }
+       ],
+       "__type": "ByCharLevelBreakpointsCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    },
+    "__type": "OverrideAttackTimeData"
+   }
+  },
+  "AmbessaBasicAttack2": {
+   "script": "AmbessaBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [125, 125, 125, 125, 125, 125, 125],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.325,
+   "castFrame": 8,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Attack2"
+  },
+  "AmbessaBasicAttack": {
+   "script": "AmbessaBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [125, 125, 125, 125, 125, 125, 125],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.325,
+   "castFrame": 8,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234
+  },
+  "AmbessaCritAttackChained2": {
+   "script": "AmbessaCritAttackChained2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [250, 250, 250, 250, 250, 250, 250],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 8,
+   "missileSpeed": 467,
+   "mCantCancelWhileWindingUp": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6826,
+   "mAnimationName": "Crit2Chained",
+   "mOverrideAttackTime": {
+    "mTotalAttackTimeSecs": {
+     "mFormulaParts": [
+      {
+       "mLevel1Value": 0.35,
+       "mBreakpoints": [
+        {
+         "mLevel": 7,
+         "mAdditionalBonusAtThisLevel": -0.05,
+         "__type": "Breakpoint"
+        },
+        {
+         "mLevel": 13,
+         "mAdditionalBonusAtThisLevel": -0.05,
+         "__type": "Breakpoint"
+        }
+       ],
+       "__type": "ByCharLevelBreakpointsCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    },
+    "__type": "OverrideAttackTimeData"
+   }
+  },
+  "AmbessaCritAttackChained1": {
+   "script": "AmbessaCritAttackChained1",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [250, 250, 250, 250, 250, 250, 250],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 8,
+   "missileSpeed": 467,
+   "mCantCancelWhileWindingUp": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6826,
+   "mAnimationName": "Crit1Chained",
+   "mOverrideAttackTime": {
+    "mTotalAttackTimeSecs": {
+     "mFormulaParts": [
+      {
+       "mLevel1Value": 0.35,
+       "mBreakpoints": [
+        {
+         "mLevel": 7,
+         "mAdditionalBonusAtThisLevel": -0.05,
+         "__type": "Breakpoint"
+        },
+        {
+         "mLevel": 13,
+         "mAdditionalBonusAtThisLevel": -0.05,
+         "__type": "Breakpoint"
+        }
+       ],
+       "__type": "ByCharLevelBreakpointsCalculationPart"
+      }
+     ],
+     "__type": "GameCalculation"
+    },
+    "__type": "OverrideAttackTimeData"
+   }
+  },
+  "AmbessaCritAttack2": {
+   "script": "AmbessaCritAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [125, 125, 125, 125, 125, 125, 125],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 8,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Crit1"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "AmbessaQ",
+   "ability": "AmbessaQAbility",
+   "spells": {
+    "AmbessaQ": {
+     "script": "AmbessaQ",
+     "name": "Cunning Sweep / Sundering Slam",
+     "cooldown": [14, 14, 13, 12, 11, 10, 10],
+     "cost": [0, 70, 70, 70, 70, 70, 70],
+     "castRange": [650, 650, 650, 650, 650, 650, 650],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "Swap_Duration": [4, 4, 4, 4, 4, 4, 4],
+      "Swap_Static_Cooldown": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "Damage_1_Base": [20, 40, 60, 80, 100, 120, 140],
+      "Damage_1_Percent": [0.035, 0.04, 0.045, 0.05, 0.055, 0.06, 0.065],
+      "Damage_2_Base": [25, 50, 75, 100, 125, 150, 175],
+      "Damage_2_Percent": [0.035, 0.04, 0.045, 0.05, 0.055, 0.06, 0.065],
+      "Damage_1_Min_Ratio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "Damage_2_Min_Ratio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "Damage_1_BAD_Ratio": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "Damage_2_BAD_Ratio": [0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9]
+     },
+     "calculations": {
+      "{a7907b77}": {
+       "mMultiplier": {
+        "mSpellCalculationKey": "Calc_Damage_1_Min_Ratio",
+        "__type": "CalculationReferencePart"
+       },
+       "mModifiedGameCalculation": "Calc_Damage_1_Max",
+       "__type": "GameCalculationModified"
+      },
+      "Calc_Damage_1_Max": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage_1_Base",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "Damage_1_BAD_Ratio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{17768f39}": {
+       "mMultiplier": {
+        "mSpellCalculationKey": "Calc_Damage_1_Min_Ratio",
+        "__type": "CalculationReferencePart"
+       },
+       "mModifiedGameCalculation": "Calc_Damage_1_Percent_Max",
+       "__type": "GameCalculationModified"
+      },
+      "Calc_Damage_1_Percent_Max": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage_1_Percent",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.0003,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "{3ce89b9e}": {
+       "mMultiplier": {
+        "mSpellCalculationKey": "Calc_Damage_2_Min_Ratio",
+        "__type": "CalculationReferencePart"
+       },
+       "mModifiedGameCalculation": "Calc_Damage_2_Max",
+       "__type": "GameCalculationModified"
+      },
+      "Calc_Damage_2_Max": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage_2_Base",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "Damage_2_BAD_Ratio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{1442dbe0}": {
+       "mMultiplier": {
+        "mSpellCalculationKey": "Calc_Damage_2_Min_Ratio",
+        "__type": "CalculationReferencePart"
+       },
+       "mModifiedGameCalculation": "Calc_Damage_2_Percent_Max",
+       "__type": "GameCalculationModified"
+      },
+      "Calc_Damage_2_Percent_Max": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage_2_Percent",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.0004,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "Calc_Damage_1_Min_Ratio": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage_1_Min_Ratio",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "Calc_Damage_2_Min_Ratio": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage_2_Min_Ratio",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "Calc_Damage_Monster_Flat_Bonus": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mNumber": 75,
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Calc_Damage_Monster_Percent_Cap": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 100,
+         "mEndValue": 300,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AmbessaQ_Tooltip",
+      "nameKey": "Spell_AmbessaQ_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "Damage_1_Base", "Damage_1_Percent", "Damage_2_Base", "Damage_1_Percent"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 12,
+     "missileSpeed": 8700,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 15,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 22538,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_SignatureSpell", "Trait_Target_Directional", "Trait_Melee_SmallWindup", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": ""
+    },
+    "AmbessaQ1": {
+     "script": "AmbessaQ1",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [375, 375, 375, 375, 375, 375, 375],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 12,
+     "missileSpeed": 8700,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 15,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 22538,
+     "mDoesntBreakChannels": true,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "Spell1A"
+    },
+    "AmbessaQ2": {
+     "script": "AmbessaQ2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [375, 375, 375, 375, 375, 375, 375],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 12,
+     "missileSpeed": 8700,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 15,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 22538,
+     "mDoesntBreakChannels": true,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "Spell1B"
+    },
+    "AmbessaQEmpowerReady": {
+     "script": "AmbessaQEmpowerReady",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "AmbessaQPassive": {
+     "script": "AmbessaQPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "AmbessaW",
+   "ability": "AmbessaWAbility",
+   "spells": {
+    "AmbessaW": {
+     "script": "AmbessaW",
+     "name": "Repudiation",
+     "cooldown": [18, 18, 17, 16, 15, 14, 14],
+     "cost": [0, 70, 70, 70, 70, 70, 70],
+     "castRange": [325, 325, 325, 325, 325, 325, 325],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "Dash_Delay": [0.225, 0.225, 0.225, 0.225, 0.225, 0.225, 0.225],
+      "Buff_Duration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "Shield_Duration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "BaseDamage": [25, 50, 75, 100, 125, 150, 175],
+      "HighDamageMultiplier": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "DamageADRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "Calc_Shield": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 50,
+         "mEndValue": 320,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 1.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Calc_Damage_Low": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "DamageADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Calc_Damage_High": {
+       "mMultiplier": {
+        "mDataValue": "HighDamageMultiplier",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "Calc_Damage_Low",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AmbessaW_Tooltip",
+      "nameKey": "Spell_AmbessaW_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "BaseDamage"]
+     },
+     "spellCastTime": 0.225,
+     "spellTotalTime": 0,
+     "castFrame": 15,
+     "missileSpeed": 0,
+     "mLineWidth": 15,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Shield", "Trait_Parry", "Trait_Low_Damage", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "AmbessaWShield": {
+     "script": "AmbessaWShield",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "AmbessaE",
+   "ability": "AmbessaEAbility",
+   "spells": {
+    "AmbessaE": {
+     "script": "AmbessaE",
+     "name": "Lacerate",
+     "cooldown": [13, 13, 12, 11, 10, 9, 9],
+     "cost": [0, 70, 70, 70, 70, 70, 70],
+     "castRange": [325, 325, 325, 325, 325, 325, 325],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "Slow_Duration": [1, 1, 1, 1, 1, 1, 1],
+      "Slow_Amount": [0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99],
+      "Damage_Flat_Base": [20, 40, 60, 80, 100, 120, 140],
+      "ADRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "Calc_Damage_Flat": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage_Flat_Base",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AmbessaE_Tooltip",
+      "nameKey": "Spell_AmbessaE_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "Damage_Flat_Base"]
+     },
+     "spellCastTime": 0.225,
+     "spellTotalTime": 0,
+     "castFrame": 12,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 15,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 14346,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "AmbessaESlow": {
+     "script": "AmbessaESlow",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "AmbessaR",
+   "ability": "AmbessaRAbility",
+   "spells": {
+    "AmbessaR": {
+     "script": "AmbessaR",
+     "name": "Public Execution",
+     "cooldown": [130, 130, 115, 100, 100, 100, 100],
+     "cost": [],
+     "castRange": [1250, 1250, 1250, 1250, 1250, 1250, 1250],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "Damage": [50, 150, 250, 350, 450, 550, 650],
+      "ADRatio": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      "Suppress_Duration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "Stun_Duration": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "Armor_Penetration": [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6],
+      "Omnivamp": [0.125, 0.15, 0.175, 0.2, 0.225, 0.25, 0.275],
+      "Omnivamp_LifeStealScaling": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "Omnivamp_MinionMod": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "Omnivamp_MonsterMod": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25]
+     },
+     "calculations": {
+      "Calc_Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Calc_Omnivamp": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Omnivamp",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 18,
+         "mDataValue": "Omnivamp_LifeStealScaling",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AmbessaR_Tooltip",
+      "nameKey": "Spell_AmbessaR_Name",
+      "costKey": "Spell_AmbessaR_Cost",
+      "levelUp": ["Cooldown", "Armor_Penetration", "Omnivamp", "Damage"]
+     },
+     "mCastTime": 0.7,
+     "spellCastTime": 0.7,
+     "spellTotalTime": 0,
+     "castFrame": 12,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 15,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 2,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_MoveBlock", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_CCImmune"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4_Windup"
+    },
+    "AmbessaRBuffSuppressing": {
+     "script": "AmbessaRBuffSuppressing",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "AmbessaRSuppressionDebuff": {
+     "script": "AmbessaRSuppressionDebuff",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "AmbessaPassive",
+   "ability": "AmbessaPassiveAbility",
+   "spells": {
+    "AmbessaPassive": {
+     "script": "AmbessaPassive",
+     "name": "Drakehound's Step",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [350, 350, 350, 350, 350, 350, 350],
+     "castRadius": [],
+     "dataValues": {
+      "Buffer_Dash_Time": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "Buffer_Dash_Distance": [350, 350, 350, 350, 350, 350, 350],
+      "Buffer_Dash_Min_Distance": [175, 175, 175, 175, 175, 175, 175],
+      "Buffer_Dash_Forgiveness_Window": [0.275, 0.275, 0.275, 0.275, 0.275, 0.275, 0.275],
+      "Buffer_Dash_W_Forgiveness_Window": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "Buffer_Dash_Wall_Forgiveness": [500, 500, 500, 500, 500, 500, 500],
+      "Attack_Range_Amount": [75, 75, 75, 75, 75, 75, 75],
+      "Attack_Range_Total": [200, 200, 200, 200, 200, 200, 200],
+      "Attack_Buff_Max_Stacks": [3, 3, 3, 3, 3, 3, 3],
+      "Attack_Buff_Duration": [4, 4, 4, 4, 4, 4, 4],
+      "Attack_Speed": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "{57d26a55}": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 770,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": 60,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": 60,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": 60,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        },
+        {
+         "mStat": 7,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Calc_OnHit_Damage_Flat": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 5,
+         "mEndValue": 25,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.2,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Calc_OnHit_Energy_Refund": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 40,
+         "mBreakpoints": [
+          {
+           "mLevel": 7,
+           "mAdditionalBonusAtThisLevel": 15,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mAdditionalBonusAtThisLevel": 15,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Calc_Attack_Speed": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mDataValue": "Attack_Speed",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "{d87d470b}": {
+       "mFormulaParts": [
+        {
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{01a5d393}": {
+       "mMultiplier": {
+        "mStat": 9,
+        "mCoefficient": 1,
+        "__type": "StatByCoefficientCalculationPart"
+       },
+       "mModifiedGameCalculation": "Calc_OnHit_Damage_Flat",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AmbessaP_Tooltip",
+      "nameKey": "Spell_AmbessaP_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "mAnimationName": ""
+    },
+    "AmbessaPassiveDash": {
+     "script": "AmbessaPassiveDash",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.5,
+     "missileSpeed": 20,
+     "mLineWidth": 50,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8192,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": ""
+    },
+    "{e0c413bf}": {
+     "script": "AmbessaLoreBuffKill",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "{f1a0ac27}": {
+     "script": "AmbessaLoreBuffKilledByMel",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 799,
+ "roles": ["fighter", "assassin"]
+}

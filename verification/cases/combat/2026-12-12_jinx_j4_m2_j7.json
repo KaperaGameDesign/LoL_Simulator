@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-12",
+  "source": "Pomiary gracza w Practice Tool na PBE. Numer buildu niepodany.",
+  "observations": {
+    "J4": { "level": 3, "items": [3046, 1043], "rocketAS": 1.083, "afterTowerAS": 1.354 },
+    "M2": { "fullFlashStacks": [32, 48, 65, 82, 98] },
+    "J7": {
+      "level": 4,
+      "ranks": { "Q": 2 },
+      "items": [3085],
+      "solo": [84],
+      "pair": [134, 134],
+      "pairCrit": [270, 270],
+      "three": { "A": [134, 50], "B": [134], "C": [84, 50] },
+      "four": { "A": [50, 134], "B": [50, 84], "C": [50, 134], "D": [50, 134] }
+    }
+  },
+  "reconstruction": {
+    "shards": [5008, 5008],
+    "notes": "J7 zakłada dwa shardy Adaptive Force i 0 armora. Nie znamy pozycji ani wyboru celów dodatkowych rakiet. W próbie z czterema celami model umieszcza B na skraju grupy. Porównujemy A oraz rozkład wyników pozostałych celów. M2 zaczyna od 32 pełnych ładunków bez reszty odległości."
+  }
+}

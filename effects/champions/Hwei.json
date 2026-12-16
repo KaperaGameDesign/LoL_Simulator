@@ -1,0 +1,18 @@
+{
+  "source": "champion:Hwei",
+  "spell": "W",
+  "controls": [
+    {"id": "current", "label": "Fleeting Current", "type": "toggle", "internal": true, "combat": true, "combatMax": false, "default": false}
+  ],
+  "effects": [
+    {
+      "name": "Fleeting Current: move speed",
+      "mode": "flat",
+      "stat": "moveSpeedPercent",
+      "value": {"calc": "Tooltip_WQMoveSpeed"},
+      "when": "current",
+      "basis": "PBE Hwei W, wiki",
+      "note": "assumes Hwei stays in the current for its whole duration"
+    }
+  ]
+}

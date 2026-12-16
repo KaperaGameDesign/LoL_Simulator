@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Q R W AA E AA",
+    "description": "Ball to the enemy, Shockwave and Dissonance from it, then Protect pulls it back through them.",
+    "timeline": [
+      {
+        "do": "Q"
+      },
+      {
+        "do": "R"
+      },
+      {
+        "do": "W"
+      },
+      {
+        "do": "AA"
+      },
+      {
+        "do": "E"
+      },
+      {
+        "do": "AA"
+      }
+    ]
+  }
+]

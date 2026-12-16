@@ -1,0 +1,47 @@
+{
+  "source": "item:3084",
+  "controls": [
+    {"id": "gained", "type": "number", "label": "Max HP gained from Colossal Consumption so far", "default": 0, "step": 1},
+    {"id": "charged", "combat": true, "type": "toggle", "label": "Charged when the fight starts (target nearby for 3 s)", "default": false},
+    {"id": "consumed", "combat": true, "type": "number", "label": "Max HP gained in this fight", "default": 0, "step": 1}
+  ],
+  "effects": [
+    {
+      "name": "Colossal Consumption: max HP",
+      "mode": "flat",
+      "stat": "hp",
+      "value": {"add": [{"var": "gained"}, {"var": "consumed"}]},
+      "basis": "tooltip",
+      "note": "permanent: what the item gathered before the fight, plus what the fight's procs add"
+    },
+    {
+      "name": "Goliath",
+      "mode": "flat",
+      "stat": "size",
+      "value": {"min": [{"data": "SizeCap"}, {"mul": [{"data": "SizeAmount"}, {"floor": {"div": [{"stat": "hp"}, {"data": "HealthSizeThreshold"}]}}]}]},
+      "basis": "tooltip (3% per 1000 max HP, up to 30%)"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Colossal Consumption",
+      "on": "hit",
+      "when": [{
+        "nearbyFor": {"mul": [{"data": "NumTicksToTrigger"}, {"data": "TrackerTickRate"}, {"add": [1, {"mul": [-1, {"var": "charged"}]}]}]},
+        "radius": {"data": "DistanceToChampion"}
+      }],
+      "cooldown": {"data": "PerTargetCooldown"},
+      "cooldownPerTarget": true,
+      "do": [
+        {"damage": {"calc": "DamageProcCalc"}, "damageType": "physical", "lifeSteal": true},
+        {"addToControl": "consumed", "value": {"calc": "ProcHealthGain"}}
+      ],
+      "note": "charged when the fight starts: the target was nearby 3 s before (✔ Practice Tool); Rageblade's extra on-hit can use it up when it lands first (✔ Practice Tool); proc damage that benefits from life steal and is not changed by on-hit modifiers (📖 wiki); +10% of the damage (before resistances) as max HP for good",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {"label": "Colossal Consumption", "value": {"calc": "DamageProcCalc"}, "unit": "physical", "note": "per target every 30 s, after 3 s near it"},
+    {"label": "max HP per proc", "value": {"calc": "ProcHealthGain"}, "unit": "HP"}
+  ]
+}

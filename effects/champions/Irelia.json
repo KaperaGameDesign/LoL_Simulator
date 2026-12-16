@@ -1,0 +1,17 @@
+{
+  "source": "champion:Irelia",
+  "spell": "P",
+  "controls": [
+    {"id": "fervor", "label": "Ionian Fervor stacks", "type": "number", "combat": true, "default": 0, "max": {"data": "MaxStacks"}}
+  ],
+  "effects": [
+    {
+      "name": "Ionian Fervor: attack speed",
+      "mode": "flat",
+      "stat": "attackSpeed",
+      "value": {"mul": [{"calc": "SingleStackAS"}, 0.01, {"var": "fervor"}]},
+      "basis": "PBE Irelia P, wiki"
+    }
+  ],
+  "notModeled": ["Defiant Dance damage reduction"]
+}

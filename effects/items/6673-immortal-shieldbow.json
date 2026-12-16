@@ -1,0 +1,32 @@
+{
+  "source": "item:6673",
+  "procs": [
+    {
+      "name": "Lifeline",
+      "on": "beforeHurt",
+      "when": [
+        {
+          "hpBelow": {
+            "data": "HealthThreshold"
+          }
+        }
+      ],
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "cooldownKey": "lifeline",
+      "do": [
+        {
+          "shield": {
+            "calc": "ShieldAmount"
+          },
+          "duration": {
+            "data": "ShieldDuration"
+          }
+        }
+      ],
+      "basis": "tooltip",
+      "note": "Unique Lifeline: one cooldown for all Lifeline items; the shield can absorb the damage that would take HP below 30% (A66)"
+    }
+  ]
+}

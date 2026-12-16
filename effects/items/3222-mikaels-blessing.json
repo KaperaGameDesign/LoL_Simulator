@@ -1,0 +1,25 @@
+{
+  "source": "item:3222",
+  "procs": [
+    {
+      "name": "Purify",
+      "on": "active",
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "do": [
+        {
+          "heal": {
+            "calc": "AmountToHeal"
+          },
+          "target": "ally"
+        }
+      ],
+      "basis": "tooltip",
+      "note": "targets an ally, not yourself"
+    }
+  ],
+  "notModeled": [
+    "cleanse"
+  ]
+}

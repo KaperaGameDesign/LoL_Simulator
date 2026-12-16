@@ -1,0 +1,12 @@
+{
+  "source": "rune:5007",
+  "effects": [
+    {
+      "name": "Ability Haste",
+      "mode": "flat",
+      "stat": "abilityHaste",
+      "value": {"data": "HasteGain"},
+      "basis": "test G3 (Xerath CD)"
+    }
+  ]
+}

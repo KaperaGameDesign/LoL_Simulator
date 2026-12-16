@@ -1,0 +1,41 @@
+{
+  "source": "item:6696",
+  "values": [
+    {
+      "label": "Flux refund",
+      "value": {
+        "div": [
+          {
+            "calc": "UltimateRefund"
+          },
+          100
+        ]
+      },
+      "unit": "%",
+      "note": "of the ultimate's total cooldown, on a takedown within 3 s of damaging the champion"
+    },
+    {
+      "label": "Flux refund",
+      "value": {
+        "mul": [
+          {
+            "div": [
+              {
+                "calc": "UltimateRefund"
+              },
+              100
+            ]
+          },
+          {
+            "var": "ultimateCooldown"
+          }
+        ]
+      },
+      "unit": "s",
+      "note": "at the ultimate's current rank and haste"
+    }
+  ],
+  "notModeled": [
+    "Flux (takedowns: the fight ends with the target's death)"
+  ]
+}

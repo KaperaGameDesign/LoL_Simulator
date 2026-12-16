@@ -1,0 +1,21 @@
+{
+  "source": "item:3170",
+  "effects": [
+    {
+      "name": "Noxian Fervor",
+      "mode": "adaptive",
+      "value": {
+        "mul": [
+          {
+            "data": "MSAdaptiveRatio"
+          },
+          {
+            "stat": "moveSpeed"
+          }
+        ]
+      },
+      "note": "5% of total move speed as adaptive force (📖 wiki); follows move speed buffs in the fight (Phage, Noxian Haste, Shurelya's…)",
+      "basis": "tooltip"
+    }
+  ]
+}

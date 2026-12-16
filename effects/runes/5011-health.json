@@ -1,0 +1,4 @@
+{
+  "source": "rune:5011",
+  "effects": [{"name": "Health", "mode": "flat", "stat": "hp", "value": {"data": "StatGain"}, "basis": "tooltip"}]
+}

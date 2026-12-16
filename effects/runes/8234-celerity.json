@@ -1,0 +1,37 @@
+{
+  "source": "rune:8234",
+  "effects": [
+    {
+      "name": "Celerity",
+      "mode": "flat",
+      "stat": "moveSpeedPercent",
+      "value": {
+        "data": "PercentMS"
+      },
+      "basis": "tooltip"
+    },
+    {
+      "name": "Celerity: stronger MS bonuses",
+      "mode": "amplifyBonus",
+      "stat": [
+        "moveSpeedFlat",
+        "moveSpeedPercent"
+      ],
+      "value": {
+        "data": "PercentHasteMod"
+      },
+      "basis": "tooltip; test S4 (amplifies flat MS from boots too)"
+    }
+  ],
+  "values": [
+    {
+      "label": "move speed in total",
+      "value": {
+        "stat": "moveSpeed",
+        "part": "own"
+      },
+      "unit": "MS",
+      "note": "its 1% and +7% on your other MS bonuses, now"
+    }
+  ]
+}

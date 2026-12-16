@@ -1,0 +1,31 @@
+{
+  "source": "rune:8444",
+  "procs": [
+    {
+      "name": "Second Wind",
+      "on": "hurt",
+      "do": [
+        {
+          "regen": {"add": [
+            {"mul": [{"calc": "RegenFlatMax"}, {"var": "hpMissing"}]},
+            {"mul": [{"div": [{"data": "RegenPercent"}, 100]}, {"var": "missingHp"}]}
+          ]},
+          "duration": {"data": "RegenSeconds"}
+        }
+      ],
+      "basis": "PBE data and A68 Briar observations",
+      "note": "Current missing HP, refreshed by champion damage. One active regeneration effect."
+    }
+  ],
+  "values": [
+    {
+      "label": "heal over 8 s",
+      "range": [0, {"add": [
+        {"calc": "RegenFlatMax"},
+        {"mul": [{"div": [{"data": "RegenPercent"}, 100]}, {"stat": "hp"}]}
+      ]}],
+      "unit": "heal",
+      "note": "by missing HP: 0 at full HP, the max near 0 HP; after damage from a champion"
+    }
+  ]
+}

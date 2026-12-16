@@ -1,0 +1,814 @@
+{
+ "alias": "Aatrox",
+ "name": "Aatrox",
+ "stats": {
+  "hp": {
+   "base": 650,
+   "perLevel": 119
+  },
+  "hpRegen": {
+   "base": 0.6,
+   "perLevel": 0.1
+  },
+  "ad": {
+   "base": 60,
+   "perLevel": 5.1
+  },
+  "armor": {
+   "base": 38,
+   "perLevel": 4.8
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": null,
+   "base": 0,
+   "perLevel": 0,
+   "regen": 0,
+   "regenPerLevel": 0
+  },
+  "moveSpeed": 345,
+  "attackRange": 175,
+  "attackSpeed": {
+   "base": 0.651,
+   "ratio": 0.651,
+   "perLevelPercent": 2.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.3,
+   "mAttackTotalTime": 1.52
+  },
+  "extra": [
+   {
+    "mAttackName": "AatroxBasicAttack2"
+   },
+   {
+    "mAttackName": "AatroxBasicAttack3"
+   },
+   {
+    "mAttackName": "AatroxRAttack1"
+   },
+   {
+    "mAttackName": "AatroxRAttack2"
+   },
+   {
+    "mAttackCastTime": 0,
+    "mAttackName": "AatroxPassiveAttack"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackName": "AatroxCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "AatroxBasicAttack": {
+   "script": "AatroxBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.45,
+   "castFrame": 11,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  },
+  "AatroxBasicAttack3": {
+   "script": "AatroxBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.45,
+   "castFrame": 7.5,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack3"
+  },
+  "AatroxBasicAttack2": {
+   "script": "AatroxBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.45,
+   "castFrame": 9,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  },
+  "AatroxCritAttack": {
+   "script": "AatroxCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.45,
+   "castFrame": 14,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "AatroxQ",
+   "ability": "AatroxQAbility",
+   "spells": {
+    "AatroxQ": {
+     "script": "AatroxQ",
+     "name": "The Darkin Blade",
+     "cooldown": [14, 14, 12, 10, 8, 6, 4],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "QBaseDamage": [-5, 10, 25, 40, 55, 70, 85],
+      "QTotalADRatio": [0.525, 0.6, 0.675, 0.75, 0.825, 0.9, 0.975],
+      "QSweetSpotBonus": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "QKnockupDuration": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "QRampBonus": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "QMonsterBonus": [25, 25, 25, 25, 25, 25, 25],
+      "QExtensionTime": [4, 4, 4, 4, 4, 4, 4]
+     },
+     "calculations": {
+      "QDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "QBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "QTotalADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "QMinionDamage": {
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.55,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": 0.05,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": 0.05,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mAdditionalBonusAtThisLevel": 0.05,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 21,
+           "mAdditionalBonusAtThisLevel": 0.05,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 26,
+           "mAdditionalBonusAtThisLevel": 0.05,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "QEdgeDamage": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mDataValue": "QSweetSpotBonus",
+          "__type": "NamedDataValueCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "QDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AatroxQ_Tooltip",
+      "nameKey": "Spell_AatroxQ_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["Cooldown", "QBaseDamage", "QTotalADRatio"]
+     },
+     "spellTotalTime": 0,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_SignatureSpell", "Trait_Target_Directional", "Trait_Melee_BigWindup", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "None"
+    },
+    "AatroxQ2": {
+     "script": "AatroxQ2",
+     "name": null,
+     "cooldown": [16, 16, 15, 14, 13, 12, 12],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [5, 5, 10, 15, 20, 25, 0],
+      [0.85, 0.85, 0.975, 1.1, 1.125, 1.35, 0],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellTotalTime": 0,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "None"
+    },
+    "AatroxQ3": {
+     "script": "AatroxQ3",
+     "name": null,
+     "cooldown": [16, 16, 15, 14, 13, 12, 12],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [5, 5, 10, 15, 20, 25, 0],
+      [0.85, 0.85, 0.975, 1.1, 1.125, 1.35, 0],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellTotalTime": 0,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "None"
+    },
+    "AatroxQWrapperCast": {
+     "script": "AatroxQWrapperCast",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.6,
+     "spellTotalTime": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 8192,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "None"
+    }
+   }
+  },
+  "W": {
+   "root": "AatroxW",
+   "ability": "AatroxWAbility",
+   "spells": {
+    "AatroxW": {
+     "script": "AatroxW",
+     "name": "Infernal Chains",
+     "cooldown": [18, 18, 16.5, 15, 13.5, 12, 12],
+     "cost": [],
+     "castRange": [825, 825, 825, 825, 825, 825, 825],
+     "castRadius": [],
+     "dataValues": {
+      "WBaseDamage": [20, 30, 40, 50, 60, 70, 80],
+      "WBonusADRatio": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "WSlowPercentage": [-0.25, -0.25, -0.275, -0.3, -0.325, -0.35, -0.35],
+      "WSlowDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "WTotalADRatio": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4]
+     },
+     "calculations": {
+      "WDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "WBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "WTotalADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AatroxW_Tooltip",
+      "nameKey": "Spell_AatroxW_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["Cooldown", "WBaseDamage", "WSlowPercentage"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Ranged_StopsFirstHit", "Trait_Low_Damage"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "none",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1800,
+      "travelTime": null,
+      "width": 80
+     }
+    },
+    "AatroxWSlow": {
+     "script": "AatroxWSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "AatroxE",
+   "ability": "AatroxEAbility",
+   "spells": {
+    "AatroxE": {
+     "script": "AatroxE",
+     "name": "Umbral Dash",
+     "cooldown": [9, 9, 8, 7, 6, 5, 4],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [285, 285, 285, 285, 285, 285, 285],
+     "dataValues": {
+      "ESpellVamp": [16, 16, 16, 16, 16, 16, 16],
+      "EBonusAD": [5, 15, 25, 35, 45, 55, 65],
+      "EResistancePerAD": [5, 10, 15, 20, 25, 30, 35],
+      "EDashSpeed": [800, 800, 800, 800, 800, 800, 800],
+      "EMaxRange": [300, 300, 300, 300, 300, 300, 300],
+      "EDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "EBaseRechargeTime": [30, 26, 22, 18, 14, 10, 6],
+      "EMinRange": [75, 75, 75, 75, 75, 75, 75],
+      "ESpellVampEmpowered": [16, 16, 16, 16, 16, 16, 16],
+      "EVampHPRatio": [0.013, 0.013, 0.013, 0.013, 0.013, 0.013, 0.013]
+     },
+     "calculations": {
+      "TotalEVamp": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "ESpellVamp",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mDataValue": "EVampHPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AatroxE_Tooltip",
+      "nameKey": "Spell_AatroxE_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_AttackReset", "Trait_PlayerSelectedDashDirection"],
+     "mDoesntBreakChannels": true,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "AatroxEPassive": {
+     "script": "AatroxEPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "AatroxR",
+   "ability": "AatroxRAbility",
+   "spells": {
+    "AatroxR": {
+     "script": "AatroxR",
+     "name": "World Ender",
+     "cooldown": [120, 120, 100, 80, 80, 80, 80],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [550, 550, 550, 550, 550, 550, 550],
+     "dataValues": {
+      "RDuration": [10, 10, 10, 10, 10, 10, 10],
+      "RERechargeBonus": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "RMovementSpeed": [0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4],
+      "RMovementSpeedBonus": [0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6],
+      "RTotalADAmp": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7],
+      "RBonusADRange": [75, 75, 75, 75, 75, 75, 75],
+      "RSpeedMinDuration": [3, 3, 3, 3, 3, 3, 3],
+      "RFXExtraDuration": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "RPercentBloodWellToBoostToMax": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      "RHealingAmp": [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75],
+      "RExtension": [5, 5, 5, 5, 5, 5, 5],
+      "RFearRadius": [600, 600, 600, 600, 600, 600, 600],
+      "RMinionFearDuration": [3, 3, 3, 3, 3, 3, 3],
+      "RChampionFearDuration": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_AatroxR_Tooltip",
+      "nameKey": "Spell_AatroxR_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["RTotalADAmp", "RHealingAmp", "RMovementSpeedBonus", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 7.5,
+     "missileSpeed": 779.900024,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_Ultimate", "Trait_AttackBuff_Duration"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "AatroxRAttack1": {
+     "script": "AatroxRAttack1",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [200, 200, 200, 200, 200, 200, 200],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.45,
+     "castFrame": 12,
+     "missileSpeed": 347.799988,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5327,
+     "mAnimationName": "Attack1_ULT"
+    },
+    "AatroxRAttack2": {
+     "script": "AatroxRAttack2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [200, 200, 200, 200, 200, 200, 200],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.45,
+     "castFrame": 12,
+     "missileSpeed": 347.799988,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5327,
+     "mAnimationName": "Attack2_ULT"
+    },
+    "AatroxRMovementSpeedManager": {
+     "script": "AatroxRMovementSpeedManager",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "AatroxRRevive": {
+     "script": "AatroxRRevive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "AatroxPassive",
+   "ability": "AatroxPassiveAbility",
+   "spells": {
+    "AatroxPassive": {
+     "script": "AatroxPassive",
+     "name": "Deathbringer Stance",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "PBonusAARange": [50, 50, 50, 50, 50, 50, 50],
+      "PChargeRate": [2, 2, 2, 2, 2, 2, 2],
+      "PDamageTADBonusLevel1": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "PDamageTADBonusLevel18": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "PStructureCap": [100, 100, 100, 100, 100, 100, 100],
+      "PHealShieldReduction": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "PDebuffDuration": [3, 3, 3, 3, 3, 3, 3],
+      "PHealingMinionMod": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "PHealingRatio": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "PDamage": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 0.04,
+         "mEndValue": 0.1,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "PCooldown": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mStartValue": 22,
+         "mEndValue": 10,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MonsterDamageCap": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 100,
+         "mEndValue": 320,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Passive_AatroxPassive_Tooltip",
+      "nameKey": "Passive_AatroxPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "AatroxPassiveAttack": {
+     "script": "AatroxPassiveAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [200, 200, 200, 200, 200, 200, 200],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.45,
+     "castFrame": 12,
+     "missileSpeed": 347.799988,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5327,
+     "mAnimationName": "Passive_Attack"
+    },
+    "AatroxPassiveCooldown": {
+     "script": "AatroxPassiveCooldown",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "AatroxPassiveDebuff": {
+     "script": "AatroxPassiveDebuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "AatroxPassiveReady": {
+     "script": "AatroxPassiveReady",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398092,
+ "id": 266,
+ "roles": ["fighter"]
+}

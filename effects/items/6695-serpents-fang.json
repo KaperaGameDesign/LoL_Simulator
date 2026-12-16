@@ -1,0 +1,50 @@
+{
+  "source": "item:6695",
+  "effects": [
+    {
+      "name": "Crack the Shell",
+      "mode": "flat",
+      "stat": "shieldDamage",
+      "value": {
+        "calc": "ShieldAmp"
+      },
+      "note": "50% (melee) / 35% (ranged) more damage to shields: the target's shield (target dummy) takes it after resistances",
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Crack the Shell: heal",
+      "on": "damage",
+      "when": [
+        {
+          "atLeast": [
+            {
+              "var": "shieldExtra"
+            },
+            0.001
+          ]
+        }
+      ],
+      "do": [
+        {
+          "heal": {
+            "var": "shieldExtra"
+          }
+        }
+      ],
+      "note": "you heal for the extra damage dealt to shields (PBE tooltip)",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Crack the Shell",
+      "value": {
+        "calc": "ShieldAmp"
+      },
+      "unit": "%",
+      "note": "more damage to shields; you heal for the extra"
+    }
+  ]
+}

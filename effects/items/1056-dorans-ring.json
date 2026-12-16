@@ -1,0 +1,139 @@
+{
+  "source": "item:1056",
+  "controls": [
+    {
+      "id": "drain",
+      "combat": true,
+      "type": "toggle",
+      "label": "Drain upgraded",
+      "default": false
+    }
+  ],
+  "effects": [
+    {
+      "name": "Drain",
+      "mode": "flat",
+      "stat": "manaRegen",
+      "value": {
+        "data": "ManaRestorePerSecond"
+      },
+      "basis": "tooltip"
+    },
+    {
+      "name": "Drain: upgraded",
+      "mode": "flat",
+      "stat": "manaRegen",
+      "value": {
+        "add": [
+          {
+            "data": "ManaRestorePerSecondUpgraded"
+          },
+          {
+            "mul": [
+              -1,
+              {
+                "data": "ManaRestorePerSecond"
+              }
+            ]
+          }
+        ]
+      },
+      "when": "drain",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Drain: heal instead of mana",
+      "mode": "flat",
+      "stat": "manaHealInstead",
+      "value": {
+        "mul": [
+          {
+            "data": "ManaToHealthConversion"
+          },
+          {
+            "data": "ManaRestorePerSecond"
+          }
+        ]
+      },
+      "basis": "tooltip"
+    },
+    {
+      "name": "Drain: heal instead of mana (upgraded)",
+      "mode": "flat",
+      "stat": "manaHealInstead",
+      "value": {
+        "mul": [
+          {
+            "data": "ManaToHealthConversion"
+          },
+          {
+            "add": [
+              {
+                "data": "ManaRestorePerSecondUpgraded"
+              },
+              {
+                "mul": [
+                  -1,
+                  {
+                    "data": "ManaRestorePerSecond"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "when": "drain",
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Drain",
+      "on": "damage",
+      "do": [
+        {
+          "stacks": "drainTime",
+          "add": 1,
+          "max": 1,
+          "duration": {
+            "data": "UpgradeDuration"
+          },
+          "control": "drain",
+          "timeline": "buff",
+          "label": "Drain"
+        }
+      ],
+      "note": "1 mana a second, 2 for 5 s after damaging a champion; at full mana or without mana, 45% of it as healing instead (📖 wiki)",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Drain",
+      "value": {
+        "data": "ManaRestorePerSecond"
+      },
+      "unit": "mana",
+      "note": "a second; 2 for 5 s after damaging a champion"
+    },
+    {
+      "label": "Drain heal",
+      "value": {
+        "mul": [
+          {
+            "data": "ManaToHealthConversion"
+          },
+          {
+            "data": "ManaRestorePerSecondUpgraded"
+          }
+        ]
+      },
+      "unit": "heal",
+      "note": "a second after damaging a champion, at full mana or without mana (half otherwise)"
+    }
+  ],
+  "notModeled": [
+    "Helping Hand: bonus damage to minions"
+  ]
+}

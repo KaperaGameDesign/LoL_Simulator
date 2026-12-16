@@ -1,0 +1,703 @@
+{
+ "alias": "Sejuani",
+ "name": "Sejuani",
+ "stats": {
+  "hp": {
+   "base": 630,
+   "perLevel": 114
+  },
+  "hpRegen": {
+   "base": 1.7,
+   "perLevel": 0.2
+  },
+  "ad": {
+   "base": 66,
+   "perLevel": 4
+  },
+  "armor": {
+   "base": 34,
+   "perLevel": 5.45
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 400,
+   "perLevel": 40,
+   "regen": 1.4,
+   "regenPerLevel": 0.14
+  },
+  "moveSpeed": 340,
+  "attackRange": 150,
+  "attackSpeed": {
+   "base": 0.688,
+   "ratio": 0.625,
+   "perLevelPercent": 3.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.3,
+   "mAttackTotalTime": 1.6,
+   "mAttackProbability": 1,
+   "mAttackName": "SejuaniBasicAttack"
+  },
+  "extra": [],
+  "crit": [
+   {
+    "mAttackCastTime": 0.3,
+    "mAttackTotalTime": 1.6,
+    "mAttackProbability": 1,
+    "mAttackName": "SejuaniCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "SejuaniBasicAttack": {
+   "script": "SejuaniBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [125, 125, 125, 125, 125, 125, 125],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0,
+   "castFrame": 9,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  },
+  "SejuaniCritAttack": {
+   "script": "SejuaniCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3,
+   "castFrame": 9,
+   "missileSpeed": 0,
+   "castConeDistance": 0,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "SejuaniQ",
+   "ability": "SejuaniQAbility",
+   "spells": {
+    "SejuaniQ": {
+     "script": "SejuaniQ",
+     "name": "Arctic Assault",
+     "cooldown": [18, 18, 16.5, 15, 13.5, 12, 12],
+     "cost": [0, 60, 65, 70, 75, 80, 80],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [150, 150, 150, 150, 150, 150, 150],
+     "dataValues": {
+      "BaseDamage": [40, 90, 140, 190, 240, 290, 340],
+      "APRatio": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "MaxTravelDistance": [625, 625, 625, 625, 625, 625, 625],
+      "DashSpeed": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+      "KnockupDurationTOOLTIPONLY": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "TotalDamageTooltip": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [625, 625, 625, 625, 625, 625, 625],
+      [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_SejuaniQ_Tooltip",
+      "nameKey": "Spell_SejuaniQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 75,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_ImmobilizingCCSpell", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_AoE"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "W": {
+   "root": "SejuaniW",
+   "ability": "SejuaniWAbility",
+   "spells": {
+    "SejuaniW": {
+     "script": "SejuaniW",
+     "name": "Winter's Wrath",
+     "cooldown": [10, 9, 8, 7, 6, 5, 5],
+     "cost": [0, 60, 60, 60, 60, 60, 60],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "SlowAmount": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "SlowDuration": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "BaseDamageOne": [-5, 5, 15, 25, 35, 45, 55],
+      "BaseDamageTwo": [-15, 5, 25, 45, 65, 85, 105],
+      "APRatioOne": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "APRatioTwo": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "HPRatioOne": [0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04],
+      "HPRatioTwo": [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08]
+     },
+     "calculations": {
+      "FirstHitDamageTooltip": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamageOne",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatioOne",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mDataValue": "HPRatioOne",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "SecondHitDamageTooltip": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamageTwo",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatioTwo",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mDataValue": "HPRatioTwo",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_SejuaniW_Tooltip",
+      "nameKey": "Spell_SejuaniW_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamageOne", "BaseDamageTwo", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 130,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Target_Directional", "Trait_Ranged_Piercing", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "E": {
+   "root": "SejuaniE",
+   "ability": "SejuaniEAbility",
+   "spells": {
+    "SejuaniE": {
+     "script": "SejuaniE",
+     "name": "Permafrost",
+     "cooldown": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+     "cost": [0, 20, 20, 20, 20, 20, 20],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [],
+     "dataValues": {
+      "PerChampionCD": [8, 8, 8, 8, 8, 8, 8],
+      "BaseDamage": [5, 55, 105, 155, 205, 255, 305],
+      "APRatio": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      "CCDuration": [1, 1, 1, 1, 1, 1, 1],
+      "MaxStacks": [4, 4, 4, 4, 4, 4, 4],
+      "StackDuration": [5, 5, 5, 5, 5, 5, 5],
+      "AuraRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [1, 1, 1, 1, 1, 1, 1],
+      [],
+      [],
+      [4, 4, 4, 4, 4, 4, 4],
+      [5, 5, 5, 5, 5, 5, 5],
+      [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+      [],
+      [],
+      [250, 250, 250, 250, 250, 250, 250],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_SejuaniE_Tooltip",
+      "nameKey": "Spell_SejuaniE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Strike", "Trait_Low_Damage", "Trait_AoE"],
+     "mAnimationName": ""
+    },
+    "SejuaniEPassiveMissile": {
+     "script": "SejuaniEPassiveMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0.5,
+     "castFrame": 7.5,
+     "missileSpeed": 5000,
+     "mCastType": 1,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 1029,
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 5000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "SejuaniEPassive": {
+     "script": "SejuaniEPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "SejuaniEPassiveBuff": {
+     "script": "SejuaniEPassiveBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "SejuaniECD": {
+     "script": "SejuaniECD",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [125, 125, 125, 125, 125, 125, 125],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.34615,
+     "castFrame": 12,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5327,
+     "mAnimationName": "Spell2_impact"
+    },
+    "SejuaniE2": {
+     "script": "SejuaniE2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0.5,
+     "castFrame": 7.5,
+     "missileSpeed": 2000,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "SejuaniEMarker": {
+     "script": "SejuaniEMarker",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [125, 125, 125, 125, 125, 125, 125],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.34615,
+     "castFrame": 12,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5327,
+     "mAnimationName": "Spell2_impact"
+    },
+    "SejuaniEMarkerMax": {
+     "script": "SejuaniEMarkerMax",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [125, 125, 125, 125, 125, 125, 125],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.34615,
+     "castFrame": 12,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5327,
+     "mAnimationName": "Spell2_impact"
+    }
+   }
+  },
+  "R": {
+   "root": "SejuaniR",
+   "ability": "SejuaniRAbility",
+   "spells": {
+    "SejuaniR": {
+     "script": "SejuaniR",
+     "name": "Glacial Prison",
+     "cooldown": [120, 120, 105, 90, 90, 90, 90],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [550, 550, 550, 550, 550, 550, 550],
+     "dataValues": {
+      "BaseDamage": [0, 125, 150, 175, 0, 0, 0],
+      "BaseStunDuration": [1, 1, 1, 1, 1, 1, 1],
+      "ZoneDuration": [2, 2, 2, 2, 2, 2, 2],
+      "ExplosionSlowAmount": [80, 80, 80, 80, 80, 80, 80],
+      "ExplosionSlowDuration": [1, 1, 1, 1, 1, 1, 1],
+      "EmpoweredStunDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "EmpoweredBaseDamage": [0, 200, 300, 400, 0, 0, 30],
+      "ZoneSlowAmount": [30, 30, 30, 30, 30, 30, 30]
+     },
+     "calculations": {
+      "TotalDamageTooltip": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "EmpoweredBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.8,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MinorDamageTooltip": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.4,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [0, 125, 150, 175, 0, 0, 0],
+      [1, 1, 1, 1, 1, 1, 1],
+      [2, 2, 2, 2, 2, 2, 2],
+      [80, 80, 80, 80, 80, 80, 80],
+      [1, 1, 1, 1, 1, 1, 1],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [0, 200, 300, 400, 0, 0, 30],
+      [30, 30, 30, 30, 30, 30, 30],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_SejuaniR_Tooltip",
+      "nameKey": "Spell_SejuaniR_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "EmpoweredBaseDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 120,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 4106,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Ranged_StopsFirstHit", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "SejuaniRMissile": {
+     "script": "SejuaniRMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1300, 1300, 1300, 1300, 1300, 1300, 1300],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1600,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 120,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 4106,
+     "mSpellTags": ["Trait_Ultimate"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": 120
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "SejuaniPassive",
+   "ability": "SejuaniPassiveAbility",
+   "spells": {
+    "SejuaniPassive": {
+     "script": "SejuaniPassive",
+     "name": "Fury of the North",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {
+      "FrostArmorDuration": [3, 3, 3, 3, 3, 3, 3],
+      "EpicMonsterCap": [250, 250, 250, 250, 250, 250, 250],
+      "BonusArmorRatio": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "BonusMRRatio": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "BonusArmorBase": [10, 10, 10, 10, 10, 10, 10],
+      "BonusMRBase": [10, 10, 10, 10, 10, 10, 10],
+      "PercentHPDamageBase": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+     },
+     "calculations": {
+      "PercentHPDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "PercentHPDamageBase",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "TotalArmorTooltip": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BonusArmorBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 1,
+         "mStatFormula": 2,
+         "mDataValue": "BonusArmorRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalMRTooltip": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BonusMRBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 6,
+         "mStatFormula": 2,
+         "mDataValue": "BonusMRRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "FrostArmorOOC": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 12,
+         "mEndValue": 6,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_SejuaniPassive_Tooltip",
+      "nameKey": "Spell_SejuaniPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 113,
+ "roles": ["tank"]
+}

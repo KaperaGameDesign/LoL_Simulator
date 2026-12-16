@@ -1,0 +1,669 @@
+{
+ "alias": "Velkoz",
+ "name": "Vel'Koz",
+ "stats": {
+  "hp": {
+   "base": 590,
+   "perLevel": 102
+  },
+  "hpRegen": {
+   "base": 1.1,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 55,
+   "perLevel": 3.141593
+  },
+  "armor": {
+   "base": 22,
+   "perLevel": 4.7
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 469,
+   "perLevel": 21,
+   "regen": 1.6,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 340,
+  "attackRange": 525,
+  "attackSpeed": {
+   "base": 0.643,
+   "ratio": 0.625,
+   "perLevelPercent": 1.59
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.1
+  },
+  "extra": [
+   {
+    "mAttackName": "VelkozBasicAttack2"
+   },
+   {
+    "mAttackName": "VelkozBasicAttack3"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackName": "VelkozCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "VelkozBasicAttack3": {
+   "script": "VelkozBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [625, 625, 625, 625, 625, 625, 625],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4327,
+   "castFrame": 9,
+   "missileSpeed": 2000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Attack3"
+  },
+  "VelkozBasicAttack2": {
+   "script": "VelkozBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [625, 625, 625, 625, 625, 625, 625],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4327,
+   "castFrame": 9,
+   "missileSpeed": 2000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Attack2"
+  },
+  "VelkozCritAttack": {
+   "script": "VelkozCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [625, 625, 625, 625, 625, 625, 625],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4327,
+   "castFrame": 9.5,
+   "missileSpeed": 8000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Crit"
+  },
+  "VelkozBasicAttack": {
+   "script": "VelkozBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [625, 625, 625, 625, 625, 625, 625],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4327,
+   "castFrame": 9.5,
+   "missileSpeed": 8000,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "VelkozQ",
+   "ability": "VelkozQAbility",
+   "spells": {
+    "VelkozQ": {
+     "script": "VelkozQ",
+     "name": "Plasma Fission",
+     "cooldown": [7, 7, 7, 7, 7, 7, 7],
+     "cost": [0, 40, 45, 50, 55, 60, 65],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "PassiveStacksToAdd": [1, 1, 1, 1, 1, 1, 1],
+      "BaseDamage": [40, 80, 120, 160, 200, 240, 280],
+      "SlowAmount": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+      "SlowDuration": [0.6, 1, 1.4, 1.8, 2.2, 2.6, 3],
+      "SplitTelegraphTime": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "ManaRefund": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "TooltipManaRefund": [17.5, 20, 22.5, 25, 27.5, 30, 32.5]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.9,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_VelkozQ_Tooltip",
+      "nameKey": "Spell_VelkozQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "SlowDuration", "Cost"]
+     },
+     "mCastTime": 0.251,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.53,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_SignatureSpell", "Trait_Ranged_StopsFirstHit", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "VelkozQMissile": {
+     "script": "VelkozQMissile",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.251,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.53,
+     "missileSpeed": 1300,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 50,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1300,
+      "travelTime": null,
+      "width": 50
+     }
+    },
+    "VelkozQMissileSplit": {
+     "script": "VelkozQMissileSplit",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [1100, 1100, 1100, 1100, 1100, 1100, 1100],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [30, 90, 150, 245, 315, 440, 565],
+      [2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.53,
+     "missileSpeed": 2100,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 45,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2100,
+      "travelTime": null,
+      "width": 45
+     }
+    },
+    "VelkozQSlow": {
+     "script": "VelkozQSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "VelkozQSplitActivate": {
+     "script": "VelkozQSplitActivate",
+     "name": "Plasma Fission",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [300, 300, 300, 300, 300, 300, 300],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_VelkozQSplitActivate_Tooltip",
+      "nameKey": "Spell_VelkozQ_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 2,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Idle1"
+    }
+   }
+  },
+  "W": {
+   "root": "VelkozW",
+   "ability": "VelkozWAbility",
+   "spells": {
+    "VelkozW": {
+     "script": "VelkozW",
+     "name": "Void Rift",
+     "cooldown": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+     "cost": [0, 50, 55, 60, 65, 70, 75],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "PassiveStacksToAdd": [1, 1, 1, 1, 1, 1, 1],
+      "BaseInitialDamage": [10, 30, 50, 70, 90, 110, 130],
+      "BaseSecondaryDamage": [15, 45, 75, 105, 135, 165, 195]
+     },
+     "calculations": {
+      "InitialDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseInitialDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.2,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "SecondaryDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseSecondaryDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.25,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [10, 30, 50, 70, 90, 110, 130],
+      [15, 45, 75, 105, 135, 165, 195],
+      [100, 100, 100, 100, 100, 100, 100],
+      [],
+      [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [88, 88, 88, 88, 88, 88, 88],
+      [500, 500, 500, 500, 500, 500, 500],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_VelkozW_Tooltip",
+      "nameKey": "Spell_VelkozW_Name",
+      "costKey": null,
+      "levelUp": ["BaseInitialDamage", "BaseSecondaryDamage", "AmmoRechargeTime", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 1.92,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoRechargeTime": [19, 18, 17, 16, 15, 14, 14],
+     "mMaxAmmo": [2, 2, 2, 2, 2, 2, 2],
+     "mLineWidth": 87.5,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Ammo", "Trait_Ranged_Piercing", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": ""
+    },
+    "VelkozWMissile": {
+     "script": "VelkozWMissile",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.251,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.53,
+     "missileSpeed": 1700,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 87.5,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1700,
+      "travelTime": null,
+      "width": 87.5
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "VelkozE",
+   "ability": "VelkozEAbility",
+   "spells": {
+    "VelkozE": {
+     "script": "VelkozE",
+     "name": "Tectonic Disruption",
+     "cooldown": [12, 12, 11.5, 11, 10.5, 10, 10],
+     "cost": [0, 50, 55, 60, 65, 70, 75],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [225, 225, 225, 225, 225, 225, 225],
+     "dataValues": {
+      "PassiveStacksToAdd": [1, 1, 1, 1, 1, 1, 1],
+      "BaseDamage": [40, 70, 100, 130, 160, 190, 220],
+      "StunDuration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "MoveDistance": [225, 225, 225, 225, 225, 225, 225],
+      "APRatio": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "MaxDetonationTime": [0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55],
+      "MinDetonationTime": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_VelkozE_Tooltip",
+      "nameKey": "Spell_VelkozE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "castFrame": 10,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_KnockBack", "Trait_Target_Area", "Trait_Ranged_Zone", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "VelkozEMissile": {
+     "script": "VelkozEMissile",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 7.975,
+     "missileSpeed": 1500,
+     "mCastType": 1,
+     "mLineWidth": 120,
+     "mAffectsTypeFlags": 1028,
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.55,
+      "width": 120
+     }
+    },
+    "VelkozEStun": {
+     "script": "VelkozEStun",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "VelkozR",
+   "ability": "VelkozRAbility",
+   "spells": {
+    "VelkozR": {
+     "script": "VelkozR",
+     "name": "Life Form Disintegration Ray",
+     "cooldown": [10, 100, 90, 80, 10, 10, 10],
+     "cost": [0, 100, 100, 100, 0, 0, 0],
+     "castRange": [1550, 1550, 1550, 1550, 1550, 1550, 1550],
+     "castRadius": [500, 500, 500, 500, 500, 500, 500],
+     "dataValues": {
+      "PassiveStacksToAddPerTick": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mEffectIndex": 1,
+         "__type": "EffectValueCalculationPart"
+        },
+        {
+         "mCoefficient": 1.25,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [0, 450, 700, 950, 0, 0, 0],
+      [7, 7, 7, 7, 7, 7, 7],
+      [0, 20, 20, 20, 0, 0, 0],
+      [40, 40, 40, 40, 40, 40, 40],
+      [175, 175, 175, 175, 175, 175, 175],
+      [7, 7, 7, 7, 7, 7, 7],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_VelkozR_Tooltip",
+      "nameKey": "Spell_VelkozR_Name",
+      "costKey": null,
+      "levelUp": ["Effect%dAmount", "Cooldown"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.125,
+     "spellTotalTime": 0.5,
+     "castFrame": 7.5,
+     "mChannelDuration": [2.6, 2.6, 2.6, 2.6, 2.6, 2.6, 2.6],
+     "missileSpeed": 1500,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ChannelSpell", "Trait_DamageAbility", "Trait_DoT", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell4_In"
+    }
+   }
+  },
+  "P": {
+   "root": "VelkozPassive",
+   "ability": "VelkozPassiveAbility",
+   "spells": {
+    "VelkozPassive": {
+     "script": "VelkozPassive",
+     "name": "Organic Deconstruction",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {
+      "Duration": [7, 7, 7, 7, 7, 7, 7],
+      "MaxStacks": [3, 3, 3, 3, 3, 3, 3]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mCoefficient": 0.65,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mStartValue": 35,
+         "mEndValue": 205,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_VelkozPassive_Tooltip",
+      "nameKey": "Spell_VelkozPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion | Special_Void",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 161,
+ "roles": ["mage", "support"]
+}

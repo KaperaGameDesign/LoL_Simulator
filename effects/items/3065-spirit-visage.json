@@ -1,0 +1,25 @@
+{
+  "source": "item:3065",
+  "effects": [
+    {
+      "name": "Boundless Vitality: healing",
+      "mode": "flat",
+      "stat": "healingReceived",
+      "value": {
+        "data": "HealingIncrease"
+      },
+      "basis": "tooltip",
+      "note": "heals on you, health regen, life steal and omnivamp (the wiki: Boundless Vitality raises the life steal and omnivamp stats instead, the same healing); multiplies with other healing received (Immortal Path, Revitalize) (📖 wiki); not heals on allies, not bonus HP"
+    },
+    {
+      "name": "Boundless Vitality: shields",
+      "mode": "flat",
+      "stat": "shieldReceived",
+      "value": {
+        "data": "ShieldIncrease"
+      },
+      "basis": "tooltip",
+      "note": "shields on you, multiplies with other shields received (📖 wiki); not shields on allies"
+    }
+  ]
+}

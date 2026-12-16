@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Q Q AA AA R AA AA",
+    "description": "Wilding Claw, Awaken it, two lightning attacks, then Wingborne Storm and two more attacks.",
+    "timeline": [
+      {
+        "do": "Q"
+      },
+      {
+        "do": "Q"
+      },
+      {
+        "do": "AA"
+      },
+      {
+        "do": "AA"
+      },
+      {
+        "do": "R"
+      },
+      {
+        "do": "AA"
+      },
+      {
+        "do": "AA"
+      }
+    ]
+  }
+]

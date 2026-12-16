@@ -1,0 +1,29 @@
+[
+  {
+    "name": "E Q W Q E Q AA",
+    "description": "Spell Flux, Overload with the Flux bonus, a rooted Rune Prison resets Overload, repeat.",
+    "timeline": [
+      {
+        "do": "E"
+      },
+      {
+        "do": "Q"
+      },
+      {
+        "do": "W"
+      },
+      {
+        "do": "Q"
+      },
+      {
+        "do": "E"
+      },
+      {
+        "do": "Q"
+      },
+      {
+        "do": "AA"
+      }
+    ]
+  }
+]

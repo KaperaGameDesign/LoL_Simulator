@@ -1,0 +1,14 @@
+{
+  "source":"champion:Gangplank", "spell":"R",
+  "controls":[
+    {"id":"daughter","label":"Death's Daughter","type":"toggle","default":false},
+    {"id":"fire","label":"Fire at Will","type":"toggle","default":false},
+    {"id":"morale","label":"Raise Morale","type":"toggle","default":false},
+    {"id":"speed","label":"Trial by Fire speed","type":"number","internal":true,"combat":true,"combatMax":false,"default":0,"max":1},
+    {"id":"rSpeed","label":"Raise Morale active","type":"number","internal":true,"combat":true,"combatMax":false,"default":0,"max":1}
+  ],
+  "effects":[
+    {"name":"Trial by Fire","stat":"moveSpeedPercent","value":{"var":"speed"},"basis":"PBE P"},
+    {"name":"Raise Morale","stat":"moveSpeedPercent","value":{"var":"rSpeed"},"basis":"PBE R"}
+  ]
+}

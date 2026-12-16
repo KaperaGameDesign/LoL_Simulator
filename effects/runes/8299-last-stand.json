@@ -1,0 +1,87 @@
+{
+  "source": "rune:8299",
+  "amps": [
+    {
+      "name": "Last Stand",
+      "value": {
+        "add": [
+          {
+            "data": "MinBonusDamagePercent"
+          },
+          {
+            "mul": [
+              {
+                "add": [
+                  {
+                    "data": "MaxBonusDamagePercent"
+                  },
+                  {
+                    "mul": [
+                      -1,
+                      {
+                        "data": "MinBonusDamagePercent"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "max": [
+                  0,
+                  {
+                    "min": [
+                      1,
+                      {
+                        "div": [
+                          {
+                            "add": [
+                              {
+                                "data": "HealthThresholdStart"
+                              },
+                              {
+                                "mul": [
+                                  -1,
+                                  {
+                                    "var": "hpPercent"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "add": [
+                              {
+                                "data": "HealthThresholdStart"
+                              },
+                              {
+                                "mul": [
+                                  -1,
+                                  {
+                                    "data": "HealthThresholdEnd"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "when": [
+        {
+          "hpBelow": {
+            "data": "HealthThresholdStart"
+          }
+        }
+      ],
+      "basis": "tooltip",
+      "note": "5% below 60% HP, rising to 11% at 30% HP"
+    }
+  ]
+}

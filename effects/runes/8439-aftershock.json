@@ -1,0 +1,147 @@
+{
+  "source": "rune:8439",
+  "controls": [
+    {
+      "id": "active",
+      "combat": true,
+      "type": "toggle",
+      "label": "Resists active (2.5 s after an immobilize)",
+      "default": false
+    }
+  ],
+  "effects": [
+    {
+      "name": "Aftershock: armor",
+      "mode": "convert",
+      "stat": "armor",
+      "value": {
+        "min": [
+          {
+            "calc": "ArmorBuff"
+          },
+          {
+            "calc": "MaxResistCalc"
+          }
+        ]
+      },
+      "when": "active",
+      "note": "45 + 75% bonus resist, at most 80–150 by level (tooltip); the game takes the bonus resists when it starts, the engine follows them during the 2.5 s (📖 wiki)",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Aftershock: MR",
+      "mode": "convert",
+      "stat": "mr",
+      "value": {
+        "min": [
+          {
+            "calc": "MagicResistBuff"
+          },
+          {
+            "calc": "MaxResistCalc"
+          }
+        ]
+      },
+      "when": "active",
+      "note": "45 + 75% bonus resist, at most 80–150 by level (tooltip); the game takes the bonus resists when it starts, the engine follows them during the 2.5 s (📖 wiki)",
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Aftershock",
+      "on": "cc",
+      "when": [
+        {
+          "cc": "immobilize"
+        }
+      ],
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "do": [
+        {
+          "stacks": "active",
+          "add": 1,
+          "max": 1,
+          "duration": {
+            "data": "DelayBeforeBurst"
+          },
+          "control": "active",
+          "timeline": "buff",
+          "label": "Aftershock: resists"
+        },
+        {
+          "damage": {
+            "calc": "DamageCalc"
+          },
+          "damageType": "magic",
+          "delay": {
+            "data": "DelayBeforeBurst"
+          },
+          "tags": [
+            "ActiveSpell"
+          ]
+        }
+      ],
+      "basis": "tooltip",
+      "note": "resists from the immobilize for 2.5 s, then the shockwave (📖 wiki); counts as ability damage: refreshes Liandry's burn (✔ Practice Tool)"
+    }
+  ],
+  "values": [
+    {
+      "label": "Aftershock",
+      "value": {
+        "calc": "DamageCalc"
+      },
+      "unit": "magic"
+    },
+    {
+      "label": "armor",
+      "value": {
+        "min": [
+          {
+            "calc": "ArmorBuff"
+          },
+          {
+            "calc": "MaxResistCalc"
+          }
+        ]
+      },
+      "unit": "armor",
+      "note": "for 2.5 s"
+    },
+    {
+      "label": "MR",
+      "value": {
+        "min": [
+          {
+            "calc": "MagicResistBuff"
+          },
+          {
+            "calc": "MaxResistCalc"
+          }
+        ]
+      },
+      "unit": "MR",
+      "note": "for 2.5 s"
+    },
+    {
+      "label": "resist cap",
+      "value": {
+        "calc": "MaxResistCalc"
+      },
+      "unit": "each"
+    },
+    {
+      "label": "cooldown",
+      "value": {
+        "data": "Cooldown"
+      },
+      "unit": "s"
+    }
+  ],
+  "notModeled": [
+    "the resists change nothing yet: the engine has no damage taken"
+  ]
+}

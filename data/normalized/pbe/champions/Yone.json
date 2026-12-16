@@ -1,0 +1,760 @@
+{
+ "alias": "Yone",
+ "name": "Yone",
+ "stats": {
+  "hp": {
+   "base": 620,
+   "perLevel": 105
+  },
+  "hpRegen": {
+   "base": 1.5,
+   "perLevel": 0.15
+  },
+  "ad": {
+   "base": 62,
+   "perLevel": 2
+  },
+  "armor": {
+   "base": 33,
+   "perLevel": 4.9
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.15
+  },
+  "resource": {
+   "type": 11,
+   "base": 500,
+   "perLevel": 0,
+   "regen": 0,
+   "regenPerLevel": 0
+  },
+  "moveSpeed": 345,
+  "attackRange": 175,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 3.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.08,
+   "mAttackDelayCastOffsetPercentAttackSpeedRatio": 1,
+   "mAttackProbability": 1
+  },
+  "extra": [
+   {
+    "mAttackName": "YoneBasicAttack2"
+   },
+   {
+    "mAttackName": "YoneBasicAttack3"
+   },
+   {
+    "mAttackName": "YoneBasicAttack4"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercentAttackSpeedRatio": 1,
+    "mAttackName": "YoneCritAttack"
+   },
+   {
+    "mAttackName": "YoneCritAttack2"
+   },
+   {
+    "mAttackName": "YoneCritAttack3"
+   },
+   {
+    "mAttackName": "YoneCritAttack4"
+   }
+  ]
+ },
+ "attackSpells": {
+  "YoneCritAttack": {
+   "script": "YoneCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 8,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  },
+  "YoneCritAttack3": {
+   "script": "YoneCritAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 8,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack3"
+  },
+  "YoneCritAttack2": {
+   "script": "YoneCritAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 8,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  },
+  "YoneCritAttack4": {
+   "script": "YoneCritAttack4",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 8,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack4"
+  },
+  "YoneBasicAttack": {
+   "script": "YoneBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 8,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  },
+  "YoneBasicAttack3": {
+   "script": "YoneBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 8,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack3"
+  },
+  "YoneBasicAttack2": {
+   "script": "YoneBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 8,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  },
+  "YoneBasicAttack4": {
+   "script": "YoneBasicAttack4",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.3161,
+   "castFrame": 8,
+   "missileSpeed": 347.799988,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack4"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "YoneQ",
+   "ability": "YoneQAbility",
+   "spells": {
+    "YoneQ": {
+     "script": "YoneQ",
+     "name": "Mortal Steel",
+     "cooldown": [4, 4, 4, 4, 4, 4, 4],
+     "cost": [],
+     "castRange": [450, 450, 450, 450, 450, 450, 450],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "BaseDamage": [0, 25, 50, 75, 100, 125, 150],
+      "ADRatio": [1.05, 1.05, 1.05, 1.05, 1.05, 1.05, 1.05],
+      "Width": [80, 80, 80, 80, 80, 80, 80],
+      "BuffDuration": [6, 6, 6, 6, 6, 6, 6],
+      "Q3MaxDistance": [450, 450, 450, 450, 450, 450, 450],
+      "Q3MinDistance": [450, 450, 450, 450, 450, 450, 450],
+      "Q3DashSpeed": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+      "Q3AoESize": [100, 100, 100, 100, 100, 100, 100],
+      "QAttackSpeedCDPercent": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "QAttackSpeedCDMax": [0.66667, 0.66667, 0.66667, 0.66667, 0.66667, 0.66667, 0.66667],
+      "QAttackSpeedCastReductionPercent": [0.41667, 0.41667, 0.41667, 0.41667, 0.41667, 0.41667, 0.41667],
+      "QAttackSpeedCastReductionMax": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "QBaseCastTime": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "Q3KnockupHeight": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "Q3KnockupDuration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75]
+     },
+     "calculations": {
+      "QDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalDamageCrit": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mSubpart": {
+          "mStat": 9,
+          "mDataValue": "ADRatio",
+          "__type": "StatByNamedDataValueCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_YoneQ_Tooltip",
+      "nameKey": "Spell_YoneQ_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["BaseDamage"]
+     },
+     "mCastTime": 0.35,
+     "spellCastTime": 0.35,
+     "spellTotalTime": 0,
+     "castFrame": 12,
+     "missileSpeed": 8700,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 15,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_ImmobilizingCCAbility", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_Strike", "Trait_SignatureSpell", "Trait_Target_Directional", "Trait_Ranged_Piercing", "Trait_AoE", "Trait_NotBenefitFromHaste"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1A"
+    },
+    "YoneQ3": {
+     "script": "YoneQ3",
+     "name": null,
+     "cooldown": [4, 4, 4, 4, 4, 4, 4],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.35,
+     "spellCastTime": 0.35,
+     "spellTotalTime": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 14346,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_ImmobilizingCCSpell"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "None"
+    },
+    "YoneQ3Missile": {
+     "script": "YoneQ3Missile",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [950, 950, 950, 950, 950, 950, 950],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastType": 3,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_MultiTargetAttack"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1500,
+      "travelTime": null,
+      "width": 80
+     }
+    },
+    "YoneQ3Ready": {
+     "script": "YoneQ3Ready",
+     "name": null,
+     "cooldown": [4, 4, 4, 4, 4, 4, 4],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.35,
+     "spellCastTime": 0.35,
+     "spellTotalTime": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 14346,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_ImmobilizingCCSpell", "Trait_MultiTargetAttack"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "None"
+    }
+   }
+  },
+  "W": {
+   "root": "YoneW",
+   "ability": "YoneWAbility",
+   "spells": {
+    "YoneW": {
+     "script": "YoneW",
+     "name": "Spirit Cleave",
+     "cooldown": [14, 14, 14, 14, 14, 14, 14],
+     "cost": [],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "BaseDamage": [0, 10, 20, 30, 40, 50, 60],
+      "MinionMod": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "HealthStealMultiplier": [1, 1, 1, 1, 1, 1, 1],
+      "ConeWidth": [40, 40, 40, 40, 40, 40, 40],
+      "WAttackSpeedCDPercent": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "WAttackSpeedCDMax": [0.57142, 0.57142, 0.57142, 0.57142, 0.57142, 0.57142, 0.57142],
+      "WAttackSpeedCastReductionPercent": [0.41667, 0.41667, 0.41667, 0.41667, 0.41667, 0.41667, 0.41667],
+      "WAttackSpeedCastReductionMax": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "WBaseCastTime": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "WCritMultiplier": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      "MaxHealthDamage": [0.07, 0.08, 0.09, 0.1, 0.11, 0.12, 0.13],
+      "BaseHealing": [],
+      "BaseShield": [0, 10, 20, 30, 40, 50, 60],
+      "FirstChampShieldMultiplier": [1, 1, 1, 1, 1, 1, 1],
+      "SecondChampShieldMultiplier": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "ShieldDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "ShieldbADRatio": [0.65, 0.65, 0.65, 0.65, 0.65, 0.65, 0.65]
+     },
+     "calculations": {
+      "WDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{8dfeb810}": {
+       "mMultiplier": {
+        "mStartValue": 0.2,
+        "mEndValue": 1,
+        "__type": "ByCharLevelInterpolationCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "WShield": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 40,
+         "mEndValue": 90,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ShieldBADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MinimumDamageMinions": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mExpandedTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 30,
+         "mBreakpoints": [
+          {
+           "mBonusPerLevelAtAndAfter": 10,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 9,
+           "mBonusPerLevelAtAndAfter": 20,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 14,
+           "mBonusPerLevelAtAndAfter": 40,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MonsterDamageCap": {
+       "mFormulaParts": [
+        {
+         "values": [140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 300, 310, 320, 330, 340, 350, 360, 370, 380, 390, 400, 410, 420, 430, 440],
+         "__type": "ByCharLevelFormulaCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_YoneW_Tooltip",
+      "nameKey": "Spell_YoneW_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["BaseDamage", "MaxHealthDamage"]
+     },
+     "mCastTime": 0.5,
+     "spellTotalTime": 0,
+     "castFrame": 15,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 600,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Shield", "Trait_Melee_SmallWindup", "Trait_AoE", "Trait_NotBenefitFromHaste"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "E": {
+   "root": "YoneE",
+   "ability": "YoneEAbility",
+   "spells": {
+    "YoneE": {
+     "script": "YoneE",
+     "name": "Soul Unbound",
+     "cooldown": [22, 22, 19, 16, 13, 10, 10],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "ReturnTimer": [5, 5, 5, 5, 5, 5, 5],
+      "MovementSpeed": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "DeathmarkBase": [5, 20, 35, 50, 65, 80, 95],
+      "DeathmarkPercent": [0.225, 0.25, 0.275, 0.3, 0.325, 0.35, 0.375],
+      "RecastLockout": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "EDashRange": [300, 300, 300, 300, 300, 300, 300],
+      "EDashSpeed": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+      "OnHitIncrease": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "StartingMS": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "MissingHealthPercent": [0.225, 0.25, 0.275, 0.3, 0.325, 0.35, 0.375]
+     },
+     "calculations": {
+      "{df232269}": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "DeathmarkBase",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 0.25,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_YoneE_Tooltip",
+      "nameKey": "Spell_YoneE_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["DeathmarkPercent", "Cooldown"]
+     },
+     "spellTotalTime": 0,
+     "mAffectsTypeFlags": 8192,
+     "mSpellTags": ["Trait_PlayerSelectedDashDirection", "Trait_RecastOrReplaceSpell", "PositiveEffect_MoveBlock"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": ""
+    },
+    "YoneEDeathmark": {
+     "script": "YoneEDeathmark",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "YoneR",
+   "ability": "YoneRAbility",
+   "spells": {
+    "YoneR": {
+     "script": "YoneR",
+     "name": "Fate Sealed",
+     "cooldown": [120, 120, 100, 80, 80, 80, 80],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "dataValues": {
+      "BaseDamage": [0, 200, 400, 600, 800, 1000, 1200],
+      "ADRatio": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      "BlinkDistanceBehindTarget": [200, 200, 200, 200, 200, 200, 200],
+      "Width": [225, 225, 225, 225, 225, 225, 225],
+      "RKnockupHeight": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "RKnockupDuration": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "RKnockTowardsSpeed": [3000, 3000, 3000, 3000, 3000, 3000, 3000],
+      "RKnockTowardsDampener": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TooltipDamage": {
+       "mMultiplier": {
+        "mNumber": 0.5,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "Damage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_YoneR_Tooltip",
+      "nameKey": "Spell_YoneR_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "mCastTime": 0.75,
+     "spellCastTime": 0.125,
+     "spellTotalTime": 0,
+     "castFrame": 50,
+     "missileSpeed": 1500,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 225,
+     "castConeDistance": 450,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_MoveBlock", "Trait_ImmobilizingCCSpell", "Trait_PlayerSelectedDashDirection", "Trait_DamageAbility", "Trait_KnockBack", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "P": {
+   "root": "YonePassive",
+   "ability": "YonePassiveAbility",
+   "spells": {
+    "YonePassive": {
+     "script": "YonePassive",
+     "name": "Way of the Hunter",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "MagicDamageSplit": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "YoneCritToAD": [50, 50, 50, 50, 50, 50, 50],
+      "CritChanceMultiplier": [1, 1, 1, 1, 1, 1, 1],
+      "CritDamageMod": [0.95, 0.95, 0.95, 0.95, 0.95, 0.95, 0.95]
+     },
+     "calculations": {
+      "CurrentCritDamage": {
+       "mExpandedTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mStat": 9,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_YonePassive_Tooltip",
+      "nameKey": "Spell_YonePassive_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "missileSpeed": 1200,
+     "mAffectsTypeFlags": 8192,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398092,
+ "id": 777,
+ "roles": ["fighter", "assassin"]
+}

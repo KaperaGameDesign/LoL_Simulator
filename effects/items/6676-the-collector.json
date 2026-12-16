@@ -1,0 +1,16 @@
+{
+  "source": "item:6676",
+  "procs": [
+    {
+      "name": "Death",
+      "on": "damage",
+      "when": [
+        {"atLeast": [{"data": "ExecuteThreshold"}, {"var": "targetHpAfterPercent"}]},
+        {"atLeast": [{"var": "targetHpAfter"}, 0.001]}
+      ],
+      "do": [{"damage": {"var": "targetHpAfter"}, "damageType": "true", "label": "Death (execute)"}],
+      "note": "damage that leaves the target below 5% executes it: the remaining HP as true damage",
+      "basis": "tooltip"
+    }
+  ]
+}

@@ -1,0 +1,1362 @@
+{
+ "alias": "Heimerdinger",
+ "name": "Heimerdinger",
+ "stats": {
+  "hp": {
+   "base": 558,
+   "perLevel": 105
+  },
+  "hpRegen": {
+   "base": 1.4,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 56,
+   "perLevel": 2.7
+  },
+  "armor": {
+   "base": 19,
+   "perLevel": 4.2
+  },
+  "mr": {
+   "base": 30,
+   "perLevel": 1.3
+  },
+  "resource": {
+   "type": 0,
+   "base": 385,
+   "perLevel": 20,
+   "regen": 1.6,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 340,
+  "attackRange": 550,
+  "attackSpeed": {
+   "base": 0.658,
+   "ratio": 0.625,
+   "perLevelPercent": 1.36
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 1
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.1,
+   "mAttackProbability": 0.5
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.5,
+    "mAttackName": "HeimerdingerBasicAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.099922,
+    "mAttackName": "HeimerdingerCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "HeimerdingerBasicAttack2": {
+   "script": "HeimerdingerBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [625, 625, 625, 625, 625, 625, 625],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4327,
+   "castFrame": 6.023438,
+   "missileSpeed": 1500,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "HeimerdingerCritAttack": {
+   "script": "HeimerdingerCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [625, 625, 625, 625, 625, 625, 625],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4327,
+   "castFrame": 14.105,
+   "missileSpeed": 1500,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "HeimerdingerBasicAttack": {
+   "script": "HeimerdingerBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [625, 625, 625, 625, 625, 625, 625],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.4327,
+   "castFrame": 6.023438,
+   "missileSpeed": 1500,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 24527,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 1500,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "HeimerdingerQ",
+   "ability": "HeimerdingerQAbility",
+   "spells": {
+    "HeimerdingerQ": {
+     "script": "HeimerdingerQ",
+     "name": "H-28 G Evolution Turret",
+     "cooldown": [1, 1, 1, 1, 1, 1, 1],
+     "cost": [0, 20, 20, 20, 20, 20, 20],
+     "castRange": [350, 350, 350, 350, 350, 350, 350],
+     "castRadius": [400, 400, 400, 400, 400, 400, 400],
+     "dataValues": {
+      "MaxTurrets": [0, 3, 3, 3, 3, 3, 3],
+      "MaxKits": [0, 3, 3, 3, 3, 3, 3],
+      "KitCost": [0, 1, 1, 1, 1, 1, 1],
+      "DistanceToHeimer": [0, 900, 900, 900, 900, 900, 900],
+      "BaseDamage": [3, 7, 11, 15, 19, 23, 27],
+      "BaseDamageBeam": [20, 40, 60, 80, 100, 120, 140],
+      "TurretAPRatio": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "BeamAPRatio": [0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55],
+      "TurretHealthMod": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "TurretHealth": {
+       "mMultiplier": {
+        "mDataValue": "TurretHealthMod",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mStartValue": 130,
+         "mEndValue": 640,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mSubpart": {
+          "mLevel1Value": 0.05,
+          "mInitialBonusPerLevel": 0.005,
+          "mBreakpoints": [
+           {
+            "mLevel": 10,
+            "mBonusPerLevelAtAndAfter": 0.04,
+            "__type": "Breakpoint"
+           }
+          ],
+          "__type": "ByCharLevelBreakpointsCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{f0517331}": {
+       "mFormulaParts": [
+        {
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": 5,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 8,
+           "mAdditionalBonusAtThisLevel": 5,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 10,
+           "mBonusPerLevelAtAndAfter": 5,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 14,
+           "mBonusPerLevelAtAndAfter": 10,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{8109ae7b}": {
+       "mFormulaParts": [
+        {
+         "mBreakpoints": [
+          {
+           "mLevel": 8,
+           "mAdditionalBonusAtThisLevel": 0.5,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 10,
+           "mAdditionalBonusAtThisLevel": 0.5,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 12,
+           "mBonusPerLevelAtAndAfter": 5,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 18,
+           "mBonusPerLevelAtAndAfter": 10,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "KitCooldown": {
+       "mMultiplier": {
+        "__type": "CooldownMultiplierCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mNumber": 20,
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BeamCooldown": {
+       "mMultiplier": {
+        "__type": "CooldownMultiplierCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mNumber": 90,
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "TurretAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "DamageBeam": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamageBeam",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "BeamAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [],
+      [],
+      [],
+      [900, 900, 900, 900, 900, 900, 900],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_HeimerdingerQ_Tooltip",
+      "nameKey": "Spell_HeimerdingerQ_Name",
+      "costKey": "Spell_HeimerdingerQ_Cost",
+      "levelUp": ["BaseDamage", "BaseDamageBeam"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 14.85,
+     "missileSpeed": 1450,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoRechargeTime": [20, 20, 20, 20, 20, 20, 20],
+     "mMaxAmmo": [3, 3, 3, 3, 3, 3, 3],
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7375,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Pet", "Trait_SignatureSpell", "Trait_Ammo", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "HeimerdingerQSpawnDestroyAudio": {
+     "script": "HeimerdingerQSpawnDestroyAudio",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "HeimerdingerQSpell1": {
+     "script": "HeimerdingerQSpell1",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 12.775,
+     "missileSpeed": 1600,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7375,
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "HeimerdingerQSpell2": {
+     "script": "HeimerdingerQSpell2",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 13.125,
+     "missileSpeed": 1600,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7375,
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "HeimerdingerQSpell3": {
+     "script": "HeimerdingerQSpell3",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 13.3,
+     "missileSpeed": 1600,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7375,
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "HeimerdingerTurretBehavior": {
+     "script": "HeimerdingerTurretBehavior",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "HeimerdingerRQEngineAudio": {
+     "script": "HeimerdingerRQEngineAudio",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "HeimerQAmmo": {
+     "script": "HeimerQAmmo",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "HeimerdingerW",
+   "ability": "HeimerdingerWAbility",
+   "spells": {
+    "HeimerdingerW": {
+     "script": "HeimerdingerW",
+     "name": "Hextech Micro-Rockets",
+     "cooldown": [11, 11, 10, 9, 8, 7, 7],
+     "cost": [0, 50, 60, 70, 80, 90, 90],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "Rockets": [5, 5, 5, 5, 5, 5, 5],
+      "BaseDamage": [25, 50, 75, 100, 125, 150, 175],
+      "ExtraHitBaseDamage": [5, 10, 15, 20, 25, 30, 35],
+      "TotalBaseDamage": [45, 90, 135, 180, 225, 270, 315],
+      "InitialDamageAPRatio": [0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "InitialDamageAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ExtraHitDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "ExtraHitBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.12,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "TotalBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 1.03,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ExtraHitDamageMinions": {
+       "mMultiplier": {
+        "mNumber": 3,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "ExtraHitDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [
+      [30, 60, 90, 120, 150, 180, 210],
+      [6, 12, 18, 24, 30, 36, 42],
+      [25, 25, 25, 25, 25, 25, 25],
+      [20, 20, 20, 20, 20, 20, 20],
+      [30, 30, 30, 30, 30, 30, 30],
+      [54, 108, 162, 216, 270, 324, 378],
+      [5, 5, 5, 5, 5, 5, 5],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_HeimerdingerW_Tooltip",
+      "nameKey": "Spell_HeimerdingerW_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "BaseDamage", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 902,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 200,
+     "castConeDistance": 100,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_Ranged_StopsFirstHit", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "HeimerdingerWAttack2": {
+     "script": "HeimerdingerWAttack2",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1350, 1350, 1350, 1350, 1350, 1350, 1350],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 15.075,
+     "missileSpeed": 750,
+     "mCastType": 3,
+     "mLineWidth": 40,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7375,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Attack2",
+     "missile": {
+      "type": "AcceleratingMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": 40
+     }
+    },
+    "HeimerdingerWAttack2_Ult": {
+     "script": "HeimerdingerWAttack2_Ult",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1350, 1350, 1350, 1350, 1350, 1350, 1350],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 15.075,
+     "missileSpeed": 750,
+     "mCastType": 3,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7375,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Attack2",
+     "missile": {
+      "type": "AcceleratingMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "HeimerdingerWAttack2Ult": {
+     "script": "HeimerdingerWAttack2Ult",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1350, 1350, 1350, 1350, 1350, 1350, 1350],
+     "castRadius": [299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988, 299.299988],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 15.075,
+     "missileSpeed": 750,
+     "mCastType": 3,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7375,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Attack2",
+     "missile": {
+      "type": "AcceleratingMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": 60
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "HeimerdingerE",
+   "ability": "HeimerdingerEAbility",
+   "spells": {
+    "HeimerdingerE": {
+     "script": "HeimerdingerE",
+     "name": "CH-2 Electron Storm Grenade",
+     "cooldown": [11, 11, 11, 11, 11, 11, 11],
+     "cost": [0, 85, 85, 85, 85, 85, 85],
+     "castRange": [925, 925, 925, 925, 925, 925, 925],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "BaseDamage": [20, 60, 100, 140, 180, 220, 260],
+      "SlowDuration": [2, 2, 2, 2, 2, 2, 2],
+      "SlowPercent": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "StunDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.6,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_HeimerdingerE_Tooltip",
+      "nameKey": "Spell_HeimerdingerE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 14.85,
+     "missileSpeed": 2500,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6794,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Target_Area", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "HeimerdingerESpell": {
+     "script": "HeimerdingerESpell",
+     "name": null,
+     "cooldown": [13, 12, 11, 10, 9, 8, 8],
+     "cost": [],
+     "castRange": [1400, 1400, 1400, 1400, 1400, 1400, 1400],
+     "castRadius": [250, 250, 250, 250, 250, 250, 250],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 14.8,
+     "missileSpeed": 1200,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1200,
+      "travelTime": null,
+      "width": 120
+     }
+    },
+    "HeimerdingerESpell_ult": {
+     "script": "HeimerdingerESpell_ult",
+     "name": null,
+     "cooldown": [13, 12, 11, 10, 9, 8, 8],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 14.8,
+     "missileSpeed": 1200,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1200,
+      "travelTime": null,
+      "width": 120
+     }
+    },
+    "HeimerdingerESpell_ult2": {
+     "script": "HeimerdingerESpell_ult2",
+     "name": null,
+     "cooldown": [13, 12, 11, 10, 9, 8, 8],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 14.8,
+     "missileSpeed": 1400,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.4,
+      "width": 120
+     }
+    },
+    "HeimerdingerE_Ult": {
+     "script": "HeimerdingerE_Ult",
+     "name": null,
+     "cooldown": [20, 18, 16, 14, 12, 10, 10],
+     "cost": [0, 70, 80, 90, 100, 110, 120],
+     "castRange": [2500, 2500, 2500, 2500, 2500, 2500, 2500],
+     "castRadius": [150, 150, 150, 150, 150, 150, 150],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [20, 60, 100, 140, 180, 220, 260],
+      [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      [25, 25, 25, 25, 25, 25, 25],
+      [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 14.85,
+     "missileSpeed": 2500,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6794,
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "HeimerdingerESpell_ult3": {
+     "script": "HeimerdingerESpell_ult3",
+     "name": null,
+     "cooldown": [13, 12, 11, 10, 9, 8, 8],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 14.8,
+     "missileSpeed": 1400,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7183,
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.4,
+      "width": 120
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "HeimerdingerR",
+   "ability": "HeimerdingerRAbility",
+   "spells": {
+    "HeimerdingerR": {
+     "script": "HeimerdingerR",
+     "name": "UPGRADE!!!",
+     "cooldown": [100, 100, 85, 70, 70, 70, 75],
+     "cost": [0, 100, 100, 100, 100, 100, 0],
+     "castRange": [280, 280, 280, 280, 280, 280, 280],
+     "castRadius": [21, 21, 21, 21, 21, 21, 21],
+     "dataValues": {
+      "QUltBaseDamage": [60, 80, 100, 120, 140, 160, 180],
+      "QUltBaseDamageBeam": [60, 100, 140, 180, 220, 260, 300],
+      "WUltBaseDamage": [90, 135, 180, 225, 270, 315, 360],
+      "WUltExtraHitBaseDamage": [19, 32, 45, 58, 71, 84, 97],
+      "WUltTotalBaseDamage": [0, 503, 697.5, 892, 1086.5, 1281, 1475.5],
+      "EUltBaseDamage": [0, 100, 200, 300, 400, 500, 600],
+      "WUltSecondaryAPRatio": [0, 0.12, 0.12, 0.12, 0, 0, 0],
+      "WUltPrimaryAPRatio": [0, 0.45, 0.45, 0.45, 0, 0, 0],
+      "WUltPrimaryBaseDamage": [0, 135, 180, 225, 0, 0, 0],
+      "WUltSecondaryBaseDamage": [0, 28, 39, 49, 0, 0, 0]
+     },
+     "calculations": {
+      "QUltTurretHealth": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 725,
+         "mBreakpoints": [
+          {
+           "mLevel": 7,
+           "mBonusPerLevelAtAndAfter": 25,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mBonusPerLevelAtAndAfter": 50,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mBonusPerLevelAtAndAfter": 150,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        },
+        {
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "QUltDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "QUltBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.35,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "QUltDamageBeam": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "QUltBaseDamageBeam",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.7,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "WUltDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "WUltBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.45,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{a8af07ef}": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "WUltExtraHitBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.12,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{f058914b}": {
+       "mMultiplier": {
+        "mNumber": 0.5,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "{a8af07ef}",
+       "__type": "GameCalculationModified"
+      },
+      "WUltTotalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "WUltTotalBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 1.83,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "EUltDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "EUltBaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.6,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "{0df0e2e2}": {
+       "mMultiplier": {
+        "mNumber": 20,
+        "__type": "NumberCalculationPart"
+       },
+       "mModifiedGameCalculation": "WUltTotalDamage",
+       "__type": "GameCalculationModified"
+      },
+      "RQTurretResists": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 30,
+         "mBreakpoints": [
+          {
+           "mLevel": 7,
+           "mBonusPerLevelAtAndAfter": 5,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [0, 100, 140, 180, 0, 0, 0],
+      [0, 80, 80, 80, 0, 0, 0],
+      [0, 1.5, 1.5, 1.5, 0, 0, 0],
+      [0, 0.12, 0.12, 0.12, 0, 0, 0],
+      [0, 500, 690, 865, 0, 0, 0],
+      [0, 0.45, 0.45, 0.45, 0, 0, 0],
+      [0, 80, 100, 120, 0, 0, 0],
+      [0, 135, 180, 225, 0, 0, 0],
+      [0, 28, 39, 49, 0, 0, 0],
+      [0, 150, 250, 350, 0, 0, 0]
+     ],
+     "tooltip": {
+      "key": "Spell_HeimerdingerR_Tooltip",
+      "nameKey": "Spell_HeimerdingerR_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "QUltBaseDamage", "QUltBaseDamageBeam", "WUltBaseDamage", "WUltTotalBaseDamage", "EUltBaseDamage"]
+     },
+     "spellCastTime": 0.38125,
+     "spellTotalTime": 1.54,
+     "castFrame": 15.13,
+     "missileSpeed": 347.799988,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1028,
+     "mSpellTags": ["Trait_Ultimate", "Trait_Upgrade", "Trait_Transformation", "Trait_DamageAbility", "Trait_RecastOrReplaceSpell"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "HeimerdingerQUlt": {
+     "script": "HeimerdingerQUlt",
+     "name": null,
+     "cooldown": [1, 1, 1, 1, 1, 1, 1],
+     "cost": [],
+     "castRange": [450, 450, 450, 450, 450, 450, 450],
+     "castRadius": [400, 400, 400, 400, 400, 400, 400],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 14.85,
+     "missileSpeed": 1450,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7375,
+     "mSpellTags": ["Trait_Ultimate"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "HeimerdingerEUlt": {
+     "script": "HeimerdingerEUlt",
+     "name": null,
+     "cooldown": [20, 18, 16, 14, 12, 10, 10],
+     "cost": [],
+     "castRange": [2500, 2500, 2500, 2500, 2500, 2500, 2500],
+     "castRadius": [150, 150, 150, 150, 150, 150, 150],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [20, 60, 100, 140, 180, 220, 260],
+      [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      [25, 25, 25, 25, 25, 25, 25],
+      [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 14.85,
+     "missileSpeed": 2500,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6794,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_Ultimate"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "HeimerdingerWUlt": {
+     "script": "HeimerdingerWUlt",
+     "name": null,
+     "cooldown": [11, 11, 10, 9, 8, 7, 7],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [30, 60, 90, 120, 150, 180, 210],
+      [6, 12, 18, 24, 30, 36, 42],
+      [25, 25, 25, 25, 25, 25, 25],
+      [20, 20, 20, 20, 20, 20, 20],
+      [30, 30, 30, 30, 30, 30, 30],
+      [54, 108, 162, 216, 270, 324, 378],
+      [5, 5, 5, 5, 5, 5, 5],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 902,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 200,
+     "castConeDistance": 100,
+     "mSpellTags": ["Trait_Ultimate"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "P": {
+   "root": "HeimerdingerPassive",
+   "ability": "HeimerdingerPassiveAbility",
+   "spells": {
+    "HeimerdingerPassive": {
+     "script": "HeimerdingerPassive",
+     "name": "Hextech Affinity",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {
+      "MovementSpeed": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2]
+     },
+     "calculations": {},
+     "effectAmount": [
+      [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_HeimerdingerPassive_Tooltip",
+      "nameKey": "Spell_HeimerdingerPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "HeimerdingerPassiveSpeed": {
+     "script": "HeimerdingerPassiveSpeed",
+     "name": "Hextech Affinity",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {
+      "MovementSpeed": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2]
+     },
+     "calculations": {},
+     "effectAmount": [
+      [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_HeimerdingerPassive_Tooltip",
+      "nameKey": "Spell_HeimerdingerPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 74,
+ "roles": ["mage", "support"]
+}

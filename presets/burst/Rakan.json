@@ -1,0 +1,23 @@
+[
+  {
+    "name": "W R Q AA AA",
+    "description": "Grand Entrance in, The Quickness charm, Gleaming Quill and attacks.",
+    "timeline": [
+      {
+        "do": "W"
+      },
+      {
+        "do": "R"
+      },
+      {
+        "do": "Q"
+      },
+      {
+        "do": "AA"
+      },
+      {
+        "do": "AA"
+      }
+    ]
+  }
+]

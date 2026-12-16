@@ -1,0 +1,33 @@
+{
+  "source": "item:3036",
+  "amps": [
+    {
+      "name": "Giant Slayer",
+      "value": {
+        "mul": [
+          {"data": "MaxBonusDamagePercent"},
+          {
+            "min": [
+              1,
+              {
+                "div": [
+                  {
+                    "floor": {
+                      "add": [
+                        {"mul": [{"div": [{"var": "targetBonusHp"}, {"data": "MaxBonusHealth"}]}, 15]},
+                        1e-09
+                      ]
+                    }
+                  },
+                  15
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "note": "+1% for every full 100 bonus HP of the target, 15% at 1500 (📖 wiki); set the target's bonusHp in the scenario",
+      "basis": "tooltip"
+    }
+  ]
+}

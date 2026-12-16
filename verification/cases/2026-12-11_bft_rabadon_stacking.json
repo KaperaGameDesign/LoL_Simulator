@@ -1,0 +1,17 @@
+{
+  "source": "Practice Tool PBE, stat panel (user)",
+  "date": "2026-12-11",
+  "patch": "PBE 27.1",
+  "test": "Blackfire Torch's AP per burning target and Rabadon's amplify add up (one multiplier, 1.3 + 0.04 per target), not multiply: 296 with no burns, then 306, 315, 324, 333.",
+  "champion": "Xerath",
+  "level": 1,
+  "shards": [5008, 5008],
+  "itemsOwned": [2503, 3089],
+  "variants": [
+    { "name": "0 burning", "state": { "item:2503": { "others": 0 } }, "championStats": [{ "stat": "ap", "expected": 296, "tolerance": 0.5 }] },
+    { "name": "1 burning", "state": { "item:2503": { "others": 1 } }, "championStats": [{ "stat": "ap", "expected": 306, "tolerance": 0.5 }] },
+    { "name": "2 burning", "state": { "item:2503": { "others": 2 } }, "championStats": [{ "stat": "ap", "expected": 315, "tolerance": 0.5 }] },
+    { "name": "3 burning", "state": { "item:2503": { "others": 3 } }, "championStats": [{ "stat": "ap", "expected": 324, "tolerance": 0.5 }] },
+    { "name": "4 burning", "state": { "item:2503": { "others": 4 } }, "championStats": [{ "stat": "ap", "expected": 333, "tolerance": 0.5 }] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "activeRange": "summoner",
+  "source": "summoner:3",
+  "procs": [
+    {
+      "name": "Exhaust",
+      "on": "active",
+      "cooldown": {"data": "Cooldown"},
+      "do": [{"cc": "slow", "duration": {"data": "DebuffDuration"}}],
+      "basis": "tooltip"
+    }
+  ],
+  "notModeled": ["the target's damage reduction (DamageReduction): the target does not attack"]
+}

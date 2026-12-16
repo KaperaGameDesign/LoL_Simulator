@@ -1,0 +1,51 @@
+{
+  "source": "rune:8009",
+  "procs": [
+    {
+      "name": "Presence of Mind",
+      "on": "damage",
+      "cooldown": {
+        "data": "CooldownDuration"
+      },
+      "do": [
+        {
+          "mana": {
+            "mul": [
+              {
+                "calc": "RegenAmount"
+              },
+              {
+                "ranged": [
+                  1,
+                  0.8
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "note": "item damage counts: Gunblade's active triggers it (✔ Practice Tool); DoT ticks too (✔ Practice Tool)",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Presence of Mind (takedown)",
+      "on": "takedown",
+      "do": [
+        {
+          "mana": {
+            "mul": [
+              {
+                "data": "PercentManaRestore"
+              },
+              {
+                "stat": "mana"
+              }
+            ]
+          }
+        }
+      ],
+      "basis": "tooltip; wiki: no cooldown",
+      "note": "15% max mana on a champion takedown"
+    }
+  ]
+}

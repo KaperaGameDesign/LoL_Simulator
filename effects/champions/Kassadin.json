@@ -1,0 +1,9 @@
+{
+  "source": "champion:Kassadin",
+  "spell": "R",
+  "controls": [
+    {"id": "riftwalk", "label": "Riftwalk stacks at the start", "type": "number", "default": 0, "uiDefault": 0, "max": 4}
+  ],
+  "effects": [],
+  "notModeled": ["Void Stone magic damage reduction"]
+}

@@ -1,0 +1,267 @@
+{
+  "source": "rune:8466",
+  "controls": [
+    {
+      "id": "stacks",
+      "combat": true,
+      "type": "number",
+      "label": "Stacks (seconds in combat with a champion)",
+      "default": 0,
+      "max": {
+        "data": "MaxStacks"
+      }
+    }
+  ],
+  "effects": [
+    {
+      "name": "Titanborn",
+      "mode": "amplify",
+      "stat": [
+        "armor",
+        "mr"
+      ],
+      "value": {
+        "mul": [
+          {
+            "data": "ResistPerc"
+          },
+          {
+            "var": "stacks"
+          }
+        ]
+      },
+      "note": "Total resists including base stats (✔ A57, Darius level 1)",
+      "basis": "tooltip"
+    }
+  ],
+  "notModeled": [
+    "hitbox changes and size modifiers outside Titanborn"
+  ],
+  "procs": [
+    {
+      "name": "Titanborn (stacking)",
+      "on": "damage",
+      "when": [
+        {
+          "atLeast": [
+            0,
+            {
+              "var": "combatTime"
+            }
+          ]
+        }
+      ],
+      "cooldown": 3600,
+      "do": [
+        {
+          "script": "perSecond",
+          "counter": "seconds",
+          "max": {
+            "data": "MaxStacks"
+          },
+          "control": "stacks",
+          "label": "Titanborn"
+        }
+      ],
+      "note": "a stack every second of champion combat (tooltip), from the first damage",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Titanborn",
+      "on": "hit",
+      "when": [
+        {
+          "repeat": false
+        },
+        {
+          "stacksAtLeast": [
+            "stacks",
+            {
+              "data": "MaxStacks"
+            }
+          ]
+        }
+      ],
+      "cooldown": {
+        "data": "SlowCD"
+      },
+      "do": [
+        {
+          "cc": "slow",
+          "duration": {
+            "data": "MoveSpeedDuration"
+          }
+        },
+        {
+          "damage": {
+            "calc": "TotalDamage"
+          },
+          "damageType": "adaptive"
+        }
+      ],
+      "note": "On-hit at full stacks, adaptive damage and slow, 7 s cooldown (✔ A62 tooltip). Partial and repeated on-hits were not measured.",
+      "basis": "tooltip; data"
+    }
+  ],
+  "values": [
+    {
+      "label": "armor",
+      "range": [
+        {
+          "mul": [
+            {
+              "data": "ResistPerc"
+            },
+            {
+              "div": [
+                {
+                  "stat": "armor"
+                },
+                {
+                  "add": [
+                    1,
+                    {
+                      "mul": [
+                        {
+                          "data": "ResistPerc"
+                        },
+                        {
+                          "var": "stacks"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "mul": [
+            {
+              "data": "ResistPerc"
+            },
+            {
+              "data": "MaxStacks"
+            },
+            {
+              "div": [
+                {
+                  "stat": "armor"
+                },
+                {
+                  "add": [
+                    1,
+                    {
+                      "mul": [
+                        {
+                          "data": "ResistPerc"
+                        },
+                        {
+                          "var": "stacks"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "unit": "armor",
+      "note": "1–7 stacks"
+    },
+    {
+      "label": "MR",
+      "range": [
+        {
+          "mul": [
+            {
+              "data": "ResistPerc"
+            },
+            {
+              "div": [
+                {
+                  "stat": "mr"
+                },
+                {
+                  "add": [
+                    1,
+                    {
+                      "mul": [
+                        {
+                          "data": "ResistPerc"
+                        },
+                        {
+                          "var": "stacks"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "mul": [
+            {
+              "data": "ResistPerc"
+            },
+            {
+              "data": "MaxStacks"
+            },
+            {
+              "div": [
+                {
+                  "stat": "mr"
+                },
+                {
+                  "add": [
+                    1,
+                    {
+                      "mul": [
+                        {
+                          "data": "ResistPerc"
+                        },
+                        {
+                          "var": "stacks"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "unit": "MR",
+      "note": "1–7 stacks"
+    },
+    {
+      "label": "Titanborn",
+      "value": {
+        "calc": "TotalDamage"
+      },
+      "unit": "adaptive",
+      "note": "at max stacks"
+    },
+    {
+      "label": "slow",
+      "value": {
+        "mul": [{"calc": "MoveSpeedMod"}, {"add": [1, {"data": "SizeIncrease"}]}]
+      },
+      "note": "at full stacks with Titanborn's own size increase (A62)",
+      "unit": "%"
+    },
+    {
+      "label": "cooldown",
+      "value": {
+        "data": "SlowCD"
+      },
+      "unit": "s"
+    }
+  ]
+}

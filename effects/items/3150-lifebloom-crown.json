@@ -1,0 +1,116 @@
+{
+  "source": "item:3150",
+  "controls": [
+    {
+      "id": "above",
+      "type": "toggle",
+      "label": "Boundless Vitality: above 70% HP",
+      "default": true
+    }
+  ],
+  "effects": [
+    {
+      "name": "Boundless Vitality",
+      "mode": "flat",
+      "stat": "ap",
+      "value": {
+        "mul": [
+          {
+            "calc": "MaxHPAP"
+          },
+          {
+            "var": "above"
+          },
+          {
+            "floor": {
+              "min": [
+                1,
+                {
+                  "div": [
+                    {
+                      "add": [
+                        1,
+                        {
+                          "mul": [
+                            -1,
+                            {
+                              "var": "hpMissing"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "data": "HealthThreshold"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "basis": "tooltip",
+      "note": "10 AP, +5 a level from 9 to 15 (40); off when the checkbox is off or the fight's own HP drops to 70% or less (survivability)"
+    }
+  ],
+  "procs": [
+    {
+      "name": "The Spring Court",
+      "on": "overheal",
+      "when": [
+        {
+          "or": [
+            [{"healKind": "omnivamp"}],
+            [{"healKind": "lifeSteal"}],
+            [{"healKind": "drain"}]
+          ]
+        }
+      ],
+      "do": [
+        {
+          "shield": {
+            "var": "overheal"
+          },
+          "cap": {
+            "mul": [
+              {
+                "calc": "FaerieCount"
+              },
+              {
+                "data": "OverhealPerFaerie"
+              }
+            ]
+          },
+          "label": "Spring Faeries"
+        }
+      ],
+      "basis": "tooltip and PBE A75 (life steal and omnivamp)",
+      "note": "Excess life steal, omnivamp and explicit drains share a cap of 100 per faerie. The shield has no timer (PBE A75)."
+    }
+  ],
+  "values": [
+    {
+      "label": "Spring Faeries",
+      "value": {
+        "calc": "FaerieCount"
+      },
+      "unit": "faeries"
+    },
+    {
+      "label": "Spring Faeries: max shield",
+      "value": {
+        "mul": [
+          {
+            "calc": "FaerieCount"
+          },
+          {
+            "data": "OverhealPerFaerie"
+          }
+        ]
+      },
+      "unit": "shield",
+      "note": "from excess life steal, omnivamp and drain healing. No time limit"
+    }
+  ]
+}

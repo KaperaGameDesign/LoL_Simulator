@@ -1,0 +1,733 @@
+{
+ "alias": "Illaoi",
+ "name": "Illaoi",
+ "stats": {
+  "hp": {
+   "base": 656,
+   "perLevel": 115
+  },
+  "hpRegen": {
+   "base": 1.9,
+   "perLevel": 0.16
+  },
+  "ad": {
+   "base": 65,
+   "perLevel": 5
+  },
+  "armor": {
+   "base": 35,
+   "perLevel": 5
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 350,
+   "perLevel": 50,
+   "regen": 1.5,
+   "regenPerLevel": 0.15
+  },
+  "moveSpeed": 350,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 2.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.375,
+   "mAttackTotalTime": 1.75,
+   "mAttackProbability": 1
+  },
+  "extra": [
+   {
+    "mAttackName": "IllaoiBasicAttack2"
+   },
+   {
+    "mAttackName": "IllaoiBasicAttack3"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackName": "IllaoiCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "IllaoiBasicAttack": {
+   "script": "IllaoiBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [125, 125, 125, 125, 125, 125, 125],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 12,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234
+  },
+  "IllaoiCritAttack": {
+   "script": "IllaoiCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 12,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Crit"
+  },
+  "IllaoiBasicAttackTurret": {
+   "script": "IllaoiBasicAttackTurret",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [125, 125, 125, 125, 125, 125, 125],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 12,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "attack_tower"
+  },
+  "IllaoiBasicAttack3": {
+   "script": "IllaoiBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 12,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Attack3"
+  },
+  "IllaoiBasicAttack2": {
+   "script": "IllaoiBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [100, 100, 100, 100, 100, 100, 100],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.32465,
+   "castFrame": 12,
+   "missileSpeed": 467,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 4234,
+   "mAnimationName": "Attack2"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "IllaoiQ",
+   "ability": "IllaoiQAbility",
+   "spells": {
+    "IllaoiQ": {
+     "script": "IllaoiQ",
+     "name": "Tentacle Smash",
+     "cooldown": [11, 10, 9, 8, 7, 6, 6],
+     "cost": [0, 40, 45, 50, 55, 60, 65],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {
+      "TentacleDamageAmp": [0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35],
+      "TotalADRatio": [1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1],
+      "APRatio": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "TentacleLength": [800, 800, 800, 800, 800, 800, 800],
+      "TentacleWidth": [200, 200, 200, 200, 200, 200, 200]
+     },
+     "calculations": {
+      "TentacleDamageTotal": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mDataValue": "TentacleDamageAmp",
+          "__type": "NamedDataValueCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mStartValue": 9,
+         "mEndValue": 160,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "TotalADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mCoefficient": 0.03,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "DamageIncreaseTooltip": {
+       "mMultiplier": {
+        "mDataValue": "TentacleDamageAmp",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mStartValue": 9,
+         "mEndValue": 162,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "TotalADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_IllaoiQ_Tooltip",
+      "nameKey": "Spell_IllaoiQ_Name",
+      "costKey": null,
+      "levelUp": ["TentacleDamageAmp", "Cooldown", "Cost"]
+     },
+     "mCastTime": 0.75,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 14.52,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Target_Directional", "Trait_Melee_BigWindup", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell1"
+    }
+   }
+  },
+  "W": {
+   "root": "IllaoiW",
+   "ability": "IllaoiWAbility",
+   "spells": {
+    "IllaoiW": {
+     "script": "IllaoiW",
+     "name": "Harsh Lesson",
+     "cooldown": [4, 4, 4, 4, 4, 4, 4],
+     "cost": [0, 30, 30, 30, 30, 30, 30],
+     "castRange": [350, 350, 350, 350, 350, 350, 350],
+     "castRadius": [350, 350, 350, 350, 350, 350, 350],
+     "dataValues": {
+      "WMinDamage": [10, 20, 30, 40, 50, 60, 70],
+      "HealthPercentDamage": [2.5, 3, 3.5, 4, 4.5, 5, 5.5],
+      "HealthDamageADRatio": [0.035, 0.035, 0.035, 0.035, 0.035, 0.035, 0.035],
+      "CooldownDuringR": [2, 2, 2, 2, 2, 2, 2],
+      "MonsterDamageCap": [300, 300, 300, 300, 300, 300, 300],
+      "BuffDuration": [6, 6, 6, 6, 6, 6, 6],
+      "DashSpeedBonus": [600, 600, 600, 600, 600, 600, 600]
+     },
+     "calculations": {
+      "HealthPercentTotal": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "HealthPercentDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "HealthDamageADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "DashSpeed": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "DashSpeedBonus",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 7,
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [],
+      [2, 2, 2, 2, 2, 2, 2],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_IllaoiW_Tooltip",
+      "nameKey": "Spell_IllaoiW_Name",
+      "costKey": null,
+      "levelUp": ["HealthPercentDamage", "WMinDamage"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 19.139999,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_AttackReset", "Trait_DamageAbility", "Trait_Strike", "PositiveEffect_EmpowerAttack", "PositiveEffect_MoveBlock"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Idle1"
+    },
+    "IllaoiWAttack": {
+     "script": "IllaoiWAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [125, 125, 125, 125, 125, 125, 125],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4234,
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "E": {
+   "root": "IllaoiE",
+   "ability": "IllaoiEAbility",
+   "spells": {
+    "IllaoiE": {
+     "script": "IllaoiE",
+     "name": "Test of Spirit",
+     "cooldown": [16, 16, 15, 14, 13, 12, 11],
+     "cost": [0, 35, 40, 45, 50, 55, 60],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamageTransferPercent": [0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5],
+      "VesselDuration": [4, 4, 4, 4, 4, 4, 4],
+      "SpiritDuration": [7, 7, 7, 7, 7, 7, 7],
+      "SlowDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "SlowAmount": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      "EchoTADScalar": [0.0008, 0.0008, 0.0008, 0.0008, 0.0008, 0.0008, 0.0008],
+      "GraceBeforeDormantAfterELand": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "Density": [700, 700, 700, 700, 700, 700, 700],
+      "SpiritLeashRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500]
+     },
+     "calculations": {
+      "TimeBetweenVesselTentacleSlams": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 4,
+         "mBreakpoints": [
+          {
+           "mLevel": 7,
+           "mAdditionalBonusAtThisLevel": -0.5,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mAdditionalBonusAtThisLevel": -0.5,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      },
+      "EchoPercent": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamageTransferPercent",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "EchoTADScalar",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "{87aff6dd}": {
+       "mSimpleTooltipCalculationDisplay": 1,
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 5,
+         "mBreakpoints": [
+          {
+           "mLevel": 7,
+           "mAdditionalBonusAtThisLevel": -1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mAdditionalBonusAtThisLevel": -1,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_IllaoiE_Tooltip",
+      "nameKey": "Spell_IllaoiE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamageTransferPercent", "Cooldown", "Cost"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 1.98,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 50,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6158,
+     "mSpellTags": ["Trait_DamageAbility"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3_a"
+    },
+    "IllaoiEMis": {
+     "script": "IllaoiEMis",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [950, 950, 950, 950, 950, 950, 950],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 1,
+     "missileSpeed": 1900,
+     "mCastType": 3,
+     "mLineWidth": 50,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1900,
+      "travelTime": null,
+      "width": 50
+     }
+    },
+    "IllaoiESpiritMissile": {
+     "script": "IllaoiESpiritMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 1,
+     "missileSpeed": 1700,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7374,
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 0.75,
+      "width": null
+     }
+    },
+    "IllaoiEVessel": {
+     "script": "IllaoiEVessel",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "IllaoiR",
+   "ability": "IllaoiRAbility",
+   "spells": {
+    "IllaoiR": {
+     "script": "IllaoiR",
+     "name": "Leap of Faith",
+     "cooldown": [120, 120, 95, 70, 70, 70, 70],
+     "cost": [0, 100, 100, 100, 0, 0, 0],
+     "castRange": [450, 450, 450, 450, 450, 450, 450],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [50, 150, 250, 350, 450, 550, 650],
+      "BuffRadius": [500, 500, 500, 500, 500, 500, 500],
+      "Duration": [8, 8, 8, 8, 8, 8, 8]
+     },
+     "calculations": {
+      "DamageCalc": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_IllaoiR_Tooltip",
+      "nameKey": "Spell_IllaoiR_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "mCastTime": 0.5,
+     "spellCastTime": 0.375,
+     "spellTotalTime": 1,
+     "castFrame": 14.04,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility", "Trait_Ranged_Zone", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "AreaClamped"
+     },
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "P": {
+   "root": "IllaoiPassive",
+   "ability": "IllaoiPassiveAbility",
+   "spells": {
+    "IllaoiPassive": {
+     "script": "IllaoiPassive",
+     "name": "Prophet of an Elder God",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {
+      "MissingHPPercentHeal": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05],
+      "TentacleDisabledLifetime": [30, 30, 30, 30, 30, 30, 30],
+      "SpawnRadius": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+      "SpawnDensity": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+      "PassiveTentacleLength": [925, 925, 925, 925, 925, 925, 925],
+      "PassiveTentacleWidth": [200, 200, 200, 200, 200, 200, 200]
+     },
+     "calculations": {
+      "SpawnCD": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 18,
+         "mEndValue": 7,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_IllaoiPassive_Tooltip",
+      "nameKey": "Spell_IllaoiPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "IllaoiTentacleSlow": {
+     "script": "IllaoiTentacleSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "IllaoiTentacleHealCooldown": {
+     "script": "IllaoiTentacleHealCooldown",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "IllaoiTentacleHeal": {
+     "script": "IllaoiTentacleHeal",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398600,
+ "id": 420,
+ "roles": ["fighter", "tank"]
+}

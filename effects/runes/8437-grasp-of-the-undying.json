@@ -1,0 +1,160 @@
+{
+  "source": "rune:8437",
+  "controls": [
+    {
+      "id": "stacks",
+      "type": "number",
+      "label": "Stacks (procs so far)",
+      "default": 0
+    }
+  ],
+  "effects": [
+    {
+      "name": "Grasp of the Undying: HP",
+      "mode": "flat",
+      "stat": "hp",
+      "value": {
+        "mul": [
+          {
+            "var": "stacks"
+          },
+          {
+            "ranged": [
+              {
+                "data": "MaxHealthPerProc"
+              },
+              {
+                "data": "RangedHealthPerProc"
+              }
+            ]
+          }
+        ]
+      },
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Grasp of the Undying (charging)",
+      "on": "damage",
+      "when": [
+        {
+          "atLeast": [
+            0,
+            {
+              "var": "combatTime"
+            }
+          ]
+        }
+      ],
+      "cooldown": 3600,
+      "do": [
+        {
+          "script": "perSecond",
+          "counter": "charge",
+          "max": {
+            "data": "TriggerTime"
+          },
+          "label": "Grasp of the Undying"
+        }
+      ],
+      "note": "the first damage starts it: a charge every second up to 4 (✔ Practice Tool)",
+      "basis": "Practice Tool"
+    },
+    {
+      "name": "Grasp of the Undying",
+      "on": "hit",
+      "when": [
+        {
+          "stacksAtLeast": [
+            "charge",
+            {
+              "data": "TriggerTime"
+            }
+          ]
+        }
+      ],
+      "do": [
+        {
+          "damage": {
+            "calc": "DamageCalc"
+          },
+          "damageType": "magic"
+        },
+        {
+          "heal": {
+            "calc": "HealCalc"
+          }
+        },
+        {
+          "addToControl": "stacks",
+          "value": 1
+        },
+        {
+          "clear": "charge"
+        },
+        {
+          "script": "perSecond",
+          "counter": "charge",
+          "max": {
+            "data": "TriggerTime"
+          },
+          "label": "Grasp of the Undying"
+        }
+      ],
+      "note": "the next attack hit (when it lands) uses the 4 charges and the count starts again: the same as a 4 s cooldown from the proc in a continuous fight (✔ Practice Tool); Rageblade's extra on-hit can use it up when it lands first (✔ Practice Tool); ranged: 40% damage, heal and HP (in the formulas)",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Grasp of the Undying",
+      "value": {
+        "calc": "DamageCalc"
+      },
+      "unit": "magic"
+    },
+    {
+      "label": "heal",
+      "value": {
+        "calc": "HealCalc"
+      },
+      "unit": "heal"
+    },
+    {
+      "label": "HP per stack",
+      "value": {
+        "ranged": [
+          {
+            "data": "MaxHealthPerProc"
+          },
+          {
+            "data": "RangedHealthPerProc"
+          }
+        ]
+      },
+      "unit": "HP"
+    },
+    {
+      "label": "HP from stacks",
+      "value": {
+        "mul": [
+          {
+            "var": "stacks"
+          },
+          {
+            "ranged": [
+              {
+                "data": "MaxHealthPerProc"
+              },
+              {
+                "data": "RangedHealthPerProc"
+              }
+            ]
+          }
+        ]
+      },
+      "unit": "HP"
+    }
+  ]
+}

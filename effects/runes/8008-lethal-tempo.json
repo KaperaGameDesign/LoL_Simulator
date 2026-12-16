@@ -1,0 +1,83 @@
+{
+  "source": "rune:8008",
+  "controls": [
+    {
+      "id": "stacks",
+      "combat": true,
+      "type": "number",
+      "label": "Lethal Tempo stacks",
+      "default": 0,
+      "max": {
+        "data": "MaxStacks"
+      }
+    }
+  ],
+  "effects": [
+    {
+      "name": "Lethal Tempo",
+      "mode": "flat",
+      "stat": "attackSpeed",
+      "value": {
+        "mul": [
+          {
+            "calc": "ASPerStack"
+          },
+          {
+            "var": "stacks"
+          }
+        ]
+      },
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Lethal Tempo (stack)",
+      "on": "attack",
+      "do": [
+        {
+          "stacks": "stacks",
+          "add": 1,
+          "max": {
+            "data": "MaxStacks"
+          },
+          "duration": {
+            "data": "Duration"
+          },
+          "control": "stacks",
+          "timeline": "stack",
+          "label": "Lethal Tempo"
+        }
+      ],
+      "basis": "tooltip"
+    },
+    {
+      "name": "Lethal Tempo",
+      "on": "hit",
+      "when": [
+        {
+          "repeat": false
+        },
+        {
+          "stacksAtLeast": [
+            "stacks",
+            {
+              "data": "MaxStacks"
+            }
+          ]
+        }
+      ],
+      "do": [
+        {
+          "damage": {
+            "calc": "NoteDamage"
+          },
+          "damageType": "adaptive",
+          "onHit": true
+        }
+      ],
+      "note": "on-attack damage applied when the attack hits; the attack that reaches max stacks already deals it (✔ Practice Tool)",
+      "basis": "tooltip"
+    }
+  ]
+}

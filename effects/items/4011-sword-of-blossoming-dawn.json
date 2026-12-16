@@ -1,0 +1,13 @@
+{
+  "source": "item:4011",
+  "effects": [
+    {
+      "name": "AS from heal and shield power",
+      "mode": "convert",
+      "stat": "attackSpeed",
+      "value": {"mul": [{"data": "ASPerHS"}, {"stat": "healShieldPower", "part": "bonus"}]},
+      "basis": "tooltip"
+    }
+  ],
+  "notModeled": ["healing"]
+}

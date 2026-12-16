@@ -1,0 +1,818 @@
+{
+ "alias": "Yorick",
+ "name": "Yorick",
+ "stats": {
+  "hp": {
+   "base": 650,
+   "perLevel": 119
+  },
+  "hpRegen": {
+   "base": 1.6,
+   "perLevel": 0.16
+  },
+  "ad": {
+   "base": 62,
+   "perLevel": 5.1
+  },
+  "armor": {
+   "base": 36,
+   "perLevel": 4.5
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 300,
+   "perLevel": 60,
+   "regen": 1.5,
+   "regenPerLevel": 0.15
+  },
+  "moveSpeed": 340,
+  "attackRange": 175,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0.625,
+   "perLevelPercent": 2
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.33,
+   "mAttackTotalTime": 1.6,
+   "mAttackProbability": 1
+  },
+  "extra": [],
+  "crit": [
+   {
+    "mAttackName": "YorickCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "YorickBasicAttack": {
+   "script": "YorickBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 10,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  },
+  "YorickBasicAttack2": {
+   "script": "YorickBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 10,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  },
+  "YorickCritAttack": {
+   "script": "YorickCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [20, 20, 20, 20, 20, 20, 20],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 10,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "YorickQ",
+   "ability": "YorickQAbility",
+   "spells": {
+    "YorickQ": {
+     "script": "YorickQ",
+     "name": "Last Rites",
+     "cooldown": [6, 6, 5.5, 5, 4.5, 4, 3.5],
+     "cost": [0, 20, 20, 20, 20, 20, 20],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "CherryGhoulPassiveSpawnRate": [8, 8, 8, 8, 8, 8, 8],
+      "BaseDamage": [10, 30, 50, 70, 90, 110, 130],
+      "MissingHealthRatio": [5, 6, 7, 8, 9, 10, 11],
+      "BuffDuration": [5, 5, 5, 5, 5, 5, 5],
+      "HealReduction": [50, 50, 50, 50, 50, 50, 50],
+      "BonusDamageAD": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "QHeal": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 10,
+         "mInitialBonusPerLevel": 2,
+         "mBreakpoints": [
+          {
+           "mLevel": 7,
+           "mBonusPerLevelAtAndAfter": 3,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mBonusPerLevelAtAndAfter": 5,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BonusDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "BonusDamageAD",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_YorickQ_Tooltip",
+      "nameKey": "Spell_YorickQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "MissingHealthRatio", "Cooldown"]
+     },
+     "castFrame": 18,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_AttackReset", "Trait_DamageAbility", "Trait_ActiveHeal", "Trait_Strike", "Trait_SignatureSpell"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": ""
+    },
+    "YorickQ2": {
+     "script": "YorickQ2",
+     "name": "Awakening",
+     "cooldown": [5, 5, 5, 5, 5, 5, 5],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_YorickQ2_Tooltip",
+      "nameKey": "Spell_YorickQ2_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": []
+     },
+     "castFrame": 10,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 3072,
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": ""
+    },
+    "YorickQAttack": {
+     "script": "YorickQAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [300, 300, 300, 300, 300, 300, 300],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.33335,
+     "castFrame": 10,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 6826,
+     "mAnimationName": "Spell1"
+    },
+    "YorickQBuff": {
+     "script": "YorickQBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "YorickW",
+   "ability": "YorickWAbility",
+   "spells": {
+    "YorickW": {
+     "script": "YorickW",
+     "name": "Dark Procession",
+     "cooldown": [22, 20, 18, 16, 14, 12, 12],
+     "cost": [0, 70, 70, 70, 70, 70, 70],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [225, 225, 225, 225, 225, 225, 225],
+     "dataValues": {
+      "CircleDuration": [4, 4, 4, 4, 4, 4, 4],
+      "GhoulNumber": [18, 18, 18, 18, 18, 18, 18],
+      "Delay": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "HPBonus": [0, 0, 0, 1, 1, 2, 2],
+      "WallHealthTooltip": [2, 2, 2, 3, 3, 4, 4]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_YorickW_Tooltip",
+      "nameKey": "Spell_YorickW_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "WallHealthTooltip"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mSpellTags": ["Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "E": {
+   "root": "YorickE",
+   "ability": "YorickEAbility",
+   "spells": {
+    "YorickE": {
+     "script": "YorickE",
+     "name": "Mourning Mist",
+     "cooldown": [13, 12, 11, 10, 9, 8, 8],
+     "cost": [0, 50, 55, 60, 65, 70, 75],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [],
+     "dataValues": {
+      "SlowAmount": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "SlowDuration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "MarkDuration": [4, 4, 4, 4, 4, 4, 4],
+      "MarkRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+      "HealthDamage": [5.5, 6, 6.5, 7, 7.5, 8, 8.5],
+      "HealthAPRatio": [0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03],
+      "MinimumMinionDamage": [35, 70, 105, 140, 175, 210, 245],
+      "MonsterMaxDamage": [25, 50, 75, 100, 125, 150, 175],
+      "ArmorShred": [0.1, 0.13, 0.16, 0.19, 0.22, 0.25, 0.28],
+      "HasteAmount": [0.15, 0.18, 0.21, 0.24, 0.27, 0.3, 0.33]
+     },
+     "calculations": {
+      "Calc_MinimumDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MinimumMinionDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Calc_HealthDamage": {
+       "mMultiplier": {
+        "mNumber": 0.01,
+        "__type": "NumberCalculationPart"
+       },
+       "mFormulaParts": [
+        {
+         "mDataValue": "HealthDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "HealthAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "Calc_Slow": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mDataValue": "SlowAmount",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "Calc_MonsterCapDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "MonsterMaxDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_YorickE_Tooltip",
+      "nameKey": "Spell_YorickE_Name",
+      "costKey": null,
+      "levelUp": ["ArmorShred", "HasteAmount", "Cooldown", "Cost", "HealthDamage"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 10,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "YorickEMissile": {
+     "script": "YorickEMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [225, 225, 225, 225, 225, 225, 225],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 18,
+     "missileSpeed": 1800,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "mAffectsTypeFlags": 7183,
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1800,
+      "travelTime": null,
+      "width": 80
+     }
+    },
+    "YorickEMark": {
+     "script": "YorickEMark",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "YorickEFrenzy": {
+     "script": "YorickEFrenzy",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "YorickR",
+   "ability": "YorickRAbility",
+   "spells": {
+    "YorickR": {
+     "script": "YorickR",
+     "name": "Eulogy of the Isles",
+     "cooldown": [160, 160, 130, 100, 100, 100, 100],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [175, 175, 175, 175, 175, 175, 175],
+     "dataValues": {
+      "RGhoulNumbers": [1, 2, 3, 4, 5, 6, 7],
+      "RBigGhoulBonusAD": [25, 50, 75, 100, 125, 150, 175],
+      "RMarkDamagePercent": [1.5, 2, 2.5, 3, 3.5, 4, 4.5],
+      "RMarkMaxDamage": [30, 30, 30, 30, 30, 30, 30],
+      "RRadius": [700, 700, 700, 700, 700, 700, 700],
+      "RSummonDelay": [1, 1, 1, 1, 1, 1, 1],
+      "RControlTime": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+      "MinionDamageTakenModifier": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "MaidenHealthRatio": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "MaidenADRatio": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+     },
+     "calculations": {
+      "YorickBigGhoulHealth": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 1050,
+         "mBreakpoints": [
+          {
+           "mLevel": 7,
+           "mBonusPerLevelAtAndAfter": 100,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mBonusPerLevelAtAndAfter": 200,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mBonusPerLevelAtAndAfter": 250,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mDataValue": "MaidenHealthRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "YorickBigGhoulDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "RBigGhoulBonusAD",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "MaidenADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "YorickMaidenResists": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 30,
+         "mBreakpoints": [
+          {
+           "mLevel": 7,
+           "mBonusPerLevelAtAndAfter": 5,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_YorickR_Tooltip",
+      "nameKey": "Spell_YorickR_Name",
+      "costKey": null,
+      "levelUp": ["RBigGhoulBonusAD", "RMarkDamagePercent", "RGhoulNumbers", "Cooldown"]
+     },
+     "castFrame": 15,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mSpellTags": ["Trait_Ultimate", "Trait_DamageAbility"],
+     "mTargetingTypeData": {
+      "__type": "AreaClamped"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "YorickR2": {
+     "script": "YorickR2",
+     "name": null,
+     "cooldown": [5, 5, 5, 5, 5, 5, 5],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 10,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 3072,
+     "mSpellTags": ["Trait_Ultimate"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": ""
+    }
+   }
+  },
+  "P": {
+   "root": "YorickPassive",
+   "ability": "YorickPassiveAbility",
+   "spells": {
+    "YorickPassive": {
+     "script": "YorickPassive",
+     "name": "Shepherd of Souls",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "YorickPassiveGhoulMax": [4, 4, 4, 4, 4, 4, 4],
+      "YorickGhoulDamageReductionVsTowers": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "YorickGhoulLeashRange": [1600, 1600, 1600, 1600, 1600, 1600, 1600],
+      "YorickGhoulSpawnDelay": [1, 1, 1, 1, 1, 1, 1],
+      "CherryGhoulHPMod": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      "GhoulADRatio": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+      "GraveDuration": [300, 300, 300, 300, 300, 300, 300],
+      "MinionMoveBonus": [40, 40, 40, 40, 40, 40, 40],
+      "MeleeAttackDamageModifier": [2, 2, 2, 2, 2, 2, 2],
+      "MinionDamageTakenMod": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "ProcDamageModifier": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "ARAMPassiveSpawnThreshold": [5, 5, 5, 5, 5, 5, 5],
+      "GhoulMonsterDamageMod": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "GhoulHealthRatio": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+      "MonsterDamageTakenMod": [1, 1, 1, 1, 1, 1, 1]
+     },
+     "calculations": {
+      "YorickPassiveGhoulHealth": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 100,
+         "mEndValue": 300,
+         "mScaleByStatProgressionMultiplier": true,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mDataValue": "GhoulHealthRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "YorickPassiveGhoulDamage": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 15,
+         "mEndValue": 100,
+         "mScaleByStatProgressionMultiplier": true,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "GhoulADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "YorickPassiveSpawnThreshold": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 8,
+         "mBreakpoints": [
+          {
+           "mLevel": 3,
+           "mAdditionalBonusAtThisLevel": -1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 5,
+           "mAdditionalBonusAtThisLevel": -1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 7,
+           "mAdditionalBonusAtThisLevel": -1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 9,
+           "mAdditionalBonusAtThisLevel": -1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": -1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mAdditionalBonusAtThisLevel": -1,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "AOEDamageModifier": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.66,
+         "mInitialBonusPerLevel": -0.02,
+         "mBreakpoints": [
+          {
+           "mLevel": 15,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "BonusAttackSpeed": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 0.08,
+         "mEndValue": 0.8,
+         "mScaleByStatProgressionMultiplier": true,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_YorickPassive_Tooltip",
+      "nameKey": "Spell_YorickPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "YorickPassiveAICFH": {
+     "script": "YorickPassiveAICFH",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "YorickPassiveAICombat": {
+     "script": "YorickPassiveAICombat",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "YorickPassiveDeathCounter": {
+     "script": "YorickPassiveDeathCounter",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "YorickPassiveDeathReady": {
+     "script": "YorickPassiveDeathReady",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 83,
+ "roles": ["fighter", "tank"]
+}

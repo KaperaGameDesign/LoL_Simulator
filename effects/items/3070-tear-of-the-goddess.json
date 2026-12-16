@@ -1,0 +1,23 @@
+{
+  "source": "item:3070",
+  "controls": [
+    {
+      "id": "charged",
+      "type": "number",
+      "label": "Charged mana",
+      "default": 0,
+      "max": {"data": "MaxMana"},
+      "step": {"data": "ManaPerCharge"}
+    }
+  ],
+  "effects": [
+    {
+      "name": "Manaflow: charged mana",
+      "mode": "flat",
+      "stat": "mana",
+      "value": {"var": "charged"},
+      "basis": "tooltip"
+    }
+  ],
+  "notModeled": ["the charge stays when Tear builds into Archangel's, Manamune or Winter's Approach (set it on that item)"]
+}

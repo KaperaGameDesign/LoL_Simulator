@@ -1,0 +1,1051 @@
+{
+ "alias": "Jhin",
+ "name": "Jhin",
+ "stats": {
+  "hp": {
+   "base": 655,
+   "perLevel": 107
+  },
+  "hpRegen": {
+   "base": 0.75,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 61,
+   "perLevel": 4.4
+  },
+  "armor": {
+   "base": 24,
+   "perLevel": 4.7
+  },
+  "mr": {
+   "base": 33,
+   "perLevel": 1.1
+  },
+  "resource": {
+   "type": 0,
+   "base": 300,
+   "perLevel": 50,
+   "regen": 1.2,
+   "regenPerLevel": 0.16
+  },
+  "moveSpeed": 330,
+  "attackRange": 550,
+  "attackSpeed": {
+   "base": 0.625,
+   "ratio": 0,
+   "perLevelPercent": 0
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.25,
+   "mAttackTotalTime": 1.6,
+   "mAttackProbability": 1
+  },
+  "extra": [
+   {
+    "mAttackName": "JhinBasicAttack2"
+   },
+   {
+    "mAttackName": "JhinBasicAttack3"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackName": "JhinCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "JhinBasicAttack3": {
+   "script": "JhinBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.485,
+   "castFrame": 7,
+   "missileSpeed": 2600,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack3",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2600,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "JhinBasicAttack2": {
+   "script": "JhinBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.485,
+   "castFrame": 7,
+   "missileSpeed": 2600,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2600,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "JhinBasicAttack": {
+   "script": "JhinBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.485,
+   "castFrame": 7,
+   "missileSpeed": 2600,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2600,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "JhinCritAttack": {
+   "script": "JhinCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [600, 600, 600, 600, 600, 600, 600],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.485,
+   "castFrame": 7,
+   "missileSpeed": 3000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 3000,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "JhinQ",
+   "ability": "JhinQAbility",
+   "spells": {
+    "JhinQ": {
+     "script": "JhinQ",
+     "name": "Dancing Grenade",
+     "cooldown": [7.5, 7, 6.5, 6, 5.5, 5, 5],
+     "cost": [0, 40, 45, 50, 55, 60, 65],
+     "castRange": [550, 550, 550, 550, 550, 550, 550],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "BaseDamage": [19, 44, 69, 94, 119, 144, 169],
+      "ADRatio": [0.365, 0.44, 0.515, 0.59, 0.665, 0.74, 0.815],
+      "PercentAmpOnKill": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "NumberOfBounces": [3, 3, 3, 3, 3, 3, 3],
+      "BounceRange": [450, 450, 450, 450, 450, 450, 450]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.6,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TooltipMaxTargetsHit": {
+       "mFormulaParts": [
+        {
+         "mSubparts": [
+          {
+           "mNumber": 1,
+           "__type": "NumberCalculationPart"
+          },
+          {
+           "mNumber": 3,
+           "__type": "NumberCalculationPart"
+          }
+         ],
+         "__type": "SumOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_JhinQ_Tooltip",
+      "nameKey": "Spell_JhinQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "ADRatio", "Cooldown", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7,
+     "missileSpeed": 1800,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_AoE"],
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1800,
+      "travelTime": null,
+      "width": 80
+     }
+    },
+    "JhinQMisBounce": {
+     "script": "JhinQMisBounce",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 600,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6794,
+     "missile": {
+      "type": "AcceleratingMovement",
+      "speed": null,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "JhinW",
+   "ability": "JhinWAbility",
+   "spells": {
+    "JhinW": {
+     "script": "JhinW",
+     "name": "Deadly Flourish",
+     "cooldown": [12, 12, 12, 12, 12, 12, 12],
+     "cost": [0, 50, 55, 60, 65, 70, 75],
+     "castRange": [10000, 10000, 10000, 10000, 10000, 10000, 10000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {
+      "BaseDamage": [35, 70, 105, 140, 175, 210, 245],
+      "RootDuration": [1, 1.25, 1.5, 1.75, 2, 2.25, 2.5],
+      "MinionMod": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "SpottingDuration": [4, 4, 4, 4, 4, 4, 4]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 0.5,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_JhinW_Tooltip",
+      "nameKey": "Spell_JhinW_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "RootDuration", "Cost"]
+     },
+     "mCastTime": 0.75,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 20,
+     "missileSpeed": 10000,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mLineWidth": 40,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 13327,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_Ranged_StopsFirstHit", "Trait_Low_Damage"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "E": {
+   "root": "JhinE",
+   "ability": "JhinEAbility",
+   "spells": {
+    "JhinE": {
+     "script": "JhinE",
+     "name": "Captive Audience",
+     "cooldown": [2, 2, 2, 2, 2, 2, 2],
+     "cost": [0, 30, 30, 30, 30, 30, 30],
+     "castRange": [750, 750, 750, 750, 750, 750, 750],
+     "castRadius": [135, 135, 135, 135, 135, 135, 135],
+     "dataValues": {
+      "AmmoRechargeRateBaseTooltip": [26.5, 24, 21.5, 19, 16.5, 14, 11.5],
+      "TrapSlowAmount": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "ReducedDamagePercent": [0.65, 0.65, 0.65, 0.65, 0.65, 0.65, 0.65],
+      "BaseDamage": [-40, 20, 80, 140, 200, 260, 320],
+      "TrapDuration": [3, 3, 3, 3, 3, 3, 3],
+      "TrapAoERadius": [260, 260, 260, 260, 260, 260, 260],
+      "TrapTriggerRadius": [160, 160, 160, 160, 160, 160, 160],
+      "TrapDetonationTime": [2, 2, 2, 2, 2, 2, 2],
+      "TrapRevealDuration": [4, 4, 4, 4, 4, 4, 4],
+      "TrapArmTime": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75]
+     },
+     "calculations": {
+      "TotalDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 1.2,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mCoefficient": 1,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "AmmoRechargeRateTooltip": {
+       "mFormulaParts": [
+        {
+         "mSubparts": [
+          {
+           "mDataValue": "AmmoRechargeRateBaseTooltip",
+           "__type": "NamedDataValueCalculationPart"
+          },
+          {
+           "mPart1": {
+            "mStat": 10,
+            "mCoefficient": 1,
+            "__type": "StatByCoefficientCalculationPart"
+           },
+           "mPart2": {
+            "mDataValue": "AmmoRechargeRateBaseTooltip",
+            "__type": "NamedDataValueCalculationPart"
+           },
+           "__type": "ProductOfSubPartsCalculationPart"
+          }
+         ],
+         "__type": "SumOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_JhinE_Tooltip",
+      "nameKey": "Spell_JhinE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "AmmoRechargeTime"]
+     },
+     "mCastTime": 0.25,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 19.5,
+     "missileSpeed": 1000,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mAmmoRechargeTime": [28, 24, 21.5, 19, 16.5, 14, 13],
+     "mMaxAmmo": [2, 2, 2, 2, 2, 2, 2],
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6794,
+     "mSpellTags": ["Trait_Trap", "Trait_DamageAbility", "Trait_Ammo", "Trait_Target_Area", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "JhinEPassive": {
+     "script": "JhinEPassive",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "JhinESpottedApplicator": {
+     "script": "JhinESpottedApplicator",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "JhinESpottedDebuff": {
+     "script": "JhinESpottedDebuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "JhinETrap": {
+     "script": "JhinETrap",
+     "name": null,
+     "cooldown": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+     "cost": [],
+     "castRange": [2000, 2000, 2000, 2000, 2000, 2000, 2000],
+     "castRadius": [135, 135, 135, 135, 135, 135, 135],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [0, 40, 80, 120, 0, 0, 40],
+      [80, 80, 80, 80, 0, 0, 0],
+      [],
+      [2, 2, 2, 2, 2, 2, 2],
+      [3, 3, 3, 3, 0, 0, 0],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 19.5,
+     "missileSpeed": 1600,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "mAmmoRechargeTime": [35, 31, 27, 23, 0, 0, 0],
+     "mMaxAmmo": [3, 3, 3, 3, 3, 3, 3],
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": 120
+     }
+    },
+    "JhinETrapSlow": {
+     "script": "JhinETrapSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "JhinR",
+   "ability": "JhinRAbility",
+   "spells": {
+    "JhinR": {
+     "script": "JhinR",
+     "name": "Curtain Call",
+     "cooldown": [120, 120, 105, 90, 0, 0, 0],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [550, 550, 550, 550, 550, 550, 550],
+     "dataValues": {
+      "Damage": [0, 64, 128, 192, 256, 320, 384],
+      "FourthShotMultiplier": [2, 2, 2, 2, 2, 2, 2],
+      "SlowPercent": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+      "SlowDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "PercentMissingAmp": [3, 3, 3, 3, 3, 3, 3],
+      "MInimumDelayBetweenShots": [1, 1, 1, 1, 1, 1, 1],
+      "ADRatio": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25]
+     },
+     "calculations": {
+      "DamageCalc": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxIncreaseCalc": {
+       "mMultiplier": {
+        "mSubparts": [
+         {
+          "mNumber": 1,
+          "__type": "NumberCalculationPart"
+         },
+         {
+          "mDataValue": "PercentMissingAmp",
+          "__type": "NamedDataValueCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mModifiedGameCalculation": "DamageCalc",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_JhinR_Tooltip",
+      "nameKey": "Spell_JhinR_Name",
+      "costKey": null,
+      "levelUp": ["Damage", "Cooldown"]
+     },
+     "mCastTime": 1,
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 5.17,
+     "missileSpeed": 828.5,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 22538,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ChannelSpell", "Trait_DamageAbility", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Cone"
+     },
+     "mAnimationName": "Spell4"
+    },
+    "JhinRShotMis": {
+     "script": "JhinRShotMis",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [3500, 3500, 3500, 3500, 3500, 3500, 3500],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [30, 90, 150, 245, 315, 440, 565],
+      [2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.53,
+     "missileSpeed": 10000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 5000,
+      "travelTime": null,
+      "width": 80
+     }
+    },
+    "JhinRShotMis4": {
+     "script": "JhinRShotMis4",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [3500, 3500, 3500, 3500, 3500, 3500, 3500],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [30, 90, 150, 245, 315, 440, 565],
+      [2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.53,
+     "missileSpeed": 10000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell2",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 5000,
+      "travelTime": null,
+      "width": 80
+     }
+    },
+    "JhinRSight": {
+     "script": "JhinRSight",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "JhinRSlow": {
+     "script": "JhinRSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "JhinRShot": {
+     "script": "JhinRShot",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 1.98,
+     "missileSpeed": 1200,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 80,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 20490,
+     "mSpellTags": ["Trait_ChannelSpell", "Trait_Ultimate", "Trait_FreeRecast"],
+     "mDoesntBreakChannels": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell2"
+    }
+   }
+  },
+  "P": {
+   "root": "JhinPassive",
+   "ability": "JhinPassiveAbility",
+   "spells": {
+    "JhinPassive": {
+     "script": "JhinPassive",
+     "name": "Whisper",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "MaxAmmo": [4, 4, 4, 4, 4, 4, 4],
+      "ReloadTime": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+      "HasteDuration": [2, 2, 2, 2, 2, 2, 2],
+      "OutOfCombatTimeBeforeReload": [8, 8, 8, 8, 8, 8, 8],
+      "FourthShotDamageMult": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "CritReductionPercent": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "BaseAttackSpeed": [0.625, 0.625, 0.625, 0.625, 0.625, 0.625, 0.625],
+      "PercentAttackSpeedPerLevel": [0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03],
+      "CritMoveSpeedPercentASRatio": [0.44, 0.44, 0.44, 0.44, 0.44, 0.44, 0.44]
+     },
+     "calculations": {
+      "FourthShotExecutePercent": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.15,
+         "mBreakpoints": [
+          {
+           "mLevel": 6,
+           "mAdditionalBonusAtThisLevel": 0.05,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mAdditionalBonusAtThisLevel": 0.05,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "TotalADPercent": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.04,
+         "mInitialBonusPerLevel": 0.01,
+         "mBreakpoints": [
+          {
+           "mLevel": 10,
+           "mBonusPerLevelAtAndAfter": 0.02,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 12,
+           "mBonusPerLevelAtAndAfter": 0.04,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        },
+        {
+         "mStat": 8,
+         "mCoefficient": 0.35,
+         "__type": "StatByCoefficientCalculationPart"
+        },
+        {
+         "mStat": 4,
+         "mStatFormula": 2,
+         "mCoefficient": 0.3,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "CritMoveSpeedPercent": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mNumber": 0.14,
+         "__type": "NumberCalculationPart"
+        },
+        {
+         "mStat": 4,
+         "mStatFormula": 2,
+         "mDataValue": "CritMoveSpeedPercentASRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_JhinPassive_Tooltip",
+      "nameKey": "Spell_JhinPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "JhinPassiveAttack": {
+     "script": "JhinPassiveAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [600, 600, 600, 600, 600, 600, 600],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.485,
+     "castFrame": 7,
+     "missileSpeed": 3000,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 5327,
+     "mDoesntBreakChannels": true,
+     "mAnimationName": "Attack4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 3000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "JhinPassiveAttackBuff": {
+     "script": "JhinPassiveAttackBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "JhinPassiveHaste": {
+     "script": "JhinPassiveHaste",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "JhinPassiveInCombat": {
+     "script": "JhinPassiveInCombat",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "JhinPassiveReload": {
+     "script": "JhinPassiveReload",
+     "name": null,
+     "cooldown": [4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5],
+     "cost": [],
+     "castRange": [20, 20, 20, 20, 20, 20, 20],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [80, 80, 80, 80, 80, 80, 80],
+      [170, 180, 190, 200, 210, 220, 230],
+      [15, 17, 19, 21, 23, 25, 27],
+      [300, 300, 300, 300, 300, 300, 300],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.43935,
+     "spellTotalTime": 1.15,
+     "castFrame": 10.29,
+     "mChannelDuration": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+     "missileSpeed": 828.5,
+     "mCantCancelWhileWindingUp": true,
+     "mCantCancelWhileChanneling": true,
+     "castConeDistance": 0,
+     "mAffectsTypeFlags": 6154,
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Run"
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 202,
+ "roles": ["marksman", "mage"]
+}

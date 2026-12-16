@@ -1,0 +1,13 @@
+{
+  "source": "rune:8233",
+  "controls": [{"id": "above70", "type": "toggle", "label": "HP above 70%", "default": true}],
+  "effects": [
+    {
+      "name": "Absolute Focus",
+      "mode": "adaptive",
+      "value": {"calc": "AdaptiveForceCalc"},
+      "when": "above70",
+      "basis": "tooltip"
+    }
+  ]
+}

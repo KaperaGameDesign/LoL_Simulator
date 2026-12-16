@@ -1,0 +1,43 @@
+{
+  "source": "item:3155",
+  "procs": [
+    {
+      "name": "Lifeline",
+      "on": "beforeHurt",
+      "when": [
+        {
+          "damageType": "magic"
+        },
+        {
+          "hpBelow": {
+            "data": "LowHealthThreshold"
+          }
+        }
+      ],
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "cooldownKey": "lifeline",
+      "do": [
+        {
+          "shield": {
+            "ranged": [
+              {
+                "calc": "MeleeItemCalcValue"
+              },
+              {
+                "calc": "RangedItemCalcValue"
+              }
+            ]
+          },
+          "duration": {
+            "data": "ShieldLifetime"
+          },
+          "against": "magic"
+        }
+      ],
+      "basis": "tooltip",
+      "note": "Unique Lifeline: one cooldown for all Lifeline items; the shield can absorb the damage that would take HP below 30% (A66)"
+    }
+  ]
+}

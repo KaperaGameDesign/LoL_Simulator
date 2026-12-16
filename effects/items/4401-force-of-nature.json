@@ -1,0 +1,43 @@
+{
+  "source": "item:4401",
+  "controls": [
+    {"id": "steadfast", "combat": true, "type": "number", "label": "Steadfast stacks", "default": 0, "max": {"data": "MaxStacks"}}
+  ],
+  "effects": [
+    {
+      "name": "Steadfast: magic resist",
+      "mode": "flat",
+      "stat": "mr",
+      "value": {"data": "BonusMagicResist"},
+      "when": {"atLeast": [{"var": "steadfast"}, {"data": "MaxStacks"}]},
+      "basis": "tooltip"
+    },
+    {
+      "name": "Steadfast: move speed",
+      "mode": "flat",
+      "stat": "moveSpeedPercent",
+      "value": {"data": "MoveSpeed"},
+      "when": {"atLeast": [{"var": "steadfast"}, {"data": "MaxStacks"}]},
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Steadfast",
+      "on": "hurt",
+      "when": [{"damageType": "magic"}],
+      "cooldown": {"data": "StackRefreshTimer"},
+      "do": [
+        {"stacks": "steadfast", "add": 1, "max": {"data": "MaxStacks"}, "duration": {"data": "BuffDuration"}, "control": "steadfast", "timeline": "stack", "label": "Steadfast"}
+      ],
+      "note": "a stack for magic damage taken from champions, at most one a second from the same source (📖 wiki), lasting 7 s; at 8 stacks +70 MR and +6% move speed, nothing before (📖 wiki); only the survivability fight takes damage; being immobilized gives 2 stacks (not modeled: no CC on the champion)",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {"label": "Steadfast magic resist", "value": {"data": "BonusMagicResist"}, "unit": "MR", "note": "at 8 stacks"},
+    {"label": "Steadfast move speed", "value": {"data": "MoveSpeed"}, "unit": "%", "note": "at 8 stacks"},
+    {"label": "Steadfast move speed", "value": {"div": [{"mul": [{"data": "MoveSpeed"}, {"stat": "moveSpeed"}]}, {"add": [1, {"stat": "moveSpeedPercent"}]}]}, "unit": "MS", "note": "flat, before the soft cap"},
+    {"label": "item move speed", "value": {"div": [{"mul": [0.04, {"stat": "moveSpeed"}]}, {"add": [1, {"stat": "moveSpeedPercent"}]}]}, "unit": "MS", "note": "4%, flat, before the soft cap"}
+  ]
+}

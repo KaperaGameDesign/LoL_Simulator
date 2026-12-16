@@ -1,0 +1,13 @@
+{
+  "source": "item:3089",
+  "effects": [
+    {
+      "name": "Magical Opus",
+      "mode": "amplify",
+      "stat": "ap",
+      "value": {"data": "APAmp"},
+      "note": "❓ whether multiple AP amplifiers (Rabadon's, Blackfire) add or multiply; assumed: add",
+      "basis": "tooltip; test S1 (also amplifies AP converted from mana)"
+    }
+  ]
+}

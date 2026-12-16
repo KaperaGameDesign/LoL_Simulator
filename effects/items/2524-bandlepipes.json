@@ -1,0 +1,100 @@
+{
+  "source": "item:2524",
+  "controls": [
+    {
+      "id": "fanfare",
+      "combat": true,
+      "type": "toggle",
+      "label": "Fanfare",
+      "default": false
+    }
+  ],
+  "effects": [
+    {
+      "name": "Fanfare: move speed",
+      "mode": "flat",
+      "stat": "moveSpeedFlat",
+      "value": {
+        "data": "MoveSpeed"
+      },
+      "when": "fanfare",
+      "basis": "tooltip"
+    },
+    {
+      "name": "Fanfare: attack speed",
+      "mode": "flat",
+      "stat": "attackSpeed",
+      "value": {
+        "calc": "AuraAttackSpeed"
+      },
+      "when": "fanfare",
+      "note": "for you and nearby allies (allies not modelled)",
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Fanfare",
+      "on": "cc",
+      "when": [
+        {
+          "or": [
+            [
+              {
+                "cc": "slow"
+              }
+            ],
+            [
+              {
+                "cc": "immobilize"
+              }
+            ]
+          ]
+        }
+      ],
+      "do": [
+        {
+          "stacks": "fanfareTime",
+          "add": 1,
+          "max": 1,
+          "duration": {
+            "calc": "BuffDuration"
+          },
+          "control": "fanfare",
+          "timeline": "buff",
+          "label": "Fanfare"
+        }
+      ],
+      "note": "slowing or immobilizing a champion: 20 move speed, and 30% (melee) / 20% (ranged) attack speed for you and nearby allies, 8 s / 4 s (📖 wiki)",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Fanfare attack speed",
+      "value": {
+        "calc": "AuraAttackSpeed"
+      },
+      "unit": "%",
+      "note": "you and nearby allies"
+    },
+    {
+      "label": "Fanfare move speed",
+      "value": {
+        "data": "MoveSpeed"
+      },
+      "unit": "MS"
+    },
+    {
+      "label": "Fanfare duration",
+      "value": {
+        "calc": "BuffDuration"
+      },
+      "unit": "s",
+      "note": "after slowing or immobilizing a champion"
+    }
+  ],
+  "notModeled": [
+    "attack speed for allies"
+  ]
+}

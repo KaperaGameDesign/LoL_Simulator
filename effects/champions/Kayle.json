@@ -1,0 +1,41 @@
+{
+  "source": "champion:Kayle",
+  "spell": "P",
+  "controls": [
+    {"id": "zeal", "label": "Zeal stacks", "type": "number", "combat": true, "default": 0, "max": {"data": "EnrageMaxStacks"}}
+  ],
+  "effects": [
+    {
+      "name": "Zealous: attack speed",
+      "mode": "flat",
+      "stat": "attackSpeed",
+      "value": {"mul": [{"data": "EnrageASPerStack"}, 0.01, {"var": "zeal"}]},
+      "basis": "PBE Kayle P, wiki"
+    },
+    {
+      "name": "Transcendent: permanent Zeal",
+      "mode": "flat",
+      "stat": "attackSpeed",
+      "value": {"mul": [{"data": "EnrageASPerStack"}, 0.01, {"add": [{"data": "EnrageMaxStacks"}, {"mul": [{"var": "zeal"}, -1]}]}]},
+      "when": {"atLeast": [{"var": "level"}, {"data": "LevelForPassiveRank3"}]},
+      "basis": "PBE Kayle P, wiki"
+    },
+    {
+      "name": "Arisen: attack range",
+      "mode": "flat",
+      "stat": "attackRange",
+      "value": {"add": [{"data": "UpgradedAttackRange"}, -175]},
+      "when": {"atLeast": [{"var": "level"}, {"data": "LevelForPassiveRank1"}]},
+      "basis": "PBE Kayle P, wiki"
+    },
+    {
+      "name": "Transcendent: attack range",
+      "mode": "flat",
+      "stat": "attackRange",
+      "value": {"add": [{"data": "FinalAttackRange"}, {"mul": [{"data": "UpgradedAttackRange"}, -1]}]},
+      "when": {"atLeast": [{"var": "level"}, {"data": "LevelForPassiveRank3"}]},
+      "basis": "PBE Kayle P, wiki"
+    }
+  ],
+  "notModeled": ["Exalted movement speed"]
+}

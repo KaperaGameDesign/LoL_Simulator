@@ -1,0 +1,171 @@
+{
+  "source": "item:6665",
+  "controls": [
+    {
+      "id": "voidborn",
+      "combat": true,
+      "type": "number",
+      "label": "Voidborn Resilience stacks",
+      "default": 0,
+      "max": {
+        "data": "MaxStacks"
+      }
+    }
+  ],
+  "effects": [
+    {
+      "name": "Voidborn Resilience",
+      "mode": "amplifyBonus",
+      "stat": [
+        "armor",
+        "mr"
+      ],
+      "value": {
+        "mul": [
+          {
+            "data": "BonusResistPercentage"
+          },
+          {
+            "floor": {
+              "div": [
+                {
+                  "var": "voidborn"
+                },
+                {
+                  "data": "MaxStacks"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "basis": "tooltip; 📖 wiki",
+      "note": "at 5 stacks; adds to Ornn's Living Forge, multiplies with Mountainous Vigor (📖 wiki, neither in the engine)"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Voidborn Resilience",
+      "on": "start",
+      "do": [
+        {
+          "stacks": "stacks",
+          "add": 1,
+          "max": {
+            "data": "MaxStacks"
+          },
+          "duration": 3600,
+          "delay": 1,
+          "hits": {
+            "data": "MaxStacks"
+          },
+          "interval": 1,
+          "control": "voidborn",
+          "timeline": "stack",
+          "label": "Voidborn Resilience"
+        }
+      ],
+      "basis": "📖 wiki",
+      "note": "a stack each second of champion combat from the fight's start, kept to its end",
+      "mark": "none"
+    }
+  ],
+  "values": [
+    {
+      "label": "bonus armor and MR",
+      "value": {
+        "data": "BonusResistPercentage"
+      },
+      "unit": "%",
+      "note": "after 5 s of champion combat, to the end of combat"
+    },
+    {
+      "label": "armor",
+      "value": {
+        "div": [
+          {
+            "mul": [
+              {
+                "data": "BonusResistPercentage"
+              },
+              {
+                "stat": "armor",
+                "part": "bonus"
+              }
+            ]
+          },
+          {
+            "add": [
+              1,
+              {
+                "mul": [
+                  {
+                    "data": "BonusResistPercentage"
+                  },
+                  {
+                    "floor": {
+                      "div": [
+                        {
+                          "var": "voidborn"
+                        },
+                        {
+                          "data": "MaxStacks"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "unit": "armor",
+      "note": "at 5 stacks (30% of your bonus armor without it)"
+    },
+    {
+      "label": "MR",
+      "value": {
+        "div": [
+          {
+            "mul": [
+              {
+                "data": "BonusResistPercentage"
+              },
+              {
+                "stat": "mr",
+                "part": "bonus"
+              }
+            ]
+          },
+          {
+            "add": [
+              1,
+              {
+                "mul": [
+                  {
+                    "data": "BonusResistPercentage"
+                  },
+                  {
+                    "floor": {
+                      "div": [
+                        {
+                          "var": "voidborn"
+                        },
+                        {
+                          "data": "MaxStacks"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "unit": "MR",
+      "note": "at 5 stacks"
+    }
+  ]
+}

@@ -1,0 +1,387 @@
+{
+  "source": "rune:8992",
+  "procs": [
+    {
+      "name": "Deathfire Touch (DoT)",
+      "on": "damage",
+      "when": [
+        {
+          "damageClass": "ability"
+        },
+        {
+          "tag": "Periodic"
+        }
+      ],
+      "do": [
+        {
+          "dot": "deathfire",
+          "perSecond": {
+            "mul": [
+              {
+                "calc": "DamageCalc"
+              },
+              {
+                "add": [
+                  1,
+                  {
+                    "mul": [
+                      {
+                        "data": "DamageMultiplier"
+                      },
+                      {
+                        "min": [
+                          1,
+                          {
+                            "floor": {
+                              "div": [
+                                {
+                                  "var": "dotElapsed"
+                                },
+                                {
+                                  "data": "TimeToAmp"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "duration": {
+            "data": "DotDuration"
+          },
+          "tick": {
+            "div": [
+              1,
+              {
+                "data": "TicksPerSecond"
+              }
+            ]
+          },
+          "damageType": "magic",
+          "strongAfter": {
+            "data": "TimeToAmp"
+          }
+        }
+      ],
+      "basis": "tooltip"
+    },
+    {
+      "name": "Deathfire Touch (area)",
+      "on": "damage",
+      "when": [
+        {
+          "damageClass": "ability"
+        },
+        {
+          "tag": "AOE"
+        },
+        {
+          "notTag": "Periodic"
+        }
+      ],
+      "do": [
+        {
+          "dot": "deathfire",
+          "perSecond": {
+            "mul": [
+              {
+                "calc": "DamageCalc"
+              },
+              {
+                "add": [
+                  1,
+                  {
+                    "mul": [
+                      {
+                        "data": "DamageMultiplier"
+                      },
+                      {
+                        "min": [
+                          1,
+                          {
+                            "floor": {
+                              "div": [
+                                {
+                                  "var": "dotElapsed"
+                                },
+                                {
+                                  "data": "TimeToAmp"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "duration": {
+            "data": "AoEDuration"
+          },
+          "tick": {
+            "div": [
+              1,
+              {
+                "data": "TicksPerSecond"
+              }
+            ]
+          },
+          "damageType": "magic",
+          "strongAfter": {
+            "data": "TimeToAmp"
+          }
+        }
+      ],
+      "basis": "tooltip"
+    },
+    {
+      "name": "Deathfire Touch",
+      "on": "damage",
+      "when": [
+        {
+          "damageClass": "ability"
+        },
+        {
+          "notTag": "AOE"
+        },
+        {
+          "notTag": "Periodic"
+        }
+      ],
+      "do": [
+        {
+          "dot": "deathfire",
+          "perSecond": {
+            "mul": [
+              {
+                "calc": "DamageCalc"
+              },
+              {
+                "add": [
+                  1,
+                  {
+                    "mul": [
+                      {
+                        "data": "DamageMultiplier"
+                      },
+                      {
+                        "min": [
+                          1,
+                          {
+                            "floor": {
+                              "div": [
+                                {
+                                  "var": "dotElapsed"
+                                },
+                                {
+                                  "data": "TimeToAmp"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "duration": {
+            "data": "Duration"
+          },
+          "tick": {
+            "div": [
+              1,
+              {
+                "data": "TicksPerSecond"
+              }
+            ]
+          },
+          "damageType": "magic",
+          "strongAfter": {
+            "data": "TimeToAmp"
+          }
+        }
+      ],
+      "note": "+75% once the burn has lasted 3 s without a break; a new hit extends the burn (✔ DoT refresh)",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "tick",
+      "value": {
+        "div": [
+          {
+            "calc": "DamageCalc"
+          },
+          {
+            "data": "TicksPerSecond"
+          }
+        ]
+      },
+      "unit": "magic",
+      "note": "every 0.5 s"
+    },
+    {
+      "label": "tick after 3 s",
+      "value": {
+        "mul": [
+          {
+            "div": [
+              {
+                "calc": "DamageCalc"
+              },
+              {
+                "data": "TicksPerSecond"
+              }
+            ]
+          },
+          {
+            "add": [
+              1,
+              {
+                "data": "DamageMultiplier"
+              }
+            ]
+          }
+        ]
+      },
+      "unit": "magic"
+    },
+    {
+      "label": "ability total",
+      "value": {
+        "mul": [
+          {
+            "div": [
+              {
+                "calc": "DamageCalc"
+              },
+              {
+                "data": "TicksPerSecond"
+              }
+            ]
+          },
+          {
+            "add": [
+              {
+                "mul": [
+                  {
+                    "data": "TimeToAmp"
+                  },
+                  {
+                    "data": "TicksPerSecond"
+                  }
+                ]
+              },
+              {
+                "mul": [
+                  {
+                    "mul": [
+                      {
+                        "add": [
+                          {
+                            "data": "Duration"
+                          },
+                          {
+                            "mul": [
+                              -1,
+                              {
+                                "data": "TimeToAmp"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "data": "TicksPerSecond"
+                      }
+                    ]
+                  },
+                  {
+                    "add": [
+                      1,
+                      {
+                        "data": "DamageMultiplier"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "unit": "magic",
+      "note": "4 s burn"
+    },
+    {
+      "label": "area total",
+      "value": {
+        "mul": [
+          {
+            "div": [
+              {
+                "calc": "DamageCalc"
+              },
+              {
+                "data": "TicksPerSecond"
+              }
+            ]
+          },
+          {
+            "mul": [
+              {
+                "data": "AoEDuration"
+              },
+              {
+                "data": "TicksPerSecond"
+              }
+            ]
+          }
+        ]
+      },
+      "unit": "magic",
+      "note": "2 s burn"
+    },
+    {
+      "label": "persistent / pet total",
+      "value": {
+        "mul": [
+          {
+            "div": [
+              {
+                "calc": "DamageCalc"
+              },
+              {
+                "data": "TicksPerSecond"
+              }
+            ]
+          },
+          {
+            "mul": [
+              {
+                "data": "DotDuration"
+              },
+              {
+                "data": "TicksPerSecond"
+              }
+            ]
+          }
+        ]
+      },
+      "unit": "magic",
+      "note": "1 s burn"
+    }
+  ]
+}

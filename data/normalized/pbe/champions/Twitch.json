@@ -1,0 +1,761 @@
+{
+ "alias": "Twitch",
+ "name": "Twitch",
+ "stats": {
+  "hp": {
+   "base": 630,
+   "perLevel": 98
+  },
+  "hpRegen": {
+   "base": 0.75,
+   "perLevel": 0.12
+  },
+  "ad": {
+   "base": 59,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 27,
+   "perLevel": 4
+  },
+  "mr": {
+   "base": 33,
+   "perLevel": 1.1
+  },
+  "resource": {
+   "type": 0,
+   "base": 300,
+   "perLevel": 40,
+   "regen": 1.45,
+   "regenPerLevel": 0.14
+  },
+  "moveSpeed": 330,
+  "attackRange": 550,
+  "attackSpeed": {
+   "base": 0.679,
+   "ratio": 0.679,
+   "perLevelPercent": 3
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.098084,
+   "mAttackProbability": 1
+  },
+  "extra": [
+   {
+    "mAttackName": "TwitchBasicAttack2"
+   },
+   {
+    "mAttackName": "TwitchBasicAttack3"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackName": "TwitchCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "TwitchCritAttack": {
+   "script": "TwitchCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 12.74,
+   "missileSpeed": 2500,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "mAnimationName": "Crit",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "TwitchBasicAttack": {
+   "script": "TwitchBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 12.74,
+   "missileSpeed": 2500,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "TwitchBasicAttack3": {
+   "script": "TwitchBasicAttack3",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 13.16,
+   "missileSpeed": 2500,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "mAnimationName": "Attack3",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "TwitchBasicAttack2": {
+   "script": "TwitchBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [550, 550, 550, 550, 550, 550, 550],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 13.16,
+   "missileSpeed": 2500,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 7375,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2500,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "TwitchHideInShadows",
+   "ability": "TwitchHideInShadowsAbility",
+   "spells": {
+    "TwitchHideInShadows": {
+     "script": "TwitchHideInShadows",
+     "name": "Ambush",
+     "cooldown": [16, 16, 16, 16, 16, 16, 16],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [20, 20, 20, 20, 20, 20, 20],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {
+      "AttackSpeedMod": [0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65],
+      "AttackSpeedDuration": [6, 6, 6, 6, 6, 6, 6],
+      "StealthDuration": [9, 10, 11, 12, 13, 14, 15],
+      "MaxFadeTime": [1, 1, 1, 1, 1, 1, 1],
+      "StealthDetectionRange": [500, 500, 500, 500, 500, 500, 500],
+      "MoveSpeedMod": [10, 10, 10, 10, 10, 10, 10],
+      "HiddenSpeed": [30, 30, 30, 30, 30, 30, 30],
+      "MoveBonusRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000]
+     },
+     "calculations": {},
+     "effectAmount": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [3, 3, 3, 3, 3, 3, 3],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_TwitchHideInShadows_Tooltip",
+      "nameKey": "Spell_TwitchHideInShadows_Name",
+      "costKey": null,
+      "levelUp": ["StealthDuration", "AttackSpeedMod"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 2.3666,
+     "castFrame": 0.145,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mSpellTags": ["Trait_AttackBuff_Duration", "Trait_Camouflage"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "TwitchHideInShadowsImproved": {
+     "script": "TwitchHideInShadowsImproved",
+     "name": null,
+     "cooldown": [16, 16, 16, 16, 16, 16, 16],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [20, 20, 20, 20, 20, 20, 20],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [20, 30, 40, 50, 60, 70, 80],
+      [5, 5, 5, 5, 5, 5, 5],
+      [25, 30, 35, 40, 45, 50, 55],
+      [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      [4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5],
+      [5, 5, 5, 5, 5, 5, 5],
+      [3, 3, 3, 3, 3, 3, 3],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 2.3666,
+     "castFrame": 0.145,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 9221,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell1"
+    }
+   }
+  },
+  "W": {
+   "root": "TwitchVenomCask",
+   "ability": "TwitchVenomCaskAbility",
+   "spells": {
+    "TwitchVenomCask": {
+     "script": "TwitchVenomCask",
+     "name": "Venom Cask",
+     "cooldown": [14, 13, 12, 11, 10, 9, 9],
+     "cost": [0, 70, 70, 70, 70, 70, 70],
+     "castRange": [950, 950, 950, 950, 950, 950, 950],
+     "castRadius": [275, 275, 275, 275, 275, 275, 275],
+     "dataValues": {
+      "BaseSlowAmount": [25, 30, 35, 40, 45, 50, 55],
+      "Duration": [3, 3, 3, 3, 3, 3, 3],
+      "AoERadius": [300, 300, 300, 300, 300, 300, 300],
+      "SlowAPRatio": [0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06]
+     },
+     "calculations": {
+      "TotalSlowAmount": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseSlowAmount",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "SlowAPRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TwitchVenomCask_Tooltip",
+      "nameKey": "Spell_TwitchVenomCask_Name",
+      "costKey": null,
+      "levelUp": ["BaseSlowAmount", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 8.5,
+     "missileSpeed": 1750,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mSpellTags": ["Trait_Target_Area", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "TwitchVenomCaskDebuff": {
+     "script": "TwitchVenomCaskDebuff",
+     "name": null,
+     "cooldown": [11, 11, 11, 11, 11, 11, 11],
+     "cost": [0, 50, 55, 60, 65, 70, 75],
+     "castRange": [950, 950, 950, 950, 950, 950, 950],
+     "castRadius": [250, 250, 250, 250, 250, 250, 250],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [20, 75, 130, 185, 240, 295, 350],
+      [10, 12, 14, 16, 18, 20, 22],
+      [5, 5, 5, 5, 5, 5, 5],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 8.5,
+     "missileSpeed": 1750,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1029,
+     "mTargetingTypeData": {
+      "__type": "Area"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "TwitchVenomCaskMissile": {
+     "script": "TwitchVenomCaskMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [1500, 1500, 1500, 1500, 1500, 1500, 1500],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [50, 80, 110, 140, 170, 200, 230],
+      [13, 12, 11, 10, 9, 8, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.975,
+     "missileSpeed": 1400,
+     "mCastType": 1,
+     "mLineWidth": 120,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23567,
+     "mAnimationName": "Spell3",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1400,
+      "travelTime": null,
+      "width": 120
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "TwitchExpunge",
+   "ability": "TwitchExpungeAbility",
+   "spells": {
+    "TwitchExpunge": {
+     "script": "TwitchExpunge",
+     "name": "Contaminate",
+     "cooldown": [13, 12, 11, 10, 9, 8, 8],
+     "cost": [0, 50, 60, 70, 80, 90, 100],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "dataValues": {
+      "BaseDamage": [10, 20, 30, 40, 50, 60, 70],
+      "BasePhysicalDamagePerStack": [10, 15, 20, 25, 30, 35, 40],
+      "bADRatioPerStack": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "APRatioPerStack": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "MaxStacks": [6, 6, 6, 6, 6, 6, 6]
+     },
+     "calculations": {
+      "PhysicalDamagePerStack": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BasePhysicalDamagePerStack",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "bADRatioPerStack",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MagicDamagePerStack": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "APRatioPerStack",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxPhysicalDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mPart1": {
+          "mDataValue": "MaxStacks",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mDataValue": "BasePhysicalDamagePerStack",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mSubpart": {
+          "mPart1": {
+           "mDataValue": "bADRatioPerStack",
+           "__type": "NamedDataValueCalculationPart"
+          },
+          "mPart2": {
+           "mDataValue": "MaxStacks",
+           "__type": "NamedDataValueCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MaxMagicDamage": {
+       "mMultiplier": {
+        "mDataValue": "MaxStacks",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "MagicDamagePerStack",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TwitchExpunge_Tooltip",
+      "nameKey": "Spell_TwitchExpunge_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "BasePhysicalDamagePerStack", "Cost"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 14.645,
+     "missileSpeed": 20,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6152,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "TwitchEParticle": {
+     "script": "TwitchEParticle",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [2500, 2500, 2500, 2500, 2500, 2500, 2500],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 1,
+     "missileSpeed": 3000,
+     "mCastType": 1,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 7375,
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 3000,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "R": {
+   "root": "TwitchFullAutomatic",
+   "ability": "TwitchFullAutomaticAbility",
+   "spells": {
+    "TwitchFullAutomatic": {
+     "script": "TwitchFullAutomatic",
+     "name": "Spray and Pray",
+     "cooldown": [90, 90, 90, 90, 90, 90, 90],
+     "cost": [0, 100, 100, 100, 0, 0, 0],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [20, 20, 20, 20, 20, 20, 20],
+     "dataValues": {
+      "BonusRange": [300, 300, 300, 300, 300, 300, 300],
+      "FallOffDamage": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "MinimumFallOffDamage": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "BonusAD": [15, 30, 45, 60, 75, 90, 105],
+      "Duration": [6, 6, 6, 6, 6, 6, 6],
+      "OvershootMult": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "OvershootMin": [250, 250, 250, 250, 250, 250, 250]
+     },
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TwitchFullAutomatic_Tooltip",
+      "nameKey": "Spell_TwitchFullAutomatic_Name",
+      "costKey": null,
+      "levelUp": ["BonusAD"]
+     },
+     "castFrame": 3.06,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_SylasSpecialAttackOverride", "Trait_MultiTargetAttack", "Trait_AttackBuff_Duration", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "TwitchUlt": {
+     "script": "TwitchUlt",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TwitchSprayAndPrayAttack": {
+     "script": "TwitchSprayAndPrayAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [5000, 5000, 5000, 5000, 5000, 5000, 5000],
+     "castRadius": [210, 210, 210, 210, 210, 210, 210],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.3889,
+     "spellTotalTime": 1.3334,
+     "castFrame": 7.5,
+     "missileSpeed": 4000,
+     "mCastType": 3,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23210,
+     "mSpellTags": ["Trait_MultiTargetAttack"],
+     "mAnimationName": "Spell4",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 5000,
+      "travelTime": null,
+      "width": 60
+     }
+    }
+   }
+  },
+  "P": {
+   "root": "TwitchDeadlyVenomMarker",
+   "ability": "TwitchDeadlyVenomMarkerAbility",
+   "spells": {
+    "TwitchDeadlyVenomMarker": {
+     "script": "TwitchDeadlyVenomMarker",
+     "name": "Deadly Venom",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "Duration": [6, 6, 6, 6, 6, 6, 6],
+      "MaxStacks": [6, 6, 6, 6, 6, 6, 6],
+      "APRatio": [0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03]
+     },
+     "calculations": {
+      "DamagePerSecond": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 1,
+         "mBreakpoints": [
+          {
+           "mLevel": 5,
+           "mAdditionalBonusAtThisLevel": 1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 9,
+           "mAdditionalBonusAtThisLevel": 1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mAdditionalBonusAtThisLevel": 1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 17,
+           "mAdditionalBonusAtThisLevel": 1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 21,
+           "mAdditionalBonusAtThisLevel": 1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 25,
+           "mAdditionalBonusAtThisLevel": 1,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 29,
+           "mAdditionalBonusAtThisLevel": 1,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "DamagePerSecondMax": {
+       "mMultiplier": {
+        "mDataValue": "MaxStacks",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "DamagePerSecond",
+       "__type": "GameCalculationModified"
+      },
+      "DamageMaxTotal": {
+       "mMultiplier": {
+        "mPart1": {
+         "mDataValue": "Duration",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        "mPart2": {
+         "mDataValue": "MaxStacks",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        "__type": "ProductOfSubPartsCalculationPart"
+       },
+       "mModifiedGameCalculation": "DamagePerSecond",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_TwitchDeadlyVenomMarker_Tooltip",
+      "nameKey": "Spell_TwitchDeadlyVenomMarker_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "TwitchDeadlyVenom": {
+     "script": "TwitchDeadlyVenom",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 29,
+ "roles": ["marksman", "assassin"]
+}

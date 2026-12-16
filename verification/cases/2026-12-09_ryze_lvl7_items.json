@@ -1,0 +1,202 @@
+{
+  "source": "PBE tooltip screenshots, sources/screenshots/2026-12-09_items_pbe/",
+  "date": "2026-12-09",
+  "patch": "PBE 27.1 (17.1.8460050)",
+  "champion": "Ryze",
+  "level": 7,
+  "notes": "Ryze without items. Shards assumed the same as for Katarina/Xerath (AH + 2x Health Scaling), which explains the +140 HP. Tooltip values are rounded by the game, hence tolerance 0.5.",
+  "championStats": [
+    {
+      "stat": "hp",
+      "expected": 1361,
+      "tolerance": 0.5,
+      "shown": "HUD 1361 (engine 1360.78)"
+    },
+    {
+      "stat": "mana",
+      "expected": 639,
+      "tolerance": 0.5
+    },
+    {
+      "stat": "ad",
+      "expected": 70,
+      "tolerance": 0.5
+    },
+    {
+      "stat": "armor",
+      "expected": 45,
+      "tolerance": 0.5
+    },
+    {
+      "stat": "mr",
+      "expected": 38,
+      "tolerance": 0.5
+    },
+    {
+      "stat": "attackSpeed",
+      "expected": 0.72,
+      "tolerance": 0.005
+    }
+  ],
+  "items": [
+    {
+      "id": 1054,
+      "calc": "TooltipRegenAmount",
+      "expected": 27,
+      "tolerance": 0.5,
+      "shown": "restore up to 27 Health"
+    },
+    {
+      "id": 3091,
+      "calc": "MinOnHitScaling",
+      "expected": 26,
+      "tolerance": 0.5,
+      "shown": "from 26 = (15 - 45)"
+    },
+    {
+      "id": 3091,
+      "calc": "MaxOnHitScaling",
+      "expected": 56,
+      "tolerance": 0.5,
+      "shown": "to 56 = (45 - 75)"
+    },
+    {
+      "id": 3153,
+      "calc": "RangedItemCalcValue",
+      "expected": 0.07,
+      "tolerance": 0.0001,
+      "shown": "7% enemy current Health"
+    },
+    {
+      "id": 9503,
+      "calc": "TotalDamage",
+      "expected": 50,
+      "tolerance": 0.5,
+      "shown": "50 = (50 - 200)"
+    },
+    {
+      "id": 9503,
+      "calc": "HealingRatio",
+      "expected": 0.2,
+      "tolerance": 0.0001,
+      "shown": "20% = (20% - 45%)"
+    },
+    {
+      "id": 3302,
+      "calc": "PenPerHit",
+      "expected": 0.1,
+      "tolerance": 0.001,
+      "shown": "10% Armor Penetration (ranged)"
+    },
+    {
+      "id": 6695,
+      "calc": "ShieldAmp",
+      "expected": 0.35,
+      "tolerance": 0.001,
+      "shown": "35% increased damage to shields (ranged)"
+    },
+    {
+      "id": 3040,
+      "calc": "ShieldValue",
+      "expected": 209,
+      "tolerance": 0.5,
+      "shown": "209 = (50 - 230 + 15% mana)"
+    },
+    {
+      "id": 3150,
+      "calc": "MaxHPAP",
+      "expected": 10,
+      "tolerance": 0.5,
+      "shown": "10 = (10 - 40)"
+    },
+    {
+      "id": 3150,
+      "calc": "FaerieCount",
+      "expected": 1,
+      "tolerance": 0,
+      "shown": "1 = (1 - 4)"
+    },
+    {
+      "id": 4629,
+      "calc": "MoveSpeedAmount",
+      "expected": 20,
+      "tolerance": 0,
+      "shown": "20 Move Speed"
+    },
+    {
+      "id": 3008,
+      "calc": "OmnivampOnTakedownTT",
+      "expected": 0.004,
+      "tolerance": 5e-05,
+      "shown": "0.4% Omnivamp (ranged)"
+    },
+    {
+      "id": 3168,
+      "calc": "OmnivampOnTakedownTT",
+      "expected": 0.004,
+      "tolerance": 5e-05,
+      "shown": "0.4% Omnivamp (ranged)"
+    }
+  ],
+  "levelCurves": [
+    {
+      "id": 9503,
+      "calc": "TotalDamage",
+      "level": 18,
+      "ranged": false,
+      "expected": 200,
+      "tolerance": 0.01,
+      "shown": "50 - 200"
+    },
+    {
+      "id": 9503,
+      "calc": "HealingRatio",
+      "level": 18,
+      "ranged": false,
+      "expected": 0.45,
+      "tolerance": 0.001,
+      "shown": "20% - 45%"
+    },
+    {
+      "id": 3150,
+      "calc": "MaxHPAP",
+      "level": 18,
+      "ranged": false,
+      "expected": 40,
+      "tolerance": 0.01,
+      "shown": "10 - 40"
+    },
+    {
+      "id": 3150,
+      "calc": "FaerieCount",
+      "level": 18,
+      "ranged": false,
+      "expected": 4,
+      "tolerance": 0,
+      "shown": "1 - 4"
+    },
+    {
+      "id": 3091,
+      "calc": "MaxOnHitScaling",
+      "level": 18,
+      "ranged": false,
+      "expected": 75,
+      "tolerance": 0.01,
+      "shown": "45 - 75"
+    },
+    {
+      "id": 3302,
+      "calc": "PenPerHit",
+      "level": 9,
+      "ranged": false,
+      "expected": 0.15,
+      "tolerance": 0.0001,
+      "shown": "Spideraxe: 15% (melee)"
+    }
+  ],
+  "shards": [
+    5007,
+    5001,
+    5001
+  ]
+}

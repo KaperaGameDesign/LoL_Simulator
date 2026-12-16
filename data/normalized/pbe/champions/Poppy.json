@@ -1,0 +1,836 @@
+{
+ "alias": "Poppy",
+ "name": "Poppy",
+ "stats": {
+  "hp": {
+   "base": 610,
+   "perLevel": 110
+  },
+  "hpRegen": {
+   "base": 1.8,
+   "perLevel": 0.16
+  },
+  "ad": {
+   "base": 56,
+   "perLevel": 4
+  },
+  "armor": {
+   "base": 35,
+   "perLevel": 5
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 0,
+   "base": 300,
+   "perLevel": 45,
+   "regen": 1.4,
+   "regenPerLevel": 0.14
+  },
+  "moveSpeed": 345,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.658,
+   "ratio": 0.625,
+   "perLevelPercent": 2.5
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.375,
+   "mAttackTotalTime": 1.6,
+   "mAttackProbability": 1
+  },
+  "extra": [],
+  "crit": [
+   {
+    "mAttackName": "PoppyCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "PoppyBasicAttack": {
+   "script": "PoppyBasicAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 15
+  },
+  "PoppyCritAttack": {
+   "script": "PoppyCritAttack",
+   "name": null,
+   "cooldown": [],
+   "cost": [],
+   "castRange": [],
+   "castRadius": [],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 15,
+   "mAnimationName": "crit"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "PoppyQ",
+   "ability": "PoppyQAbility",
+   "spells": {
+    "PoppyQ": {
+     "script": "PoppyQ",
+     "name": "Hammer Shock",
+     "cooldown": [9, 8, 7, 6, 5, 4, 3],
+     "cost": [0, 35, 40, 45, 50, 55, 60],
+     "castRange": [430, 430, 430, 430, 430, 430, 430],
+     "castRadius": [],
+     "dataValues": {
+      "HealthDamagePercent": [6.5, 7, 7.5, 8, 8.5, 9, 9.5],
+      "BaseDamageValue": [30, 30, 55, 80, 105, 130, 130],
+      "SlowDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "BaseMoveSpeedMod": [0.17, 0.2, 0.23, 0.26, 0.29, 0.32, 0.35],
+      "DelayBetweenTwoHits": [1, 1, 1, 1, 1, 1, 1],
+      "MaxHealthDamageToNonHeroes": [35, 70, 105, 140, 175, 210, 245]
+     },
+     "calculations": {
+      "BaseDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamageValue",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.75,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "MoveSpeedMod": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseMoveSpeedMod",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 12,
+         "mStatFormula": 2,
+         "mCoefficient": 8e-05,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_PoppyQ_Tooltip",
+      "nameKey": "Spell_PoppyQ_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamageValue", "HealthDamagePercent", "BaseMoveSpeedMod", "Cooldown", "Cost", "MaxHealthDamageToNonHeroes"]
+     },
+     "spellCastTime": 0.3325,
+     "spellTotalTime": 1.32,
+     "castFrame": 10,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_SignatureSpell", "Trait_Target_Directional", "Trait_Melee_SmallWindup", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": ""
+    },
+    "PoppyQSlow": {
+     "script": "PoppyQSlow",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "PoppyQSpell": {
+     "script": "PoppyQSpell",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [430, 430, 430, 430, 430, 430, 430],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.3325,
+     "spellTotalTime": 1.32,
+     "castFrame": 10,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "LocationClamped"
+     },
+     "mAnimationName": "Spell1"
+    }
+   }
+  },
+  "W": {
+   "root": "PoppyW",
+   "ability": "PoppyWAbility",
+   "spells": {
+    "PoppyW": {
+     "script": "PoppyW",
+     "name": "Steadfast Presence",
+     "cooldown": [22, 20, 18, 16, 14, 12, 12],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {
+      "GroundingDuration": [2, 2, 2, 2, 2, 2, 2],
+      "SlowAmount": [-0.25, -0.25, -0.25, -0.25, -0.25, -0.25, -0.25],
+      "PassiveResistPercent": [0.16, 0.16, 0.16, 0.16, 0.16, 0.16, 0.16],
+      "PassiveEmpoweredHealthPercent": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+      "Duration": [2, 2, 2, 2, 2, 2, 2],
+      "Haste": [40, 40, 40, 40, 40, 40, 40],
+      "KnockupDuration": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "DamageValue": [30, 70, 110, 150, 190, 230, 270]
+     },
+     "calculations": {
+      "BonusArmor": {
+       "mFormulaParts": [
+        {
+         "mStat": 1,
+         "mDataValue": "PassiveResistPercent",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "BonusMR": {
+       "mFormulaParts": [
+        {
+         "mStat": 6,
+         "mDataValue": "PassiveResistPercent",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "InterruptDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "DamageValue",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.7,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [2, 2, 2, 2, 2, 2, 2],
+      [40, 40, 40, 40, 40, 40, 40],
+      [10, 10, 10, 10, 10, 10, 10],
+      [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      [30, 70, 110, 150, 190, 230, 270],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_PoppyW_Tooltip",
+      "nameKey": "Spell_PoppyW_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "DamageValue"]
+     },
+     "castFrame": 10,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 13327,
+     "mSpellTags": ["Trait_ImmobilizingCCSpell", "Trait_AttackBuff_Duration", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": ""
+    },
+    "PoppyWBuff": {
+     "script": "PoppyWBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "PoppyWBuffSuper": {
+     "script": "PoppyWBuffSuper",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "PoppyWZone": {
+     "script": "PoppyWZone",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "PoppyE",
+   "ability": "PoppyEAbility",
+   "spells": {
+    "PoppyE": {
+     "script": "PoppyE",
+     "name": "Heroic Charge",
+     "cooldown": [15, 14, 13, 12, 11, 10, 10],
+     "cost": [0, 70, 70, 70, 70, 70, 70],
+     "castRange": [475, 475, 475, 475, 475, 475, 475],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamageValue": [0, 40, 60, 80, 100, 120, 140],
+      "WallDamage": [0, 40, 60, 80, 100, 120, 140],
+      "StunDuration": [1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1],
+      "DashSpeed": [1800, 1800, 1800, 1800, 1800, 1800, 1800],
+      "MaxEnemyPushbackDistance": [400, 400, 400, 400, 400, 400, 400]
+     },
+     "calculations": {
+      "TackleDamage": {
+       "tooltipOnly": true,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamageValue",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.6,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [
+      [0, 40, 60, 80, 100, 120, 140],
+      [0, 40, 60, 80, 100, 120, 140],
+      [1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1],
+      [1800, 1800, 1800, 1800, 1800, 1800, 1800],
+      [400, 400, 400, 400, 400, 400, 400],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": "Spell_PoppyE_Tooltip",
+      "nameKey": "Spell_PoppyE_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamageValue", "WallDamage", "StunDuration", "Cooldown"]
+     },
+     "castFrame": 10,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_KnockBack", "Trait_Low_Damage", "Trait_AoE"],
+     "mAnimationName": ""
+    }
+   }
+  },
+  "R": {
+   "root": "PoppyR",
+   "ability": "PoppyRAbility",
+   "spells": {
+    "PoppyR": {
+     "script": "PoppyR",
+     "name": "Keeper's Verdict",
+     "cooldown": [10, 140, 120, 100, 10, 10, 10],
+     "cost": [0, 100, 100, 100, 0, 0, 0],
+     "castRange": [500, 500, 500, 500, 500, 500, 500],
+     "castRadius": [],
+     "dataValues": {
+      "BaseDamage": [200, 200, 300, 400, 500, 600, 700],
+      "ChannelDistanceUpdateTick": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "ChannelMaxDuration": [4, 4, 4, 4, 4, 4, 4],
+      "MaxKnockbackDistance": [3400, 3400, 3400, 3400, 3400, 3400, 3400],
+      "KnockupDurationCharged": [2, 2, 2, 2, 2, 2, 2],
+      "KnockupDurationSnap": [1, 1, 1, 1, 1, 1, 1],
+      "DurationUntilFullyCharged": [1, 1, 1, 1, 1, 1, 1],
+      "SelfSlow": [15, 15, 15, 15, 15, 15, 15],
+      "CancelCDRefund": [30, 30, 30, 30, 30, 30, 30],
+      "SnapCastDamageRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+     },
+     "calculations": {
+      "Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 0.9,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "HalfDamage": {
+       "mMultiplier": {
+        "mDataValue": "SnapCastDamageRatio",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "Damage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_PoppyR_Tooltip",
+      "nameKey": "Spell_PoppyR_Name",
+      "costKey": null,
+      "levelUp": ["BaseDamage", "Cooldown"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "mChannelDuration": [1, 1, 1, 1, 1, 1, 1],
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 90,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_KnockBack", "Trait_ChannelSpell", "Trait_AoE"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": ""
+    },
+    "PoppyRKnockUp": {
+     "script": "PoppyRKnockUp",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "PoppyRMissile": {
+     "script": "PoppyRMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 10, 10, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [75, 150, 225, 300, 0, 0, 75],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 10,
+     "missileSpeed": 2000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2500,
+      "travelTime": null,
+      "width": 100
+     }
+    },
+    "PoppyRSpell": {
+     "script": "PoppyRSpell",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 10, 10, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [75, 150, 225, 300, 0, 0, 75],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.33,
+     "spellTotalTime": 0.6,
+     "castFrame": 10,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4_Charged"
+    },
+    "PoppyRSpellInstant": {
+     "script": "PoppyRSpellInstant",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 10, 10, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [75, 150, 225, 300, 0, 0, 75],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.33,
+     "spellTotalTime": 0.6,
+     "castFrame": 10,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4_Instant"
+    }
+   }
+  },
+  "P": {
+   "root": "PoppyPassive",
+   "ability": "PoppyPassiveAbility",
+   "spells": {
+    "PoppyPassive": {
+     "script": "PoppyPassive",
+     "name": "Iron Ambassador",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {
+      "BonusRange": [350, 350, 350, 350, 350, 350, 350],
+      "ShieldDuration": [3, 3, 3, 3, 3, 3, 3],
+      "ShieldPickUpTime": [4, 4, 4, 4, 4, 4, 4]
+     },
+     "calculations": {
+      "ActualCooldown": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 16,
+         "mBreakpoints": [
+          {
+           "mLevel": 7,
+           "mAdditionalBonusAtThisLevel": -4,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mAdditionalBonusAtThisLevel": -4,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 19,
+           "mAdditionalBonusAtThisLevel": -2,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TotalDamage": {
+       "mFormulaParts": [
+        {
+         "mStartValue": 20,
+         "mEndValue": 180,
+         "__type": "ByCharLevelInterpolationCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "ShieldValue": {
+       "mFormulaParts": [
+        {
+         "mStat": 12,
+         "mSubpart": {
+          "mStartValue": 0.11,
+          "mEndValue": 0.2,
+          "__type": "ByCharLevelInterpolationCalculationPart"
+         },
+         "__type": "StatBySubPartCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_PoppyPassive_Tooltip",
+      "nameKey": "Spell_PoppyPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "PoppyPassiveAttack": {
+     "script": "PoppyPassiveAttack",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [550, 550, 550, 550, 550, 550, 550],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 15,
+     "missileSpeed": 1600,
+     "mCastType": 1,
+     "mAffectsTypeFlags": 24575,
+     "mAnimationName": "Passive_Attack",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "PoppyPassiveBounce": {
+     "script": "PoppyPassiveBounce",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 7.935,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 1028,
+     "missile": {
+      "type": "FixedTimeMovement",
+      "speed": null,
+      "travelTime": 1,
+      "width": null
+     }
+    },
+    "PoppyPassiveBuff": {
+     "script": "PoppyPassiveBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "PoppyPassiveCooldown": {
+     "script": "PoppyPassiveCooldown",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "PoppyPassiveKillBounce": {
+     "script": "PoppyPassiveKillBounce",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 7.935,
+     "missileSpeed": 1600,
+     "mCastType": 1,
+     "mCantCancelWhileWindingUp": true,
+     "mAffectsTypeFlags": 7183,
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1600,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "PoppyPassiveShield": {
+     "script": "PoppyPassiveShield",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 8398088,
+ "id": 78,
+ "roles": ["tank", "fighter"]
+}

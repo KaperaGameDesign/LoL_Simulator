@@ -1,0 +1,14 @@
+{
+  "source": "champion:Briar",
+  "spell": "P",
+  "effects": [
+    {
+      "name": "Crimson Curse: healing received",
+      "mode": "convert",
+      "stat": "healingReceived",
+      "value": {"mul": [{"calc": "{b38f3487}"}, {"var": "hpMissing"}]},
+      "basis": "PBE passive calculation and A68 Second Wind observations"
+    }
+  ],
+  "notModeled": ["Briar's bleed, its healing and active abilities"]
+}

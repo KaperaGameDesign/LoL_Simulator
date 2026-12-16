@@ -1,0 +1,108 @@
+{
+  "source": "item:2503",
+  "controls": [
+    {
+      "id": "others",
+      "type": "number",
+      "label": "Other burning targets (champions, large monsters)",
+      "default": 0,
+      "uiDefault": 0
+    },
+    {
+      "id": "burning",
+      "combat": true,
+      "type": "number",
+      "label": "Burning target (the fight's target)",
+      "default": 0,
+      "max": 1
+    }
+  ],
+  "effects": [
+    {
+      "name": "AP per burning target",
+      "mode": "amplify",
+      "stat": "ap",
+      "value": {
+        "mul": [
+          {
+            "data": "APPerStack"
+          },
+          {
+            "add": [
+              {
+                "var": "burning"
+              },
+              {
+                "var": "others"
+              }
+            ]
+          }
+        ]
+      },
+      "note": "the fight's target while it burns plus the other burning targets set; adds up with Rabadon's and Infernal drakes into one multiplier: 1.3 + 0.04 per burning target (✔ Practice Tool 2026-12-11, verification/cases/2026-12-11_bft_rabadon_stacking.json; 📖 wiki: additive with Infernal Might)",
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Baleful Blaze",
+      "on": "damage",
+      "when": [
+        {
+          "damageClass": "ability"
+        }
+      ],
+      "takesProcScale": true,
+      "do": [
+        {
+          "dot": "blaze",
+          "perSecond": {
+            "calc": "BurnDamagePerSecondCalc"
+          },
+          "duration": {
+            "data": "BurnDuration"
+          },
+          "tick": {
+            "data": "TickFrequency"
+          },
+          "damageType": "magic"
+        },
+        {
+          "stacks": "burning",
+          "add": 1,
+          "max": 1,
+          "duration": {
+            "data": "BurnDuration"
+          },
+          "control": "burning"
+        }
+      ],
+      "note": "the fight's target (the other burning targets are a field); the AP bonus lasts as long as the burn; ability damage includes item actives and Unending Despair, also Aftershock and Zaz'Zak (both checked on Liandry's); Sunfire/Hollow Radiance burns, Titanborn and Titanic's empowered attack do not (✔ Practice Tool); Katarina R's knife triggers it at 25% (📖 wiki: a bug): takesProcScale",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Baleful Blaze",
+      "value": {
+        "mul": [
+          {
+            "calc": "BurnDamagePerSecondCalc"
+          },
+          {
+            "data": "BurnDuration"
+          }
+        ]
+      },
+      "unit": "magic",
+      "note": "over 3 s"
+    },
+    {
+      "label": "AP per burning target",
+      "value": {
+        "data": "APPerStack"
+      },
+      "unit": "%"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "source": "champion:Aurora",
+  "spell": "W",
+  "controls": [
+    {
+      "id": "realm",
+      "label": "Realm Hopper",
+      "type": "number",
+      "internal": true,
+      "combat": true,
+      "combatMax": false,
+      "default": 0,
+      "max": 1
+    }
+  ],
+  "effects": [
+    {
+      "name": "Realm Hopper",
+      "stat": "moveSpeedPercent",
+      "value": {
+        "var": "realm"
+      },
+      "basis": "PBE Aurora"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "source": "summoner:4",
+  "procs": [
+    {
+      "name": "Flash",
+      "on": "active",
+      "cooldown": {
+        "data": "Cooldown"
+      },
+      "do": [
+        {
+          "moved": "blink", "toward": 400, "chargesEnergized": true
+        }
+      ],
+      "basis": "tooltip",
+      "note": "Readies Sudden Impact and charges Energized (✔ M2). Assumes up to 400 units toward the target."
+    }
+  ]
+}

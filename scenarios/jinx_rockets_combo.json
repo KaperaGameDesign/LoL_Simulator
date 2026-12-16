@@ -1,0 +1,42 @@
+{
+  "name": "Jinx lvl 13: W, E, switch to rockets, 3 rockets on 2 targets, R (600 units away)",
+  "champion": "Jinx",
+  "level": 13,
+  "ranks": {
+    "Q": 5,
+    "W": 5,
+    "E": 1,
+    "R": 2
+  },
+  "items": [
+    3006,
+    3031,
+    3094,
+    3036
+  ],
+  "runes": [
+    8008,
+    9104,
+    8017,
+    5005,
+    5008,
+    5001
+  ],
+  "targets": [
+    {
+      "name": "carry",
+      "hp": 2200,
+      "armor": 90,
+      "mr": 55
+    },
+    {
+      "name": "support",
+      "hp": 2000,
+      "armor": 85,
+      "mr": 55
+    }
+  ],
+  "distance": 600,
+  "burst": "W E rockets R",
+  "marginal": true
+}

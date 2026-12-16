@@ -1,0 +1,30 @@
+{
+  "source": "champion:Xayah",
+  "spell": "P",
+  "controls": [
+    {
+      "id": "as",
+      "label": "Deadly Plumage",
+      "type": "number",
+      "internal": true,
+      "combat": true,
+      "combatMax": false,
+      "default": 0,
+      "max": 10
+    }
+  ],
+  "effects": [
+    {
+      "name": "Deadly Plumage: attack speed",
+      "mode": "flat",
+      "stat": "attackSpeed",
+      "value": {
+        "var": "as"
+      },
+      "basis": "PBE Xayah W, wiki"
+    }
+  ],
+  "notModeled": [
+    "Deadly Plumage movement speed"
+  ]
+}

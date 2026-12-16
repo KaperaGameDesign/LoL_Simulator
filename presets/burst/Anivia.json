@@ -1,0 +1,7 @@
+[
+  {
+    "name":"R Q AA E R",
+    "description":"Attack while Flash Frost travels, cast Frostbite on the Iced target, then toggle off.",
+    "timeline":[{"do":"R"},{"do":"Q"},{"do":"AA"},{"do":"E"},{"do":"R"}]
+  }
+]

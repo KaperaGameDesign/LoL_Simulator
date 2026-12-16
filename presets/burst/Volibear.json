@@ -1,0 +1,26 @@
+[
+  {
+    "name": "E R Q W AA W",
+    "description": "Sky Splitter first so it lands with the leap, Stormbringer, Thundering Smash, then two Frenzied Mauls.",
+    "timeline": [
+      {
+        "do": "E"
+      },
+      {
+        "do": "R"
+      },
+      {
+        "do": "Q"
+      },
+      {
+        "do": "W"
+      },
+      {
+        "do": "AA"
+      },
+      {
+        "do": "W"
+      }
+    ]
+  }
+]

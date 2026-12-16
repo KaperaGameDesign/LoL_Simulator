@@ -1,0 +1,33 @@
+{
+  "source": "item:3161",
+  "effects": [
+    {
+      "name": "Focused Will: basic ability haste",
+      "mode": "flat",
+      "stat": "basicHaste",
+      "value": {"data": "AHBase"},
+      "basis": "tooltip"
+    }
+  ],
+  "procs": [
+    {
+      "name": "Focused Will",
+      "on": "damage",
+      "when": [{"damageClass": "championAbility"}, {"slot": ["Q", "W", "E", "R"]}, {"oncePerCast": "focus"}],
+      "do": [
+        {"stacks": "focus", "add": 1, "max": {"data": "StackCount"}, "duration": {"data": "StackDuration"}}
+      ],
+      "note": "one stack per cast (CastIDLockout); the stack does not amplify the hit that grants it (📖 wiki); only champion abilities, not passives (✔ K5: Katarina's dagger gives no stack) nor item damage that counts as ability damage (✔ Practice Tool: Gunblade)",
+      "basis": "tooltip"
+    }
+  ],
+  "amps": [
+    {
+      "name": "Focused Will",
+      "value": {"mul": [{"data": "SpellDamageIncrease"}, {"var": "focus"}]},
+      "when": [{"damageClass": "championAbility"}],
+      "note": "amplifies ability and passive damage (tooltip; e.g. Katarina's dagger); full value for ranged champions too (✔ Practice Tool: 3% on Xerath; RangedMod in the PBE data is not used); does not amplify item damage (✔ Practice Tool: Gunblade)",
+      "basis": "tooltip; Practice Tool"
+    }
+  ]
+}

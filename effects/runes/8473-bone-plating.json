@@ -1,0 +1,24 @@
+{
+  "source": "rune:8473",
+  "procs": [
+    {
+      "name": "Bone Plating",
+      "on": "hurt",
+      "cooldown": {"data": "Cooldown"},
+      "do": [
+        {
+          "block": {"byLevel": [{"data": "BlockBase"}, {"data": "BlockMax"}]},
+          "count": {"data": "BlockCount"},
+          "duration": {"data": "BlockDuration"}
+        }
+      ],
+      "basis": "tooltip; wiki Notes: after resistances, true damage too, not the hit that triggers it",
+      "note": "Model convention (A69): each simulated AA or individual damage-stream tick is a separate hit for Bone Plating."
+    }
+  ],
+  "values": [
+    {"label": "damage blocked per hit", "value": {"byLevel": [{"data": "BlockBase"}, {"data": "BlockMax"}]}, "unit": "HP", "note": "30–60 by level, each of the next 3 hits within 1.5 s"},
+    {"label": "blocked in total", "value": {"mul": [{"byLevel": [{"data": "BlockBase"}, {"data": "BlockMax"}]}, {"data": "BlockCount"}]}, "unit": "HP"},
+    {"label": "cooldown", "value": {"data": "Cooldown"}, "unit": "s"}
+  ]
+}

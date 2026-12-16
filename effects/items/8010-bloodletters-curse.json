@@ -1,0 +1,33 @@
+{
+  "source": "item:8010",
+  "procs": [
+    {
+      "name": "Vile Decay",
+      "on": "damage",
+      "when": [
+        {"damageType": "magic"},
+        {"notTag": "BasicAttack"},
+        {"damageClass": "nonProc"},
+        {"notTag": "Item"}
+      ],
+      "cooldown": {"data": "InternalCD"}, "static": true,
+      "do": [
+        {
+          "stacks": "decay",
+          "add": 1,
+          "max": {"data": "MaxStacks"},
+          "duration": {"data": "DebuffDuration"},
+          "onTarget": true,
+          "reduce": {"mrPercent": {"data": "ShredPerStack"}},
+          "timeline": "stack",
+          "label": "Vile Decay"
+        }
+      ],
+      "note": "magic damage from your abilities and passives; item procs do not count (📖 wiki); stacks share one timer; the stack comes after the damage, so the damage that applies it does not benefit (📖 wiki); 0.3 s between stacks: InternalCD in the PBE data (the tooltip and the wiki do not mention it)",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {"label": "MR reduction", "range": [{"data": "ShredPerStack"}, {"mul": [{"data": "ShredPerStack"}, {"data": "MaxStacks"}]}], "unit": "%", "note": "7.5% per stack, 4 stacks, 6 s"}
+  ]
+}

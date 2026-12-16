@@ -1,0 +1,18 @@
+{
+  "source": "champion:Kaisa",
+  "spell": "E",
+  "controls": [
+    {"id": "supercharge", "label": "Supercharge", "type": "toggle", "internal": true, "combat": true, "combatMax": false, "default": false}
+  ],
+  "effects": [
+    {
+      "name": "Supercharge: attack speed",
+      "mode": "flat",
+      "stat": "attackSpeed",
+      "value": {"data": "AttackSpeedBonus"},
+      "when": "supercharge",
+      "basis": "PBE Kaisa E, wiki"
+    }
+  ],
+  "notModeled": ["Supercharge movement speed"]
+}

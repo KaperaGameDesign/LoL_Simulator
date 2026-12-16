@@ -1,0 +1,30 @@
+{
+  "source": "rune:8429",
+  "effects": [
+    {
+      "name": "Conditioning: armor",
+      "mode": "flat",
+      "stat": "armor",
+      "value": {"data": "ArmorBase"},
+      "when": {"atLeast": [{"var": "minute"}, {"data": "MinutesRequired"}]},
+      "basis": "tooltip"
+    },
+    {
+      "name": "Conditioning: magic resist",
+      "mode": "flat",
+      "stat": "mr",
+      "value": {"data": "MRBase"},
+      "when": {"atLeast": [{"var": "minute"}, {"data": "MinutesRequired"}]},
+      "basis": "tooltip"
+    },
+    {
+      "name": "Conditioning: +3% resists",
+      "mode": "amplify",
+      "stat": ["armor", "mr"],
+      "value": {"data": "ExtraResist"},
+      "when": {"atLeast": [{"var": "minute"}, {"data": "MinutesRequired"}]},
+      "note": "percent of total armor and MR (📖 wiki: \"total armor and total magic resistance are increased by 3%\")",
+      "basis": "tooltip"
+    }
+  ]
+}

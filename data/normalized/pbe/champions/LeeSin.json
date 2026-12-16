@@ -1,0 +1,720 @@
+{
+ "alias": "LeeSin",
+ "name": "Lee Sin",
+ "stats": {
+  "hp": {
+   "base": 645,
+   "perLevel": 108
+  },
+  "hpRegen": {
+   "base": 1.5,
+   "perLevel": 0.14
+  },
+  "ad": {
+   "base": 66,
+   "perLevel": 3.4
+  },
+  "armor": {
+   "base": 36,
+   "perLevel": 4.5
+  },
+  "mr": {
+   "base": 32,
+   "perLevel": 2.05
+  },
+  "resource": {
+   "type": 1,
+   "base": 200,
+   "perLevel": 0,
+   "regen": 10,
+   "regenPerLevel": 0
+  },
+  "moveSpeed": 345,
+  "attackRange": 125,
+  "attackSpeed": {
+   "base": 0.651,
+   "ratio": 0.651,
+   "perLevelPercent": 3
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackDelayCastOffsetPercent": -0.104687,
+   "mAttackProbability": 0.4
+  },
+  "extra": [
+   {
+    "mAttackProbability": 0.3,
+    "mAttackName": "LeeSinBasicAttack2"
+   },
+   {
+    "mAttackProbability": 0.2,
+    "mAttackName": "LeeSinBasicAttack3"
+   },
+   {
+    "mAttackProbability": 0.1,
+    "mAttackName": "LeeSinBasicAttack4"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackDelayCastOffsetPercent": -0.104687,
+    "mAttackName": "LeeSinCritAttack"
+   }
+  ]
+ },
+ "attackSpells": {
+  "LeeSinBasicAttack": {
+   "script": "LeeSinBasicAttack",
+   "name": null,
+   "cooldown": [-100, -100, -100, -100, -100, -100, -100],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.41215,
+   "castFrame": 9,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327
+  },
+  "LeeSinCritAttack": {
+   "script": "LeeSinCritAttack",
+   "name": null,
+   "cooldown": [-100, -100, -100, -100, -100, -100, -100],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.41215,
+   "castFrame": 9,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Crit"
+  },
+  "LeeSinBasicAttack4": {
+   "script": "LeeSinBasicAttack4",
+   "name": null,
+   "cooldown": [-100, -100, -100, -100, -100, -100, -100],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.41215,
+   "castFrame": 9,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack4"
+  },
+  "LeeSinBasicAttack3": {
+   "script": "LeeSinBasicAttack3",
+   "name": null,
+   "cooldown": [-100, -100, -100, -100, -100, -100, -100],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.41215,
+   "castFrame": 9,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack3"
+  },
+  "LeeSinBasicAttack2": {
+   "script": "LeeSinBasicAttack2",
+   "name": null,
+   "cooldown": [-100, -100, -100, -100, -100, -100, -100],
+   "cost": [],
+   "castRange": [200, 200, 200, 200, 200, 200, 200],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "spellCastTime": 0.41215,
+   "castFrame": 9,
+   "missileSpeed": 0,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 5327,
+   "mAnimationName": "Attack2"
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "LeeSinQOne",
+   "ability": "LeeSinQOneAbility",
+   "spells": {
+    "LeeSinQOne": {
+     "script": "LeeSinQOne",
+     "name": "Sonic Wave / Resonating Strike",
+     "cooldown": [11, 10, 9, 8, 7, 6, 6],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [1200, 1200, 1200, 1200, 1200, 1200, 1200],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {
+      "Q1BaseDamage": [30, 60, 90, 120, 150, 180, 210],
+      "Q2BaseDamage": [30, 60, 90, 120, 150, 180, 210],
+      "Q1ADRatio": [0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9],
+      "Q2ADRatio": [0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9],
+      "Q2MaxMissingHealthMod": [1, 1, 1, 1, 1, 1, 1],
+      "ReactivateTime": [3, 3, 3, 3, 3, 3, 3],
+      "CherryBonusHaste": [30, 30, 30, 30, 30, 30, 30],
+      "DashSpeed": [1350, 1350, 1350, 1350, 1350, 1350, 1350]
+     },
+     "calculations": {
+      "InitialDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "Q1BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "Q1ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "RecastDamage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "Q2BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "Q2ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "EmpoweredDamage": {
+       "mMultiplier": {
+        "mNumber": 2,
+        "__type": "NumberCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "tooltipOnly": true,
+       "mModifiedGameCalculation": "RecastDamage",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_BlindMonkQOne_Tooltip",
+      "nameKey": "Spell_BlindMonkQOne_Name",
+      "costKey": null,
+      "levelUp": ["Q1BaseDamage", "Q2BaseDamage", "Q2BaseDamage", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1800,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_SignatureSpell", "Trait_Ranged_StopsFirstHit"],
+     "mTargetingTypeData": {
+      "__type": "Direction"
+     },
+     "mAnimationName": "Spell1",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 1800,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "LeeSinQTwo": {
+     "script": "LeeSinQTwo",
+     "name": null,
+     "cooldown": [11, 10, 9, 8, 7, 6, 6],
+     "cost": [0, 25, 25, 25, 25, 25, 25],
+     "castRange": [1250, 1250, 1250, 1250, 1250, 1250, 1250],
+     "castRadius": [650, 650, 650, 650, 650, 650, 650],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 25.85,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 23567,
+     "mSpellTags": ["PositiveEffect_MoveBlock"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell2"
+    },
+    "LeeSinQTwoDash": {
+     "script": "LeeSinQTwoDash",
+     "name": null,
+     "cooldown": [2.5, 2, 1.5, 1, 1.5, 1.5, 1.5],
+     "cost": [],
+     "castRange": [800, 800, 800, 800, 800, 800, 800],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "castFrame": 7.935,
+     "missileSpeed": 2200,
+     "mCantCancelWhileWindingUp": true,
+     "mApplyAttackEffect": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154
+    },
+    "LeeSinQManager": {
+     "script": "LeeSinQManager",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "LeeSinWOne",
+   "ability": "LeeSinWOneAbility",
+   "spells": {
+    "LeeSinWOne": {
+     "script": "LeeSinWOne",
+     "name": "Safeguard / Iron Will",
+     "cooldown": [8, 8, 8, 8, 8, 8, 8],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [700, 700, 700, 700, 700, 700, 700],
+     "castRadius": [750, 750, 750, 750, 750, 750, 750],
+     "dataValues": {
+      "LifestealAndSpellVamp": [6, 10, 14, 18, 22, 26, 30],
+      "ShieldValue": [15, 60, 105, 150, 195, 240, 285],
+      "ShieldDuration": [2, 2, 2, 2, 2, 2, 2],
+      "DashSpeed": [1350, 1350, 1350, 1350, 1350, 1350, 1350],
+      "W1ReactivateTime": [3, 3, 3, 3, 3, 3, 3],
+      "W1CooldownRecovered": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "LifestealAndSpellVampTime": [4, 4, 4, 4, 4, 4, 4]
+     },
+     "calculations": {
+      "ShieldAmount": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "ShieldValue",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.8,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_BlindMonkWOne_Tooltip",
+      "nameKey": "Spell_BlindMonkWOne_Name",
+      "costKey": null,
+      "levelUp": ["ShieldValue", "LifestealAndSpellVamp"]
+     },
+     "castFrame": 7.935,
+     "missileSpeed": 1500,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 1045,
+     "mSpellTags": ["PositiveEffect_MoveBlock", "PositiveEffect_Boon", "Trait_Shield", "Trait_RecastOrReplaceSpell", "Trait_AttackBuff_Duration"],
+     "mTargetingTypeData": {
+      "__type": "TargetOrLocation"
+     }
+    },
+    "LeeSinWOneShield": {
+     "script": "LeeSinWOneShield",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "LeeSinWTwo": {
+     "script": "LeeSinWTwo",
+     "name": null,
+     "cooldown": [8, 8, 8, 8, 8, 8, 8],
+     "cost": [0, 25, 25, 25, 25, 25, 25],
+     "castRange": [350, 350, 350, 350, 350, 350, 350],
+     "castRadius": [350, 350, 350, 350, 350, 350, 350],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [1350, 1350, 1350, 1350, 1350, 1350, 1350]
+     ],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1500,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell2b"
+    },
+    "LeeSinWOneDash": {
+     "script": "LeeSinWOneDash",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  },
+  "E": {
+   "root": "LeeSinEOne",
+   "ability": "LeeSinEOneAbility",
+   "spells": {
+    "LeeSinEOne": {
+     "script": "LeeSinEOne",
+     "name": "Tempest / Cripple",
+     "cooldown": [8, 8, 8, 8, 8, 8, 8],
+     "cost": [0, 50, 50, 50, 50, 50, 50],
+     "castRange": [450, 450, 450, 450, 450, 450, 450],
+     "castRadius": [450, 450, 450, 450, 450, 450, 450],
+     "dataValues": {
+      "SlowAmount": [25, 35, 45, 55, 65, 75, 85],
+      "E1Damage": [10, 35, 60, 85, 110, 135, 160],
+      "ReactivateTime": [3, 3, 3, 3, 3, 3, 3],
+      "SlowDuration": [4, 4, 4, 4, 4, 4, 4]
+     },
+     "calculations": {
+      "InitialDamage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "E1Damage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mCoefficient": 0.9,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_BlindMonkEOne_Tooltip",
+      "nameKey": "Spell_BlindMonkEOne_Name",
+      "costKey": null,
+      "levelUp": ["E1Damage", "SlowAmount"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mApplyAttackEffect": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_RecastOrReplaceSpell", "Trait_Melee_SmallWindup", "Trait_Low_Damage", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell3"
+    },
+    "LeeSinETwo": {
+     "script": "LeeSinETwo",
+     "name": null,
+     "cooldown": [8, 8, 8, 8, 8, 8, 8],
+     "cost": [0, 25, 25, 25, 25, 25, 25],
+     "castRange": [575, 575, 575, 575, 575, 575, 575],
+     "castRadius": [575, 575, 575, 575, 575, 575, 575],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 2000,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mTargetingTypeData": {
+      "__type": "SelfAoe"
+     },
+     "mAnimationName": "Spell3b"
+    },
+    "LeeSinETwoDebuff": {
+     "script": "LeeSinETwoDebuff",
+     "name": null,
+     "cooldown": [11, 10, 9, 8, 7, 6, 6],
+     "cost": [],
+     "castRange": [1000, 1000, 1000, 1000, 1000, 1000, 1000],
+     "castRadius": [710, 710, 710, 710, 710, 710, 710],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1600,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mAnimationName": "Spell3"
+    }
+   }
+  },
+  "R": {
+   "root": "LeeSinR",
+   "ability": "LeeSinRAbility",
+   "spells": {
+    "LeeSinR": {
+     "script": "LeeSinR",
+     "name": "Dragon's Rage",
+     "cooldown": [100, 110, 85, 60, 60, 60, 60],
+     "cost": [],
+     "castRange": [375, 375, 375, 375, 375, 375, 375],
+     "castRadius": [375, 375, 375, 375, 375, 375, 375],
+     "dataValues": {
+      "BaseDamage": [-50, 150, 350, 550, 750, 950, 1150],
+      "PercentHPCarryThrough": [12, 12, 15, 18, 21, 24, 27],
+      "KickDistance": [800, 800, 800, 800, 800, 800, 800]
+     },
+     "calculations": {
+      "Damage": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mDataValue": "BaseDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mCoefficient": 2,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_BlindMonkRKick_Tooltip",
+      "nameKey": "Spell_BlindMonkRKick_Name",
+      "costKey": "Spell_Cost_NoCost",
+      "levelUp": ["BaseDamage", "PercentHPCarryThrough", "Cooldown"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 1,
+     "castFrame": 7.5,
+     "missileSpeed": 1500,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 4106,
+     "mSpellTags": ["Trait_Ultimate", "Trait_ImmobilizingCCSpell", "Trait_DamageAbility", "Trait_KnockBack", "Trait_AoE"],
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "P": {
+   "root": "LeeSinPassive",
+   "ability": "LeeSinPassiveAbility",
+   "spells": {
+    "LeeSinPassive": {
+     "script": "LeeSinPassive",
+     "name": "Flurry",
+     "cooldown": [],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "PassiveAS": [40, 40, 40, 40, 40, 40, 40],
+      "FirstHitEnergyMult": [2, 2, 2, 2, 2, 2, 2]
+     },
+     "calculations": {
+      "EnergyReturn": {
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 10,
+         "mBreakpoints": [
+          {
+           "mLevel": 7,
+           "mAdditionalBonusAtThisLevel": 5,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mAdditionalBonusAtThisLevel": 5,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "TTFirstHitEnergy": {
+       "mMultiplier": {
+        "mDataValue": "FirstHitEnergyMult",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 6,
+       "mModifiedGameCalculation": "EnergyReturn",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_LeeSinPassive_Tooltip",
+      "nameKey": "Spell_LeeSinPassive_Name",
+      "costKey": null,
+      "levelUp": []
+     }
+    },
+    "LeeSinPassiveBuff": {
+     "script": "LeeSinPassiveBuff",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Melee"],
+ "flags": 9446664,
+ "id": 64,
+ "roles": ["fighter", "assassin"]
+}

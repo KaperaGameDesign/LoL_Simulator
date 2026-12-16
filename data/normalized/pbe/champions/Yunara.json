@@ -1,0 +1,787 @@
+{
+ "alias": "Yunara",
+ "name": "Yunara",
+ "stats": {
+  "hp": {
+   "base": 590,
+   "perLevel": 110
+  },
+  "hpRegen": {
+   "base": 0.8,
+   "perLevel": 0.11
+  },
+  "ad": {
+   "base": 55,
+   "perLevel": 3
+  },
+  "armor": {
+   "base": 25,
+   "perLevel": 4.4
+  },
+  "mr": {
+   "base": 33,
+   "perLevel": 1.1
+  },
+  "resource": {
+   "type": 0,
+   "base": 275,
+   "perLevel": 45,
+   "regen": 1.5,
+   "regenPerLevel": 0.15
+  },
+  "moveSpeed": 325,
+  "attackRange": 575,
+  "attackSpeed": {
+   "base": 0.65,
+   "ratio": 0.65,
+   "perLevelPercent": 2
+  },
+  "critDamageMultiplier": 2,
+  "adaptiveApWeight": 0
+ },
+ "attack": {
+  "basic": {
+   "mAttackCastTime": 0.25,
+   "mAttackTotalTime": 1.538,
+   "mAttackName": "YunaraBasicAttack"
+  },
+  "extra": [
+   {
+    "mAttackName": "YunaraBasicAttack2"
+   },
+   {
+    "mAttackName": "YunaraQAttack"
+   },
+   {
+    "mAttackName": "YunaraQAttack2"
+   }
+  ],
+  "crit": [
+   {
+    "mAttackName": "YunaraCritAttack"
+   },
+   {
+    "mAttackName": "YunaraCritAttack2"
+   },
+   {
+    "mAttackName": "YunaraQCrit"
+   },
+   {
+    "mAttackName": "YunaraQCrit2"
+   }
+  ]
+ },
+ "attackSpells": {
+  "YunaraBasicAttack": {
+   "script": "YunaraBasicAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 8,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6826,
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "YunaraCritAttack2": {
+   "script": "YunaraCritAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 8,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6826,
+   "mAnimationName": "Crit2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "YunaraCritAttack": {
+   "script": "YunaraCritAttack",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 8,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6826,
+   "mAnimationName": "Crit1",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2500,
+    "travelTime": null,
+    "width": null
+   }
+  },
+  "YunaraBasicAttack2": {
+   "script": "YunaraBasicAttack2",
+   "name": null,
+   "cooldown": [0, 0, 0, 0, 0, 0, 0],
+   "cost": [],
+   "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+   "castRadius": [100, 100, 100, 100, 100, 100, 100],
+   "dataValues": {},
+   "calculations": {},
+   "effectAmount": [],
+   "tooltip": {
+    "key": null,
+    "nameKey": null,
+    "costKey": null,
+    "levelUp": []
+   },
+   "castFrame": 8,
+   "missileSpeed": 2000,
+   "mCastType": 1,
+   "mApplyAttackDamage": true,
+   "castConeDistance": 100,
+   "mAffectsTypeFlags": 6826,
+   "mAnimationName": "Attack2",
+   "missile": {
+    "type": "FixedSpeedMovement",
+    "speed": 2500,
+    "travelTime": null,
+    "width": null
+   }
+  }
+ },
+ "spells": {
+  "Q": {
+   "root": "YunaraQ",
+   "ability": "YunaraQAbility",
+   "spells": {
+    "YunaraQ": {
+     "script": "YunaraQ",
+     "name": "Cultivation of Spirit",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [0, 30, 30, 30, 30, 30, 30],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [300, 300, 300, 300, 300, 300, 300],
+     "dataValues": {
+      "Resource_Max": [8, 8, 8, 8, 8, 8, 8],
+      "Resource_Champion": [2, 2, 2, 2, 2, 2, 2],
+      "Resource_Nonchampion": [1, 1, 1, 1, 1, 1, 1],
+      "Resource_Loss": [1, 1, 1, 1, 1, 1, 1],
+      "Resource_Loss_Interval": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "Resource_Duration": [6, 6, 6, 6, 6, 6, 6],
+      "Buff_Duration": [5, 5, 5, 5, 5, 5, 5],
+      "Spread_Radius": [300, 300, 300, 300, 300, 300, 300],
+      "Spread_AD_Ratio": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "Spread_Lifesteal_Efficacy": [1, 1, 1, 1, 1, 1, 1],
+      "Spread_Onhit_Efficacy": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+      "Attack_Speed": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7],
+      "Damage": [0, 3, 8, 13, 18, 23, 28],
+      "Damage_Passive": [0, 3, 8, 13, 18, 23, 28]
+     },
+     "calculations": {
+      "Calc_Passive_Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage_Passive",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.2,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Calc_Attack_Speed": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mDataValue": "Attack_Speed",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "Calc_Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mCoefficient": 0.2,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Calc_Damage_Spread": {
+       "mFormulaParts": [
+        {
+         "mStat": 2,
+         "mDataValue": "Spread_AD_Ratio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Calc_Minion_Execute_Threshold": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mNumber": 0.3,
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "Calc_Minion_Execute_Amp": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mNumber": 2.5,
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_YunaraQ_Tooltip",
+      "nameKey": "Spell_YunaraQ_Name",
+      "costKey": "Spell_YunaraQ_Cost",
+      "levelUp": ["Damage_Passive", "Attack_Speed", "Damage"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 2000,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 0,
+     "mSpellTags": ["PositiveEffect_EmpowerAttack", "PositiveEffect_Boon", "Trait_DamageAbility", "Trait_AttackBuff_Duration", "Trait_NoCooldown", "Trait_SignatureSpell", "Trait_AoE", "Trait_AttackReset"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "YunaraQBounceMissile": {
+     "script": "YunaraQBounceMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 2000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6794,
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": null
+     }
+    },
+    "YunaraQBounceCritMissile": {
+     "script": "YunaraQBounceCritMissile",
+     "name": null,
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [25000, 25000, 25000, 25000, 25000, 25000, 25000],
+     "castRadius": [100, 100, 100, 100, 100, 100, 100],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 2000,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6794,
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2000,
+      "travelTime": null,
+      "width": null
+     }
+    }
+   }
+  },
+  "W": {
+   "root": "YunaraW",
+   "ability": "YunaraWAbility",
+   "spells": {
+    "YunaraW": {
+     "script": "YunaraW",
+     "name": "Arc of Judgment | Arc of Ruin",
+     "cooldown": [],
+     "cost": [0, 60, 60, 60, 60, 60, 60],
+     "castRange": [1150, 1150, 1150, 1150, 1150, 1150, 1150],
+     "castRadius": [150, 150, 150, 150, 150, 150, 150],
+     "dataValues": {
+      "Cast_Time_Base": [0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45],
+      "Cast_Time_Min": [0.225, 0.225, 0.225, 0.225, 0.225, 0.225, 0.225],
+      "Cast_Time_Attack_Speed_Cap": [100, 100, 100, 100, 100, 100, 100],
+      "Cast_Time_Base_Empowered": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "Cast_Time_Min_Empowered": [0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45],
+      "Cast_Time_Attack_Speed_Cap_Empowered": [100, 100, 100, 100, 100, 100, 100],
+      "Linger_Duration": [1, 1, 1, 1, 1, 1, 1],
+      "Damage": [15, 55, 95, 135, 175, 215, 255],
+      "ADRatio": [0.85, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85],
+      "APRatio": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+      "DPS_Modifier": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+      "Slow_Duration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "Slow_Amount": [0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99],
+      "Minion_Execute_Tick_Count": [6, 6, 6, 6, 6, 6, 6]
+     },
+     "calculations": {
+      "Calc_Damage_Initial": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "Damage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Calc_Damage_Per_Second": {
+       "mMultiplier": {
+        "mDataValue": "DPS_Modifier",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mModifiedGameCalculation": "Calc_Damage_Initial",
+       "__type": "GameCalculationModified"
+      },
+      "{669adf33}": {
+       "mMultiplier": {
+        "mSpellCalculationKey": "Calc_Minion_Damage_Mod",
+        "__type": "CalculationReferencePart"
+       },
+       "mModifiedGameCalculation": "Calc_Damage_Initial",
+       "__type": "GameCalculationModified"
+      },
+      "Calc_Slow": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mDataValue": "Slow_Amount",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "Calc_Minion_Damage_Mod": {
+       "mFormulaParts": [
+        {
+         "mLevel1Value": 0.5,
+         "mBreakpoints": [
+          {
+           "mLevel": 9,
+           "mAdditionalBonusAtThisLevel": 0.25,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 13,
+           "mAdditionalBonusAtThisLevel": 0.25,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_YunaraW_Tooltip",
+      "nameKey": "Spell_YunaraW_Name",
+      "costKey": "Spell_YunaraW_Cost",
+      "levelUp": ["Damage", "Damage"]
+     },
+     "spellTotalTime": 0,
+     "castFrame": 15,
+     "missileSpeed": 2150,
+     "mCastType": 3,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 60,
+     "castConeDistance": 100,
+     "mAffectsTypeFlags": 6154,
+     "mSpellTags": ["Trait_DamageAbility", "Trait_DoT", "Trait_Ranged_Piercing", "Trait_AoE"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "",
+     "missile": {
+      "type": "FixedSpeedMovement",
+      "speed": 2150,
+      "travelTime": null,
+      "width": 60
+     }
+    },
+    "YunaraW2": {
+     "script": "YunaraW2",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [1150, 1150, 1150, 1150, 1150, 1150, 1150],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castFrame": 18,
+     "missileSpeed": 0,
+     "mCantCancelWhileWindingUp": true,
+     "mLineWidth": 90,
+     "castConeDistance": 0,
+     "mSpellTags": ["Trait_Ultimate"],
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell4_W"
+    }
+   }
+  },
+  "E": {
+   "root": "YunaraE",
+   "ability": "YunaraEAbility",
+   "spells": {
+    "YunaraE": {
+     "script": "YunaraE",
+     "name": "Kanmei's Steps | Untouchable Shadow",
+     "cooldown": [9, 9, 9, 9, 9, 9, 9],
+     "cost": [0, 40, 40, 40, 40, 40, 40],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {
+      "Buff_Duration": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+      "Move_Speed": [0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55],
+      "Move_Speed_Modifier": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5]
+     },
+     "calculations": {
+      "Calc_Move_Speed": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mDataValue": "Move_Speed",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "Calc_Move_Speed_Enhanced": {
+       "mMultiplier": {
+        "mDataValue": "Move_Speed_Modifier",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mModifiedGameCalculation": "Calc_Move_Speed",
+       "__type": "GameCalculationModified"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_YunaraE_Tooltip",
+      "nameKey": "Spell_YunaraE_Name",
+      "costKey": "Spell_YunaraE_Cost",
+      "levelUp": ["Move_Speed", "Move_Speed"]
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0,
+     "missileSpeed": 0,
+     "mLineWidth": 200,
+     "castConeDistance": 0,
+     "mSpellTags": ["PositiveEffect_Boon"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell1"
+    },
+    "YunaraE2": {
+     "script": "YunaraE2",
+     "name": null,
+     "cooldown": [9, 9, 9, 9, 9, 9, 9],
+     "cost": [],
+     "castRange": [450, 450, 450, 450, 450, 450, 450],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0.25,
+     "spellTotalTime": 0,
+     "missileSpeed": 0,
+     "mLineWidth": 200,
+     "castConeDistance": 0,
+     "mSpellTags": ["Trait_Ultimate", "PositiveEffect_MoveBlock", "Trait_PlayerSelectedDashDirection", "Trait_AttackReset"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Location"
+     },
+     "mAnimationName": "Spell3_dash"
+    }
+   }
+  },
+  "R": {
+   "root": "YunaraR",
+   "ability": "YunaraRAbility",
+   "spells": {
+    "YunaraR": {
+     "script": "YunaraR",
+     "name": "Transcend One's Self",
+     "cooldown": [100, 100, 90, 80, 70, 60, 50],
+     "cost": [0, 100, 100, 100, 100, 100, 100],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [400, 400, 400, 400, 400, 400, 400],
+     "dataValues": {
+      "Buff_Duration": [15, 15, 15, 15, 15, 15, 15],
+      "RW_Damage_Base": [160, 160, 320, 480, 640, 800, 960],
+      "RW_ADRatio": [1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2],
+      "RW_APRatio": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+      "RW_Slow_Duration": [1, 1, 1, 1, 1, 1, 1],
+      "RW_Slow_Amount": [0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99],
+      "RE_Dash_Speed": [1200, 1350, 1500, 1650, 1800, 1950, 2100],
+      "RW_CDR": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8]
+     },
+     "calculations": {
+      "Calc_RW_Damage": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "RW_Damage_Base",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mStat": 2,
+         "mStatFormula": 2,
+         "mDataValue": "RW_ADRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        },
+        {
+         "mDataValue": "RW_APRatio",
+         "__type": "StatByNamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Calc_RW_Slow_Amount": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mDataValue": "RW_Slow_Amount",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      },
+      "{42964db5}": {
+       "mFormulaParts": [
+        {
+         "mDataValue": "RE_Dash_Speed",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "GameCalculation"
+      },
+      "Calc_RW_Cooldown_Reduction": {
+       "mSimpleTooltipCalculationDisplay": 5,
+       "mExpandedTooltipCalculationDisplay": 5,
+       "mFormulaParts": [
+        {
+         "mDataValue": "RW_CDR",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_YunaraR_Tooltip",
+      "nameKey": "Spell_YunaraR_Name",
+      "costKey": null,
+      "levelUp": ["Cooldown", "RW_Damage_Base", "RE_Dash_Speed"]
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "missileSpeed": 2000,
+     "mCantCancelWhileWindingUp": true,
+     "mAmmoUsed": [0, 0, 0, 0, 0, 0, 0],
+     "mLineWidth": 100,
+     "castConeDistance": 0,
+     "mSpellTags": ["Trait_Ultimate", "Trait_SylasSpecialAttackOverride", "Trait_AttackBuff_Duration", "Trait_AttackReset"],
+     "mCanMoveWhileChanneling": true,
+     "mTargetingTypeData": {
+      "__type": "Self"
+     },
+     "mAnimationName": "Spell4"
+    }
+   }
+  },
+  "P": {
+   "root": "YunaraPassive",
+   "ability": "YunaraPassiveAbility",
+   "spells": {
+    "YunaraPassive": {
+     "script": "YunaraPassive",
+     "name": "Vow of the First Lands",
+     "cooldown": [0, 0, 0, 0, 0, 0, 0],
+     "cost": [],
+     "castRange": [0, 0, 0, 0, 0, 0, 0],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {
+      "Calc_Damage_Amp": {
+       "mFormulaParts": [
+        {
+         "mNumber": 0.1,
+         "__type": "NumberCalculationPart"
+        },
+        {
+         "mCoefficient": 0.001,
+         "__type": "StatByCoefficientCalculationPart"
+        }
+       ],
+       "mDisplayAsPercent": true,
+       "mPrecision": 1,
+       "__type": "GameCalculation"
+      }
+     },
+     "effectAmount": [],
+     "tooltip": {
+      "key": "Spell_YunaraP_Tooltip",
+      "nameKey": "Spell_YunaraP_Name",
+      "costKey": null,
+      "levelUp": []
+     },
+     "spellCastTime": 0,
+     "spellTotalTime": 0,
+     "castConeDistance": 0,
+     "mAnimationName": ""
+    },
+    "YunaraCombatTracker": {
+     "script": "YunaraCombatTracker",
+     "name": null,
+     "cooldown": [],
+     "cost": [],
+     "castRange": [],
+     "castRadius": [],
+     "dataValues": {},
+     "calculations": {},
+     "effectAmount": [],
+     "tooltip": {
+      "key": null,
+      "nameKey": null,
+      "costKey": null,
+      "levelUp": []
+     }
+    }
+   }
+  }
+ },
+ "tags": "Champion",
+ "purchaseIdentities": ["Ranged"],
+ "flags": null,
+ "id": 804,
+ "roles": ["marksman"]
+}

@@ -1,0 +1,25 @@
+{
+  "source": "item:3047",
+  "effects": [
+    {
+      "name": "Plating",
+      "mode": "flat",
+      "stat": "attackDamageReduction",
+      "value": {
+        "data": "Effect1Amount"
+      },
+      "note": "10% less damage from attacks, after resistances; only in survivability with the target's attacks on",
+      "basis": "tooltip"
+    }
+  ],
+  "values": [
+    {
+      "label": "Plating",
+      "value": {
+        "data": "Effect1Amount"
+      },
+      "unit": "%",
+      "note": "less damage from attacks"
+    }
+  ]
+}
