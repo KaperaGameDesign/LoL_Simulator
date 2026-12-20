@@ -287,6 +287,50 @@ function simulate(sc: Scenario, deps: Deps): Sim {
   return sim;
 }
 
+/** Estimate the incoming DPS a build can survive over its own rotation.
+ * Score = outgoing DPS × raw damage endured / target pool. Since both use the same
+ * clock, this is simply the incoming limit times the fraction of the target removed.
+ */
+export function runDuel(sc: Scenario, deps: Deps) {
+  const target = sc.targets?.[0] ?? sc.target ?? {};
+  const duel = { ...sc, targets: [target], assumeNearby: false, incoming: undefined };
+  const base = simulate(duel, deps);
+  const killed = base.target.damageTaken >= base.target.maxHp;
+  const rotationEnd = Math.max(base.timelineEnd ?? 0, base.damages.at(-1)?.t ?? 0);
+  const duration = Math.max(0.1, base.endedAt ?? (sc.priority ? sc.seconds ?? SUSTAINED_SECONDS : rotationEnd));
+  const shield = Math.max(0, target.shield ?? 0);
+  const pool = base.target.maxHp + shield;
+  const damage = Math.min(base.target.maxHp, base.target.damageTaken) + (shield - base.target.shield);
+  // Replay the same window, including preparation. Each trial has its own heal and shield history.
+  const trial = (dps: number) => simulate({ ...duel,
+    incoming: { type: 'physical', halfMagic: true, dps, until: duration, tick: 0.1 }
+  }, deps);
+  let lo = 0, hi = 2 * base.hpSamples[0].max / duration;
+  let best = base;
+  for (let i = 0; i < 32; i++) {
+    const run = trial(hi);
+    if (run.minHp < 1) break;
+    if (i === 31) throw Error('Cannot find a lethal incoming DPS for this rotation.');
+    lo = hi;
+    best = run;
+    hi *= 2;
+  }
+  while (hi - lo > Math.max(0.1, hi * 0.001)) {
+    const mid = (lo + hi) / 2;
+    const run = trial(mid);
+    if (run.minHp >= 1) {
+      lo = mid;
+      best = run;
+    } else hi = mid;
+  }
+  return {
+    score: lo * (damage / pool), duration, killed, maxIncoming: lo, damage, dps: damage / duration,
+    healing: best.heals.reduce((sum,h) => sum + (!h.ally && h.t <= duration ? h.effective : 0), 0),
+    absorbed: best.absorbed,
+    warning: base.warnings[0] ?? base.build.warnings[0],
+  };
+}
+
 /** Damage that counts: with a Combat Start marker, only what lands after the marked action starts. */
 function counted(sim: Sim, sc: Scenario, secondary = false): { damages: DamageEvent[]; start: number | null } {
   // Item-only dummies are excluded from the legacy combo damage metric.

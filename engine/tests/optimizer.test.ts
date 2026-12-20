@@ -1,9 +1,46 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { compare, equip, matchesBuild, poolInputs, searchPlan } from '../web/search.js';
-import { loadGameData } from '../src/load-node.ts';
+import { loadChampion, loadEffectCards, loadGameData } from '../src/load-node.ts';
+import { runDuel } from '../src/combat/scenario.ts';
+import { KITS } from '../src/combat/kits/index.ts';
 
-const { items } = loadGameData();
+const data = loadGameData();
+const { items } = data;
+const deps = { data, cards: loadEffectCards(), kits: KITS, loadChampion };
+const graves = { name:'duel', champion:'Graves', level:13, ranks:{Q:5,E:5,W:1,R:2},
+  distance:250, target:{hp:3000,armor:75,mr:50}, crit:'expected' as const };
+
+test('duel breaks equal damage ties using survivability and time, without manual DPS', () => {
+  const sc={...graves, target:{hp:10,shield:5},assumeNearby:true};
+  const fast=runDuel({...sc,timeline:[{do:'Q',targets:3}]},deps);
+  const slow=runDuel({...sc,timeline:[{wait:1},{do:'Q'}]},deps);
+  const tank=runDuel({...sc,items:[1028],timeline:[{do:'Q'}]},deps);
+  assert.equal(fast.damage,15);
+  assert.equal(fast.score,fast.maxIncoming);
+  assert.equal(fast.duration,tank.duration);
+  assert.ok(tank.score>fast.score && fast.score>slow.score);
+  assert.ok(compare({...tank,gold:500,order:1},{...fast,gold:1,order:0})<0);
+});
+
+test('duel limits incomplete rotations to their share of enemy health and shields', () => {
+  const result=runDuel({...graves,target:{hp:3000,shield:100},priority:['AA'],seconds:1},deps);
+  assert.equal(result.duration,1);
+  assert.ok(result.damage>100 && !result.killed);
+  assert.equal(result.score,result.maxIncoming*(result.damage/3100));
+  assert.equal(runDuel({...graves,timeline:[{wait:1}]},deps).score,0);
+});
+
+test('duel replays effective healing, Grievous Wounds and Lifeline under mixed damage', () => {
+  const sc={...graves,priority:['Q','E','AA'],seconds:8,items:[3508,3009,3072]};
+  const bt=runDuel(sc,deps), reduced=runDuel({...sc,grievous:true},deps);
+  assert.ok(bt.healing>reduced.healing && bt.maxIncoming>reduced.maxIncoming);
+  const bow=runDuel({...sc,items:[3508,3009,6673]},deps);
+  assert.ok(bow.absorbed>0);
+  assert.ok(runDuel({...sc,items:[1031]},deps).maxIncoming>runDuel({...sc,items:[]},deps).maxIncoming);
+  assert.ok(runDuel({...sc,items:[1057]},deps).maxIncoming>runDuel({...sc,items:[]},deps).maxIncoming);
+});
+
 test('optimizer carries Yun Tal stacks only into selected builds, including zero and partial stacks', () => {
   const source = { inputs: { 'item:3032': {crit:25}, 'champion:Senna': { souls:100 } } };
   for (const crit of [0, 12.5, 25]) {

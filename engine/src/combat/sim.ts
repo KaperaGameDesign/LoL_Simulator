@@ -144,6 +144,8 @@ export interface ShieldEvent {
 /** Constant damage the target deals to the champion: `dps` before resistances, from 0 to `until` s (survivability). */
 export interface Incoming {
   type: DamageType;
+  /** Optimizer duel: half of each physical tick is magic, before mitigation. */
+  halfMagic?: boolean;
   dps: number;
   until: number;
   /** Damage comes in this often (s); default 0.25. */
@@ -1512,7 +1514,11 @@ export class Sim {
     const inc = this.incoming!;
     const share = inc.type === 'true' ? 0 : inc.redirect ?? 0;
     this.redirected += raw * share;
-    this.takeDamage(inc.type, raw * (1 - share), attack);
+    const amount = raw * (1 - share);
+    if (inc.halfMagic && inc.type === 'physical' && !attack) {
+      this.takeDamage('physical', amount / 2);
+      this.takeDamage('magic', amount / 2);
+    } else this.takeDamage(inc.type, amount, attack);
   }
 
   /** Time between the target's attacks: its attack speed, lowered by yours (Frozen Heart, stat enemyAttackSpeed). */

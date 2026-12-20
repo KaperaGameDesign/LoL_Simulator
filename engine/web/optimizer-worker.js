@@ -1,4 +1,4 @@
-import { runScenario } from '/src/combat/scenario.ts';
+import { runDuel, runScenario } from '/src/combat/scenario.ts';
 import { autoRanks, computeColumn, data, deps, itemIds, preload, questBoots, rankProblems, scenarioFor } from './model.js';
 import { equip } from './search.js';
 
@@ -16,15 +16,16 @@ function evaluate(candidate, reject) {
   const comp = computeColumn(build, state.target, { preview: false });
   const sc = scenarioFor(build, state, comp);
   if (!sc) throw Error('Select a burst preset.');
+  const gold = itemIds(build).reduce((sum, id) => sum + (data.items[id]?.price.total ?? 0), 0);
+  const stats = setup.columns.map(([key, factor]) => (comp.res.stats[key]?.total ?? 0) * factor);
+  const common = { order, gold, stats, patch: { items: build.items, perks, secondaryPerks, shards } };
+  if (metric === 'duel') return { ...common, ...runDuel(sc, deps) };
   const r = runScenario({ ...sc, marginal: false }, deps);
   if (r.pendingStart) throw Error('Add actions after Combat Start.');
   const damage = r.totalDamage, dps = r.dps, protection = r.ally.heal + r.ally.shield;
   const score = { damage, dps, protection }[metric];
   if (!Number.isFinite(score)) throw Error('No finite result.');
-  const gold = itemIds(build).reduce((sum, id) => sum + (data.items[id]?.price.total ?? 0), 0);
-  const stats = setup.columns.map(([key, factor]) => (comp.res.stats[key]?.total ?? 0) * factor);
-  return { order, score, gold, stats, damage, dps, protection, duration: r.duration, warning: r.warnings?.[0],
-    patch: { items: build.items, perks, secondaryPerks, shards } };
+  return { ...common, score, damage, dps, protection, duration: r.duration, warning: r.warnings?.[0] };
 }
 
 self.onmessage = async ({ data: message }) => {

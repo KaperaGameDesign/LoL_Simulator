@@ -65,7 +65,8 @@ export function equip(col, slots, ids, items, reject = () => null) {
   return next;
 }
 
-export const compare = (a, b) => b.score - a.score || a.gold - b.gold || a.order - b.order;
+export const compare = (a, b) => b.score - a.score ||
+  (a.killed && b.killed ? a.duration - b.duration : 0) || a.gold - b.gold || a.order - b.order;
 
 export function poolInputs(col, ids, overrides, runes = []) {
   const inputs = { ...col.inputs };

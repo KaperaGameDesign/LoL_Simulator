@@ -28,7 +28,7 @@ export function optimizer(root, apply) {
   const configs = [{}, {}];
   const get = id => root.querySelector('#opt-' + id);
   const metric = () => goal === 'auto' ? (state.mode === 'sustained' ? 'dps' : 'damage') : goal;
-  const labels = { dps: 'Primary DPS', damage: 'Primary damage', protection: 'Ally heals + shields' };
+  const labels = { dps: 'Primary DPS', damage: 'Primary damage', duel: 'Duel score', protection: 'Ally heals + shields' };
 
   function sync(s) {
     state = s;
@@ -114,6 +114,8 @@ export function optimizer(root, apply) {
         <label>Workers <input type="number" id="opt-workers" min="1" max="${capacity}" value="${threads}"> / ${capacity}</label>
         <button id="opt-start" ${reason?'disabled':''}>Optimize · ${count(plan.total)} combinations</button>
         <span class="muted">${reason}</span></div>
+        ${goal==='duel' ? `<div class="small muted">1v1 · 50% physical / 50% magic before resistances · ${state.mode==='sustained' ? 'Until kill or '+state.seconds+' s' : 'Full rotation including preparation'}</div>
+        <div class="small muted">Duel score = max incoming DPS survived × fraction of enemy HP and shield removed. Each build is tested at increasing damage levels.</div>` : ''}
       </fieldset>
       <div class="row"><progress id="opt-bar" max="${plan.total || 1}" value="0" aria-label="Combinations checked"></progress><button id="opt-stop" hidden>Stop</button></div>
       <div id="opt-status" role="status" class="muted small">Ready · Combinations include conflicts, which are skipped.</div>
@@ -174,12 +176,17 @@ export function optimizer(root, apply) {
     get('next').disabled = start+pageSize >= filtered.length;
     const { rows } = configs[index];
     const label = (type,id) => id ? icon(type+':'+id) : '';
-    get('results').innerHTML = !top.length ? '' : `<table><thead><tr><th>Rank</th><th>Items</th><th>Runes tested</th><th>Gold</th>${bounds.map(b=>'<th>'+esc(statLabel(b.key))+'</th>').join('')}<th>Damage</th><th>DPS</th><th>Ally HP + shield</th><th>Time</th><th></th></tr></thead><tbody>${top.map((r,i)=>{
+    const duel = metric()==='duel';
+    const headers = duel ? '<th>Duel score</th><th>Outgoing DPS</th><th>Max incoming DPS</th><th>HP restored</th><th>Absorbed</th><th>Damage</th>' : '<th>Damage</th><th>DPS</th><th>Ally HP + shield</th>';
+    get('results').innerHTML = !top.length ? '' : `<table><thead><tr><th>Rank</th><th>Items</th><th>Runes tested</th><th>Gold</th>${bounds.map(b=>'<th>'+esc(statLabel(b.key))+'</th>').join('')}${headers}<th>Time</th><th></th></tr></thead><tbody>${top.map((r,i)=>{
       const p=r.patch;
       const runes = [...p.perks.filter((_,k)=>rows['p'+k]?.size), ...(Object.keys(rows).some(k=>k.startsWith('s') && rows[k].size) ? p.secondaryPerks.map(x=>x.id) : []), ...p.shards.filter((_,k)=>rows['h'+k]?.size)];
       return `<tr><td>#${start+i+1} ${r.warning?`<span class="warn" title="${esc(r.warning)}">⚠</span>`:''}</td>
         <td>${p.items.map(id=>label('item',id)).join('')}</td><td>${runes.map(id=>label('rune',id)).join('') || '—'}</td>
-        <td>${count(r.gold)}</td>${bounds.map(b=>'<td>'+r.stats[b.key].toLocaleString('en-US',{maximumFractionDigits:3})+'</td>').join('')}${['damage','dps','protection'].map(k=>`<td class="${metric()===k?'pos':''}">${count(r[k])}</td>`).join('')}
+        <td>${count(r.gold)}</td>${bounds.map(b=>'<td>'+r.stats[b.key].toLocaleString('en-US',{maximumFractionDigits:3})+'</td>').join('')}
+        ${duel ? `<td class="pos">${count(r.score)}</td><td>${count(r.dps)}</td><td>${count(r.maxIncoming)}</td>
+          <td>${count(r.healing)}</td><td>${count(r.absorbed)}</td><td>${count(r.damage)}${r.killed?' · Kill':''}</td>` :
+          ['damage','dps','protection'].map(k=>`<td class="${metric()===k?'pos':''}">${count(r[k])}</td>`).join('')}
         <td>${(Math.round(r.duration*100)/100).toFixed(2)}s</td><td><button data-apply="${i}">Apply to ${index?'B':'A'}</button></td></tr>`;
     }).join('')}</tbody></table>`;
   }
@@ -264,11 +271,14 @@ export function optimizer(root, apply) {
       if (checkbox) checkbox.checked = value === Number(number.max);
     }
     (configs[index].overrides[source] ??= {})[control] = value;
+    clearResults();
+  };
+  function clearResults() {
     top = []; saved = []; filtered = [];
     for (const id of ['results','filters','reasons']) get(id).replaceChildren();
     get('bar').value = 0;
     get('status').textContent = 'Settings changed · Run Optimize to update results.';
-  };
+  }
   root.onchange = e => {
     const el = e.target;
     if (el.dataset.source && el.type === 'number' && !el.value) el.value = '0';
