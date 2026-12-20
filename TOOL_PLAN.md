@@ -1,7 +1,7 @@
 # Plan toola: kalkulator i optymalizator buildów (sezon 2027 / PBE)
 
-> **Status:** etapy 1 i 2 zakończone. Etap 3 (silnik walki): tryby 1–3, kity Xeratha, Jinx i Katariny gotowe; czeka test kombo w grze. Szczegóły w pkt 7.
-> **Ostatnia aktualizacja:** 2026-12-10. Plan UI i trybów: `docs/UI_PLAN.md`.
+> **Status:** etapy 0–3 oraz pierwsze wersje optymalizatora (5) i strony (6) są gotowe. Strona jest publiczna od 16.12.2026. Silnik ma 49 kitów championów, ruch, wiele celów i przeżywalność. Etap 4 (ekonomia) nie jest zaczęty. Szczegóły w pkt 7.
+> **Ostatnia aktualizacja:** 2026-12-19, dane PBE 17.1.8488180. Jak używać strony: [README.md](README.md). Specyfikacja UI z 10.12: `docs/UI_PLAN.md`.
 
 ---
 
@@ -41,7 +41,7 @@
 | Riot API (match-v5 timeline) | kalibracja ekonomii po premierze (wymaga klucza) |
 | Data Dragon | tylko arty (splash, loading) |
 
-**Warstwy:** surowe dane → `scripts/normalize.py` → `data/normalized/pbe` → silnik (`engine/`). Ręcznie opisujemy tylko logikę efektów: `mechanics/` dziś, karty efektów w silniku od etapu 2. Wszystkie liczby karta bierze z danych, więc po patchu zmieniamy ją tylko wtedy, gdy Riot zmieni **działanie** efektu.
+**Warstwy:** surowe dane → `scripts/normalize.py` → `data/normalized/pbe` → silnik (`engine/`). Ręcznie opisujemy tylko logikę: karty efektów w `effects/` (itemy, runy, pasywki), kity championów w `engine/src/combat/kits/` i opisy ze źródłami w `mechanics/`. Wszystkie liczby karta bierze z danych, więc po patchu zmieniamy ją tylko wtedy, gdy Riot zmieni **działanie** efektu.
 
 ### Stan matematyki
 
@@ -54,30 +54,35 @@ Zasady ogólne: `mechanics/combat_formulas.md` (✔ PBE = potwierdzone w grze).
 | Windup, anatomia ataku, anulowanie animacji, resety ataku | ✔ windup w grze; reszta z wiki, resety z tagów w danych |
 | On-hit z obniżoną skutecznością | ✔ PBE |
 | Odporności, penetracja, lethality, kryt, adaptive, sumowanie wzmocnień | opisane (wiki) |
-| Cast time skilli, kanały, blokady | dane są (`mCastTime`, `mChannelDuration`); logika w silniku walki (etap 3) |
-| DoT-y: ticki i odświeżanie | ❓ per efekt, przy kartach efektów |
-| Pętle statów (Ryze, Vladimir, Archangel, RoA) | ❓ przy dodawaniu tych championów |
-| Smoki, soule, Elder, Baron | ❓ datamine + wiki (etap 7) |
+| Cast time skilli, kanały, blokady | w silniku walki; czasy z danych (`mCastTime`, `mChannelDuration`), wyjątki opisane przy kitach |
+| DoT-y: ticki i odświeżanie | w kartach efektów (sekcje `procs`), osobno dla każdego efektu |
+| Pętle statów (Ryze, Vladimir, Archangel, RoA) | Ryze ma kartę i kit (pętla mana ⇄ AP zmierzona w grze, RY1); Vladimir czeka na swój kit |
+| Smoki, soule, Elder, Baron | karty `effects/misc/`; liczby buffów z wiki, bo w plikach gry ich nie ma (A58–A60 w `verification/INTERACTIONS.md`) |
+| Ruch, zasięg, Energized z marszu | `docs/MOVEMENT.md`; część potwierdzona na PBE (A63, M1, M2), cztery pytania otwarte |
 
 ---
 
 ## 3. Architektura
 
-| Moduł | Co robi | Wejście → wyjście |
-|---|---|---|
-| **Pipeline danych** | pobiera i normalizuje dane, odczytuje hasze, ewaluuje wzory | CDragon → `[B]` JSON |
-| **Karty efektów** | małe pliki: logika efektów itemów, run i skilli (liczby z danych) | opis → dane dla silnika |
-| **Silnik statów** | champion + level + itemy + runy + buffy → pełny arkusz statów z breakdownem | deterministyczny, bez czasu |
-| **Silnik walki** | symulacja zdarzeniowa (event queue): ataki, casty, cooldowny, buffy, DoT-y, ICD-y, liczniki | rotacja/timeline → log obrażeń |
-| **Model ekonomii** | czas gry ↔ level ↔ gold | rola, CS/min, profil KDA → krzywe |
-| **Optymalizator** | przeszukiwanie buildów z filtrami | pula + cel + ograniczenia → ranking |
-| **UI** | kalkulator, timeline, wyniki | — |
+| Moduł | Co robi | Wejście → wyjście | Gdzie |
+|---|---|---|---|
+| **Pipeline danych** | pobiera i normalizuje dane, odczytuje hasze, ewaluuje wzory | CDragon → `[B]` JSON | `scripts/`, `engine/src/formula.ts` |
+| **Karty efektów** | małe pliki: logika efektów itemów, run i skilli (liczby z danych) | opis → dane dla silnika | `effects/` (265 kart) |
+| **Silnik statów** | champion + level + itemy + runy + buffy → pełny arkusz statów z breakdownem | deterministyczny, bez czasu | `engine/src/build.ts`, `stats.ts` |
+| **Silnik walki** | symulacja zdarzeniowa (event queue): ataki, casty, cooldowny, buffy, DoT-y, ICD-y, liczniki, ruch | rotacja/timeline → log obrażeń | `engine/src/combat/` |
+| **Kity championów** | Q/W/E/R, AA i pasywka każdej postaci w walce | akcja → zdarzenia silnika | `engine/src/combat/kits/` (49) |
+| **Przeżywalność** | maksymalny przychodzący DPS, leczenie, tarcze | ta sama walka pod obrażeniami | `engine/src/combat/survival.ts` |
+| **Model ekonomii** | czas gry ↔ level ↔ gold | rola, CS/min, profil KDA → krzywe | nie zaczęty |
+| **Optymalizator** | przeszukiwanie buildów z filtrami | pula + cel + ograniczenia → ranking | `engine/web/optimizer*.js`, `search.js` |
+| **UI** | kalkulator, timeline, wyniki | — | `engine/web/`, publikacja przez `npm run build:site` |
 
-Zasada: **silnik działa niezależnie od UI**, tak jak przy projekcie Raid Puzzle, gdzie symulacja jest czystym kodem. Daje to testowalność i pozwala w przyszłości zmienić interfejs bez ruszania silnika.
+Zasada: **silnik działa niezależnie od UI**, tak jak przy projekcie Raid Puzzle, gdzie symulacja jest czystym kodem. Daje to testowalność i pozwala w przyszłości zmienić interfejs bez ruszania silnika. Strona, narzędzia Node (`npm run sim`, skrypty w `engine/tools/`) i testy korzystają z tego samego silnika.
 
 ---
 
 ## 4. Ekonomia: czas gry ↔ level ↔ gold
+
+**Stan (2026-12-19):** nie zaczęte. Dane wejściowe są gotowe (`data/derived/sr_classic_pbe.json`, `mechanics/datamined_sr_constants.md`, `mechanics/economy_minions_gold_xp_turrets.md`). Na stronie level i itemy wpisuje się ręcznie, a optymalizator ogranicza budżet filtrem **Max gold**.
 
 **Model teoretyczny** (możliwy od razu, z datamine'u):
 
@@ -101,22 +106,30 @@ Zasada: **silnik działa niezależnie od UI**, tak jak przy projekcie Raid Puzzl
 
 ## 5. Optymalizacja
 
-- **Przestrzeń:** pełne przeszukanie jest nierealne (~100 legendarnych itemów, 5 slotów + buty, runy → miliardy kombinacji). Rozwiązania:
-  - **pula od użytkownika** (np. 15 itemów → C(15,5) = 3003 × buty × keystone'y, co da się sprawdzić w pełni),
-  - **beam search lub greedy** (dobieranie item po itemie i trzymanie N najlepszych),
-  - **odcinanie** kombinacji, które nie spełniają filtrów, zanim zostaną zasymulowane.
-- **Cel:** DPS (tryb 1), obrażenia burstu albo czas do zabicia (tryby 2 i 3). Opcjonalnie **front Pareto „obrażenia vs eHP”** zamiast jednej liczby.
-- **Kolejność itemów** (ścieżka buildu) to osobne zadanie na później. Najpierw optymalizujemy końcowy zestaw przy danym budżecie.
-- **Wydajność:** silnik statów jest tani. Symulacja timeline'u to milisekundy, więc tysiące buildów zajmą sekundy. Dodatkowo przeszukiwanie można zrównoleglić.
+**Stan (2026-12-19):** pierwsza wersja działa na stronie (przycisk **Optimizer**, obsługa w [README](README.md#optymalizator)).
+
+- **Zrobione:**
+  - pula od użytkownika: wybrane sloty i itemy, opcje w wierszach run i shardów; pełne przeszukanie wszystkich kombinacji w Web Workers z możliwością zatrzymania;
+  - odrzucanie konfliktów przed symulacją (duplikaty, grupy z limitem jednego egzemplarza, slot butów bota) z wyjaśnieniem w **Why incompatible?**;
+  - sklep bierze tylko itemy z `shopSR: true`;
+  - cele rankingu: DPS (Sustained), suma obrażeń w główny cel (Burst i Custom), leczenie i tarcze dla sojusznika, **Duel score**;
+  - filtry po obliczeniach na najlepszych 100 000 wynikach: **Max gold**, zakresy statów z arkusza, wymagane i wykluczone itemy;
+  - stacki początkowe itemów i run ustawiane dla całej puli (np. Yun Tal, runy Legend).
+- **Duel score** (`runDuel` w `engine/src/combat/scenario.ts`): walka 1 na 1 powtarzana pod rosnącymi obrażeniami, w połowie fizycznymi i w połowie magicznymi. Wynik to maksymalny przychodzący DPS, przy którym build przeżywa własną rotację, pomnożony przez ułamek HP i tarczy celu, który zdążył zabrać. To jedna liczba łącząca obrażenia z przeżywalnością, zamiast planowanego frontu Pareto.
+- **Zostaje:**
+  - **beam search lub greedy** (dobieranie item po itemie i trzymanie N najlepszych) dla puli zbyt dużych na pełne przeszukanie (~100 legendarnych itemów, 5 slotów + buty, runy → miliardy kombinacji);
+  - **front Pareto „obrażenia vs eHP”** jako alternatywa dla jednej liczby;
+  - **kolejność itemów** (ścieżka buildu) i zakup komponentów w ramach budżetu (§4). Dziś porównania ścieżek powstają skryptami w `engine/tools/` dla konkretnych postaci.
 
 ---
 
 ## 6. Koszt i ryzyka
 
-1. **Kity championów to największy koszt.** Liczby przyjdą z plików, ale logika (pasywki, resety, stacki, formy) jest ręczna. Proste kity magów to godziny pracy, ale skomplikowane (Aphelios, Viego, Kindred, Nidalee) to dni. Rozwiązanie: **zacząć od 3–5 championów** i rozszerzać listę według potrzeb.
-2. **Logika efektów niewidoczna w danych.** Uzupełniamy ją z tooltipów, tagów i wiki, a w grze testujemy tylko zasady ogólne (pkt 8).
-3. **Zmiany Riotu co patch.** Dane odświeżają się same, a diff (`diff_live_vs_pbe.md`) pokaże, które karty zachowań mogą wymagać przeglądu.
-4. **Grafiki i znaki towarowe Riotu.** Narzędzie fanowskie jest dozwolone według polityki Riot „Legal Jibber Jabber”, pod warunkiem dodania noty i niepobierania opłat za dostęp. Ma to znaczenie, jeśli tool będzie publiczny.
+1. **Kity championów to największy koszt.** Liczby przychodzą z plików, ale logika (pasywki, resety, stacki, formy) jest ręczna. Zaczęliśmy od trzech postaci; dziś jest 49 kitów, dodawanych partiami według `docs/CHAMPION_KITS.md`. Pozostałe postacie mają w walce tylko AA i aktywki itemów. Każdy kit ma listę uproszczeń w `mechanics/champions/<Alias>.md` i w `notModeled`.
+2. **Logika efektów niewidoczna w danych.** Uzupełniamy ją z tooltipów, tagów i wiki, a w grze testujemy tylko to, co rozstrzyga konkretną niewiadomą (pkt 8).
+3. **Zmiany Riotu co patch.** PBE zmienia się prawie codziennie. Każde odświeżenie ma raport w `reports/pbe-<build>/` (różnice w kalkulatorze i w plikach gry), a `diff_live_vs_pbe.md` pokazuje zmiany sezonu. Po premierze 27.1 (~7.01.2027) źródłem prawdy stanie się live.
+4. **Grafiki i znaki towarowe Riotu.** Narzędzie fanowskie jest dozwolone według polityki Riot „Legal Jibber Jabber”, pod warunkiem dodania noty i niepobierania opłat za dostęp. Strona jest publiczna, nota jest w README.
+5. **Draft desk czyta lokalnego klienta (LCU).** To API nie jest wspierane przez Riot i może się zmienić. Narzędzie jest lokalne i nie trafia do repo.
 
 ---
 
@@ -125,31 +138,35 @@ Zasada: **silnik działa niezależnie od UI**, tak jak przy projekcie Raid Puzzl
 | # | Etap | Kryterium „gotowe” | Stan |
 |---|---|---|---|
 | 0 | **Planowanie, dane, pytania** | ten plik plus decyzje z pkt 9 | ✔ |
-| 1 | **Normalizacja + ewaluator wzorów + generator tooltipów + weryfikacja** | ≥95% tooltipów itemów i run zgodnych z grą | ✔ 99,6% wzorów, 99,4% wartości w tooltipach; zasady ogólne potwierdzone w grze (testy w `verification/`) |
+| 1 | **Normalizacja + ewaluator wzorów + generator tooltipów + weryfikacja** | ≥95% tooltipów itemów i run zgodnych z grą | ✔ zasady ogólne potwierdzone w grze (testy w `verification/`). Bieżący raport z 49 championami (`reports/pbe/quality.md`): 99,4% wzorów liczy się bez problemów, 92,7% pól w tooltipach ma wartość |
 | 2 | **Silnik statów** + Katarina, Xerath, Jinx | arkusz statów z breakdownem; zasady ogólne arkusza (kolejność faz, adaptive, tenacity, MS) zgodne z HUD-em | ✔ testy S1–S4 w grze zgodne (2026-12-09) |
-| 3 | **Silnik walki**: tryb 3 (timeline), potem 2 (burst), potem 1 (rotacja) | obrażenia z kombinacji zgodne z testem na dummy w grze (±1%) | 🟡 kroki 1–6 gotowe (tryby 1–2: 2026-12-10); czeka test kombo w grze (krok 7) |
-| 4 | **Ekonomia** | krzywe level/gold; potem kalibracja z Riot API | — |
-| 5 | **Optymalizator** | ranking buildów z filtrami w czasie rzędu sekund | — |
-| 6 | **UI** (localhost w przeglądarce) | może powstawać równolegle od etapu 2 | 🟡 pierwsza wersja pełnej strony (`npm run app`): kolumny A/B, setup, staty, wartości efektów, tryby 1–3 z osią czasu i porównaniem; czeka na przegląd. Specyfikacja i stan: `docs/UI_PLAN.md` |
-| 7 | **Rozszerzanie** o kolejnych championów, smoki, presety przeciwników; później strona publiczna | — | — |
+| 3 | **Silnik walki**: tryb 3 (timeline), potem 2 (burst), potem 1 (rotacja) | obrażenia z kombinacji zgodne z testem na dummy w grze (±1%) | ✔ tryby 1–3, ruch, wiele celów, przeżywalność, 49 kitów. Zgodność z grą pilnują pomiary w `verification/cases/` (16 przypadków arkusza i 13 plików pomiarów walki), odtwarzane przez `npm test` |
+| 4 | **Ekonomia** | krzywe level/gold; potem kalibracja z Riot API | — nie zaczęte (§4) |
+| 5 | **Optymalizator** | ranking buildów z filtrami w czasie rzędu sekund | ✔ pierwsza wersja na stronie (§5); zostaje beam search, Pareto i ścieżka buildu |
+| 6 | **UI** (localhost w przeglądarce) | może powstawać równolegle od etapu 2 | ✔ pełna strona: kolumny A/B, setup, staty, wartości efektów, tryby 1–3 z osią czasu, porównanie A vs B, przeżywalność, optymalizator. Lokalnie `npm run app`, publicznie GitHub Pages |
+| 7 | **Rozszerzanie** o kolejnych championów, smoki, presety przeciwników; później strona publiczna | — | 🟡 49 championów, smoki i buffy (karty Misc), strona publiczna od 16.12.2026. Zostają: reszta championów, cel-champion z buildem, presety przeciwników, miniony i wieże |
+
+Poza pierwotnym planem powstały:
+- **Poradniki buildów** w `builds/` (lokalne, poza gitem): zakupy, runy i porównania dla konkretnych postaci, liczone skryptami z `engine/tools/`. Indeks: `builds/README.md`.
+- **Draft desk** (`engine/draft/`, `npm run draft`; lokalny, poza gitem): osobna strona do champion selecta. Czyta potwierdzone picki i bany z lokalnego klienta i rankinguje pulę na mid i support według zamrożonych statystyk matchupów. Opis i źródła danych: `engine/draft/README.md`.
 
 ### 7.1 Etap 2: co powstało
 
 1. **Arkusz statów** (`engine/src/build.ts`): każdy stat jest sumą wkładów ze źródłem (champion, level, item, runa, shard, efekt), więc breakdown wynika wprost z obliczeń. Fazy liczenia i wartości pochodne (MS, regeneracja, tenacity) opisuje `effects/README.md`.
-2. **Karty efektów** (`effects/`, 56 kart): shardy, runy ze statami, itemy z pasywkami dającymi staty, pasywka i Q Jinx. Stan efektów (stacki, przełączniki) ustawia się ręcznie. Wyzwalacze w czasie dojdą w etapie 3.
+2. **Karty efektów** (`effects/`): dziś 265 kart, w tym 147 itemów, 68 run i shardów, 39 championów, 7 Misc i 4 summonery. Format opisuje `effects/README.md`.
 3. **Strona** (`npm run app`, http://localhost:4173): dwa setupy A i B, staty, wartości efektów, umiejętności, sekcja obrażeń z trybami sustained, burst i custom input. Symulacja walki liczy się w przeglądarce tym samym silnikiem. Stan jest w `localStorage`, „Copy link” zapisuje go w linku.
-4. **Testy:** karty sprawdzane względem danych po każdym patchu; testy zgodności z grą liczone przez arkusz.
+4. **Testy:** karty sprawdzane względem danych po każdym patchu; testy zgodności z grą liczone przez arkusz. Cały zestaw to 40 plików w `engine/tests/` (1326 testów, 19.12.2026).
 5. **Zasady potwierdzone w grze (S1–S4):** wzmocnienia (Rabadon) liczą się po konwersjach; adaptive przy remisie bierze typ championa; tenacity z itemów, shardu i eliksiru mnoży się; Celerity wzmacnia też płaskie MS z butów; soft cap MS powyżej 415 działa jak w danych.
 
-### 7.2 Etap 3: plan i decyzje (2026-12-09)
+### 7.2 Etap 3: plan, decyzje i stan
 
-**Decyzje:**
+**Decyzje z 2026-12-09 i co się zmieniło:**
 - **Czas** jest ciągły; wyniki pokazujemy z dokładnością do 0,001 s.
-- **Odległość** jest parametrem scenariusza, np. dla lotu pocisku. Ruchu po mapie nie symulujemy.
-- **Kolejność championów:** Xerath, potem Jinx, na końcu Katarina.
-- **Zakres efektów:** od razu wszystkie itemy, runy i keystone'y. W grze testujemy tylko zasady ogólne. Keystone'y z prostym wzorem (np. Electrocute) opieramy na danych i wiki.
-- **Cel:** na start jeden; trafienia w kilka celów dojdą później.
-- **Bez UI:** scenariusze to pliki JSON w `scenarios/`, uruchamiane przez `npm run sim`. Raport trafia do `.md` i `.json` z pełnym logiem.
+- **Odległość i ruch:** pierwotnie odległość była tylko parametrem scenariusza. Od 12.12 silnik symuluje podejście na zasięg i kiting między atakami względem nieruchomej grupy celów (`docs/MOVEMENT.md`). Geometrii 2D, kolizji i ruchu przeciwnika nadal nie ma.
+- **Kolejność championów:** Xerath, potem Jinx, na końcu Katarina. Kolejne 46 kitów doszło później partiami.
+- **Zakres efektów:** od razu wszystkie itemy, runy i keystone'y. W grze testujemy tylko to, czego nie rozstrzygają dane i wiki. Keystone'y z prostym wzorem (np. Electrocute) opieramy na danych i wiki.
+- **Cel:** zaczęliśmy od jednego. Dziś umiejętności obszarowe mają **Targets hit**, a wynik pokazuje osobno główny cel i sumę dla wszystkich celów.
+- **Scenariusze bez UI** nadal działają: pliki JSON w `scenarios/`, uruchamiane przez `npm run sim`. Raport trafia do `.md` i `.json` z pełnym logiem.
 
 **Kroki:**
 1. Obrażenia jednego trafienia: kryt, wzmocnienia, penetracja, odporności, redukcje (`combat_formulas.md` §3).
@@ -162,7 +179,15 @@ Zasada: **silnik działa niezależnie od UI**, tak jak przy projekcie Raid Puzzl
    - **marginalnie:** o ile spada wynik bez danego itemu lub runy.
 7. Testy zasad ogólnych na manekinie w Practice Tool. Kryterium: kombo zgodne z grą z dokładnością ±1%.
 
-**Stan:**
+**Stan na 2026-12-19:**
+- **Kity:** 49 postaci w `engine/src/combat/kits/`, każda z presetem burst w `presets/burst/` i opisem w `mechanics/champions/`. Domyślne rotacje są w tabeli w [README](README.md#domyślne-rotacje). Mechaniki wspólne (pociski, recasty, ładunki) są w `abilities.ts` i `charges.ts`.
+- **Ruch i zasięg** (`movement.ts`): tryby approach, kite, stand i legacy; Energized ładuje się z marszu i z Flasha; zasięg AA sprawdzany przy starcie ataku.
+- **Wiele celów:** liczba trafionych celów na krok, Runaan, pobliski manekin dla efektów wymagających drugiego przeciwnika.
+- **Przeżywalność** (`survival.ts`): maksymalny przychodzący DPS z leczeniem, tarczami i redukcjami, osobno dla każdego typu obrażeń.
+- **Granice pomiaru:** Combat Start oddziela przygotowanie od liczonej walki; wynik uwzględnia obrażenia ponad pozostałe HP.
+- **Audyty:** `docs/CORE_AUDIT.md` (10.12, tagi obrażeń i wyzwalacze) oraz `docs/AUDIT_2026-12-12.md`, po którym powstał model ruchu.
+
+**Historia kroków (stan z 2026-12-10):**
 - **Gotowe:** obrażenia jednego trafienia (`engine/src/combat/damage.ts`) i silnik zdarzeń (`sim.ts`: cooldowny z haste, mana, atak z windupem i pociskiem, wzmocnienia).
 - **Gotowe:** scenariusze i raport z wartością marginalną (`npm run sim`) oraz kit Xeratha.
 - **Gotowe:** system procków (`engine/src/combat/procs.ts`): karty mają sekcje `procs` i `amps` (format w `effects/README.md`). Wzorowane na symulatorze GW2: kolejka zdarzeń z fazami, wspólne ICD (np. jeden Spellblade dla wszystkich itemów), stacki ze wspólnym lub osobnym timerem, liczniki „co N trafień w oknie”, każde obrażenie pamięta akcję timeline'u, która je spowodowała.
@@ -172,37 +197,41 @@ Zasada: **silnik działa niezależnie od UI**, tak jak przy projekcie Raid Puzzl
 - **Gotowe:** kit Katariny (`kits/Katarina.ts`, 2026-12-10): sztylety Q i W, podniesienie (akcja `pickup` albo E), Shunpo z resetem ataku, kanał R z przerwaniem (`knives`), Voracity. Scenariusz `katarina_combo`.
 - **Gotowe (2026-12-10), braki silnika z `docs/UI_PLAN.md` pkt 5:** koniec walki przy śmierci celu, start ze stackami, karty Misc (buffy, smoki, Elder, Baron, eliksiry), questy ról, summonery z danych gry (Ignite i Exhaust w walce), Unsealed Spellbook, minuta gry (Gathering Storm, Conditioning), tryby 1 (sustained) i 2 (burst, `presets/burst/`). Szczegóły w `docs/UI_PLAN.md` pkt 5.
 - **Gotowe (2026-12-10), strona:** pełna pierwsza wersja według `docs/UI_PLAN.md` (pkt 5 tam: co zrobione i co uproszczone).
-- **Następne:** Twój przegląd strony i poprawki; potem cel-champion, miniony (tryb 4) i kity kolejnych championów.
-- **Założenia do sprawdzenia:** `verification/ASSUMPTIONS.md` (każde ma ID, np. A3, i to samo ID stoi w kodzie lub karcie).
+- **Założenia do sprawdzenia:** `verification/ASSUMPTIONS.md` (każde ma ID, np. A3, i to samo ID stoi w kodzie lub karcie). Na 13.12 lista pytań o itemy i runy jest pusta; kolejne ID zaczynają się od A85.
 - **Zasady pracy:** scenariusze i testy piszę ja. Ty mówisz, co sprawdzić albo policzyć w silniku.
 
-### 7.3 Na później (stan 2026-12-11)
+### 7.3 Na później (stan 2026-12-19)
 
-Jedna lista rzeczy odłożonych. Otwarte założenia do sprawdzenia w grze są osobno: `verification/ASSUMPTIONS.md`.
+Jedna lista rzeczy odłożonych. Otwarte pytania do sprawdzenia w grze są osobno: `verification/ASSUMPTIONS.md` (itemy i runy), `verification/CHAMPION_TESTS.md` (championowie) i `docs/MOVEMENT.md` (ruch).
+
+**Cel i przeciwnicy:**
+- cel-champion z własnym buildem (dziś manekin z wpisanymi HP, pancerzem, MR i tarczą);
+- gotowe, realistyczne presety przeciwników;
+- kity pozostałych championów.
 
 **Ekonomia, miniony i wieże (tryb 4):**
 - XP i gold w czasie (§4), farma minionów, wieże.
 - Runy i itemy ekonomiczne: Cash Back, Kleptomancy (nagrody), Treasure Hunter, Elixir of Avarice (Triple Tonic), Biscuit Delivery (leczenie), Time Warp Tonic (mikstury), trinkety z Grisly Mementos.
 - **Gold generation** z itemów supportowych liczy się do Jack of All Trades (📖 wiki). W danych nie jest statem, tylko pasywką itemu: przy modelu ekonomii dopisać te itemy w `jackStatTypes` (`engine/src/build.ts`, tak jak AD Sterak's).
 
-**Prędkość ruchu w walce** (silnik liczy już MS w czasie: Nimbus Cloak, Approach Velocity, Crimson Lucidity):
-- karty, które mają MS jeszcze tylko w `notModeled`: Fleet Footwork, Stormsurge, Stormraider's Surge (zanikający MS: stacks `decay`, jak Stridebreaker);
+**Prędkość ruchu i ruch w walce** (silnik liczy MS w czasie, a Energized ładuje się z marszu; Fleet Footwork ma już MS w karcie):
+- Stormraider's Surge ma MS i odporność na spowolnienia tylko w `notModeled`; karta Stormsurge nie liczy MS (zanikający MS: stacks `decay`, jak Stridebreaker);
 - Cloud drake: MS poza walką przez zmienną `inCombat` (jak Relentless Hunter);
-- ruch postaci: Energized ładuje się też z ruchu (1 stack na 24 jednostki), Dead Man's Plate buduje się od nowa;
-- Mercurial Scimitar: ghosting i zdejmowanie CC (silnik nie ma CC na championie).
+- Dead Man's Plate nie buduje Momentum od nowa w trakcie ruchu;
+- Mercurial Scimitar: ghosting i zdejmowanie CC (silnik nie ma CC na championie);
+- ograniczenia modelu ruchu z `docs/MOVEMENT.md`: ruch podczas ładowania Q Xeratha, poruszający się przeciwnik, kolizje, geometria 2D; Rocketbelt i E Katariny nie ładują Energized.
 
 **Sojusznicy:** Approach Velocity od CC sojusznika (7,5%), strefy Glacial Augment, Crimson Lucidity za pomoc sojusznikom; dziś jest tylko manekin sojusznika na heale i tarcze.
 
 **Silnik walki:**
-- opcja scenariusza „start bez naładowania” (Dead Man's Plate i Energized startują dziś naładowane, Heartsteel nie);
 - kilku przeciwników po kolei: Press the Attack i inne efekty „do końca walki” stackują się od nowa na każdym;
 - negacja warunków w kartach (np. Rev'd up tylko przy minigunie);
 - Death's Dance w samej walce: Ignore Pain rozkłada obrażenia w czasie (dziś tylko wiersz w survivability), Defy po zabójstwie przy kilku celach albo z oknem „co po walce”;
 - wydajność, gdyby strona znów zwalniała: `env` w `procs.ts` buduje zmienne dla każdego procka przy każdym zdarzeniu (najwięcej czasu w profilu); strona liczy już walki po kawałku i przerywa nieaktualne liczenie.
 
-**Optymalizator:** brać tylko itemy z `shopSR: true` (np. Rite of Ruin jest tylko w innych trybach); kolejność itemów (§5).
+**Optymalizator:** beam search dla dużych pul, front Pareto, kolejność itemów i zakup komponentów w budżecie (§5).
 
-**Przy dodawaniu kitu championa** (kity dziś: Xerath, Jinx, Katarina). Silnik robi resztę sam, jeśli kit poda to:
+**Przy dodawaniu kitu championa** (aktualny przewodnik krok po kroku: `docs/CHAMPION_KITS.md`). Silnik robi resztę sam, jeśli kit poda to:
 - klasyfikację każdego trafienia z wiki (typ obrażeń, tagi: `AOE` daje 8% z Axiom Arcanist zamiast 12%, `Periodic`, `BasicAttack`, on-hit);
 - CC z czasem trwania (`applyCC`): Approach Velocity, Glacial Augment, Cheap Shot, Font of Life, Imperial Mandate, Aftershock;
 - dashe, blinki, teleporty i wyjście ze stealth przez `sim.moved()`: Sudden Impact (stealth silnik jeszcze nie zna). **Sprawdzić u każdego championa, które umiejętności to dashe** (lunge się nie liczą);
@@ -218,18 +247,18 @@ Jedna lista rzeczy odłożonych. Otwarte założenia do sprawdzenia w grze są o
 
 ## 8. Testy do zrobienia w grze (PBE, Practice Tool)
 
-Zasada (co testujemy, czemu ufamy), wyniki i lista otwartych testów: **`verification/PRACTICE_TOOL_TESTS.md`**. Wyniki zapisujemy jako przypadki w `verification/cases/` (opis w `verification/README.md`), więc `npm test` pilnuje ich po każdym patchu.
+Zasada (co testujemy, czemu ufamy), wyniki i lista otwartych testów: **`verification/PRACTICE_TOOL_TESTS.md`**. Wyniki zapisujemy jako przypadki w `verification/cases/` (opis w `verification/README.md`), więc `npm test` pilnuje ich po każdym patchu. Pomiary i pytania dla championów są w `verification/CHAMPION_TESTS.md`, wyniki interakcji itemów i run w `verification/INTERACTIONS.md`.
 
 ---
 
 ## 9. Decyzje
 
-| Temat | Decyzja (2026-12-09) |
+| Temat | Decyzja (2026-12-09, z późniejszymi zmianami) |
 |---|---|
-| Platforma | aplikacja w przeglądarce na localhost; później może strona publiczna (GitHub Pages albo domena) |
-| Pierwsi championowie | **Katarina, Xerath, Jinx** |
+| Platforma | aplikacja w przeglądarce. Lokalnie `npm run app`; od 16.12.2026 także publicznie na GitHub Pages (https://kaperagamedesign.github.io/LoL_Simulator/), budowana przez `npm run build:site` przy każdym pushu na `main` |
+| Pierwsi championowie | **Katarina, Xerath, Jinx**; kolejne partie według potrzeb (dziś 49) |
 | Ekonomia | model teoretyczny; kalibracja z Riot API, gdy będzie klucz deweloperski (ogarnia użytkownik) |
-| Odbiorcy | na razie tylko użytkownik |
+| Odbiorcy | strona jest publiczna; poradniki w `builds/`, materiały źródłowe i większość raportów zostają lokalnie (`.gitignore`) |
 | Priorytet | najpierw dobre, zweryfikowane dane i biblioteka mechanik, łatwa w utrzymaniu i rozbudowie, zwłaszcza o mechaniki championów |
 | Testy w grze | logikę, trudniejsze przypadki i edge case'y użytkownik sprawdza w Practice Tool na PBE |
 | Język toola | angielski (kod, karty, strona, raporty) |

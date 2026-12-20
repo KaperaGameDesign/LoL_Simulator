@@ -1,6 +1,6 @@
 # LoL Simulator
 
-Build calculator and combat simulator for League of Legends, made for the new season on **PBE (patch 27.1)**. It runs in the browser: **https://kaperagamedesign.github.io/LoL_Simulator/**
+Build calculator, combat simulator and build optimizer for League of Legends, made for the new season on **PBE (patch 27.1)**. It runs in the browser: **https://kaperagamedesign.github.io/LoL_Simulator/**
 
 Most of the documentation is written in Polish. The interface is in English.
 
@@ -19,24 +19,28 @@ The repository holds everything the calculator needs: normalized PBE data in `da
 
 ---
 
-Kalkulator i optymalizator buildów do League of Legends, pisany **wyłącznie pod nowy sezon (PBE, patch 27.1)**. Plan i etapy: [TOOL_PLAN.md](TOOL_PLAN.md).
+Kalkulator, symulator walki i optymalizator buildów do League of Legends, pisany **wyłącznie pod nowy sezon (PBE, patch 27.1)**. Plan, etapy i lista rzeczy odłożonych: [TOOL_PLAN.md](TOOL_PLAN.md).
 
-**Strona (arkusz statów):** w folderze `engine` uruchom `npm run app` i otwórz http://localhost:4173.
+**Strona:** w folderze `engine` uruchom `npm run app` i otwórz http://localhost:4173. Dwie kolumny A i B mają arkusz statów, wartości efektów, walkę w trybach Sustained, Burst i Custom, przeżywalność i optymalizator. Wersja publiczna buduje się sama po każdym pushu na `main`.
+
+**Championowie:** 49 postaci ma pełny kit walki ([lista z rotacjami](#domyślne-rotacje)). Pozostałe mają arkusz statów, ataki podstawowe i aktywki itemów.
 
 **[Dodawanie championów](docs/CHAMPION_KITS.md)** — w `engine` uruchom `npm run kit -- Ezreal Q` dla danych jednego slotu albo `npm run kit -- Ezreal` dla całej postaci. `npm run test:kits` sprawdza zarejestrowane kity i wspólne mechaniki.
 
-**Symulacja walki:** scenariusze w `scenarios/*.json`; w folderze `engine` uruchom `npm run sim` (albo `npm run sim -- nazwa_scenariusza`). Raporty trafiają do `reports/sim/`.
+**Symulacja walki bez strony:** scenariusze w `scenarios/*.json`; w folderze `engine` uruchom `npm run sim` (albo `npm run sim -- nazwa_scenariusza`). Raporty trafiają do `reports/sim/`.
 
 | | patch | wersja w plikach | rola |
 |---|---|---|---|
-| **PBE** (sezon 2027) | 27.1 | [17.1.8483856](reports/pbe-8483856/README.md) | **źródło prawdy** |
+| **PBE** (sezon 2027) | 27.1 | [17.1.8488180](reports/pbe-8488180/README.md) | **źródło prawdy** |
 | Live | 26.24 | 16.24.8469498 | tylko do listy zmian sezonu |
 
 Riot numeruje patche „rok.numer” (27.1), a pliki gry mają numer o 10 niższy (17.1). Premiera 27.1: ~7.01.2027. PBE zmienia się prawie codziennie, więc przed pracą warto odświeżyć dane.
 
 ## Optymalizator
 
-Przycisk **Optimizer** prowadzi pod wyniki walki. Wybierz A lub B. Ustaw wcześniej cel, poziom, drzewka run i rotację w kalkulatorze. Sustained domyślnie maksymalizuje DPS do końca okna lub śmierci celu, Burst i Custom sumę obrażeń w główny cel. W **Rank by** można też wybrać sumę leczenia i tarcz dla sojusznika.
+Przycisk **Optimizer** prowadzi pod wyniki walki. Wybierz A lub B. Ustaw wcześniej cel, poziom, drzewka run i rotację w kalkulatorze. Sustained domyślnie maksymalizuje DPS do końca okna lub śmierci celu, Burst i Custom sumę obrażeń w główny cel. W **Rank by** można też wybrać sumę leczenia i tarcz dla sojusznika albo **Duel score**.
+
+**Duel score** łączy obrażenia z przeżywalnością w walce 1 na 1. Dla każdego buildu optymalizator powtarza tę samą rotację pod coraz większymi obrażeniami, w połowie fizycznymi i w połowie magicznymi przed odpornościami, i szuka największego przychodzącego DPS, przy którym postać kończy rotację z co najmniej 1 HP. Wynik to ten limit pomnożony przez ułamek HP i tarczy celu, który build zdążył zabrać. W Sustained walka trwa do zabicia celu lub końca okna, w Burst i Custom przez całą rotację razem z przygotowaniem. Tabela pokazuje osobno wynik, zadawany DPS, maksymalny przychodzący DPS, odzyskane HP i pochłonięte obrażenia. Gdy dwa buildy zabijają cel z tym samym wynikiem, wyżej jest szybszy.
 
 1. Zaznacz sloty do wymiany. Reszta zostaje w buildzie. W **Add items** zaznacz pulę i kliknij **Done**. Dwa sloty i pięć przedmiotów dają dziesięć zestawów przed odrzuceniem konfliktów.
 2. W każdym zmienianym wierszu run lub shardów zaznacz wszystkie rozważane opcje, również obecną, jeśli ma brać udział. Puste wiersze zachowują ustawienie z kolumny. Przy trzech aktywnych wierszach drugiego drzewka sprawdzane są wszystkie pary wierszy. Do porównania samych run wyczyść pulę przedmiotów i odznacz sloty.
@@ -63,19 +67,18 @@ Pod pulą przedmiotów w **Item settings** ustawisz początkowe stacki nawet dla
 | [Azir](mechanics/champions/Azir.md) | W → Q → R → AA | W → AA → Q → W → AA → E → R → AA |
 | [Bard](mechanics/champions/Bard.md) | Q → AA | Q → AA → W → AA |
 | [Camille](mechanics/champions/Camille.md) | E → R → Q → W → AA | E → AA → Q1 → R → AA → Q2 |
-| Xerath | W → Q → E → R → AA | W (środek) → Q → E → R |
-| Katarina | E → W → Q → R → AA | E → W → AA → Q → R → E → AA |
-| Jinx | AA | W → E → rakiety → 3 × AA → R |
 | [Ezreal](mechanics/champions/Ezreal.md) | R → Q → W → E → AA | R → E → W → Q → AA |
+| [Fiora](mechanics/champions/Fiora.md) | R → E → Q → AA | R → Q → AA → E → AA → AA → Q |
 | [Gangplank](mechanics/champions/Gangplank.md) | R → E → Q → AA | AA → E → E → Q → AA → R |
 | [Graves](mechanics/champions/Graves.md) | R → Q → W → E → AA | AA → Q → AA → E → AA → R |
 | [Gwen](mechanics/champions/Gwen.md) | R → E → Q → W → AA | E → AA → R → AA → R → AA → Q → R |
 | [Hwei](mechanics/champions/Hwei.md) | E → W → Q → R → AA | WE → EQ → QW → R → AA |
 | [Irelia](mechanics/champions/Irelia.md) | E → R → Q → AA | E1 → E2 → Q → AA → R → Q → AA → W |
-| [Fiora](mechanics/champions/Fiora.md) | R → E → Q → AA | R → Q → AA → E → AA → AA → Q |
+| [Jinx](mechanics/champions/Jinx.md) | AA | W → E → rakiety → 3 × AA → R |
 | [Kai'Sa](mechanics/champions/Kaisa.md) | E → W → Q → AA | W → R → AA → Q → AA → AA |
 | [Karma](mechanics/champions/Karma.md) | R → Q → W → E → AA | R → Q → AA → W → AA |
 | [Kassadin](mechanics/champions/Kassadin.md) | R → E → Q → W → AA | R → E → Q → W → AA |
+| [Katarina](mechanics/champions/Katarina.md) | E → W → Q → R → AA | E → W → AA → Q → R → E → AA |
 | [Kayle](mechanics/champions/Kayle.md) | R → Q → E → W → AA | Q → AA → E → AA → R → AA |
 | [Kindred](mechanics/champions/Kindred.md) | W → E → Q → AA | W → E → AA → Q → AA → AA |
 | [LeBlanc](mechanics/champions/Leblanc.md) | E → Q → R → W → AA | Q → R → W → E → AA |
@@ -100,6 +103,7 @@ Pod pulą przedmiotów w **Item settings** ustawisz początkowe stacki nawet dla
 | [Viktor](mechanics/champions/Viktor.md) | Q → E → R → AA | E → Q → AA → R → AA |
 | [Volibear](mechanics/champions/Volibear.md) | R → E → Q → W → AA | E → R → Q → W → AA → W |
 | [Xayah](mechanics/champions/Xayah.md) | W → Q → E → AA | W → Q → AA → AA → R → E |
+| [Xerath](mechanics/champions/Xerath.md) | W → Q → E → R → AA | W (środek) → Q → E → R |
 | [Yone](mechanics/champions/Yone.md) | E → Q → W → R → AA | E → Q → AA → W → R → AA → E |
 | [Yunara](mechanics/champions/Yunara.md) | R → Q → W → AA | R → W → AA → AA → AA → E → AA → AA |
 | [Ziggs](mechanics/champions/Ziggs.md) | Q → E → W → R → AA | E → W → Q → R → AA |
@@ -137,12 +141,17 @@ Domyślnie przeciwnik wykonuje 1 atak fizyczny na sekundę. Pierwsze trafienie w
 
 | Plik | Co tam jest |
 |---|---|
-| [TOOL_PLAN.md](TOOL_PLAN.md) | wizja toola, architektura, etapy, decyzje |
+| [TOOL_PLAN.md](TOOL_PLAN.md) | wizja toola, architektura, etapy i ich stan, decyzje, lista rzeczy odłożonych |
+| [AGENTS.md](AGENTS.md) | instrukcja dla agenta: jak wynik trafia na ekran, gdzie wpiąć nowy kit, co uruchomić przed oddaniem zmian |
+| [docs/CHAMPION_KITS.md](docs/CHAMPION_KITS.md) | dodawanie championów: kolejność pracy, gotowe funkcje, przykłady mechanik |
 | [docs/DATA_MODEL.md](docs/DATA_MODEL.md) | **format danych dla toola**, konwencje, zasady utrzymania |
+| [docs/MOVEMENT.md](docs/MOVEMENT.md) | ruch i zasięg w symulacji: założenia, testy, ograniczenia modelu |
 | [docs/CORE_AUDIT.md](docs/CORE_AUDIT.md) | audyt rdzenia silnika: tagi obrażeń wg Riotu, CC, kaskady, wiele celów; plan zmian |
 | [mechanics/README.md](mechanics/README.md) | mechaniki gry: wzory walki, ekonomia, dżungla, itemy i runy, championowie |
 | [effects/README.md](effects/README.md) | karty efektów: jak arkusz liczy pasywki itemów, run i championów |
+| [verification/README.md](verification/README.md) | jak zapisujemy pomiary z gry i pytania do sprawdzenia |
 | [verification/PRACTICE_TOOL_TESTS.md](verification/PRACTICE_TOOL_TESTS.md) | co sprawdziliśmy w grze i co zostało |
+| [verification/CHAMPION_TESTS.md](verification/CHAMPION_TESTS.md) | pomiary i otwarte pytania dla championów |
 | [season-2027.md](season-2027.md) | co wiadomo o nowym sezonie (artykuły, zapowiedzi) |
 | [data/derived/diff_live_vs_pbe.md](data/derived/diff_live_vs_pbe.md) | co faktycznie zmienia się w plikach gry live → PBE |
 
@@ -150,15 +159,25 @@ Domyślnie przeciwnik wykonuje 1 atak fizyczny na sekundę. Pierwsze trafienie w
 
 ```
 LoL tool/
-├─ TOOL_PLAN.md, season-2027.md
-├─ docs/DATA_MODEL.md            ← format danych i zasady utrzymania
-├─ engine/                       ← silnik (TypeScript): arkusz statów, wzory, tooltipy, silnik walki (src/combat); testy; strona (web/)
+├─ TOOL_PLAN.md, season-2027.md, AGENTS.md
+├─ .github/workflows/pages.yml   ← publikacja strony na GitHub Pages po pushu na main
+├─ docs/                         ← format danych, dodawanie championów, ruch, audyty, plan UI
+├─ engine/                       ← silnik (TypeScript) bez zależności
+│  ├─ src/                       ← arkusz statów, wzory, tooltipy
+│  │  └─ combat/                 ← silnik walki: zdarzenia, obrażenia, procki, ruch, przeżywalność
+│  │     └─ kits/                ← kity championów (49) i rejestr KITS
+│  ├─ web/                       ← strona: kolumny A/B, rotacje, wyniki walki, optymalizator
+│  ├─ tests/                     ← testy silnika, kitów i zgodności z grą
+│  ├─ tools/                     ← serwer strony, build site, podgląd kitów, raporty, skrypty porównań buildów
+│  └─ draft/                     ← Draft desk: osobna strona do champion selecta (lokalne, poza gitem)
+├─ presets/burst/                ← domyślne kombinacje Burst dla każdego kitu
 ├─ scenarios/                    ← scenariusze walki (JSON): champion, build, cel, timeline
 ├─ effects/                      ← karty efektów: logika pasywek itemów, run i championów (format: effects/README.md)
 ├─ mechanics/                    ← mechaniki gry (opisy + wzory, ze źródłami)
-│  └─ champions/                 ← mechaniki championów (Katarina, Xerath, Jinx, Ezreal)
+│  └─ champions/                 ← mechaniki, źródła i uproszczenia każdego kitu
 ├─ verification/                 ← testy zgodności z grą: cases/*.json + lista testów
 ├─ reports/pbe/                  ← GENEROWANE raporty: jakość danych, tooltipy i wzory
+├─ reports/pbe-<build>/          ← co zmieniło dane odświeżenie PBE
 ├─ reports/sim/                  ← GENEROWANE raporty symulacji walki (.md i .json z pełnym logiem)
 ├─ scripts/
 │  ├─ fetch_data.py              ← pobiera dane i grafiki
@@ -175,6 +194,8 @@ LoL tool/
    ├─ cdragon/pbe/               ← ikony PBE: itemy, runy, umiejętności, championowie, jednostki mapy
    └─ ddragon/                   ← splash i loading arty, minimapy (tego nie ma w CommunityDragon)
 ```
+
+Tylko lokalnie, poza gitem: `builds/` (poradniki buildów i run dla konkretnych postaci), `engine/draft/` (Draft desk), `sources/`, `archive/` (migawki danych sprzed odświeżeń), pozostałe katalogi w `reports/`, surowe `data/cdragon/`, `images/ddragon/` oraz generowane `site/`.
 
 ## Dane
 

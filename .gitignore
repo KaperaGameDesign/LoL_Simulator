@@ -10,6 +10,8 @@ reports/*/
 !reports/pbe/
 !reports/sim/
 !reports/pbe-*/
+engine/draft/
+engine/tools/draft-*.mjs
 sources/
 .claude/
 
