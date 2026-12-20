@@ -7,7 +7,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
 const data=loadGameData(), cards=loadEffectCards(), champion=loadChampion('Xayah');
-const ids={YT:3032,ER:3508,IE:3031,PD:3046,N:6675,LDR:3036,SR:3095,RH:3085,SB:6673,
+const ids={Pick:1037,YT:3032,ER:3508,IE:3031,PD:3046,N:6675,LDR:3036,SR:3095,RH:3085,SB:6673,
   BT:3072,GA:3026,Bork:3153,Kr:6672,Hex:2523,Shiv:3087,Maw:3156,DD:6333,Vol:6699};
 const levels=[0,9,12,15,16,18,18];
 const ranks={9:[1,2,5,1],12:[1,4,5,2],15:[3,5,5,2],16:[3,5,5,3],18:[5,5,5,3]};
@@ -18,11 +18,11 @@ const sec=v=>+v.toFixed(2);
 const windows=[5,6,7,9,10,11,14,15,16,19,20];
 const dps=(hits,t)=>sum(hits.filter(d=>d.t<=t))/t;
 function fight(names,{level=levels[names.length],yun=25,mode='open',need=3,cap=20,legend=9104,
-  stacks=level===9?6:10,charged=true,boot=3006,target=front[level],useQ=true,tempo=true,split=false}={}){
+  stacks=level===9?6:10,charged=true,boot=3006,target=front[level],useQ=true,tempo=true,split=false,access=3,pom=false,lane=false,manaPct=60}={}){
   const [Q,W,E,R]=ranks[level], [hp,armor,bonusHp]=target;
-  const items=[...names.map(n=>ids[n]),boot];
+  const items=[...names.map(n=>ids[n]),boot].filter(Boolean);
   const s=new Sim(data,cards,{champion,level,ranks:{Q,W,E,R},quest:'bot',items,
-    runes:[...(tempo?[8008]:[]),legend,5005,5008,5001],
+    runes:[...(pom?[8009]:[]),...(tempo?[8008]:[]),legend,5005,5008,5001],
     state:{['rune:'+legend]:{legend:stacks},'item:3032':{crit:yun},'item:3095':{charged},'item:6699':{charged}}},
     KITS.Xayah,{hp,armor,bonusHp,mr:50},{endOnKill:false,distance:500,movement:'stand',crit:'expected'});
   installProcs(s);
@@ -37,6 +37,15 @@ function fight(names,{level=levels[names.length],yun=25,mode='open',need=3,cap=2
   }
   s.deadline=20;
   s.fire({point:'start',tags:[],effectiveness:1,instance:0});
+  const initialAS=+s.stat('attackSpeed').toFixed(3);
+  const maxMana=s.stat('mana');
+  if(lane)s.mana=maxMana*manaPct/100;
+  const startMana=s.mana;
+  let refund=0;
+  if(lane){
+    const restore=s.restoreMana.bind(s);
+    s.restoreMana=amount=>{const before=s.mana;restore(amount);refund+=s.mana-before;};
+  }
   let id=0;
   const casts={AA:[],W:[],Q:[],E:[],R:[]};
   // The HUD counter only updates on placement/recall. Expire feathers even between casts.
@@ -78,7 +87,7 @@ function fight(names,{level=levels[names.length],yun=25,mode='open',need=3,cap=2
     while(s.now<20-1e-8 && !(mode==='kill' && s.target.damageTaken>=hp)){
       assert(++loops<2000);
       const t=s.now, phase=t%5;
-      if(mode==='gap' && phase>=3){s.runUntil(Math.min(20,t-phase+5));continue;}
+      if(mode==='gap' && phase>=access){s.runUntil(Math.min(20,t-phase+5));continue;}
       const ready=x=>s.mana>=s.manaCost(x)?s.cooldownUntil[x]??0:Infinity;
       const floor=split && casts.E.length===0 ? 2 : 0;
       const e=feathers()>=need?Math.max(floor,ready('E')):Infinity;
@@ -97,22 +106,33 @@ function fight(names,{level=levels[names.length],yun=25,mode='open',need=3,cap=2
   const times=arr=>arr.map(x=>sec(x.t)).join('/');
   let total=0; const killed=hits.find(x=>(total+=x.final)>=hp);
   const mean=ts=>Math.round(ts.reduce((z,t)=>z+dps(hits,t),0)/ts.length);
-  return {build:names.join('+'),level,mode,hp,armor,bonusHp,need,cap,split,yun,legend,stacks,boot,charged,tempo,useQ,gold,crit,
+  return {build:names.join('+'),level,mode,hp,armor,bonusHp,need,cap,access,split,yun,legend,stacks,boot,charged,tempo,useQ,gold,crit,
     dmg:Math.round(sum(hits)),kill:!sustained&&killed?sec(killed.t):'',avg:mean(windows),early:mean([5,6,7]),dmg3:Math.round(dps(hits,3)*3),
     ...Object.fromEntries([5,10,15,20].map(t=>['dps'+t,Math.round(dps(hits,t))])),
     AA:own('AA').length,W:casts.W.join('/'),Q:casts.Q.join('/'),E:casts.E.join('/'),
     feathers:Object.values(Object.groupBy(own('E'),d=>d.t)).map(a=>a.length).join('/'),
-    E_damage:Math.round(sum(own('E'))),ER:times(er),ER_damage:Math.round(sum(er)),mana:Math.round(s.mana)};
+    E_damage:Math.round(sum(own('E'))),ER:times(er),ER_damage:Math.round(sum(er)),mana:Math.round(s.mana),...(lane?{initialAS,pom,manaPct,maxMana,refund:Math.round(refund),spentNet:Math.round(startMana-s.mana)}:{})};
 }
 const out='../reports/xayah';
 mkdirSync(out,{recursive:true});
 const save=(name,rows)=>writeFileSync(out+'/'+name+'.csv',[Object.keys(rows[0]),...rows.map(r=>Object.values(r))].map(a=>a.join(',')).join('\n')+'\n');
+const laneRows=[];
+for(const [level,builds] of [[9,['YT','ER','SR']],[12,['YT N','ER N','SR N','YT IE','ER IE']]]){
+  for(const name of builds)for(const boot of [null,3006])for(const mode of ['poke','burst','open','gap']){
+    for(const pom of [false,true])for(const charged of name.includes('SR')?[true,false]:[true]){
+      for(const manaPct of mode==='gap'?[30,60]:[60])laneRows.push(fight(name.split(' '),{lane:true,manaPct,pom,boot,mode,charged,level,
+        target:['poke','burst'].includes(mode)?soft[level]:front[level]}));
+    }
+  }
+}
+save('lane',laneRows);
+if(process.argv.includes('--lane'))process.exit(0);
 const results=[];
 function test(names,o={}){
  const row=fight(names,o);
  results.push(row);return row;
 }
-const core=['YT PD IE','YT N IE','ER PD IE','ER N IE','YT ER IE','YT IE LDR','ER IE LDR','YT ER N','YT ER PD'];
+const core=['YT PD IE','YT N IE','ER PD IE','ER N IE','YT ER IE','YT IE LDR','ER IE LDR','YT ER N','YT ER PD','YT N LDR','N IE LDR'];
 for(const name of core)for(const n of [3,4,6]){
  const names=name.split(' ');
  if(n>3&&(!name.endsWith('IE')||names.includes('LDR')))continue;
@@ -122,6 +142,8 @@ for(const name of core)for(const n of [3,4,6]){
  for(const mode of ['open','gap']){
    for(const need of [3,5,7])test(names,{mode,need});
    test(names,{mode,cap:3});
+   if(mode==='gap')test(names,{mode,access:1.5,cap:3});
+   if(n===3)test(names,{mode,target:soft[15]});
    test(names,{mode,split:true});
    test(names,{mode,useQ:false});
    test(names,{mode,legend:9105});
@@ -156,6 +178,7 @@ for(let n=1;n<=4;n++)for(const names of sets(pool,n)){
 for(const core4 of ['YT PD IE LDR','YT N IE LDR','ER PD IE LDR','ER N IE LDR','YT ER IE LDR']){
  for(const pair of sets(['GA','BT','Bork','Kr','Maw','DD','Vol'],2))bench([...core4.split(' '),...pair]);
 }
+for(const names of [['YT','N','Pick'],['YT','PD','Pick'],['ER','N','Pick'],['ER','PD','Pick']])bench(names,{level:12});
 save('sweep',sweep);
 console.log(data.meta.version,results.length,sweep.length);
 
