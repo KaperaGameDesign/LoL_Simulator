@@ -11,11 +11,11 @@ import { runScenario } from '../src/combat/scenario.ts';
 
 const deps = { data: loadGameData(), cards: loadEffectCards(), kits: KITS, loadChampion, loadBurst: loadBurstPresets };
 const ranks = { Q: 5, W: 3, E: 3, R: 2 };
-interface Options { level?: number; items?: number[]; state?: Record<string, number>; crit?: 'never' | 'always' | 'expected' }
+interface Options { level?: number; items?: number[]; state?: Record<string, number>; crit?: 'never' | 'always' | 'expected'; targets?: object[] }
 function make(alias: string, distance = 100, o: Options = {}) {
   const s = new Sim(deps.data, deps.cards, { champion: loadChampion(alias), level: o.level ?? 11, ranks, items: o.items ?? [],
     state: o.state ? { ['champion:' + alias]: o.state } : undefined }, KITS[alias],
-    [{ hp: 30000 }, { hp: 25000 }], { movement: 'approach', distance, crit: o.crit ?? 'never' });
+    o.targets ?? [{ hp: 30000 }, { hp: 25000 }], { movement: 'approach', distance, crit: o.crit ?? 'never' });
   installProcs(s);
   return s;
 }
@@ -46,6 +46,28 @@ test('Graves: four pellets, only the first is basic damage, a crit fires six str
   const chance = expected.critChance(), boost = 1 + 0.5 * (expected.stat('critDamage') - 1);
   const ad = expected.calc('P', 'SingleBulletDamage');
   near(expected.damages.reduce((a, d) => a + d.raw, 0), (1 - chance) * ad * (1 + 3 * 0.333) + chance * boost * ad * (1 + 5 * 0.333), 1e-3);
+});
+
+test('Graves: every pellet applies a stack of Carve, each one after the first hits through the stacks before it', () => {
+  const armor = 100, targets = [{ hp: 30000, armor }];
+  // Carve lasts 6 s: the count is read inside the fight, after the attacks have landed
+  const carve = (o: Options, ...steps: (string | Action)[]) => {
+    const s = make('Graves', 400, { items: [3071], targets, ...o });
+    const box = { n: -1 };
+    s.at(3, () => { box.n = s.target.stacks.count('target:item:3071:carve'); });
+    play(s, ...steps);
+    return box.n;
+  };
+  assert.equal(carve({}, 'AA'), 4);
+  assert.equal(carve({}, { do: 'AA', pellets: 2 }), 2);
+  assert.equal(carve({}, 'AA', 'AA'), 5);
+  assert.equal(carve({ crit: 'always' }, 'AA'), 5);
+  // an ability still applies one stack a cast
+  assert.equal(carve({}, { do: 'Q', hits: 'pass' }), 1);
+  // the n-th pellet meets the armor left by the pellets before it
+  const shred = deps.data.items['3071'].dataValues.ShredPerStack as number;
+  const s = play(make('Graves', 400, { items: [3071], targets }), 'AA');
+  s.damages.filter(d => d.key === 'champion:Graves:AA').forEach((d, i) => near(d.final / d.raw, 100 / (100 + armor * (1 - i * shred)), 1e-6));
 });
 
 test('Graves: two shells, a reload lockout, and Quickdraw loads a shell and resets the attack timer', () => {

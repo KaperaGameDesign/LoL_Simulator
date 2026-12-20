@@ -53,7 +53,7 @@
           }
         }
       ],
-      "note": "full Carve for ranged champions too: RangedMod (0.5) is only for the move speed (📖 wiki); the stack applied by a hit does not reduce that hit",
+      "note": "full Carve for ranged champions too: RangedMod (0.5) is only for the move speed (📖 wiki); the stack applied by a hit does not reduce that hit; one stack per target and frame, except Graves' pellets, which apply one each (📖 wiki, the exception is in procs.ts)",
       "basis": "tooltip"
     },
     {

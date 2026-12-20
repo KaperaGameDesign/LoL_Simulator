@@ -167,7 +167,8 @@ export const Graves: Kit = {
           const count = sure ? critExtra : Math.max(extra, crit > 0 && critExtra ? 1 : 0);
           const each = sure ? multi * boost : multi * ((extra ? 1 - crit : 0) + crit * boost * critExtra / count);
           s.damage({ key: card + ':AA', label: 'AA', type: 'physical', raw: single * (1 - crit + crit * boost), launchDistance, tags: ['BasicAttack'] });
-          // 📖 wiki Notes: only the first pellet is basic damage with on-hit. The others still apply life steal.
+          // 📖 wiki Notes: only the first pellet is basic damage with on-hit. The others still apply life steal, and
+          // each one a stack of Black Cleaver's Carve (the exception is in procs.ts).
           for (let i = 0; i < count; i++) s.damage({ key: card + ':AA', label: 'AA pellet', type: 'physical', raw: each, launchDistance, lifeSteal: true });
           const landed = 1 + extra + crit * (critExtra - extra);
           if (s.rank('E') && s.cooldownUntil.E > s.now) s.cooldownUntil.E = Math.max(s.now, s.cooldownUntil.E - landed * s.dv('E', 'CooldownPerHit'));

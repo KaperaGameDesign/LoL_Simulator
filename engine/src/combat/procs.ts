@@ -187,8 +187,10 @@ export class ProcSystem implements CombatHooks {
         // Absolution shares its damage key but is not the on-hit.
         const relicCarve = src.key === 'item:3071' && proc.name === 'Carve'
           && trig.damage?.key === 'champion:Senna:P' && trig.tags.includes('OnHit');
+        // 📖 wiki Black Cleaver and Graves: every pellet of New Destiny applies Carve, up to 4 stacks an attack.
+        const pelletCarve = src.key === 'item:3071' && proc.name === 'Carve' && trig.damage?.key === 'champion:Graves:AA';
         const icdKey = (proc.cooldownKey ?? `${src.key}:${proc.name}`) + (relicCarve ? ':relic' : '') + (proc.cooldownPerTarget ? `@${target.id}` : '');
-        if (proc.cooldown !== undefined && !sim.icd.ready(icdKey, sim.now)) continue;
+        if (proc.cooldown !== undefined && !pelletCarve && !sim.icd.ready(icdKey, sim.now)) continue;
         const env = this.env(sim, src, card, trig);
         const conds = proc.when ?? [];
         // counters change state, so they are checked last, only when everything else holds
