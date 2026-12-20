@@ -248,7 +248,7 @@ export function optimizer(root, apply) {
       for (let i=0; i<n; i++) {
         const w = new Worker(new URL('./optimizer-worker.js', import.meta.url), {type:'module'});
         workers.push(w);
-        w.onerror = e => { if(job===current) stop(e.message || 'Worker failed to load.'); };
+        w.onerror = e => { if(job===current) stop(e.message || 'Worker failed to load. Reload the page with Ctrl+F5.'); };
         w.onmessage = e => receive(w,e.data);
       }
     } catch (e) { stop(e.message); }

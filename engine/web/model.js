@@ -6,7 +6,10 @@ import { KITS } from '/src/combat/kits/index.ts';
 import { Sim, emptyKit } from '/src/combat/sim.ts';
 import { effectValues } from '/src/combat/display.ts';
 
-const getJson = (u) => fetch(u).then((r) => (r.ok ? r.json() : null));
+// The published site loads this module as model.js?v=<build>. Data requests carry the same version, so they
+// never come from a cache older than the code.
+const VERSION = new URL(import.meta.url).search;
+const getJson = (u) => fetch(u + VERSION).then((r) => (r.ok ? r.json() : null));
 
 // ------------------------------------------------------------------ data
 const [meta, items, runes, champions, cardList, summoners, strings] = await Promise.all(
