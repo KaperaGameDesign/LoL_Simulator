@@ -4638,9 +4638,15 @@
    "MaxShield": {
     "mFormulaParts": [
      {
-      "mStartValue": 240,
-      "mEndValue": 460,
-      "__type": "ByCharLevelInterpolationCalculationPart"
+      "mLevel1Value": 240,
+      "mBreakpoints": [
+       {
+        "mLevel": 11,
+        "mBonusPerLevelAtAndAfter": 27.5,
+        "__type": "Breakpoint"
+       }
+      ],
+      "__type": "ByCharLevelBreakpointsCalculationPart"
      }
     ],
     "__type": "GameCalculation"
@@ -5768,9 +5774,15 @@
    "MaxShield": {
     "mFormulaParts": [
      {
-      "mStartValue": 240,
-      "mEndValue": 460,
-      "__type": "ByCharLevelInterpolationCalculationPart"
+      "mLevel1Value": 240,
+      "mBreakpoints": [
+       {
+        "mLevel": 11,
+        "mBonusPerLevelAtAndAfter": 27.5,
+        "__type": "Breakpoint"
+       }
+      ],
+      "__type": "ByCharLevelBreakpointsCalculationPart"
      }
     ],
     "__type": "GameCalculation"
@@ -16302,7 +16314,7 @@
    "CDReduction": 30,
    "PassivePointEarnPer5": 1.667,
    "PassivePointEarnPer5_LaneMelee": 8,
-   "PassivePointEarnPer5_LaneRanged": 6
+   "PassivePointEarnPer5_LaneRanged": 7
   },
   "calculations": {
    "TPShieldAmount": {
@@ -16660,7 +16672,7 @@
      }
     ],
     "mRangedMultiplier": {
-     "mNumber": 0.75,
+     "mNumber": 0.875,
      "__type": "NumberCalculationPart"
     },
     "__type": "GameCalculation"

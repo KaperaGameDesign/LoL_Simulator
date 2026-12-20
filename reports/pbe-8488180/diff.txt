@@ -1,0 +1,16 @@
+items 1103 Mosstomper Seedling.calculations.MaxShield.mFormulaParts.0.__type ByCharLevelInterpolationCalculationPart => ByCharLevelBreakpointsCalculationPart
+items 1103 Mosstomper Seedling.calculations.MaxShield.mFormulaParts.0.mBreakpoints None => [{'mLevel': 11, 'mBonusPerLevelAtAndAfter': 27.5, '__type': 'Breakpoint'}]
+items 1103 Mosstomper Seedling.calculations.MaxShield.mFormulaParts.0.mEndValue 460 => None
+items 1103 Mosstomper Seedling.calculations.MaxShield.mFormulaParts.0.mLevel1Value None => 240
+items 1103 Mosstomper Seedling.calculations.MaxShield.mFormulaParts.0.mStartValue 240 => None
+items 1105 Mosstomper Seedling.calculations.MaxShield.mFormulaParts.0.__type ByCharLevelInterpolationCalculationPart => ByCharLevelBreakpointsCalculationPart
+items 1105 Mosstomper Seedling.calculations.MaxShield.mFormulaParts.0.mBreakpoints None => [{'mLevel': 11, 'mBonusPerLevelAtAndAfter': 27.5, '__type': 'Breakpoint'}]
+items 1105 Mosstomper Seedling.calculations.MaxShield.mFormulaParts.0.mEndValue 460 => None
+items 1105 Mosstomper Seedling.calculations.MaxShield.mFormulaParts.0.mLevel1Value None => 240
+items 1105 Mosstomper Seedling.calculations.MaxShield.mFormulaParts.0.mStartValue 240 => None
+items 1200 Top Lane Quest.calculations.PassivePointEarnPer5_LaneTT.mRangedMultiplier.mNumber 0.75 => 0.875
+items 1221 Top Lane Quest Reward.dataValues.PassivePointEarnPer5_LaneRanged 6 => 7
+generatedtip_item_3151_tooltipshop
+perk_tooltip_titanborn
+Nilah.stats.armor.perLevel 4.2 => 4.5
+Nilah.stats.mr.perLevel 2.05 => 2.15

@@ -318,7 +318,7 @@ The companion grows as you hunt monsters, empowering your Smite. When fully grow
 | Name | Formula | Value (lvl 9, melee) |
 |---|---|---|
 | `ManaRestoreForTooltip` | [8, +0.6/lvl; ] | 12.8  ·  lvl 1/9/18: 8 / 12.8 / 18.2 |
-| `MaxShield` | 240→460 (lvl 1–18) | 343.53  ·  lvl 1/9/18: 240 / 343.53 / 460 |
+| `MaxShield` | [240; from 11: +27.5/lvl] | 240  ·  lvl 1/9/18: 240 / 240 / 460 |
 | `FirstUpgradeTreatsForTooltip` | TotalCounters + Breakpoint1 × -1 | 15 |
 
 ## Mosstomper Seedling (1105), 450 g
@@ -337,7 +337,7 @@ The companion grows as you hunt monsters, empowering your Smite. When fully grow
 | Name | Formula | Value (lvl 9, melee) |
 |---|---|---|
 | `ManaRestoreForTooltip` | [8, +0.6/lvl; ] | 12.8  ·  lvl 1/9/18: 8 / 12.8 / 18.2 |
-| `MaxShield` | 240→460 (lvl 1–18) | 343.53  ·  lvl 1/9/18: 240 / 343.53 / 460 |
+| `MaxShield` | [240; from 11: +27.5/lvl] | 240  ·  lvl 1/9/18: 240 / 240 / 460 |
 
 ## Scorchclaw Pup (1101), 450 g
 
@@ -1017,7 +1017,7 @@ Rewards
 
 | Name | Formula | Value (lvl 9, melee) |
 |---|---|---|
-| `PassivePointEarnPer5_LaneTT` | 8  [ranged × 0.75] | 8  ·  ranged lvl 1/18: 6 / 6 |
+| `PassivePointEarnPer5_LaneTT` | 8  [ranged × 0.875] | 8  ·  ranged lvl 1/18: 7 / 7 |
 
 ## Top Lane Quest Reward (1221), 0 g, not in shop
 

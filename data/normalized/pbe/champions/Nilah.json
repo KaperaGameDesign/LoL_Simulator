@@ -16,11 +16,11 @@
   },
   "armor": {
    "base": 27,
-   "perLevel": 4.2
+   "perLevel": 4.5
   },
   "mr": {
    "base": 32,
-   "perLevel": 2.05
+   "perLevel": 2.15
   },
   "resource": {
    "type": 0,

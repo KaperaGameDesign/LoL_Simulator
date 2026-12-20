@@ -1955,7 +1955,7 @@ Seek and Destroy
 Accursed Demise
 On takedown, permanently enhance your Mistwraiths, increasing their Move Speed (+5). Takedown every enemy champion at least once to spawn an additional Mistwraiths.
  Wraithcaller
-Summon 2 Mistwraiths that chase down nearby enemy champions for up to 6s. If they reach an enemy, they will Slow by 35% and reveal them for up to 4s, increasing with chase distance.
+Summon 2 Mistwraiths that chase down nearby enemy champions for up to 6s. If they reach an enemy, they will Slow by 35% and reveal them for up to 4s, increasing with chase time.
 ```
 
 ## Hellfire Hatchet (4017), 2500 g

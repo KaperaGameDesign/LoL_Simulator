@@ -1,6 +1,6 @@
 {
  "label": "pbe",
- "version": "17.1.8483856+branch.main.content.beta",
+ "version": "17.1.8488180+branch.main.content.beta",
  "statEnum": {
   "0": {
    "stat": "ap",
@@ -135,7 +135,7 @@
   "summoners": 10,
   "champions": 173,
   "strings": 4447,
-  "hashCandidates": 24181,
+  "hashCandidates": 24180,
   "unresolvedHashes": 344,
   "unknownPartTypes": 5
  }

@@ -445,6 +445,8 @@ test('Smite on a champion only when upgraded (Unleashed, or Primal with the Jung
   const burn = sc.damages.filter((d) => d.key === 'item:1101');
   near(burn.reduce((a, d) => a + d.raw, 0), 0.07 * 3000, '7% max HP over 4 s');
   assert.equal(run({ items: [1101] }, [{ do: 'AA' }, { wait: 5 }]).damages.filter((d) => d.key === 'item:1101').length, 0, 'not without the quest');
-  const ms = run({ items: [1103], quest: 'jungle' }, [{ wait: 0.1 }]);
-  near(ms.shields.find((x) => x.key === 'item:1103')!.amount, 240 + 220 * 12 / 17, 'level 13: linear from 240 to 460');
+  for (const [level, shield] of [[10, 240], [11, 267.5], [13, 322.5], [18, 460]]) {
+    const ms = run({ items: [1103], quest: 'jungle', level }, [{ wait: 0.1 }]);
+    near(ms.shields.find((x) => x.key === 'item:1103')!.amount, shield, `Mosstomper at level ${level}`);
+  }
 });
