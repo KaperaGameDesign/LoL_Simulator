@@ -9,9 +9,9 @@ import { KITS } from '../src/combat/kits/index.ts';
 import { evolutionStats, evolutions } from '../src/combat/kits/Kaisa.ts';
 
 const deps = { data: loadGameData(), cards: loadEffectCards(), kits: KITS, loadChampion, loadBurst: loadBurstPresets };
-interface Options { level?: number; items?: number[]; state?: Record<string, number>; crit?: 'never' | 'always' | 'expected'; ranks?: Record<string, number>; targets?: object[] }
+interface Options { level?: number; items?: number[]; runes?: number[]; state?: Record<string, number>; crit?: 'never' | 'always' | 'expected'; ranks?: Record<string, number>; targets?: object[] }
 function make(alias: string, distance = 100, o: Options = {}) {
-  const s = new Sim(deps.data, deps.cards, { champion: loadChampion(alias), level: o.level ?? 11, ranks: o.ranks ?? { Q: 5, W: 3, E: 3, R: 2 }, items: o.items ?? [],
+  const s = new Sim(deps.data, deps.cards, { champion: loadChampion(alias), level: o.level ?? 11, ranks: o.ranks ?? { Q: 5, W: 3, E: 3, R: 2 }, items: o.items ?? [], runes: o.runes ?? [],
     state: o.state ? { ['champion:' + alias]: o.state } : undefined }, KITS[alias],
     o.targets ?? [{ hp: 30000 }, { hp: 25000 }], { movement: 'approach', distance, crit: o.crit ?? 'never' });
   installProcs(s);
@@ -90,6 +90,37 @@ test('Karma: Defiance adds the bonus shield', () => {
   const plain = play(make('Karma'), 'E'), mantra = play(make('Karma'), 'R', 'E');
   near(plain.shields[0].amount, plain.calc('E', 'TotalShield'));
   near(mantra.shields[0].amount, mantra.calc('E', 'TotalShield') + mantra.calc('R', 'REBonusShield'));
+});
+
+test('Karma: Mantra-empowered abilities are the ultimate for Axiom Arcanist and Malignance, plain ones are not', () => {
+  const perk = deps.data.runes.perks['8224'].dataValues;
+  const single = perk.DamageAmp as number, area = perk.AOEAmp as number;
+  const run = (runes: number[], ...steps: (string | Action)[]) => play(make('Karma', 500, { runes }), ...steps);
+  const dealt = (s: Sim, label: string) => labelled(s, label)[0].final;
+  const [a, b] = [run([], 'R', 'Q'), run([8224], 'R', 'Q')];
+  near(dealt(b, 'Soulflare') / dealt(a, 'Soulflare'), 1 + area);
+  near(dealt(b, 'Soulflare · field') / dealt(a, 'Soulflare · field'), 1 + area);
+  near(dealt(run([8224], 'Q'), 'Inner Flame'), dealt(run([], 'Q'), 'Inner Flame'));
+  // Focused Resolve is not area damage: the full amplifier, on both hits of Renewal
+  const [w, wx] = [run([], 'R', 'W'), run([8224], 'R', 'W')];
+  near(dealt(wx, 'Renewal') / dealt(w, 'Renewal'), 1 + single);
+  near(dealt(wx, 'Renewal · root') / dealt(w, 'Renewal · root'), 1 + single);
+  near(dealt(run([8224], 'W'), 'Focused Resolve'), dealt(run([], 'W'), 'Focused Resolve'));
+  // the cast after the empowered one is plain again
+  const later = run([8224], 'R', 'Q', { wait: 8 }, 'Q');
+  near(dealt(later, 'Inner Flame'), dealt(run([], 'Q'), 'Inner Flame'));
+  // Defiance: the whole shield; Inspire and the self-heal of Renewal stay as they are
+  const total = (s: Sim) => s.shields[0].parts.reduce((t, p) => t + p.value, 0);
+  const [e, ex] = [run([], 'R', 'E'), run([8224], 'R', 'E')];
+  near(total(ex) / total(e), 1 + single);
+  near(total(run([8224], 'E')), total(run([], 'E')));
+  const healed = (s: Sim) => s.heals.reduce((t, h) => t + h.parts.reduce((x, p) => x + p.value, 0), 0);
+  const hurt = (runes: number[]) => { const s = make('Karma', 500, { runes }); s.hp = s.stat('hp') / 2; return play(s, 'R', 'W'); };
+  near(healed(hurt([8224])), healed(hurt([])));
+  // Malignance: Hatefog from Soulflare, not from Inner Flame
+  const fog = (s: Sim) => s.damages.filter(d => d.key === 'item:3118').length;
+  assert.ok(fog(play(make('Karma', 500, { items: [3118] }), 'R', 'Q')) > 0);
+  assert.equal(fog(play(make('Karma', 500, { items: [3118] }), 'Q')), 0);
 });
 
 // ------------------------------------------------------------------ Kayle

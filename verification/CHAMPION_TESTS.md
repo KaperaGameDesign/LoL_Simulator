@@ -240,6 +240,24 @@ Wszystkie pytania (AP1–AP5, ZI1, YU1, YU2, YO1, YO2, XA1, XA2) są zmierzone, 
 
 KI1, KI2, KS1, KS2, KS3, KA1 i KY1 są zmierzone, wyniki w tabeli niżej.
 
+### KA2. Axiom Arcanist na Soulflare: całe zaklęcie czy tylko dodatek z Mantry?
+
+- **Cel:** wiki podaje, że Axiom Arcanist działa na zaklęcia po Mantrze, ale nie mówi, na jaką część. Kit wzmacnia całość.
+- **Ustawienie:** Karma poziom 6, Q ranga 3, R ranga 2, bez itemów. Kukła z 0 MR. Dwie strony run: bez Axiom Arcanist i z nim, reszta taka sama.
+- **Zrób:** na każdej stronie R, potem Q w kukłę. Z Axiom dodatkowo samo Q.
+- **Podaj:** obrażenia pierwszego uderzenia R–Q (bez wybuchu pola) na obu stronach i obrażenia zwykłego Q z Axiom.
+- **Interpretacja:** stosunek 1,08 oznacza całe zaklęcie (model). Mniejszy, równy 1 + 0,08 × udział `RQImpactDamage` w uderzeniu, oznacza sam dodatek. 1,12 oznacza, że Soulflare nie jest tu obrażeniami obszarowymi. Zwykłe Q powinno być bez zmian.
+
+## Soraka
+
+### SO1. Axiom Arcanist na Wish: 12% czy 8%?
+
+- **Cel:** Axiom Arcanist daje 12% do ulta i 8% do obrażeń obszarowych. Wish leczy całą drużynę, a karta runy liczy leczenie zawsze jako 12%.
+- **Ustawienie:** Soraka poziom 6, R ranga 1, bez itemów, sojusznik (bot) z ubytkiem zdrowia powyżej 40% maks. HP. Dwie strony run: bez Axiom Arcanist i z nim, reszta taka sama, bez Revitalize.
+- **Zrób:** na każdej stronie jedno R.
+- **Podaj:** leczenie sojusznika i leczenie Soraki z Wish na obu stronach.
+- **Interpretacja:** stosunek 1,12 na sojuszniku oznacza model. 1,08 oznacza stawkę obszarową. Leczenie samej Soraki powinno być bez zmian.
+
 ## Wyniki
 
 | Test | Data | Wynik | Co zmienione |

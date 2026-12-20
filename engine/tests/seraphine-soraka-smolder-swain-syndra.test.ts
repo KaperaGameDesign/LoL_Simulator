@@ -127,6 +127,19 @@ test('Soraka: Equinox hits on cast and again with the root, Wish heals more belo
   near(low.heals.find(h => h.label === 'Wish (ally)')!.final, base * 1.5, 1e-6);
 });
 
+test('Soraka: Axiom Arcanist strengthens Wish on the ally, not on Soraka', () => {
+  const wish = (runes: number[]) => {
+    const s = new Sim(deps.data, deps.cards, { champion: loadChampion('Soraka'), level: 11, ranks: { Q: 5, W: 3, E: 3, R: 2 }, items: [], runes },
+      KITS.Soraka, [{ hp: 30000 }], { distance: 550, movement: 'stand' });
+    installProcs(s);
+    play(s, 'R');
+    return { ally: s.heals.find(h => h.label === 'Wish (ally)')!.final, own: s.heals.find(h => h.label === 'Wish')!.final };
+  };
+  const amp = deps.data.runes.perks['8224'].dataValues.DamageAmp as number;
+  near(wish([8224]).ally / wish([]).ally, 1 + amp, 1e-9);
+  near(wish([8224]).own, wish([]).own, 1e-9);
+});
+
 // ------------------------------------------------------------------ Smolder
 
 test('Smolder: Super Scorcher Breath casts in one windup and upgrades at 25 and 225 stacks', () => {

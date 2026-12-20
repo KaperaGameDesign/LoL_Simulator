@@ -8,10 +8,10 @@ const basis = 'PBE Karma and League Wiki Notes, mechanics/champions/Karma.md';
 /** 📖 wiki: Mantra empowers the next basic ability within this time. */
 const MANTRA_WINDOW = 8;
 
-interface State { mantra: number }
+interface State { mantra: number; ultimate: boolean }
 const states = new WeakMap<Sim, State>();
 function state(s: Sim) {
-  if (!states.has(s)) states.set(s, { mantra: 0 });
+  if (!states.has(s)) states.set(s, { mantra: 0, ultimate: false });
   return states.get(s)!;
 }
 
@@ -24,6 +24,18 @@ function empowered(s: Sim) {
   return true;
 }
 
+/**
+ * 📖 wiki Notes (Axiom Arcanist, Malignance): the Mantra-empowered abilities count as the ultimate for items and runes.
+ * Their damage and the Defiance shield are announced with this set. The whole empowered ability is taken as the
+ * ultimate's, not only what Mantra adds (assumption, KA2).
+ */
+function asUltimate<T>(s: Sim, on: boolean, run: () => T): T {
+  const b = state(s);
+  const before = b.ultimate;
+  b.ultimate = on || before;
+  try { return run(); } finally { b.ultimate = before; }
+}
+
 /** Gathering Fire: each enemy champion damaged by an ability takes time off Mantra's cooldown. */
 function gatheringFire(s: Sim, targets: Target[]) {
   const n = targets.filter(t => t.champion).length;
@@ -33,6 +45,7 @@ function gatheringFire(s: Sim, targets: Target[]) {
 export const Karma: Kit = {
   alias: 'Karma', priority: ['R', 'Q', 'W', 'E', 'AA'],
   freeRanks: { R: 1 },
+  ultimate: (s, trigger) => trigger.slot === 'R' || (state(s).ultimate && trigger.slot !== undefined),
   hits: {
     Q: { damageType: 'magic', tags: ['AOE'], cc: 'slow', basis },
     'Q:field': { damageType: 'magic', tags: ['AOE'], basis, note: 'Soulflare field, 1.5 s after the impact.' },
@@ -58,7 +71,7 @@ export const Karma: Kit = {
       R: 'Empowers the next Q, W or E cast within 8 s. Champions damaged by abilities shorten its cooldown.',
     },
   },
-  notModeled: ['Inspire and Defiance on allies, movement speed and the slows of the Soulflare field are not modeled. Mantra\'s cooldown is assumed to start when it is cast.'],
+  notModeled: ['Inspire and Defiance on allies, movement speed and the slows of the Soulflare field are not modeled. Mantra\'s cooldown is assumed to start when it is cast. For items and runes the whole Mantra-empowered ability is the ultimate (Axiom Arcanist, Malignance), not only what Mantra adds.'],
   actions: {
     Q(s, a) {
       if (!s.learned('Q')) return;
@@ -75,11 +88,11 @@ export const Karma: Kit = {
         s.at(release + d / s.spell('Q', 'KarmaQMissile').missile.speed, () => {
           const targets = s.targetsHit(a.targets);
           const raw = s.calc('Q', 'TotalDamage') + (mantra ? s.calc('R', 'RQImpactDamage') : 0);
-          for (const target of targets) s.hit('Q', mantra ? 'Soulflare' : 'Inner Flame', raw, { target, cc: s.dv('Q', 'SlowDuration'), launchDistance: d });
+          asUltimate(s, mantra, () => { for (const target of targets) s.hit('Q', mantra ? 'Soulflare' : 'Inner Flame', raw, { target, cc: s.dv('Q', 'SlowDuration'), launchDistance: d }); });
           gatheringFire(s, targets);
           if (!mantra || a.field === false) return;
           s.at(s.now + s.dv('R', 'RQSlowDuration'), () => {
-            for (const target of targets) s.hit('Q:field', 'Soulflare · field', s.calc('R', 'RQFieldDamage'), { target });
+            asUltimate(s, true, () => { for (const target of targets) s.hit('Q:field', 'Soulflare · field', s.calc('R', 'RQFieldDamage'), { target }); });
             gatheringFire(s, targets);
           });
         });
@@ -99,13 +112,13 @@ export const Karma: Kit = {
         s.startCooldown('W', release);
         s.castDone('W', mantra ? 'W Renewal cast' : undefined);
         const target = s.target;
-        s.hit('W', mantra ? 'Renewal' : 'Focused Resolve', s.calc('W', 'InitialDamage'), { target });
+        asUltimate(s, mantra, () => s.hit('W', mantra ? 'Renewal' : 'Focused Resolve', s.calc('W', 'InitialDamage'), { target }));
         gatheringFire(s, [target]);
         if (mantra) renew();
         if (a.root === false) return;
         s.at(release + s.dv('W', 'TetherDuration'), () => {
           const root = s.dv('W', 'RootDuration') + (mantra ? s.dv('R', 'RWBonusRoot') : 0);
-          s.hit('W:root', (mantra ? 'Renewal' : 'Focused Resolve') + ' · root', s.calc('W', 'InitialDamage'), { target, cc: root });
+          asUltimate(s, mantra, () => s.hit('W:root', (mantra ? 'Renewal' : 'Focused Resolve') + ' · root', s.calc('W', 'InitialDamage'), { target, cc: root }));
           gatheringFire(s, [target]);
           if (mantra) renew();
         });
@@ -120,7 +133,8 @@ export const Karma: Kit = {
       s.spendMana('E');
       s.startCooldown('E', t);
       s.castDone('E', mantra ? 'E Defiance cast' : undefined);
-      s.shield(card, mantra ? 'Defiance' : 'Inspire', s.calc('E', 'TotalShield') + (mantra ? s.calc('R', 'REBonusShield') : 0), { duration: s.dv('E', 'ShieldDuration') });
+      // The source names the ability so that heal and shield amplifiers can tell which one it is.
+      asUltimate(s, mantra, () => s.shield(card + ':E', mantra ? 'Defiance' : 'Inspire', s.calc('E', 'TotalShield') + (mantra ? s.calc('R', 'REBonusShield') : 0), { duration: s.dv('E', 'ShieldDuration') }));
     },
     R(s) {
       if (!s.learned('R')) return;

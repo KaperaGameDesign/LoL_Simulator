@@ -254,6 +254,18 @@ test('Senna: the attack is a beam whose windup shortens with level', () => {
   assert.equal(KITS.Senna.hits.Q.onAttack, true);
 });
 
+test('Senna: Axiom Arcanist strengthens the Dawning Shadow shield', () => {
+  const shield = (runes: number[]) => {
+    const s = new Sim(deps.data, deps.cards, { champion: loadChampion('Senna'), level: 12, ranks: { Q: 5, W: 4, E: 1, R: 2 }, items: [], runes },
+      KITS.Senna, [{ hp: 30000 }], { distance: 550, movement: 'stand' });
+    installProcs(s);
+    play(s, 'R');
+    return s.shields[0].parts.reduce((t, p) => t + p.value, 0);
+  };
+  const amp = deps.data.runes.perks['8224'].dataValues.DamageAmp as number;
+  assert.ok(Math.abs(shield([8224]) / shield([]) - (1 + amp)) < 1e-9);
+});
+
 test('Senna: Carve from Relic Cannon, physical Aery and separate Q targets', () => {
   for (const [actions, aery, expected] of [
     [['AA'], false, 2], [['Q'], false, 2], [['Q','AA'], false, 4],

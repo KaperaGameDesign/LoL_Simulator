@@ -112,7 +112,8 @@ export const Soraka: Kit = {
       const amp = 1 + s.dv('R', 'HealingAmpForLowHealthAllies');
       const low = s.hp < s.dv('P', 'HealthThreshold') * s.stat('hp');
       s.heal(card, 'Wish', s.calc('R', 'HealingCalc') * (low ? amp : 1));
-      s.heal(card, 'Wish (ally)', s.calc('R', 'HealingCalc') * (a.low ? amp : 1), true);
+      // Keyed as the ultimate so that its amplifiers apply (Axiom Arcanist; 📖 wiki: not to Soraka's own heal).
+      s.heal(card + ':R', 'Wish (ally)', s.calc('R', 'HealingCalc') * (a.low ? amp : 1), true);
     },
   },
 };

@@ -160,7 +160,7 @@ export const Senna: Kit = {
       s.at(release, () => {
         s.startCooldown('R', release);
         s.castDone('R');
-        s.shield(card, 'Dawning Shadow', s.dv('R', 'Shield') + s.dv('R', 'ShieldAPRatio') * s.stat('ap') + 1.5 * souls(s), { duration: s.dv('R', 'ShieldDuration') });
+        s.shield(card + ':R', 'Dawning Shadow', s.dv('R', 'Shield') + s.dv('R', 'ShieldAPRatio') * s.stat('ap') + 1.5 * souls(s), { duration: s.dv('R', 'ShieldDuration') });
         const d = s.distance;
         s.at(release + d / s.spell('R').missile.speed, () => {
           for (const target of s.targetsHit(a.targets)) {
