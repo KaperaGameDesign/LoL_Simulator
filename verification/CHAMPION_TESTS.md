@@ -248,6 +248,34 @@ KI1, KI2, KS1, KS2, KS3, KA1 i KY1 są zmierzone, wyniki w tabeli niżej.
 - **Podaj:** obrażenia pierwszego uderzenia R–Q (bez wybuchu pola) na obu stronach i obrażenia zwykłego Q z Axiom.
 - **Interpretacja:** stosunek 1,08 oznacza całe zaklęcie (model). Mniejszy, równy 1 + 0,08 × udział `RQImpactDamage` w uderzeniu, oznacza sam dodatek. 1,12 oznacza, że Soulflare nie jest tu obrażeniami obszarowymi. Zwykłe Q powinno być bez zmian.
 
+## Sylas
+
+Kit z 21.12.2026 opiera się na danych PBE i wiki, bez pomiarów. [Opis i założenia](../mechanics/champions/Sylas.md).
+
+### SY1. Kiedy startuje cooldown E?
+
+- **Cel:** wiki nie mówi, czy cooldown liczy się od Abscond (E1), od Abduct (E2), czy od końca okna 3,5 s. Kit przyjmuje start przy E1.
+- **Ustawienie:** Sylas poziom 1, E ranga 1 (13 s), bez itemów i haste.
+- **Zrób:** raz samo E1 i odczekaj do końca okna. Drugi raz E1 i E2 po około 3 s.
+- **Podaj:** czas na ikonie E tuż po zniknięciu okna E2 w pierwszej próbie i tuż po rzuceniu E2 w drugiej.
+- **Interpretacja:** około 9,5 s i 10 s oznacza start przy E1 (model). Około 13 s w obu próbach oznacza start po E2 albo po końcu okna.
+
+### SY2. Kiedy wybucha Q i kiedy trafiają łańcuchy?
+
+- **Cel:** kit liczy trafienie łańcuchów po 0,4 s castu i locie 1800, a wybuch 0,6 s później.
+- **Ustawienie:** Sylas poziom 1, Q ranga 1, kukła z 0 MR w odległości około 700 i druga tuż obok Sylasa. Nagranie 60 fps lub więcej.
+- **Zrób:** Q w każdą kukłę osobno.
+- **Podaj:** liczbę klatek od początku animacji do pierwszej liczby obrażeń i od pierwszej do drugiej, dla obu odległości.
+- **Interpretacja:** stałe 0,6 s między liczbami potwierdza opóźnienie od trafienia. Różnica pierwszego czasu między kukłami (model: około 0,35 s) potwierdza lot łańcuchów. Brak różnicy oznacza trafienie od razu po caście.
+
+### SY3. Attack speed po zużyciu ostatniego stacka
+
+- **Cel:** silnik liczy cały atak z attack speeda z jego początku, więc po ataku zużywającym ostatni stack następny atak przychodzi szybciej niż przy zwykłym attack speedzie.
+- **Ustawienie:** Sylas poziom 1, bez itemów, kukła. Nagranie.
+- **Zrób:** W, potem dwa ataki pod rząd.
+- **Podaj:** czas między liczbą obrażeń ataku z pasywki a następnego zwykłego ataku.
+- **Interpretacja:** około 0,69 s oznacza model (1 / (0,645 × 2,25)). Około 1,55 s oznacza, że bonus kończy się z zużyciem stacka.
+
 ## Soraka
 
 ### SO1. Axiom Arcanist na Wish: 12% czy 8%?

@@ -23,7 +23,7 @@ Kalkulator, symulator walki i optymalizator buildów do League of Legends, pisan
 
 **Strona:** w folderze `engine` uruchom `npm run app` i otwórz http://localhost:4173. Dwie kolumny A i B mają arkusz statów, wartości efektów, walkę w trybach Sustained, Burst i Custom, przeżywalność i optymalizator. Wersja publiczna buduje się sama po każdym pushu na `main`.
 
-**Championowie:** 49 postaci ma pełny kit walki ([lista z rotacjami](#domyślne-rotacje)). Pozostałe mają arkusz statów, ataki podstawowe i aktywki itemów.
+**Championowie:** 50 postaci ma pełny kit walki ([lista z rotacjami](#domyślne-rotacje)). Pozostałe mają arkusz statów, ataki podstawowe i aktywki itemów.
 
 **[Dodawanie championów](docs/CHAMPION_KITS.md)** — w `engine` uruchom `npm run kit -- Ezreal Q` dla danych jednego slotu albo `npm run kit -- Ezreal` dla całej postaci. `npm run test:kits` sprawdza zarejestrowane kity i wspólne mechaniki.
 
@@ -109,6 +109,7 @@ Czego widok nie liczy: obrażeń od minionów, wieży i przeciwnika, dzielenia X
 | [Smolder](mechanics/champions/Smolder.md) | Q → W → R → E → AA | W → Q → E → R → AA → Q |
 | [Soraka](mechanics/champions/Soraka.md) | Q → E → AA | Q → E → AA → AA |
 | [Swain](mechanics/champions/Swain.md) | R → E → W → Q → AA | W → E → R → Q → AA → Q → R |
+| [Sylas](mechanics/champions/Sylas.md) | E → Q → W → AA (bez R) | E → E → AA → W → AA → Q → AA |
 | [Syndra](mechanics/champions/Syndra.md) | Q → E → W → R → AA | Q → E → W → R → AA |
 | [Taliyah](mechanics/champions/Taliyah.md) | E → W → Q → AA | E → W → Q → AA → Q |
 | [Udyr](mechanics/champions/Udyr.md) | Q → R → AA | Q → Q → AA → AA → R → AA → AA |
@@ -180,7 +181,7 @@ LoL tool/
 ├─ engine/                       ← silnik (TypeScript) bez zależności
 │  ├─ src/                       ← arkusz statów, wzory, tooltipy
 │  │  └─ combat/                 ← silnik walki: zdarzenia, obrażenia, procki, ruch, przeżywalność
-│  │     └─ kits/                ← kity championów (49) i rejestr KITS
+│  │     └─ kits/                ← kity championów (50) i rejestr KITS
 │  ├─ web/                       ← strona: kolumny A/B, rotacje, wyniki walki, optymalizator, linia
 │  ├─ tests/                     ← testy silnika, kitów i zgodności z grą
 │  ├─ tools/                     ← serwer strony, build site, podgląd kitów, raporty, skrypty porównań buildów

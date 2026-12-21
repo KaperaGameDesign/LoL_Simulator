@@ -1,0 +1,10 @@
+{
+  "source": "champion:Sylas",
+  "spell": "P",
+  "controls": [
+    {"id": "unshackled", "label": "Unshackled stacks", "type": "number", "internal": true, "combat": true, "combatMax": false, "default": 0, "max": 3}
+  ],
+  "effects": [
+    {"name": "Unshackled", "stat": "attackSpeed", "value": {"data": "PassiveAttackSpeed"}, "when": "unshackled", "basis": "PBE P: 125% bonus attack speed for the empowered attack"}
+  ]
+}

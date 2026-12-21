@@ -41,6 +41,7 @@ import { Seraphine } from './Seraphine.ts';
 import { Smolder } from './Smolder.ts';
 import { Soraka } from './Soraka.ts';
 import { Swain } from './Swain.ts';
+import { Sylas } from './Sylas.ts';
 import { Syndra } from './Syndra.ts';
 import { Taliyah } from './Taliyah.ts';
 import { Udyr } from './Udyr.ts';
@@ -51,4 +52,4 @@ import { Viktor } from './Viktor.ts';
 import { Volibear } from './Volibear.ts';
 import { Xerath } from './Xerath.ts';
 
-export const KITS: Record<string, Kit> = { Aatrox, Ahri, Aphelios, Akali, Anivia, Aurora, Azir, Bard, Camille, Ezreal, Fiora, Gangplank, Graves, Gwen, Hwei, Irelia, Jinx, Kaisa, Karma, Kassadin, Katarina, Kayle, Kindred, Leblanc, Lissandra, Locke, Malzahar, Mel, Orianna, Rakan, Ryze, Senna, Seraphine, Smolder, Soraka, Swain, Syndra, Taliyah, Udyr, Veigar, Velkoz, Viego, Viktor, Volibear, Xayah, Xerath, Yone, Yunara, Ziggs };
+export const KITS: Record<string, Kit> = { Aatrox, Ahri, Aphelios, Akali, Anivia, Aurora, Azir, Bard, Camille, Ezreal, Fiora, Gangplank, Graves, Gwen, Hwei, Irelia, Jinx, Kaisa, Karma, Kassadin, Katarina, Kayle, Kindred, Leblanc, Lissandra, Locke, Malzahar, Mel, Orianna, Rakan, Ryze, Senna, Seraphine, Smolder, Soraka, Swain, Sylas, Syndra, Taliyah, Udyr, Veigar, Velkoz, Viego, Viktor, Volibear, Xayah, Xerath, Yone, Yunara, Ziggs };

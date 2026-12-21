@@ -1,0 +1,12 @@
+[
+  {
+    "name":"E E AA W AA Q AA",
+    "description":"Abscond into Abduct, then an Unshackled attack after each cast: Kingslayer, Chain Lash and its explosion.",
+    "timeline":[{"do":"E"},{"do":"E"},{"do":"AA"},{"do":"W"},{"do":"AA"},{"do":"Q"},{"do":"AA"}]
+  },
+  {
+    "name":"E E Q W AA AA AA",
+    "description":"Every ability first, then the three stored Unshackled attacks.",
+    "timeline":[{"do":"E"},{"do":"E"},{"do":"Q"},{"do":"W"},{"do":"AA"},{"do":"AA"},{"do":"AA"}]
+  }
+]
