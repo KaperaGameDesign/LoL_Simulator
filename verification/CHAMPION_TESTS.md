@@ -252,15 +252,7 @@ KI1, KI2, KS1, KS2, KS3, KA1 i KY1 są zmierzone, wyniki w tabeli niżej.
 
 Kit z 21.12.2026 opiera się na danych PBE i wiki, bez pomiarów. [Opis i założenia](../mechanics/champions/Sylas.md).
 
-SL1 i SL2 są rozstrzygnięte, wyniki w tabeli niżej.
-
-### SL3. Attack speed po zużyciu ostatniego stacka
-
-- **Cel:** silnik liczy cały atak z attack speeda z jego początku, więc po ataku zużywającym ostatni stack następny atak przychodzi szybciej niż przy zwykłym attack speedzie.
-- **Ustawienie:** Sylas poziom 1, bez itemów, kukła. Nagranie.
-- **Zrób:** W, potem dwa ataki pod rząd.
-- **Podaj:** czas między liczbą obrażeń ataku z pasywki a następnego zwykłego ataku.
-- **Interpretacja:** około 0,69 s oznacza model (1 / (0,645 × 2,25)). Około 1,55 s oznacza, że bonus kończy się z zużyciem stacka.
+SL1–SL3 są rozstrzygnięte, wyniki w tabeli niżej.
 
 ## Soraka
 
@@ -277,6 +269,7 @@ SL1 i SL2 są rozstrzygnięte, wyniki w tabeli niżej.
 | Test | Data | Wynik | Co zmienione |
 |---|---|---|---|
 | SL1 | 2026-12-21 | Cooldown E Sylasa startuje po pierwszym użyciu (Abscond). Potwierdzenie gracza, bez odczytu czasów | Model potwierdzony |
+| SL3 | 2026-12-21 | Po zużyciu ostatniego stacka pasywki attack speed Sylasa od razu wraca do normalnego. Potwierdzenie gracza, bez odczytu czasów | Reszta timera ataku po zużyciu ostatniego stacka biegnie z normalnym attack speedem (było: cały timer z bonusem 125%). Na 1. poziomie następny atak startuje 1,41 s po starcie wzmocnionego (było 0,69 s) |
 | SL2 | 2026-12-21 | Łańcuchy Q Sylasa nie lecą: pojawiają się po zakończeniu czasu castu. Potwierdzenie gracza, bez odczytu czasów | Trafienie Q w chwili końca castu (było: cast + dystans / 1800). Opóźnienie wybuchu 0,6 s nadal z danych |
 | XA1 | 2026-12-14 | 525 jednostek, AS 0,676: sztylety Q 0,35 s i 0,6 s po końcu castu; pióra E naraz 0,368 s po użyciu | Sztylety wylatują 0,2 s i 0,45 s po caście (było 0,084 i 0,334); E potwierdzone |
 | XA2 | 2026-12-14 | AS 1,367: cast Q około 0,174 s | Model potwierdzony (wzór PBE) |

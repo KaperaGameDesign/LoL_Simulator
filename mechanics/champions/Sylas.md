@@ -37,7 +37,7 @@ Spellblade nie jest zamieniany na obrażenia magiczne i trafia tylko w cel ataku
 
 - **Kiedy stack.** Na koniec czasu castu (📖 Notes): Q po 0,4 s, E2 po 0,25 s, W i E1 od razu.
 - **Krótki czas stacka.** Gdy przy starcie ataku zostało mniej niż 0,5 s, stack trwa jeszcze 1 s (📖 Notes).
-- **Attack speed.** Bonus 125% obowiązuje, dopóki Sylas ma stack. Silnik liczy czas całego ataku z attack speeda z jego początku, więc atak zużywający ostatni stack ma skrócony także odstęp do następnego ataku.
+- **Attack speed.** Bonus 125% obowiązuje, dopóki Sylas ma stack. Po zużyciu ostatniego stacka attack speed od razu wraca do normalnego (✔ SL3, potwierdzone przez gracza 21.12.2026). Model: wyprowadzenie ataku (windup) biegnie z bonusem, reszta timera ataku z normalnym attack speedem. Na 1. poziomie następny atak startuje około 1,41 s po starcie wzmocnionego, a jego trafienie wypada 1,55 s po trafieniu wzmocnionego, czyli tyle, ile zwykły odstęp. Podział timera na te dwie części jest założeniem.
 - **Q.** Łańcuchy nie lecą: trafiają w chwili końca castu, niezależnie od dystansu (✔ SL2, potwierdzone przez gracza 21.12.2026). Pole `missile.speed` 1800 z danych nie jest używane. Wybuch następuje 0,6 s po trafieniu łańcuchów (`DetonationDelay`).
 - **W.** Nie resetuje timera ataku (📖 Notes: bug z Hail of Blades wspomina o braku resetu). Leczenie rośnie liniowo od pełnego HP do 40% HP (`MaxExecuteThreshold` 0,4, `MaxHealingPercentAmp` 2). Wiki podaje tylko zakres 0–100%.
 - **E.** Cooldown startuje przy E1 i biegnie w tle okna E2 (✔ SL1, potwierdzone przez gracza 21.12.2026). Sylas nie może działać od rzucenia E2 do końca doskoku.
@@ -58,4 +58,4 @@ Spellblade nie jest zamieniany na obrażenia magiczne i trafia tylko w cel ataku
 
 ## Otwarte pytania
 
-SL3 (attack speed po zużyciu ostatniego stacka) w [CHAMPION_TESTS.md](../../verification/CHAMPION_TESTS.md#sylas). SL1 i SL2 są rozstrzygnięte.
+Brak. SL1–SL3 są rozstrzygnięte, wyniki w [CHAMPION_TESTS.md](../../verification/CHAMPION_TESTS.md#wyniki).

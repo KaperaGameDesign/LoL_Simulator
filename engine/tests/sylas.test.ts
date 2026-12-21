@@ -6,6 +6,7 @@ import { loadBurstPresets, loadChampion, loadEffectCards, loadGameData } from '.
 import { runScenario, type ScenarioResult } from '../src/combat/scenario.ts';
 import { installProcs } from '../src/combat/procs.ts';
 import { Sim, runTimeline, type Action } from '../src/combat/sim.ts';
+import { attackTiming } from '../src/stats.ts';
 import type { TargetSpec } from '../src/combat/damage.ts';
 import { KITS } from '../src/combat/kits/index.ts';
 
@@ -63,7 +64,16 @@ test('Sylas: the Unshackled attack has 125% bonus attack speed and applies on-hi
   const normal = run(['AA', 'AA']), fast = run(['W', 'Q', 'AA', 'AA']);
   const gap = (r: ScenarioResult) => { const a = r.countedDamages.filter((d) => d.tags.includes('BasicAttack')); return a[1].t - a[0].t; };
   near(gap(normal), 1 / 0.645, 'attack time', 1e-3);
-  near(gap(fast), 1 / (0.645 * 2.25), 'attack time with Unshackled', 1e-3);
+  near(gap(fast), 1 / (0.645 * 2.25), 'attack time with a stack left', 1e-3);
+  // The attack that spends the last stack: its windup at the bonus speed, the rest of the timer at the normal one.
+  const last = run(['W', 'AA', 'AA']);
+  const quick = attackTiming(champion, 0.645 * 2.25);
+  const starts = last.spans.filter((x) => x.row === 'AA').map((x) => x.start);
+  const timer = starts[1] - starts[0];
+  near(timer, quick.windupTime + (1 - quick.windupTime / quick.attackTime) / 0.645, 'attack timer after the last stack', 1e-3);
+  assert.ok(timer > 1.35 && timer < 1 / 0.645, 'close to the normal attack time: ' + timer);
+  // the next attack is a normal one again: its hit comes a full normal attack time after the empowered hit
+  near(gap(last), 1 / 0.645, 'hit to hit', 1e-3);
   // Recurve Bow: 15 on-hit, once
   const bow = run(['W', 'AA'], [dummy()], { items: [1043] });
   assert.equal(hits(bow, 'Recurve Bow: Sting').length, 1);

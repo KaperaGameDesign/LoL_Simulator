@@ -127,7 +127,6 @@ export const Sylas: Kit = {
   notModeled: [
     'Hijack (R) has no action.',
     'Kingslayer cannot be cast during Abscond\'s dash. Its strike lands 0.15 s after the cast whatever the distance.',
-    'The Unshackled attack keeps its bonus attack speed for the whole attack timer, even when it spends the last stack.',
     'Chain Lash: the explosion always catches the targets of the lash unless switched off.',
   ],
   actions: {
@@ -135,17 +134,22 @@ export const Sylas: Kit = {
       s.runUntil(Math.min(s.deadline, Math.max(s.now, s.busyUntil)));
       const b = state(s);
       if (!b.stacks) return s.basicAttack();
-      let empowered = false;
+      let empowered = false, started = 0, speed = 0;
       s.basicAttack({
         label: 'AA (Unshackled)',
         beforeAttack() {
           empowered = b.stacks > 0;
+          started = s.now;
+          speed = s.stat('attackSpeed');
           if (empowered && b.expires - s.now < LATE) lasts(s, REFRESH);
         },
         onLaunch() {
           if (!empowered) return;
           b.stacks--;
           show(s);
+          // ✔ SL3: with the last stack spent the attack speed is the normal one again. The windup ran at the
+          // bonus speed, the rest of the attack timer runs at the normal one.
+          if (!b.stacks) s.nextAttackAt = s.now + (1 - (s.now - started) * speed) / s.stat('attackSpeed');
         },
         replaceDamage(ad, launchDistance) {
           if (!empowered) {
