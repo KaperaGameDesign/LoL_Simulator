@@ -252,23 +252,9 @@ KI1, KI2, KS1, KS2, KS3, KA1 i KY1 są zmierzone, wyniki w tabeli niżej.
 
 Kit z 21.12.2026 opiera się na danych PBE i wiki, bez pomiarów. [Opis i założenia](../mechanics/champions/Sylas.md).
 
-### SY1. Kiedy startuje cooldown E?
+SL1 i SL2 są rozstrzygnięte, wyniki w tabeli niżej.
 
-- **Cel:** wiki nie mówi, czy cooldown liczy się od Abscond (E1), od Abduct (E2), czy od końca okna 3,5 s. Kit przyjmuje start przy E1.
-- **Ustawienie:** Sylas poziom 1, E ranga 1 (13 s), bez itemów i haste.
-- **Zrób:** raz samo E1 i odczekaj do końca okna. Drugi raz E1 i E2 po około 3 s.
-- **Podaj:** czas na ikonie E tuż po zniknięciu okna E2 w pierwszej próbie i tuż po rzuceniu E2 w drugiej.
-- **Interpretacja:** około 9,5 s i 10 s oznacza start przy E1 (model). Około 13 s w obu próbach oznacza start po E2 albo po końcu okna.
-
-### SY2. Kiedy wybucha Q i kiedy trafiają łańcuchy?
-
-- **Cel:** kit liczy trafienie łańcuchów po 0,4 s castu i locie 1800, a wybuch 0,6 s później.
-- **Ustawienie:** Sylas poziom 1, Q ranga 1, kukła z 0 MR w odległości około 700 i druga tuż obok Sylasa. Nagranie 60 fps lub więcej.
-- **Zrób:** Q w każdą kukłę osobno.
-- **Podaj:** liczbę klatek od początku animacji do pierwszej liczby obrażeń i od pierwszej do drugiej, dla obu odległości.
-- **Interpretacja:** stałe 0,6 s między liczbami potwierdza opóźnienie od trafienia. Różnica pierwszego czasu między kukłami (model: około 0,35 s) potwierdza lot łańcuchów. Brak różnicy oznacza trafienie od razu po caście.
-
-### SY3. Attack speed po zużyciu ostatniego stacka
+### SL3. Attack speed po zużyciu ostatniego stacka
 
 - **Cel:** silnik liczy cały atak z attack speeda z jego początku, więc po ataku zużywającym ostatni stack następny atak przychodzi szybciej niż przy zwykłym attack speedzie.
 - **Ustawienie:** Sylas poziom 1, bez itemów, kukła. Nagranie.
@@ -290,6 +276,8 @@ Kit z 21.12.2026 opiera się na danych PBE i wiki, bez pomiarów. [Opis i zało�
 
 | Test | Data | Wynik | Co zmienione |
 |---|---|---|---|
+| SL1 | 2026-12-21 | Cooldown E Sylasa startuje po pierwszym użyciu (Abscond). Potwierdzenie gracza, bez odczytu czasów | Model potwierdzony |
+| SL2 | 2026-12-21 | Łańcuchy Q Sylasa nie lecą: pojawiają się po zakończeniu czasu castu. Potwierdzenie gracza, bez odczytu czasów | Trafienie Q w chwili końca castu (było: cast + dystans / 1800). Opóźnienie wybuchu 0,6 s nadal z danych |
 | XA1 | 2026-12-14 | 525 jednostek, AS 0,676: sztylety Q 0,35 s i 0,6 s po końcu castu; pióra E naraz 0,368 s po użyciu | Sztylety wylatują 0,2 s i 0,45 s po caście (było 0,084 i 0,334); E potwierdzone |
 | XA2 | 2026-12-14 | AS 1,367: cast Q około 0,174 s | Model potwierdzony (wzór PBE) |
 | YO1 | 2026-12-14 | Cooldown E startuje po zakończeniu E (recast albo koniec czasu) | Cooldown od końca formy ducha (było: od pierwszego użycia) |

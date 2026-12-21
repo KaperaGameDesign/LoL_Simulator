@@ -55,7 +55,7 @@ function abscond(s: Sim, a: Action) {
   span.stage = 1;
   span.name = 'E1 Abscond';
   s.spendMana('E');
-  // ❓ SY1: the cooldown is taken to start with Abscond and to run behind the Abduct window.
+  // ✔ SL1: the cooldown starts with Abscond and runs behind the Abduct window.
   s.startCooldown('E', t);
   s.underlyingCooldown.E = s.cooldownUntil.E;
   recastWindow(s, 'E', 2, t + ABSCOND.recastAfter, t + ABSCOND.window, s.cooldownUntil.E);
@@ -119,7 +119,7 @@ export const Sylas: Kit = {
         { id: 'miss', stage: 2, label: 'Chains miss', type: 'toggle', default: false }],
     },
     hints: {
-      Q: 'The explosion follows the lash by 0.6 s and deals 40% damage to minions.',
+      Q: 'The chains strike when the 0.4 s cast ends. The explosion follows by 0.6 s and deals 40% damage to minions.',
       W: 'Heals only off a champion, up to twice as much at 40% health or less.',
       E: 'The first cast is the dash, the second throws the chains. Each cast gives a stack of Unshackled.',
     },
@@ -177,15 +177,13 @@ export const Sylas: Kit = {
         s.startCooldown('Q', release);
         s.castDone('Q');
         unshackle(s);
-        const launchDistance = s.distance;
-        s.at(s.now + launchDistance / spell.missile.speed, () => {
-          const targets = s.targetsHit(a.targets);
-          for (const target of targets) s.hit('Q', 'Chain Lash', s.calc('Q', 'Damage'), { target, cc: s.dv('Q', 'SlowDuration'), launchDistance });
-          if (a.detonate === false) return;
-          s.at(s.now + s.dv('Q', 'DetonationDelay'), () => {
-            // Minions take 40% of the explosion (MinionMod).
-            for (const target of targets) s.hit('Q:explosion', 'Chain Lash · explosion', s.calc('Q', 'ExplosionDamage') * (target.minion ? s.dv('Q', 'MinionMod') : 1), { target });
-          });
+        // ✔ SL2: the chains do not travel. They strike when the cast time ends, at any distance.
+        const targets = s.targetsHit(a.targets);
+        for (const target of targets) s.hit('Q', 'Chain Lash', s.calc('Q', 'Damage'), { target, cc: s.dv('Q', 'SlowDuration') });
+        if (a.detonate === false) return;
+        s.at(s.now + s.dv('Q', 'DetonationDelay'), () => {
+          // Minions take 40% of the explosion (MinionMod).
+          for (const target of targets) s.hit('Q:explosion', 'Chain Lash · explosion', s.calc('Q', 'ExplosionDamage') * (target.minion ? s.dv('Q', 'MinionMod') : 1), { target });
         });
       });
     },

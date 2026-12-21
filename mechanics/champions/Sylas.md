@@ -8,7 +8,7 @@ Kit obejmuje pasywkę, Q, W i E. **R (Hijack) nie ma akcji.**
 
 - Sustained **E → Q → W → AA**. Burst **E → E → AA → W → AA → Q → AA** (atak z pasywki po każdym zaklęciu) albo **E → E → Q → W → AA → AA → AA**.
 - **Pasywka (Petricite Burst).** Każde rzucenie umiejętności daje stack Unshackled na koniec czasu castu. Maksymalnie 3, wszystkie znikają 4 s po ostatnim caście. Atak przy posiadanym stacku zużywa jeden i zadaje **130% AD + 30% AP obrażeń magicznych** celowi oraz **40% AD + 20% AP** pozostałym wrogom wokół Sylasa. Stack daje 125% dodatkowego attack speeda.
-- **Q (Chain Lash).** Cast 0,4 s, zasięg 775, 55 many. Łańcuchy lecą 1800 i zadają 40–120 + 40% AP ze spowolnieniem na 1,5 s. Po 0,6 s wybuch 60–280 + 80% AP. Przełącznik **Target stays in the intersection (explosion)** wyłącza wybuch.
+- **Q (Chain Lash).** Cast 0,4 s, zasięg 775, 55 many. Łańcuchy trafiają od razu po caście, bez lotu, i zadają 40–120 + 40% AP ze spowolnieniem na 1,5 s. Po 0,6 s wybuch 60–280 + 80% AP. Przełącznik **Target stays in the intersection (explosion)** wyłącza wybuch.
 - **W (Kingslayer).** Zasięg 400, doskok i uderzenie 75–215 + 60% AP po 0,15 s. Leczy tylko po trafieniu championa: 20–100 + 30% AP + 5% dodatkowego HP, do dwukrotności przy 40% HP Sylasa lub mniej.
 - **E (Abscond / Abduct).** Pierwsze użycie to doskok do 400 jednostek (prędkość 1450), 65 many. Drugie w ciągu 3,5 s, najwcześniej po 0,2 s: cast 0,25 s, łańcuchy 80–280 + 80% AP, stun 0,5 s, doskok do celu i podrzucenie 0,5 s. Drugie użycie jest darmowe. Parametry: długość i kierunek doskoku, **Chains miss**.
 
@@ -38,9 +38,9 @@ Spellblade nie jest zamieniany na obrażenia magiczne i trafia tylko w cel ataku
 - **Kiedy stack.** Na koniec czasu castu (📖 Notes): Q po 0,4 s, E2 po 0,25 s, W i E1 od razu.
 - **Krótki czas stacka.** Gdy przy starcie ataku zostało mniej niż 0,5 s, stack trwa jeszcze 1 s (📖 Notes).
 - **Attack speed.** Bonus 125% obowiązuje, dopóki Sylas ma stack. Silnik liczy czas całego ataku z attack speeda z jego początku, więc atak zużywający ostatni stack ma skrócony także odstęp do następnego ataku.
-- **Q.** Łańcuchy trafiają po czasie castu i locie 1800 na dystansie do celu. Wybuch następuje 0,6 s po trafieniu łańcuchów. Wiki nie mówi, od czego liczyć opóźnienie.
+- **Q.** Łańcuchy nie lecą: trafiają w chwili końca castu, niezależnie od dystansu (✔ SL2, potwierdzone przez gracza 21.12.2026). Pole `missile.speed` 1800 z danych nie jest używane. Wybuch następuje 0,6 s po trafieniu łańcuchów (`DetonationDelay`).
 - **W.** Nie resetuje timera ataku (📖 Notes: bug z Hail of Blades wspomina o braku resetu). Leczenie rośnie liniowo od pełnego HP do 40% HP (`MaxExecuteThreshold` 0,4, `MaxHealingPercentAmp` 2). Wiki podaje tylko zakres 0–100%.
-- **E.** Cooldown startuje przy E1 i biegnie w tle okna E2 (pytanie SY1). Sylas nie może działać od rzucenia E2 do końca doskoku.
+- **E.** Cooldown startuje przy E1 i biegnie w tle okna E2 (✔ SL1, potwierdzone przez gracza 21.12.2026). Sylas nie może działać od rzucenia E2 do końca doskoku.
 - **Potwory.** Mnożnik 115% pasywki działa tylko na cel oznaczony jako epicki potwór.
 
 ## Miniony
@@ -58,4 +58,4 @@ Spellblade nie jest zamieniany na obrażenia magiczne i trafia tylko w cel ataku
 
 ## Otwarte pytania
 
-SY1–SY3 w [CHAMPION_TESTS.md](../../verification/CHAMPION_TESTS.md#sylas).
+SL3 (attack speed po zużyciu ostatniego stacka) w [CHAMPION_TESTS.md](../../verification/CHAMPION_TESTS.md#sylas). SL1 i SL2 są rozstrzygnięte.

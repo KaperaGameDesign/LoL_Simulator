@@ -105,12 +105,13 @@ test('Sylas: a stack with under 0.5 s left when the attack starts lasts 1 s more
   assert.ok(burst[0].t > 3.9);
 });
 
-test('Sylas Q: the lash after the 0.4 s cast and the chains\' flight, the explosion 0.6 s later, 40% of it on minions', () => {
+test('Sylas Q: the lash when the 0.4 s cast ends at any distance, the explosion 0.6 s later, 40% of it on minions', () => {
   const r = run(['Q', { wait: 2 }], [dummy(), dummy()], { distance: 360, ranks: { Q: 3, W: 1, E: 1, R: 0 }, level: 5 });
   const lash = hits(r, 'Chain Lash')[0], boom = hits(r, 'Chain Lash · explosion')[0];
   near(lash.raw, 80);
   near(boom.raw, 170);
-  near(lash.t, 0.4 + 360 / 1800, 'lash');
+  near(lash.t, 0.4, 'lash');
+  near(hits(run(['Q'], [dummy()], { distance: 775 }), 'Chain Lash')[0].t, 0.4, 'lash at full range');
   near(boom.t - lash.t, 0.6, 'explosion delay');
   assert.equal(hits(r, 'Chain Lash', 1).length, 0, 'one target unless the action says more');
   const two = run([{ do: 'Q', targets: 2 }, { wait: 2 }], [dummy(), dummy()]);
