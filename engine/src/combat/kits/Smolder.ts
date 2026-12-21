@@ -192,7 +192,9 @@ export const Smolder: Kit = {
       s.at(spawn + (behind + d) / speed, () => {
         const center = a.center !== false;
         for (const target of s.targetsHit(a.targets)) {
-          s.hit('R', center ? 'MMOOOMMMM! · centre' : 'MMOOOMMMM!', s.calc('R', 'TotalDamage') * (center ? s.dv('R', 'SweetspotPercentageIncrease') : 1),
+          // Minions take half of the damage (MinionMod).
+          const mod = (center ? s.dv('R', 'SweetspotPercentageIncrease') : 1) * (target.minion ? s.dv('R', 'MinionMod') : 1);
+          s.hit('R', center ? 'MMOOOMMMM! · centre' : 'MMOOOMMMM!', s.calc('R', 'TotalDamage') * mod,
             { target, cc: center ? s.dv('R', 'SlowDuration') : 0 });
           practice(s, target);
         }

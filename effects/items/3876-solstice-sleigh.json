@@ -50,6 +50,7 @@
   "procs": [
     {
       "name": "Going Sledding",
+      "targets": "champions",
       "on": "cc",
       "when": [
         {

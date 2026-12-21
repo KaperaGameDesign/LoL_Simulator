@@ -24,3 +24,8 @@
 - Przy więcej niż 5 pociskach E odstęp skraca się tak, żeby wszystkie zmieściły się w 1,25 s (pomiar jest tylko dla 5).
 - W trakcie E Smolder nie wykonuje ataków podstawowych (założenie; pomiar dotyczył tylko umiejętności).
 - Nie są modelowane: life steal umiejętności, zwrot many za zabicie, MS z E.
+
+## Miniony
+
+- R zadaje minionom 50% obrażeń, także w środku ognia (`MinionMod` 0,5 w danych R, wiki tak samo).
+- `minionmod` Q i `MinionMod` W mają w PBE wartość 1, więc te umiejętności zadają minionom pełne obrażenia.

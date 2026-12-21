@@ -23,4 +23,9 @@ Brak. Koszty i CD zgadzają się z wiki po poprawce normalizacji z 14.12.2026 (g
 - Pole E: 4 ticki przy kuli przechodzącej przez cel, 9 ticków w 1,2 s przy kuli zatrzymanej na celu (pomiar ME3). Domyślnie 0,5 s, dłuższy czas ustawia opcja.
 - Obrażenia R wchodzą na końcu castu.
 - Próg detonacji Overwhelm nie uwzględnia wzmocnień obrażeń (zgodnie z wiki).
-- Nie są modelowane: MS z W, slow pola E, 55% pierwszego ładunku na minionach, błąd z 5 dodatkowymi ładunkami przy detonacji.
+- Nie są modelowane: MS z W, slow pola E, błąd z 5 dodatkowymi ładunkami przy detonacji.
+
+## Miniony
+
+- E: kula i pole zadają minionom 50% obrażeń (`MinionMod` 0,5 w PBE, wiki tak samo).
+- Overwhelm: stała część obrażeń (pierwszy ładunek) to na minionach 55% (`FlatMinionMod` 0,55; wiki: o 45% mniej). Część za kolejne ładunki bez zmian. Ten sam mnożnik obniża próg detonacji na minionie.

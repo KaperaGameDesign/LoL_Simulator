@@ -3,6 +3,7 @@
   "procs": [
     {
       "name": "Vile Decay",
+      "targets": "champions",
       "on": "damage",
       "when": [
         {"damageType": "magic"},

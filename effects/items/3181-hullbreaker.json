@@ -3,6 +3,7 @@
   "procs": [
     {
       "name": "Skipper",
+      "targets": "champions",
       "on": "hit",
       "when": [
         {

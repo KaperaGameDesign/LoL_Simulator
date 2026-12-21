@@ -1,5 +1,6 @@
 import type { Sim, Kit } from '../sim.ts';
 import { projectile, recastWindow } from '../abilities.ts';
+import { currentHp } from '../damage.ts';
 
 const card = 'champion:Ahri';
 const basis = 'PBE Ahri, League Wiki and mechanics/champions/Ahri.md';
@@ -131,8 +132,11 @@ export const Ahri: Kit = {
           const target = targets[i % targets.length];
           const repeat = i >= targets.length;
           const delay = repeat ? gap + (i === 2 && targets.length === 1 ? lastGap : 0) : 0;
-          s.at(s.now + travelTime + delay, () =>
-            s.hit('W', 'W flame ' + (i + 1), s.calc('W', repeat ? 'MultiFireDamage' : 'SingleFireDamage'), { target }));
+          s.at(s.now + travelTime + delay, () => {
+            // A flame deals double damage to a minion it finds below 20% of its health.
+            const low = target.minion && currentHp(target) < s.dv('W', 'MinionBonusDamageThreshold') * target.maxHp;
+            s.hit('W', 'W flame ' + (i + 1), s.calc('W', repeat ? 'MultiFireDamage' : 'SingleFireDamage') * (low ? s.dv('W', 'MinionBonusDamageMultiplier') : 1), { target });
+          });
         }
       };
       s.at(start + s.dv('W', 'InitialDelay'), seek);

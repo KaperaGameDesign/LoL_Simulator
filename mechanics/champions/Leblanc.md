@@ -17,4 +17,9 @@
 ## Założenia
 
 - Doskok W kończy się na celu, jeśli jest w zasięgu 600.
-- Nie są modelowane: klon (Mirror Image), zwrot many i CD Q po zabiciu, bonus Q na miniony.
+- Nie są modelowane: klon (Mirror Image), zwrot many i CD Q po zabiciu.
+
+## Miniony
+
+- Q zadaje minionom dodatkowe obrażenia: 10 + 8 za każdy poziom powyżej pierwszego, czyli 10–146 (`BonusMinionDamage` w PBE, wiki tak samo). Premię dostaje samo trafienie pieczęci, nie detonacja znaku.
+- Skopiowane Q (R) dostaje tę samą premię. Źródłem jest historia zmian na wiki (V13.5). Aktualny opis R i dane R jej nie wymieniają, więc to założenie do sprawdzenia w grze.

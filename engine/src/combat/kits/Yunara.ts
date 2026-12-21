@@ -2,6 +2,7 @@
 // Judgment, Kanmei's Steps and the transcended state with Arc of Ruin and Untouchable Shadow.
 // Sources, assumptions and open questions: mechanics/champions/Yunara.md.
 import type { Sim, Kit } from '../sim.ts';
+import { currentHp, type Target } from '../damage.ts';
 import { attackTiming } from '../../stats.ts';
 
 const card = 'champion:Yunara';
@@ -73,6 +74,7 @@ export const Yunara: Kit = {
     'Q:spreadhit': { damageType: 'magic', tags: ['Proc', 'OnHit'], spell: false, basis, note: '30% of Cultivation of Spirit\'s own on-hit damage on the spread targets.' },
     W: { damageType: 'magic', tags: ['AOE'], cc: 'slow', basis },
     'W:linger': { damageType: 'magic', tags: ['AOE', 'Periodic'], basis, note: 'The bead at the end of its path: a tick every 0.25 s for 1 s.' },
+    'W:execute': { damageType: 'true', tags: ['AOE', 'Periodic'], basis, note: 'Minions only: the lingering bead kills one that six more ticks would kill.' },
     'W:ruin': { damageType: 'magic', tags: ['AOE'], cc: 'slow', basis, note: 'Arc of Ruin: ultimate damage.' },
   },
   // The steps are movement; Cultivation of Spirit needs its eight stacks.
@@ -118,7 +120,9 @@ export const Yunara: Kit = {
           if (spirit) {
             s.hit('Q:onhit', 'Cultivation of Spirit (active)', s.calc('Q', 'Calc_Damage'));
             for (const target of s.targets.filter(x => x !== s.target)) {
-              s.hit('Q:spread', 'Cultivation of Spirit (spread)', raw * s.dv('Q', 'Spread_AD_Ratio'), { target });
+              // The spread attack deals 250% damage to a minion below 30% of its health.
+              const low = target.minion && currentHp(target) < s.calc('Q', 'Calc_Minion_Execute_Threshold') * target.maxHp;
+              s.hit('Q:spread', 'Cultivation of Spirit (spread)', raw * s.dv('Q', 'Spread_AD_Ratio') * (low ? s.calc('Q', 'Calc_Minion_Execute_Amp') : 1), { target });
               s.hit('Q:spreadhit', 'Cultivation of Spirit (spread on-hit)', (s.calc('Q', 'Calc_Passive_Damage') + s.calc('Q', 'Calc_Damage')) * SPREAD_ON_HIT, { target });
             }
           }
@@ -166,10 +170,19 @@ export const Yunara: Kit = {
         }
         const d = s.distance;
         const landed = release + d / s.spell('W').missile.speed;
-        s.at(landed, () => { for (const target of targets) s.hit('W', 'Arc of Judgment', s.calc('W', 'Calc_Damage_Initial'), { target, cc: s.dv('W', 'Slow_Duration'), launchDistance: d }); });
+        // Minions take a share of the arc that grows with Yunara's level (Calc_Minion_Damage_Mod).
+        const mod = (target: Target) => target.minion ? s.calc('W', 'Calc_Minion_Damage_Mod') : 1;
+        s.at(landed, () => { for (const target of targets) s.hit('W', 'Arc of Judgment', s.calc('W', 'Calc_Damage_Initial') * mod(target), { target, cc: s.dv('W', 'Slow_Duration'), launchDistance: d }); });
         const ticks = Math.max(0, Math.min(Math.round(s.dv('W', 'Linger_Duration') / LINGER_TICK), Math.round(Number(a.linger ?? 0))));
         for (let i = 1; i <= ticks; i++) {
-          s.at(landed + i * LINGER_TICK, () => { for (const target of targets) s.hit('W:linger', 'Arc of Judgment (linger)', s.calc('W', 'Calc_Damage_Per_Second') * LINGER_TICK, { target }); });
+          s.at(landed + i * LINGER_TICK, () => {
+            for (const target of targets) {
+              const tick = s.hit('W:linger', 'Arc of Judgment (linger)', s.calc('W', 'Calc_Damage_Per_Second') * LINGER_TICK * mod(target), { target });
+              // The lingering bead kills a minion that six more of its ticks would kill.
+              const left = target.minion ? currentHp(target) : 0;
+              if (left > 0 && left <= tick.final * s.dv('W', 'Minion_Execute_Tick_Count') + 1e-9) s.hit('W:execute', 'Arc of Judgment (execute)', left + target.shield, { target });
+            }
+          });
         }
       });
     },

@@ -3,6 +3,7 @@
   "procs": [
     {
       "name": "Revved",
+      "targets": "champions",
       "on": "damage",
       "cooldown": {"data": "Cooldown"},
       "takesProcScale": true,

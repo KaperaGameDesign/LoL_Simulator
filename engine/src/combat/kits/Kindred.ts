@@ -31,7 +31,8 @@ function wolfBite(s: Sim) {
   const n = marks(s);
   const flat = s.calc('W', 'BaseWolfDamage');
   const health = (s.dv('W', 'CloneBasePercentDamage') + s.dv('W', 'ClonePercentDamagePerBounty') * n) * currentHp(target);
-  if (target.champion) return s.hit('W', "Wolf's Frenzy", flat + health, { target });
+  // The 165% and the cap are for monsters: a lane minion takes Wolf's bites like a champion.
+  if (target.champion || target.minion) return s.hit('W', "Wolf's Frenzy", flat + health, { target });
   const more = 1 + s.dv('W', 'MonsterBonusDmg');
   s.hit('W', "Wolf's Frenzy", flat * more + Math.min(health * more, WOLF_MONSTER_CAP[0] + WOLF_MONSTER_CAP[1] * n), { target });
 }

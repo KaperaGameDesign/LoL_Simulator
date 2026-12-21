@@ -67,7 +67,8 @@ function pickUp(sim: Sim, d: Dagger, targets?: number) {
     sim.newInstance();
     sim.entry('cast', `dagger picked up (${d.from})`);
     if (sim.motion.mode === 'legacy' || d.distance <= sim.dv('P', 'DaggerRadius')) {
-      for (const t of sim.targetsHit(targets)) sim.hit('P', 'Sinister Steel (dagger)', sim.calc('P', 'TotalDamage'), { target: t });
+      // 📖 wiki: the slash applies on-hit effects to champions only, so a minion takes just the damage.
+      for (const t of sim.targetsHit(targets)) sim.hit(t.minion ? 'P:minion' : 'P', 'Sinister Steel (dagger)', sim.calc('P', 'TotalDamage'), { target: t });
     } else sim.warn('W dagger picked up outside damage radius');
     const until = sim.cooldownUntil.E;
     if (until !== undefined && until > sim.now) sim.cooldownUntil.E = Math.max(sim.now, until - sim.calc('E', 'DaggerCooldownReduction'));
@@ -79,6 +80,7 @@ export const Katarina: Kit = {
   priority: ['E', 'W', 'Q', 'R', 'AA'],
   hits: {
     P: { damageType: 'magic', tags: ['AOE'], onHit: 1, basis: '📖 wiki: Area damage, magic, applies on-hit to champions; ✔ K1 (100%), K3 (not on-attack), K5 (no Shojin stack: slot P)' },
+    'P:minion': { damageType: 'magic', tags: ['AOE'], basis: '📖 wiki: Area damage, magic, applies on-hit to champions only: none on a minion' },
     Q: { damageType: 'magic', tags: ['AOE'], basis: '📖 wiki: Area damage, magic; bounces to up to 2 more enemies' },
     E: { damageType: 'magic', onHit: 1, basis: '📖 wiki: Ability damage, magic, applies on-hit; ✔ K3 (not on-attack)' },
     R: {

@@ -3,6 +3,7 @@
   "amps": [
     {
       "name": "Unmake",
+      "targets": "champions",
       "value": {
         "data": "DamageAmp"
       },

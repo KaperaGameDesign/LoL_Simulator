@@ -34,6 +34,43 @@ body { margin: 0; }
 #opt-results :is(td,th) { padding: 6px; white-space: nowrap; text-align: right; border-bottom: 1px solid var(--line); }
 #opt-results :is(td,th):nth-child(-n+3) { text-align: left; }
 #opt-results img { display: inline-block; vertical-align: middle; margin-right: 3px; }
+/* ---------------------------------------------------------------- lane view */
+#lane { scroll-margin-top: 85px; margin: 20px; padding: 18px; border: 1px solid var(--line); background: var(--panel); border-radius: 8px; }
+#lane h2 { margin: 0 12px 0 0; }
+#lane label { display: inline-flex; align-items: center; gap: 6px; }
+.lane-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(520px, 100%), 1fr)); gap: 16px; margin: 12px 0; }
+.lane-box { background: var(--panel2); padding: 12px 14px; border-radius: 6px; min-width: 0; overflow-x: auto; }
+.lane-skills { width: auto; border-collapse: separate; border-spacing: 2px; }
+.lane-skills :is(th, td) { padding: 0; border: 0; text-align: center; }
+.lane-skills th:first-child { text-align: left; padding-right: 8px; white-space: nowrap; color: var(--text); font-size: 13px; font-weight: 600; }
+.lane-skills th img { width: 22px; height: 22px; border-radius: 3px; vertical-align: middle; margin-right: 5px; }
+.lane-skills button { width: 26px; height: 26px; padding: 0; font-size: 12px; font-weight: 700; }
+.lane-skills button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #111; }
+.lane-skills button.bad { background: var(--bad); border-color: var(--bad); color: #fff; }
+.lane-skills .late { opacity: .45; }
+.lane-scroll { overflow-x: auto; margin-top: 10px; }
+.lane-table { font-variant-numeric: tabular-nums; }
+.lane-table :is(th, td) { padding: 4px 8px; text-align: left; white-space: nowrap; vertical-align: middle; }
+.lane-table thead th { position: sticky; top: 0; background: var(--panel); }
+.lane-table tr.cannon td { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.lane-table .learned { color: var(--accent); font-weight: 600; font-size: 12px; }
+.lane-table .buy { display: flex; align-items: center; gap: 4px; }
+.lane-table .buy > button { min-width: 28px; height: 28px; padding: 1px 4px; display: inline-flex; align-items: center; gap: 3px; }
+.lane-table .bought.failed { border-color: var(--bad); color: var(--bad); }
+.lane-table img { width: 24px; height: 24px; border-radius: 3px; display: block; }
+.lane-table .inv span { display: inline-block; margin-right: 2px; vertical-align: middle; }
+.lane-table .stats b { font-weight: 600; }
+.lane-table .mn { min-width: 84px; }
+.lane-table .cannontag { color: var(--accent); font-weight: 600; }
+.lane-table .mn small { color: var(--muted); }
+.lane-table .mn.none { color: var(--muted); }
+.lane-table .mn.dead b { color: var(--good); }
+.lane-table .hpbar { height: 4px; border-radius: 2px; background: #0b1016; margin-bottom: 2px; overflow: hidden; }
+.lane-table .hpbar i { display: block; height: 100%; background: var(--bad); }
+.lane-table .problems { white-space: normal; min-width: 150px; }
+.lane-notes { margin-top: 10px; }
+.lane-notes summary { cursor: pointer; color: var(--accent); }
+.lane-notes ul { margin: 6px 0 0; padding-left: 18px; }
 header { display: flex; align-items: baseline; gap: 16px; padding: 10px 20px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--bg); z-index: 5; }
 header .spacer { flex: 1; }
 h1 { font-size: 18px; margin: 0; }
@@ -473,3 +510,5 @@ button:focus-visible, summary:focus-visible { outline: 2px solid #ffdc97; outlin
 
 footer.legal { margin: 32px auto 16px; padding: 0 16px; max-width: 900px; font-size: 12px; line-height: 1.5; text-align: center; opacity: .6; }
 footer.legal a { color: inherit; }
+
+.lane-table .problems:empty { min-width: 0; padding: 0; }

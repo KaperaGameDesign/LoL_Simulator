@@ -24,6 +24,7 @@
   "procs": [
     {
       "name": "Carve",
+      "targets": "champions",
       "cooldownPerTarget": true,
       "on": "damage",
       "when": [

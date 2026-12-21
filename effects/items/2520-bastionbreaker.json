@@ -3,6 +3,7 @@
   "procs": [
     {
       "name": "Shaped Charge",
+      "targets": "champions",
       "on": "damage",
       "when": [{"damageClass": "ability"}],
       "do": [{"damage": {"calc": "AbilityDamageCalc"}, "damageType": "true"}],

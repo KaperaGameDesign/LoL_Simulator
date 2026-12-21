@@ -9,3 +9,9 @@ W Burst R → Q1 + E → W → Q2 → AA → Q3 → AA pierwszy dash rozpoczyna 
 - W zadaje fizyczne obrażenia, spowalnia i domyślnie uderza ponownie po 1,5 s. Można wyłączyć przyciągnięcie. Przybliżony czas CC przy przyciągnięciu to 0,25 s. Cel pozostaje nieruchomy.
 - E resetuje AA i przesuwa postać w momencie aktywacji. Pomijamy czas przemieszczania podczas dashu. E leczy od nieokresowych obrażeń przeciw championom zgodnie z TotalEVamp.
 - R wzmacnia AD i otrzymywane leczenie, daje malejącą premię MS i wydłuża się po zabójstwie. Model przybliża spadek MS dziesięcioma krokami w ciągu 3 s. Nie symuluje strachu minionów.
+
+## Miniony
+
+- Q zadaje minionom część obrażeń zależną od poziomu: 55 / 60 / 65 / 70% na poziomach 1 / 6 / 11 / 16 (`QMinionDamage` w PBE, wiki tak samo). Dane mają jeszcze progi na poziomach 21 i 26, poza zwykłą grą.
+- W zadaje minionom podwójne obrażenia od razu i ich nie przykuwa, więc drugiego uderzenia nie ma (wiki; w danych PBE nie ma osobnej wartości). Niesprawdzone w grze.
+- P działa także na miniony: obrażenia bez zmian, leczenie 25% (`PHealingMinionMod`). Na potworach pasywka w modelu nadal nie jest zużywana.

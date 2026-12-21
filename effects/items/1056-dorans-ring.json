@@ -90,6 +90,7 @@
   "procs": [
     {
       "name": "Drain",
+      "targets": "champions",
       "on": "damage",
       "do": [
         {
@@ -106,6 +107,13 @@
       ],
       "note": "1 mana a second, 2 for 5 s after damaging a champion; at full mana or without mana, 45% of it as healing instead (📖 wiki)",
       "basis": "tooltip"
+    },
+    {
+      "name": "Helping Hand",
+      "targets": "minions",
+      "on": "hit",
+      "do": [{"damage": {"data": "BonusDamage"}, "damageType": "physical", "onHit": true}],
+      "basis": "tooltip: attacks deal bonus physical damage to minions"
     }
   ],
   "values": [
@@ -132,8 +140,5 @@
       "unit": "heal",
       "note": "a second after damaging a champion, at full mana or without mana (half otherwise)"
     }
-  ],
-  "notModeled": [
-    "Helping Hand: bonus damage to minions"
   ]
 }

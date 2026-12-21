@@ -293,9 +293,19 @@ export interface TargetReduction {
   mrFlat?: Expr;
 }
 
+/**
+ * Which enemies an effect works on, for fights against lane minions (the lane view; Target.minion):
+ *  champions  not on minions      minions  only on minions      all  on both
+ * Default: runes "champions" (their tooltips name champions), everything else "all". Other targets (the dummy,
+ * monsters) are not minions: "minions" effects skip them and the rest behave as before.
+ */
+export type EffectTargets = 'champions' | 'minions' | 'all';
+
 export interface Proc {
   name: string;
   on: TriggerPoint;
+  /** See EffectTargets. */
+  targets?: EffectTargets;
   when?: ProcCondition[];
   /**
    * Internal cooldown in seconds (starts when the proc fires). Item cooldowns are shortened by item haste, summoner
@@ -336,6 +346,8 @@ export interface CardValue {
 /** Damage amplifier: `additive` ones add up into one multiplier (§3.4; ✔ Practice Tool), each `multiplicative` one multiplies on top. */
 export interface Amp {
   name: string;
+  /** See EffectTargets. */
+  targets?: EffectTargets;
   value: Expr;
   /**
    * What it makes stronger: damage (default), and/or the champion's heals and shields (Axiom Arcanist on the ultimate).

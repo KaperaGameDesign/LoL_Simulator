@@ -28,3 +28,8 @@
 - Do ewolucji liczą się bazowe staty itemów z danych. Mnożniki (Rabadon) i staty ze stacków itemów nie są wliczane.
 - Brakujące zdrowie przy wybuchu liczone jest po obrażeniach ataku. Wiki podaje, że przed.
 - R nie sprawdza, czy cel ma Plasmę. Krótszy windup i szybszy pocisk ataków w czasie E, MS, niewidzialność i Plasma z CC sojuszników nie są modelowane.
+
+## Miniony
+
+- Q: kolejne pociski w tego samego miniona zadają pełne obrażenia, bo redukcja do 25% (`ExtraHitReduction`) dotyczy championów i potworów (wiki). Minion poniżej 35% zdrowia dostaje podwójne obrażenia (`MinionHPThreshold` 0,35 i `MinionDamageMultiplier` 2 w PBE). Próg sprawdzamy przy trafieniu każdego pocisku.
+- Limit wybuchu Plasmy na potworach stosujemy do wszystkich nie-championów. Zdrowie miniona w linii jest za małe, żeby go osiągnąć.

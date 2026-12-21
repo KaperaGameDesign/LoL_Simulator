@@ -74,11 +74,13 @@ export const Aatrox: Kit = {
       s.basicAttack({
         range: s.stat('attackRange') + (ready ? s.dv('P', 'PBonusAARange') : 0),
         onImpact() {
-          if (!s.target.champion) return;
-          if (!ready) return refund(s);
+          // A lane minion takes the empowered attack too: it heals less and its hits do not shorten the cooldown.
+          const minion = !!s.target.minion;
+          if (!s.target.champion && !minion) return;
+          if (!ready) return minion ? undefined : refund(s);
           b.passive = s.now + s.calc('P', 'PCooldown');
           const hit = s.hit('P', 'Deathbringer Stance', s.calc('P', 'PDamage') * s.target.maxHp);
-          s.heal(card, 'Deathbringer Stance', hit.final * s.dv('P', 'PHealingRatio'));
+          s.heal(card, 'Deathbringer Stance', hit.final * s.dv('P', 'PHealingRatio') * (minion ? s.dv('P', 'PHealingMinionMod') : 1));
         },
       });
     },
@@ -103,7 +105,8 @@ export const Aatrox: Kit = {
         if (s.motion.mode !== 'legacy' && s.distance > ranges[n - 1]) return s.warn('Q' + n + ' missed after moving out of range');
         const raw = s.calc('Q', edge ? 'QEdgeDamage' : 'QDamage') * (1 + (n - 1) * s.dv('Q', 'QRampBonus'));
         const targets = s.targetsHit(a.targets);
-        for (const target of targets) s.hit(edge ? 'Q:edge' : 'Q', 'Q' + n + (edge ? ' sweet spot' : ' blade'), raw,
+        // Minions take a share of the damage that grows with Aatrox's level (QMinionDamage).
+        for (const target of targets) s.hit(edge ? 'Q:edge' : 'Q', 'Q' + n + (edge ? ' sweet spot' : ' blade'), raw * (target.minion ? s.calc('Q', 'QMinionDamage') : 1),
           { target, cc: edge ? s.dv('Q', 'QKnockupDuration') : undefined });
         if (targets.some(t => t.champion)) refund(s, edge ? 2 : 1);
       });
@@ -112,6 +115,8 @@ export const Aatrox: Kit = {
       slot: 'W', label: 'W Infernal Chains', missile: 'AatroxW', range: 825,
       impact(s, a, launchDistance) {
         const duration = s.dv('W', 'WSlowDuration');
+        // 📖 wiki: a minion takes double damage and is not chained, so there is no second hit.
+        if (s.target.minion) return void s.hit('W', 'W Infernal Chains', 2 * s.calc('W', 'WDamage'), { cc: duration, launchDistance });
         s.hit('W', 'W Infernal Chains', s.calc('W', 'WDamage'), { cc: duration, launchDistance });
         refund(s);
         if (a.pull !== false) s.at(s.now + duration, () => {

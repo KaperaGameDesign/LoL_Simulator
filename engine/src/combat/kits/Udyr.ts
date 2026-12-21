@@ -93,7 +93,11 @@ function enter(s: Sim, slot: Slot, awaken: boolean) {
 
 function lightning(s: Sim, target: Target) {
   for (let i = 0; i < s.dv('Q', 'Bounces'); i++) {
-    s.at(s.now + i * LIGHTNING_GAP, () => asUltimate(s, () => s.hit('Q:lightning', 'Wilding Claw (lightning)', s.calc('Q', 'EmpoweredLightningBonus') * target.maxHp, { target })));
+    s.at(s.now + i * LIGHTNING_GAP, () => asUltimate(s, () => {
+      // Each strike has a minimum against minions (LightningDamageToMinionsMin).
+      const raw = s.calc('Q', 'EmpoweredLightningBonus') * target.maxHp;
+      return s.hit('Q:lightning', 'Wilding Claw (lightning)', target.minion ? Math.max(raw, s.calc('Q', 'LightningDamageToMinionsMin')) : raw, { target });
+    }));
   }
 }
 
@@ -109,7 +113,9 @@ function storm(s: Sim, glacial: boolean, targets: Target[]) {
       if (!glacial && s.distance > STORM_REACH) return;
       const tick = () => {
         for (const target of targets) {
-          s.hit('R', glacial ? 'Wingborne Storm (glacial)' : 'Wingborne Storm', s.calc('R', 'StormDamage') * STORM.worth, { target, cc: STORM.gap });
+          // Minions take a share of the storm's ticks that grows with Udyr's level (DamageToMinions_Scaling).
+          const mod = target.minion ? s.calc('R', 'DamageToMinions_Scaling') : 1;
+          s.hit('R', glacial ? 'Wingborne Storm (glacial)' : 'Wingborne Storm', s.calc('R', 'StormDamage') * STORM.worth * mod, { target, cc: STORM.gap });
           if (glacial) s.hit('R:glacial', 'Wingborne Storm (max health)', s.calc('R', 'PercentHPBlast') * target.maxHp / ticks, { target });
         }
       };

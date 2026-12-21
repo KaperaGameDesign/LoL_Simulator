@@ -24,6 +24,21 @@ const bonusAs = (s: Sim) => Math.max(0, s.stat('attackSpeed') / s.champion.stats
 const scaled = (s: Sim, slot: 'Q' | 'W', kind: 'CD' | 'CastReduction') =>
   1 - Math.min(s.dv(slot, `${slot}AttackSpeed${kind}Max`), s.dv(slot, `${slot}AttackSpeed${kind}Percent`) * bonusAs(s));
 const crit = (s: Sim) => critMultiplier(s.stat('critChance'), s.stat('critDamage'), s.crit);
+/**
+ * Spirit Cleave's minimum against minions (MinimumDamageMinions). Its first breakpoint has no level: the game counts
+ * it from level 1 (📖 wiki: 40 at level 1, 410 at 18), while the shared formula reader skips such a breakpoint.
+ */
+function minionFloor(s: Sim) {
+  const part = s.spell('W').calculations?.MinimumDamageMinions?.mFormulaParts?.[0];
+  if (!Array.isArray(part?.mBreakpoints)) return s.calc('W', 'MinimumDamageMinions');
+  let value = part.mLevel1Value ?? 0;
+  let rate = 0;
+  for (let level = 1; level <= s.sheet.level; level++) {
+    for (const bp of part.mBreakpoints) if ((bp.mLevel ?? 1) === level) rate = bp.mBonusPerLevelAtAndAfter ?? 0;
+    value += rate;
+  }
+  return value;
+}
 
 /** Soul Unbound ends: Yone returns and the stored damage strikes as true damage. */
 function unbind(s: Sim) {
@@ -130,7 +145,9 @@ export const Yone: Kit = {
         s.castDone('W');
         const targets = s.targetsHit(a.targets);
         for (const target of targets) {
-          const half = (s.dv('W', 'BaseDamage') + s.dv('W', 'MaxHealthDamage') * target.maxHp) / 2;
+          // Against minions the total has a minimum that grows with Yone's level (MinimumDamageMinions).
+          const total = s.dv('W', 'BaseDamage') + s.dv('W', 'MaxHealthDamage') * target.maxHp;
+          const half = (target.minion ? Math.max(total, minionFloor(s)) : total) / 2;
           s.hit('W', 'Spirit Cleave', half, { target });
           s.hit('W:magic', 'Spirit Cleave (magic)', half, { target });
         }

@@ -12,6 +12,7 @@
   "procs": [
     {
       "name": "Hatefog",
+      "targets": "champions",
       "on": "damage",
       "when": [{"slot": "R"}],
       "do": [

@@ -14,3 +14,9 @@
 ## Założenia
 
 Pomijamy skoki R, krawędź portalu, unikanie ataków przez niewidzialność i teren. Q2 trafia oznaczony cel w miejscu. Dodatkowe pociski traktujemy jako trafiające w tej samej chwili. Przyjmujemy liniowe skalowanie Q2 do +50% przy 100% brakującego HP. Ręczne i automatyczne Q2 nie aktywują ponownie Spellblade (AU1). Pozostałe efekty użycia umiejętności zachowują dotychczasowe działanie.
+
+## Miniony
+
+- Q2 zadaje minionom 40% obrażeń (`Q2MinionMod` 0,4 w PBE, wiki tak samo). Dodatkowe pociski przelatujące przez cel dziedziczą ten mnożnik.
+- `MinionDamageReduction` 0,1 z danych Q nie ma opisu w tooltipie ani na wiki i nie jest używane.
+- Limit obrażeń pasywki na potworach stosujemy do wszystkich nie-championów. Zdrowie miniona w linii jest za małe, żeby go osiągnąć.

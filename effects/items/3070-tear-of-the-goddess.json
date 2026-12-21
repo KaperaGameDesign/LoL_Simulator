@@ -19,5 +19,14 @@
       "basis": "tooltip"
     }
   ],
+  "procs": [
+    {
+      "name": "Helping Hand",
+      "targets": "minions",
+      "on": "hit",
+      "do": [{"damage": {"data": "BonusMinionDamage"}, "damageType": "physical", "onHit": true}],
+      "basis": "tooltip: attacks deal bonus physical damage to minions"
+    }
+  ],
   "notModeled": ["the charge stays when Tear builds into Archangel's, Manamune or Winter's Approach (set it on that item)"]
 }

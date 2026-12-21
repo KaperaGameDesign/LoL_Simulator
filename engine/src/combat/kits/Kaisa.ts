@@ -115,8 +115,10 @@ export const Kaisa: Kit = {
       const n = Math.max(1, Math.min(times.length, Math.round(a.missiles ?? times.length)));
       const target = s.target;
       times.slice(0, n).forEach((at, i) => s.at(t + at, () => {
-        const raw = s.calc('Q', 'TotalIndividualMissileDamage') * (i ? s.dv('Q', 'ExtraHitReduction') : 1);
-        s.hit('Q', 'Icathian Rain', raw, { target });
+        // Only champions and monsters take less from the missiles after the first. A minion below 35% of its health takes double.
+        const low = target.minion && currentHp(target) < s.dv('Q', 'MinionHPThreshold') * target.maxHp;
+        const mod = target.minion ? (low ? s.dv('Q', 'MinionDamageMultiplier') : 1) : i ? s.dv('Q', 'ExtraHitReduction') : 1;
+        s.hit('Q', 'Icathian Rain', s.calc('Q', 'TotalIndividualMissileDamage') * mod, { target });
       }));
     },
     W(s) {

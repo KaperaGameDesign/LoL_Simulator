@@ -3,6 +3,7 @@
   "procs": [
     {
       "name": "Command",
+      "targets": "champions",
       "on": "cc",
       "when": [
         {
@@ -26,6 +27,7 @@
   "amps": [
     {
       "name": "Vulnerable",
+      "targets": "champions",
       "value": {
         "data": "DamageAmp"
       },

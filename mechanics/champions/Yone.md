@@ -26,3 +26,9 @@
 - Cooldown Q i W liczony od początku castu.
 - Czas doskoku Q3 liczony z zasięgu i prędkości pocisku z PBE.
 - Konwersja kryta na AD jest liczona przed podwojeniem (kolejność efektów arkusza), wynik jest ten sam.
+
+## Miniony
+
+- W: łączne obrażenia na minionie mają minimum zależne od poziomu, 40 na poziomie 1 i 410 na 18 (`MinimumDamageMinions` w PBE: 30, potem +10 za poziom do 8, +20 do 13, +40 dalej; wiki podaje 40–410). Minimum dzieli się po połowie na część fizyczną i magiczną.
+- Pierwszy próg tej formuły nie ma w danych poziomu. Wspólny czytnik formuł (`breakpoints` w `engine/src/formula.ts`) pomija taki próg i dawałby 30 na poziomach 1–8. Kit liczy minimum sam, od poziomu 1, zgodnie z wiki. Niesprawdzone w grze.
+- `MinionMod` 0,25 z danych W nie ma opisu w tooltipie ani na wiki i nie jest używane.

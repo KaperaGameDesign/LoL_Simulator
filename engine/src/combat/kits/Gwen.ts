@@ -1,7 +1,7 @@
 // Gwen: A Thousand Cuts on attacks, Snip Snip! centers and needles, Snippy stacks, three Needlework casts.
 // Sources, assumptions and open questions: mechanics/champions/Gwen.md.
 import type { Sim, Kit } from '../sim.ts';
-import type { Target } from '../damage.ts';
+import { currentHp, type Target } from '../damage.ts';
 import { recastWindow } from '../abilities.ts';
 
 const card = 'champion:Gwen';
@@ -34,7 +34,10 @@ function setSnippy(s: Sim, n: number) {
 /** A Thousand Cuts: max health magic damage, healing for part of it against champions. */
 function cuts(s: Sim, target: Target, scale = 1) {
   const raw = s.calc('P', 'PercentHealth1000Cuts') * target.maxHp * scale;
-  const hit = s.hit('P', 'A Thousand Cuts', target.champion ? raw : Math.min(raw, s.calc('P', 'MonsterDamageCap')), { target });
+  // 📖 wiki: the cap is for monsters. A minion below 40% of its health takes a flat bonus (ExecuteDamage).
+  const low = target.minion && currentHp(target) < s.dv('P', 'ExecuteThreshold') * target.maxHp;
+  const uncapped = target.champion || target.minion;
+  const hit = s.hit('P', 'A Thousand Cuts', uncapped ? raw + (low ? s.calc('P', 'ExecuteDamage') : 0) : Math.min(raw, s.calc('P', 'MonsterDamageCap')), { target });
   if (target.champion) s.heal(card, 'A Thousand Cuts', Math.min(hit.final * s.calc('P', 'HealingPercent'), s.calc('P', 'HealCap')));
 }
 
@@ -68,7 +71,7 @@ export const Gwen: Kit = {
       R: 'Three casts with 1, 3 and 5 needles. The cooldown runs from the first cast.',
     },
   },
-  notModeled: ['Hallowed Mist untargetability, minion executes and the Snip Snip! cone geometry are not modeled. Extra snips use the wiki timings in ascending order.'],
+  notModeled: ['Hallowed Mist untargetability and the Snip Snip! cone geometry are not modeled. Extra snips use the wiki timings in ascending order.'],
   start(s) {
     const n = Math.min(MAX_SNIPPY, Number(s.state[card]?.snippy ?? 0));
     if (n > 0 && s.rank('Q')) setSnippy(s, n);
@@ -100,7 +103,10 @@ export const Gwen: Kit = {
       const snip = (final: boolean) => () => {
         const label = final ? 'Snip Snip! · final snip' : 'Snip Snip!';
         for (const target of s.targetsHit(a.targets)) {
-          const raw = s.calc('Q', final ? 'FinalSwipeDamage' : 'MiniSwipeDamage');
+          // Minions take 80% of a snip, or ten times more than its damage below 20% of their health.
+          const low = target.minion && currentHp(target) < s.dv('Q', 'ExecuteThreshold') * target.maxHp;
+          const mod = !target.minion ? 1 : low ? 1 + s.dv('Q', 'ExecuteBonus') / 100 : s.dv('Q', 'MinionMod');
+          const raw = s.calc('Q', final ? 'FinalSwipeDamage' : 'MiniSwipeDamage') * mod;
           const share = center ? s.dv('Q', 'TrueDamageConversion') : 0;
           s.hit('Q', label, raw * (1 - share), { target });
           if (!center) continue;

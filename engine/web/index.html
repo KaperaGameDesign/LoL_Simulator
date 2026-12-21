@@ -9,7 +9,7 @@
 <body>
   <header>
     <h1>LoL tool <span class="muted">PBE 27.1</span></h1>
-    <nav><button data-jump="builds">Builds</button><button data-jump="fight">Rotation</button><button data-jump="results">Results</button><button data-jump="optimizer">Optimizer</button></nav>
+    <nav><button data-jump="builds">Builds</button><button data-jump="fight">Rotation</button><button data-jump="results">Results</button><button data-jump="optimizer">Optimizer</button><button data-jump="lane">Lane</button></nav>
     <div id="status" aria-live="polite">Loading data…</div>
     <div class="spacer"></div>
     <button id="copyLink" title="A link with both setups, the target and the mode">Copy link</button>
@@ -25,6 +25,7 @@
   </main>
   <section id="fight"></section>
   <section id="optimizer" aria-label="Build optimizer"></section>
+  <section id="lane" aria-label="Lane: waves, gold and minions"></section>
   <div id="picker" class="overlay" hidden>
     <div class="dialog">
       <div class="row"><b id="pickerTitle"></b><input id="pickerSearch" placeholder="Search items…" autocomplete="off"><button id="pickerClear">Empty the slot</button><button id="pickerClose">Close</button></div>

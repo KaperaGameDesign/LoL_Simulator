@@ -23,3 +23,9 @@
 - Echo też daje Note (pomiar SR2).
 - Czasy Notes zmierzone z jednej odległości; model trzyma je stałe względem trafienia ataku.
 - Brak sojuszników: ich Notes, tarcze i leczenie z W oraz przedłużenie R nie są modelowane. Nie są też modelowane MS z W i narastający slow R.
+
+## Miniony
+
+- E zadaje minionom 70% obrażeń, echo też (`MinionDamageMod` 0,7 w PBE, wiki tak samo).
+- Q nie dostaje na minionach premii od brakującego zdrowia. To działało już wcześniej.
+- `MinionDamageMultiplier` pasywki ma w PBE wartość 1, więc Notes zadają minionom pełne obrażenia.

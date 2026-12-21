@@ -16,6 +16,7 @@ import { handleSheet, renderSheet } from './sheet.js';
 import { handleFightBar, handleFightColumn, renderComparison, renderFightBar, renderFightInput, renderFightResults, runFight, survivalFor, wirePriorityDrag } from './fight.js';
 import { resetHistory, rotationKey, wireDrag } from './rotation.js';
 import { optimizer } from './optimizer.js';
+import { lane } from './lane.js';
 
 const $ = (id) => document.getElementById(id);
 const NAMES = ['A', 'B'];
@@ -31,6 +32,7 @@ const syncOptimizer = optimizer($('optimizer'), (i, patch) => {
   update({ setup: [i] });
   flash('Applied to build ' + NAMES[i] + ' · Undo available');
 });
+const syncLane = lane($('lane'), () => saveState(S));
 
 // ------------------------------------------------------------------ rendering helpers
 /** Re-rendering replaces the elements: keep the focused field (and its caret) and which <details> are open. */
@@ -127,6 +129,7 @@ function update({ setup = [0, 1] } = {}) {
     renderColumn(i);
   }
   syncOptimizer(S);
+  syncLane(S);
   status(true);
   preserving($('settings'), () => { $('settings').innerHTML = renderFightBar(S, comps); });
   // fights are heavier (marginal values = one run per item and rune; survivability: dozens of runs): after the setup

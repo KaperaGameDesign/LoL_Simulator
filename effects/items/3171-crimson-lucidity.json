@@ -45,6 +45,7 @@
   "procs": [
     {
       "name": "Noxian Haste",
+      "targets": "champions",
       "on": "damage",
       "when": [
         {

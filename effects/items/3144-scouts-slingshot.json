@@ -3,6 +3,7 @@
   "procs": [
     {
       "name": "Bullseye (cooldown)",
+      "targets": "champions",
       "on": "attack",
       "when": [{"onCooldown": "item:3144:bullseye"}],
       "do": [{"cooldownReduceBy": 1, "key": "item:3144:bullseye"}],
@@ -10,6 +11,7 @@
     },
     {
       "name": "Bullseye",
+      "targets": "champions",
       "on": "damage",
       "cooldown": {"data": "Cooldown"},
       "cooldownKey": "item:3144:bullseye",

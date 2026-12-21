@@ -13,6 +13,7 @@
   "procs": [
     {
       "name": "Nightstalker",
+      "targets": "champions",
       "on": "hit",
       "when": [
         {

@@ -16,3 +16,9 @@
 - Czasy cięć Q z nagrania (GW1, 2026-12-13): pierwsze 0,10 s, ostatnie 0,50 s. Cięcia za ładunki: pierwszy ładunek 0,44 s, kolejne 0,36 / 0,30 / 0,20 s. Wiki podaje 0,13 oraz 0,45 / 0,40 / 0,35 / 0,23 s.
 - Kolejne użycia R nie wymagają trafienia przeciwnika po poprzednim. W grze R2 i R3 odblokowuje trafienie atakiem lub umiejętnością.
 - Mgła W nie blokuje obrażeń spoza niej i nie podąża za Gwen.
+
+## Miniony
+
+- Q zadaje minionom 80% obrażeń (`MinionMod` 0,8), a minionowi poniżej 20% zdrowia 1100% (`ExecuteThreshold` 0,2 i `ExecuteBonus` 1000 w PBE, wiki tak samo). Próg sprawdzamy raz na cięcie, przed jego obrażeniami.
+- P: limit obrażeń dotyczy potworów (wiki), więc minion dostaje pełny 1% zdrowia. Minion poniżej 40% zdrowia dostaje dodatkowo stałą premię z `ExecuteDamage` (8 na poziomie 1; `ExecuteThreshold` 0,4).
+- Pasywka nie leczy od trafień w miniony, tak jak dotąd.

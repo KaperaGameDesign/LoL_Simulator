@@ -9,7 +9,7 @@
 // cooldown are the champion's unless the card says per target. Card format: effects/README.md.
 
 import { effectSources, ownShare, type Source } from '../build.ts';
-import { ccMatches, evalExpr, inDamageClass, type Card, type DamageType, type Expr, type ExprEnv, type Proc, type ProcAction, type ProcCondition, type TargetReduction, type TriggerPoint } from '../effects.ts';
+import { ccMatches, evalExpr, inDamageClass, type Card, type DamageType, type EffectTargets, type Expr, type ExprEnv, type Proc, type ProcAction, type ProcCondition, type TargetReduction, type TriggerPoint } from '../effects.ts';
 import { Evaluator, type EvalResult } from '../formula.ts';
 import { critMultiplier, currentHp, type Target } from './damage.ts';
 import { attackTiming, total } from '../stats.ts';
@@ -183,6 +183,7 @@ export class ProcSystem implements CombatHooks {
         if (trig.storeSpellblade && proc.cooldownKey !== 'spellblade') continue;
         if (trig.skipSpellblade && proc.do.some(a => 'arm' in a && a.arm === 'spellblade')) continue;
         const target = trig.target ?? sim.target;
+        if (!reaches(src, proc, target)) continue;
         // Patch 14.16: Relic Cannon can apply Carve alongside the triggering AA or Q.
         // Absolution shares its damage key but is not the on-hit.
         const relicCarve = src.key === 'item:3071' && proc.name === 'Carve'
@@ -217,6 +218,7 @@ export class ProcSystem implements CombatHooks {
     for (const src of this.sources) {
       for (const amp of src.card!.amps ?? []) {
         if (amp.to && !amp.to.includes('damage')) continue;
+        if (!reaches(src, amp, trig.target!)) continue;
         const env = this.env(sim, src, src.card!, trig);
         if (!(amp.when ?? []).every((c) => this.holds(sim, src, c, env, trig, type))) continue;
         const value = evalExpr(amp.value, env);
@@ -583,6 +585,12 @@ export function hastedCooldown(sim: Sim, src: Source, proc: Proc, cooldown: numb
 }
 
 /** A proc whose effect shows on the timeline by itself: no dot of its own (Proc.mark). */
+/** Whether a proc or amplifier works on this target (effects.ts EffectTargets): only lane minions are told apart. */
+function reaches(src: Source, rule: { targets?: EffectTargets }, target: Target): boolean {
+  const targets = rule.targets ?? (src.key.startsWith('rune:') ? 'champions' : 'all');
+  return target.minion ? targets !== 'champions' : targets !== 'minions';
+}
+
 function quietProc(proc: Proc): boolean {
   if (proc.mark) return proc.mark === 'none';
   return proc.do.every((a) => 'damage' in a || 'dot' in a || 'regen' in a || 'heal' in a || 'shield' in a || 'block' in a || 'moved' in a || 'script' in a || 'mark' in a || 'consume' in a || 'clear' in a || ('stacks' in a && a.timeline));

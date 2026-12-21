@@ -36,6 +36,8 @@ export function emptyState() {
     grievous: { self: false, ally: false },
     /** Survivability: the target's attacks (0 attacks per second: a steady stream) and an ally's Knight's Vow on you. */
     enemy: { attackSpeed: 1, critChance: 0, worthy: false },
+    /** Lane view: one champion, its skill order (null = the usual one), purchases by wave and the rotation cast on minions. */
+    lane: { champion: null, order: null, buys: [], rotation: [], until: 900, travel: 'mid', runes: 'none' },
   };
 }
 
@@ -44,6 +46,10 @@ export function upgrade(s, linked = false) {
   const base = emptyState();
   const out = { ...base, ...s, target: { ...base.target, ...s.target } };
   out.enemy = { ...base.enemy, ...s.enemy };
+  out.lane = { ...base.lane, ...s.lane };
+  if (!Array.isArray(out.lane.buys)) out.lane.buys = [];
+  if (!Array.isArray(out.lane.rotation)) out.lane.rotation = [];
+  if (!Array.isArray(out.lane.order)) out.lane.order = null;
   out.v = base.v;
   // Old saves always contained a zero even when the user never opened survival.
   if (!linked && (s.v ?? 1) < 3 && out.enemy.attackSpeed === 0) out.enemy.attackSpeed = 1;

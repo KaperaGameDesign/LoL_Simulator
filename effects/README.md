@@ -104,6 +104,8 @@ A proc reacts to a **trigger point** the engine announces, checks its **conditio
 
 **Targets.** A fight can have several targets (scenario `targets`, the first is the primary one); each has its own HP, CC and `onTarget` stacks. Basic attacks and single-target abilities hit the primary target; area abilities hit the first n (kit param `targets`). A proc acts on the target of its trigger: its damage, DoT (one burn per target) and debuff stacks go there, and its CC and HP checks look there. Its cooldown and counters belong to the champion unless the card says per target (`cooldownPerTarget`, `every` + `perTarget`). When the primary target dies the fight ends (D3, `SimOptions.endOnKill`); a dead secondary target takes no more damage.
 
+**Lane minions.** `targets` on a proc or an amplifier says which enemies it works on: `"champions"` (not on lane minions), `"minions"` (only on them: Doran's Ring's 5 bonus damage, Statikk Shiv's 90) or `"all"`. Without the field, rune effects are `"champions"` and everything else is `"all"`. Only targets created with `minion` (the Lane view) are told apart: the dummy and champion targets behave as before, and a `"minions"` effect never fires on them. Mark an item effect `"champions"` when its tooltip names champions.
+
 **Trigger points** (`on`):
 
 | Point | When |

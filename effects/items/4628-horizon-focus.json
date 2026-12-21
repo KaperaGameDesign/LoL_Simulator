@@ -3,6 +3,7 @@
   "procs": [
     {
       "name": "Hypershot",
+      "targets": "champions",
       "on": "damage",
       "when": [{"damageClass": "championAbility"}, {"distanceAtLeast": {"data": "SnipeRange"}}],
       "do": [
@@ -15,6 +16,7 @@
   "amps": [
     {
       "name": "Hypershot",
+      "targets": "champions",
       "value": {"data": "DamageAmp"},
       "when": [
         {

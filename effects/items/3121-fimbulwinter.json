@@ -24,6 +24,7 @@
   "procs": [
     {
       "name": "Everlasting",
+      "targets": "champions",
       "on": "cc",
       "when": [
         {

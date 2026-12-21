@@ -4,6 +4,7 @@
   "procs": [
     {
       "name": "Intervention",
+      "targets": "champions",
       "on": "active",
       "cooldown": {
         "data": "Cooldown"

@@ -61,7 +61,8 @@ function recall(s: Sim, auto: boolean) {
   s.castDone('Q', auto ? 'Q2 automatic return' : 'Q2 Twofold Hex', { skipSpellblade: true });
   for (const target of curse.targets) {
     const missing = 1 - currentHp(target) / target.maxHp;
-    const raw = s.calc('Q', '{f7c018c7}') * (1 + missing * s.dv('Q', 'MissingHealthPercentMod'));
+    // The returning bolts deal 40% damage to minions (Q2MinionMod).
+    const raw = s.calc('Q', '{f7c018c7}') * (1 + missing * s.dv('Q', 'MissingHealthPercentMod')) * (target.minion ? s.dv('Q', 'Q2MinionMod') : 1);
     s.hit('Q:return', auto ? 'Q2 automatic return' : 'Q2 return', raw, { target });
     stack(s, target);
     if (curse.overlap) for (let i = 1; i < curse.targets.length; i++) {

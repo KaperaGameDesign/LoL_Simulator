@@ -3,6 +3,7 @@
   "procs": [
     {
       "name": "Absorb Life",
+      "targets": "all",
       "on": "takedown",
       "do": [
         {

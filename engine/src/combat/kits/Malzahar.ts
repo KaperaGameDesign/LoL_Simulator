@@ -2,7 +2,7 @@
 // channel and its Null Zone.
 // Sources, assumptions and open questions: mechanics/champions/Malzahar.md.
 import type { Sim, Kit } from '../sim.ts';
-import type { Target } from '../damage.ts';
+import { currentHp, type Target } from '../damage.ts';
 import { growth } from '../../stats.ts';
 
 const card = 'champion:Malzahar';
@@ -52,6 +52,7 @@ export const Malzahar: Kit = {
     Q: { damageType: 'magic', tags: ['AOE'], cc: 'silence', basis },
     W: { damageType: 'magic', tags: ['Pet'], basis, note: 'Voidling attacks: pet damage that applies spell effects. All Voidlings of one cast share its cast instance.' },
     E: { damageType: 'magic', tags: ['Periodic'], basis },
+    'E:execute': { damageType: 'true', tags: ['Periodic'], basis, note: 'Minions only: a tick that leaves one at or below the threshold kills it.' },
     R: { damageType: 'magic', tags: ['Periodic'], cc: 'suppression', basis },
     'R:zone': { damageType: 'magic', tags: ['AOE', 'Periodic'], basis },
   },
@@ -114,7 +115,10 @@ export const Malzahar: Kit = {
         let bites = 0;
         const bite = (): void => {
           const target = s.target;
-          s.hit('W', 'Voidling ' + (i + 1), s.calc('W', 'VoidlingBonusDamageTooltip') * (target.epic ? s.dv('W', 'EpicMonsterMod') : 1), { target });
+          // 📖 wiki: Voidlings deal triple damage (LaneMinionMod) to a minion that has Malefic Visions on it.
+          const infected = target.minion && (b.visions.get(target)?.end ?? 0) > s.now - 1e-9;
+          const mod = target.epic ? s.dv('W', 'EpicMonsterMod') : infected ? s.dv('W', 'LaneMinionMod') : 1;
+          s.hit('W', 'Voidling ' + (i + 1), s.calc('W', 'VoidlingBonusDamageTooltip') * mod, { target });
           const next = s.now + (++bites === 1 && i === 0 ? VOIDLING_SECOND : interval);
           if (next <= spawn + life + 1e-9) s.at(next, bite);
         };
@@ -144,6 +148,9 @@ export const Malzahar: Kit = {
         if (target === s.target) s.buff(card, 'Malefic Visions', true);
         const pulse = (): void => {
           s.hit('E', 'Malefic Visions', s.calc('E', 'TotalDamage') * tick / duration, { target });
+          // A tick that leaves a minion at or below the threshold kills it.
+          const left = target.minion ? currentHp(target) : 0;
+          if (left > 0 && left <= s.calc('E', 'MinionExecuteThreshold') + 1e-9) s.hit('E:execute', 'Malefic Visions · execute', left + target.shield, { target });
           if (s.now + tick <= dot.end + 1e-9) return s.at(s.now + tick, pulse);
           b.visions.delete(target);
           if (target === s.target) s.buff(card, 'Malefic Visions', false);

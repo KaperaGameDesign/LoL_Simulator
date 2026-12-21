@@ -146,7 +146,8 @@ export const Xayah: Kit = {
           for (let i = 0; i < count; i++) {
             const share = Math.max(0.1, 1 - s.dv('E', 'FeatherFalloff') * i);
             const root = i === s.dv('E', 'FeatherThreshold') - 1 ? s.dv('E', 'RootDuration') : undefined;
-            s.hit('E', 'Bladecaller', s.calc('E', 'FeatherDamage') * share, { target, cc: root });
+            // Minions take half of each feather (MinionMultiplier).
+            s.hit('E', 'Bladecaller', s.calc('E', 'FeatherDamage') * share * (target.minion ? s.dv('E', 'MinionMultiplier') : 1), { target, cc: root });
           }
         }
       });

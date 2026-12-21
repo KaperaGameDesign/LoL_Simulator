@@ -1,6 +1,6 @@
 # Plan toola: kalkulator i optymalizator buildów (sezon 2027 / PBE)
 
-> **Status:** etapy 0–3 oraz pierwsze wersje optymalizatora (5) i strony (6) są gotowe. Strona jest publiczna od 16.12.2026. Silnik ma 49 kitów championów, ruch, wiele celów i przeżywalność. Etap 4 (ekonomia) nie jest zaczęty. Szczegóły w pkt 7.
+> **Status:** etapy 0–3 oraz pierwsze wersje optymalizatora (5) i strony (6) są gotowe. Strona jest publiczna od 16.12.2026. Silnik ma 49 kitów championów, ruch, wiele celów i przeżywalność. Z etapu 4 (ekonomia) działa widok linii: fale, gold i poziomy samotnego lanera (21.12.2026). Szczegóły w pkt 7.
 > **Ostatnia aktualizacja:** 2026-12-19, dane PBE 17.1.8488180. Jak używać strony: [README.md](README.md). Specyfikacja UI z 10.12: `docs/UI_PLAN.md`.
 
 ---
@@ -82,7 +82,7 @@ Zasada: **silnik działa niezależnie od UI**, tak jak przy projekcie Raid Puzzl
 
 ## 4. Ekonomia: czas gry ↔ level ↔ gold
 
-**Stan (2026-12-19):** nie zaczęte. Dane wejściowe są gotowe (`data/derived/sr_classic_pbe.json`, `mechanics/datamined_sr_constants.md`, `mechanics/economy_minions_gold_xp_turrets.md`). Na stronie level i itemy wpisuje się ręcznie, a optymalizator ogranicza budżet filtrem **Max gold**.
+**Stan (2026-12-21):** działa pierwszy fragment, widok **Lane** (`engine/src/lane.ts`, `engine/web/lane.js`, opis w `mechanics/lane_view.md`): fale minionów do 30:00, gold i poziom championa, który sam dobija każdego miniona, zakupy przy falach, kolejność umiejętności i rotacja liczona na casterze, melee i cannonie. Reszta modelu poniżej nie jest zaczęta. Dane wejściowe są gotowe (`data/derived/sr_classic_pbe.json`, `mechanics/datamined_sr_constants.md`, `mechanics/economy_minions_gold_xp_turrets.md`). Na stronie level i itemy wpisuje się ręcznie, a optymalizator ogranicza budżet filtrem **Max gold**.
 
 **Model teoretyczny** (możliwy od razu, z datamine'u):
 
@@ -141,7 +141,7 @@ Zasada: **silnik działa niezależnie od UI**, tak jak przy projekcie Raid Puzzl
 | 1 | **Normalizacja + ewaluator wzorów + generator tooltipów + weryfikacja** | ≥95% tooltipów itemów i run zgodnych z grą | ✔ zasady ogólne potwierdzone w grze (testy w `verification/`). Bieżący raport z 49 championami (`reports/pbe/quality.md`): 99,4% wzorów liczy się bez problemów, 92,7% pól w tooltipach ma wartość |
 | 2 | **Silnik statów** + Katarina, Xerath, Jinx | arkusz statów z breakdownem; zasady ogólne arkusza (kolejność faz, adaptive, tenacity, MS) zgodne z HUD-em | ✔ testy S1–S4 w grze zgodne (2026-12-09) |
 | 3 | **Silnik walki**: tryb 3 (timeline), potem 2 (burst), potem 1 (rotacja) | obrażenia z kombinacji zgodne z testem na dummy w grze (±1%) | ✔ tryby 1–3, ruch, wiele celów, przeżywalność, 49 kitów. Zgodność z grą pilnują pomiary w `verification/cases/` (16 przypadków arkusza i 13 plików pomiarów walki), odtwarzane przez `npm test` |
-| 4 | **Ekonomia** | krzywe level/gold; potem kalibracja z Riot API | — nie zaczęte (§4) |
+| 4 | **Ekonomia** | krzywe level/gold; potem kalibracja z Riot API | 🟡 widok Lane: fale, gold i XP z minionów dla samotnego lanera, zakupy, miniony jako cel rotacji. Zostają: dzielenie XP, zabicia, dżungla, cele mapy, kalibracja (§4) |
 | 5 | **Optymalizator** | ranking buildów z filtrami w czasie rzędu sekund | ✔ pierwsza wersja na stronie (§5); zostaje beam search, Pareto i ścieżka buildu |
 | 6 | **UI** (localhost w przeglądarce) | może powstawać równolegle od etapu 2 | ✔ pełna strona: kolumny A/B, setup, staty, wartości efektów, tryby 1–3 z osią czasu, porównanie A vs B, przeżywalność, optymalizator. Lokalnie `npm run app`, publicznie GitHub Pages |
 | 7 | **Rozszerzanie** o kolejnych championów, smoki, presety przeciwników; później strona publiczna | — | 🟡 49 championów, smoki i buffy (karty Misc), strona publiczna od 16.12.2026. Zostają: reszta championów, cel-champion z buildem, presety przeciwników, miniony i wieże |
@@ -155,7 +155,7 @@ Poza pierwotnym planem powstały:
 1. **Arkusz statów** (`engine/src/build.ts`): każdy stat jest sumą wkładów ze źródłem (champion, level, item, runa, shard, efekt), więc breakdown wynika wprost z obliczeń. Fazy liczenia i wartości pochodne (MS, regeneracja, tenacity) opisuje `effects/README.md`.
 2. **Karty efektów** (`effects/`): dziś 265 kart, w tym 147 itemów, 68 run i shardów, 39 championów, 7 Misc i 4 summonery. Format opisuje `effects/README.md`.
 3. **Strona** (`npm run app`, http://localhost:4173): dwa setupy A i B, staty, wartości efektów, umiejętności, sekcja obrażeń z trybami sustained, burst i custom input. Symulacja walki liczy się w przeglądarce tym samym silnikiem. Stan jest w `localStorage`, „Copy link” zapisuje go w linku.
-4. **Testy:** karty sprawdzane względem danych po każdym patchu; testy zgodności z grą liczone przez arkusz. Cały zestaw to 40 plików w `engine/tests/` (1326 testów, 19.12.2026).
+4. **Testy:** karty sprawdzane względem danych po każdym patchu; testy zgodności z grą liczone przez arkusz. Cały zestaw to 42 pliki w `engine/tests/` (1358 testów, 21.12.2026).
 5. **Zasady potwierdzone w grze (S1–S4):** wzmocnienia (Rabadon) liczą się po konwersjach; adaptive przy remisie bierze typ championa; tenacity z itemów, shardu i eliksiru mnoży się; Celerity wzmacnia też płaskie MS z butów; soft cap MS powyżej 415 działa jak w danych.
 
 ### 7.2 Etap 3: plan, decyzje i stan
@@ -210,7 +210,8 @@ Jedna lista rzeczy odłożonych. Otwarte pytania do sprawdzenia w grze są osobn
 - kity pozostałych championów.
 
 **Ekonomia, miniony i wieże (tryb 4):**
-- XP i gold w czasie (§4), farma minionów, wieże.
+- Widok Lane liczy gold i XP z fal dla samotnego lanera. Zostają: dzielenie XP, niepełny CS, zabicia i asysty, dżungla, wieże, obrażenia obszarowe rozłożone na całą falę, obrażenia od minionów.
+- Do sprawdzenia w grze: odstęp fal po 14:00 (wiki 25 s, konfiguracja 30 s), pancerz melee od 6. ulepszenia, rekord melee strony Order (440 HP zamiast 430), czas dojścia fali na środek linii.
 - Runy i itemy ekonomiczne: Cash Back, Kleptomancy (nagrody), Treasure Hunter, Elixir of Avarice (Triple Tonic), Biscuit Delivery (leczenie), Time Warp Tonic (mikstury), trinkety z Grisly Mementos.
 - **Gold generation** z itemów supportowych liczy się do Jack of All Trades (📖 wiki). W danych nie jest statem, tylko pasywką itemu: przy modelu ekonomii dopisać te itemy w `jackStatTypes` (`engine/src/build.ts`, tak jak AD Sterak's).
 

@@ -20,6 +20,7 @@
   "procs": [
     {
       "name": "Consonance",
+      "targets": "champions",
       "on": "damage",
       "cooldown": 1,
       "cooldownKey": "consonance",

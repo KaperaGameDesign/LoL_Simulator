@@ -28,3 +28,9 @@
 
 - Stacki wygasają wszystkie naraz po 6 s.
 - Wejście i wyjście z R: pozostały cooldown W −80%, E gotowe.
+
+## Miniony
+
+- Q: atak rozproszony zadaje 250% obrażeń minionowi poniżej 30% zdrowia (`Calc_Minion_Execute_Amp` i `Calc_Minion_Execute_Threshold` w PBE, wiki tak samo). Uproszczenie: mnożnik obejmuje fizyczną część rozproszenia, bez przenoszonych on-hitów.
+- W (Arc of Judgment): trafienie i ticki zadają minionom 50 / 75 / 100% obrażeń na poziomach 1 / 9 / 13 (`Calc_Minion_Damage_Mod`). Tick zabija miniona, któremu zostało najwyżej tyle zdrowia, ile zadałoby sześć kolejnych ticków (`Minion_Execute_Tick_Count` 6). W modelu to osobne trafienie „Arc of Judgment (execute)" z obrażeniami nieuchronnymi równymi pozostałemu zdrowiu.
+- Arc of Ruin (W w czasie R) bez zmian.

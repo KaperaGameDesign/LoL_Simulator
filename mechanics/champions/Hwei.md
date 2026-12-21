@@ -21,3 +21,8 @@
 
 - Obrażenia WE klasyfikujemy jako proc, bez efektów umiejętności. Przeciw nie-championom trafionym obszarowo 50%.
 - Cele nie ruszają się w opóźnionych obszarach. Przyciąganie EE, slow i efekty dla sojuszników pomijamy.
+
+## Miniony
+
+- QW zadaje minionom 50% obrażeń (`MinionDamageMod` 0,5 w `HweiQW`), QE i jego lawa 60% (`MinionDamageRatio` 0,6 w `HweiQE`). Wiki podaje to samo.
+- Limity obrażeń QQ i QW od zdrowia celu stosujemy do wszystkich nie-championów. Zdrowie miniona w linii jest za małe, żeby je osiągnąć.

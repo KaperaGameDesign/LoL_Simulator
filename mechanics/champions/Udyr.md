@@ -36,3 +36,9 @@ Udyr nie ma ulta. Wg Notes na wiki rolę ulta pełnią casty Awakened:
 - Koszt many między poziomem 1 a 18 jest liniowy (pomiar na poziomie około 9–11 dał 29; model daje 32–30).
 - Przy kilku celach wszystkie pioruny Awakened Q i tak trafiają atakowany cel.
 - Nie są modelowane: movement speed, doskok i odporność na CC z E.
+
+## Miniony
+
+- Awakened Q: każdy piorun zadaje minionowi co najmniej 40–160, zależnie od poziomu (`LightningDamageToMinionsMin` w PBE, wiki tak samo).
+- R: tick burzy zadaje minionom 50 / 60 / 70 / 80% obrażeń na poziomach 1 / 6 / 11 / 16 (`DamageToMinions_Scaling`). Uproszczenie: mnożnik obejmuje tylko zwykłe ticki burzy, bez dodatkowych trafień Awakened R.
+- Leczenie z W na minionach (`HealOnHitMinionPenalty`) i limity obrażeń na potworach nie są modelowane.

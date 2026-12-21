@@ -30,6 +30,7 @@
     },
     {
       "name": "Flurry (cooldown)",
+      "targets": "champions",
       "on": "hit",
       "when": [{"repeat": false}, {"onCooldown": "item:3032:flurry"}],
       "do": [
@@ -53,6 +54,7 @@
     },
     {
       "name": "Flurry",
+      "targets": "champions",
       "on": "attack",
       "cooldown": {"data": "Cooldown"},
       "cooldownKey": "item:3032:flurry",

@@ -90,3 +90,8 @@ W Custom wystarczy kliknąć **Q → E**. E preferuje sztylet Q, czeka na pierws
 | Voracity | takedown championa: −15 s do CD Q, W, E i R | tooltip, 📖, ✔ A55 |
 
 Pozycję sztyletu Q przybliżamy jako bliską celowi. Przyjmujemy, że można wybrać go dla E od pierwszego trafienia Q. K11 dotyczy skoku na już leżący sztylet. Model pomija dłuższy windup po sztylecie (K8), MS z W i Grievous Wounds.
+
+## Miniony
+
+- Podniesienie sztyletu nakłada on-hit tylko na championów (📖 wiki: „apply on-hit effects to enemy champions hit"). Minion dostaje same obrażenia sztyletu (klasa trafienia `P:minion`). Pomiar K1 dotyczył kukły, czyli celu traktowanego jak champion. Na minionie niesprawdzone w grze.
+- Potwory i pozostałe cele bez zmian: on-hit jak dotąd.

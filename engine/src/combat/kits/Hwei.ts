@@ -172,7 +172,9 @@ export const Hwei: Kit = {
               const alone = (targets.length === 1 && a.isolated !== false) || s.hasCC(target, 'immobilize');
               const missing = Math.max(0, 1 - currentHp(target) / target.maxHp);
               const bonus = alone ? base * (s.dv('Q', 'BonusDamageMult', 'HweiQW') - 1) * missing : 0;
-              strike(s, 'Q:bolt', id, 'Severing Bolt', base + (target.champion ? bonus : Math.min(bonus, MONSTER_BOLT_CAP)), target);
+              // Minions take half of the bolt (MinionDamageMod).
+              const mod = target.minion ? s.dv('Q', 'MinionDamageMod', 'HweiQW') : 1;
+              strike(s, 'Q:bolt', id, 'Severing Bolt', (base + (target.champion ? bonus : Math.min(bonus, MONSTER_BOLT_CAP))) * mod, target);
             }
           });
         });
@@ -186,9 +188,11 @@ export const Hwei: Kit = {
           const stay = Math.max(0, Math.min(s.dv('Q', 'Duration', 'HweiQE'), a.lava ?? Infinity));
           s.at(release + FISSURE.delay + index * FISSURE.step, () => {
             const targets = s.targetsHit(a.targets);
-            for (const target of targets) strike(s, 'Q:fissure', id, 'Molten Fissure', s.calc('Q', 'Damage', 'HweiQE'), target);
+            // Minions take 60% of the eruption and of the lava (MinionDamageRatio).
+            const mod = (target: Target) => target.minion ? s.dv('Q', 'MinionDamageRatio', 'HweiQE') : 1;
+            for (const target of targets) strike(s, 'Q:fissure', id, 'Molten Fissure', s.calc('Q', 'Damage', 'HweiQE') * mod(target), target);
             for (let k = 1; k * FISSURE.tick <= stay + 1e-9; k++) s.at(s.now + k * FISSURE.tick, () => {
-              for (const target of targets) strike(s, 'Q:lava', id, 'Molten Fissure · lava', s.calc('Q', 'DamagePerSecond', 'HweiQE') * FISSURE.tick, target, FISSURE.tick);
+              for (const target of targets) strike(s, 'Q:lava', id, 'Molten Fissure · lava', s.calc('Q', 'DamagePerSecond', 'HweiQE') * FISSURE.tick * mod(target), target, FISSURE.tick);
             });
           });
         });

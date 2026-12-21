@@ -37,3 +37,8 @@
 - Pierwszy cios Onslaught liczę jako dwa trafienia (off-hand i główna), bo tak wychodzi z sum obrażeń w AP5 i z 4 chakramów w AP4. Która broń zadaje to drugie trafienie, nie jest zmierzone.
 - Chakramy: z umiejętności trafiających Crescendum (off-hand) i z R, maks. 20, 5 s. Obrażenia chakramów (16% AD, każdy kolejny o 1,5 pkt mniej) z PBE, bez kryta i on-hitów.
 - Tarcza z nadleczenia Severum i siła spowolnień nie są modelowane.
+
+## Miniony
+
+- Infernum: minion trafiony rozpryskiem dostaje 23% obrażeń trafienia, od poziomu 9 30% (wiki; w danych PBE nie ma tej wartości). Pozostałe cele poboczne bez zmian: 75%, od poziomu 9 100%.
+- Uproszczenie: ten sam udział stosujemy do każdego rozprysku Infernum w kicie, także z umiejętności. Minion jako główny cel dostaje pełne obrażenia.

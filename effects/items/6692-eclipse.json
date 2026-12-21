@@ -3,6 +3,7 @@
   "procs": [
     {
       "name": "Ever Rising Moon",
+      "targets": "champions",
       "on": "damage",
       "when": [
         {

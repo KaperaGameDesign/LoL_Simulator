@@ -3,6 +3,7 @@
   "amps": [
     {
       "name": "Giant Slayer",
+      "targets": "champions",
       "value": {
         "mul": [
           {"data": "MaxBonusDamagePercent"},

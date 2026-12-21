@@ -24,3 +24,8 @@
 - Strzały Q wylatują 0,25 s po caście (czas castu podzaklęcia pocisku w PBE), pocisk 1600. Odczyt z nagrania KI2 dał 0,368 s i około 1360, ale decyzją gracza zostają dane PBE, bo początki animacji trudno odczytać. Długość doskoku 340 to środek zakresu z wiki. Skok trwa w modelu około 0,41 s, na nagraniu 0,42–0,43 s.
 - Wilk zawsze atakuje główny cel, a Lamb nie wychodzi ze strefy.
 - Leczenie Hunter's Vigor i próg zdrowia z R nie są modelowane.
+
+## Miniony
+
+- Wilk gryzie miniona tak jak championa. Premia 165% i limit obrażeń od zdrowia dotyczą potworów (wiki), więc na minionach ich nie ma. Wcześniej model stosował je do każdego nie-championa.
+- Limit obrażeń E na potworach stosujemy do wszystkich nie-championów. Zdrowie miniona w linii jest za małe, żeby go osiągnąć.

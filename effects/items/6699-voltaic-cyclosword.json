@@ -125,6 +125,7 @@
     },
     {
       "name": "Galvanize (charge)",
+      "targets": "champions",
       "on": "beforeDamage",
       "when": [
         {

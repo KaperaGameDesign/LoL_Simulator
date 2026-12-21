@@ -114,7 +114,10 @@ export const Viktor: Kit = {
       const targets = s.targetsHit(a.targets);
       s.at(at, () => { for (const target of targets) s.hit('E', 'Hextech Ray', s.calc('E', 'LaserDamage'), { target }); });
       if (!augment(s, 'E')) return;
-      s.at(at + s.dv('E', 'Delay'), () => { for (const target of targets) s.hit('E:aftershock', 'Aftershock', s.calc('E', 'AftershockDamage'), { target }); });
+      // PBE: the aftershock deals half damage to minions (AftershockMinionMulti; the wiki has no such rule).
+      s.at(at + s.dv('E', 'Delay'), () => {
+        for (const target of targets) s.hit('E:aftershock', 'Aftershock', s.calc('E', 'AftershockDamage') * (target.minion ? s.dv('E', 'AftershockMinionMulti') : 1), { target });
+      });
     },
     R(s, a) {
       if (!s.learned('R')) return;

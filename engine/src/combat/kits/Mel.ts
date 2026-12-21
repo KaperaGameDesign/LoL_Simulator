@@ -63,7 +63,8 @@ function overwhelm(s: Sim, target: Target) {
   if (hp <= 0) return;
   const show = () => { if (target === s.target) s.counter('Overwhelm', stacksOn(s, target)); };
   if (before > 0) {
-    const stored = s.calc('R', 'PassiveFlatDamage') + s.calc('R', 'PassiveStackDamage') * before;
+    // Against minions the flat part of the stored damage is 55% (FlatMinionMod).
+    const stored = s.calc('R', 'PassiveFlatDamage') * (target.minion ? s.dv('R', 'FlatMinionMod') : 1) + s.calc('R', 'PassiveStackDamage') * before;
     if (stored * magicTaken(s, target) >= hp + target.shield - 1e-9) {
       b.stacks.delete(target);
       show();
@@ -118,7 +119,7 @@ export const Mel: Kit = {
       R: 'Damage grows with Overwhelm stacks on the target. Waits for an incoming hit if necessary. Skipped without Overwhelm.',
     },
   },
-  notModeled: ['Overwhelm\'s execute compares the stored damage after magic resistance with the target\'s health and shield. Rebuttal\'s movement speed, the slow of Solar Snare\'s field and the 55% first stack against minions are not modeled. Mel is assumed free to act once Radiant Barrage\'s 0.35 s cast ends.'],
+  notModeled: ['Overwhelm\'s execute compares the stored damage after magic resistance with the target\'s health and shield. Rebuttal\'s movement speed and the slow of Solar Snare\'s field are not modeled. Mel is assumed free to act once Radiant Barrage\'s 0.35 s cast ends.'],
   onEvent(s, ev) {
     const b = state(s);
     if (ev.point === 'cast' && ev.slot && ['Q', 'W', 'E', 'R'].includes(ev.slot)) {
@@ -200,11 +201,13 @@ export const Mel: Kit = {
           const share = Math.max(0, Math.min(1, d / reach));
           const root = s.dv('E', 'RootDurationMin') + (s.dv('E', 'RootDurationMax') - s.dv('E', 'RootDurationMin')) * share;
           const targets = s.targetsHit(a.targets);
-          for (const target of targets) s.hit('E', 'Solar Snare', s.calc('E', 'Damage'), { target, cc: root, launchDistance: d });
+          // Minions take half of the orb and of the field (MinionMod).
+          const mod = (target: Target) => target.minion ? s.dv('E', 'MinionMod') : 1;
+          for (const target of targets) s.hit('E', 'Solar Snare', s.calc('E', 'Damage') * mod(target), { target, cc: root, launchDistance: d });
           const step = 1 / s.dv('E', 'AreaTicksPerSecond');
           const stay = Math.max(0, a.field ?? FIELD_DEFAULT);
           for (let at = step; at <= stay + 1e-9; at += step) s.at(s.now + at, () => {
-            for (const target of targets) s.hit('E:field', 'Solar Snare · field', s.calc('E', 'AreaDamagePerSecond') * step, { target, cc: s.dv('E', 'AreaSlowDuration') });
+            for (const target of targets) s.hit('E:field', 'Solar Snare · field', s.calc('E', 'AreaDamagePerSecond') * step * mod(target), { target, cc: s.dv('E', 'AreaSlowDuration') });
           });
         });
       });

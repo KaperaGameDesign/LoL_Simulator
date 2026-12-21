@@ -14,6 +14,7 @@
   "procs": [
     {
       "name": "Shock (attack)",
+      "targets": "champions",
       "on": "hit",
       "do": [
         {
@@ -34,6 +35,7 @@
     },
     {
       "name": "Shock (ability)",
+      "targets": "champions",
       "on": "damage",
       "when": [
         {

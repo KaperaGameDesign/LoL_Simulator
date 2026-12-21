@@ -15,4 +15,10 @@
 - Odstęp ataków Voidlinga pochodzi z tabeli petów na wiki (AS 0,665 na poziomie 1, 0,891 na 18), bo w danych PBE nie ma rekordu Voidlinga. Pomiar MZ1 potwierdził 1,50 s na poziomie 1.
 - Pomiar MZ1 (Malzahar 650 jednostek od kukły): pierwszy atak 1,07 s po pojawieniu się, pierwszy Voidling atakuje drugi raz już po 0,52 s, potem normalnie. Drugi Voidling musiał obejść kukłę i zaczął po 2,03 s, bez szybkiego drugiego ataku. Model: każdy zaczyna po 1,07 s, szybki drugi atak ma tylko pierwszy. Przy innej odległości pierwszy atak może paść w innym czasie.
 - Voidlingi zawsze atakują główny cel, nie giną przed czasem i nie tracą czasu na dojście.
-- Nie są modelowane: Void Shift, przeskok E po śmierci celu i zwrot many, bonus Voidlingów na zainfekowane miniony.
+- Nie są modelowane: Void Shift, przeskok E po śmierci celu i zwrot many.
+
+## Miniony
+
+- W: Voidlingi zadają potrójne obrażenia (`LaneMinionMod` 3) minionowi, na którym trwa Malefic Visions. Nazwa pola sugeruje wszystkie miniony w linii, ale wiki ogranicza premię do zainfekowanych i tak to działa w modelu.
+- E: tick, który zostawia minionowi najwyżej 10–30 zdrowia (`MinionExecuteThreshold`: 10 + 2 za poziom do poziomu 11), zabija go. W modelu to osobne trafienie „Malefic Visions · execute" z obrażeniami nieuchronnymi równymi pozostałemu zdrowiu. Próg sprawdzamy tylko po ticku E, nie po obrażeniach z innych źródeł.
+- Limit obrażeń Null Zone (R) dla minionów i potworów działał już wcześniej.

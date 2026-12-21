@@ -12,6 +12,13 @@
       ],
       "basis": "tooltip; wiki Notes: by missing HP, refreshed by new champion damage",
       "note": "PBE cap over 6 s. Estimated as linear in current missing HP. Repeated damage refreshes the duration (A68)."
+    },
+    {
+      "name": "Helping Hand",
+      "targets": "minions",
+      "on": "hit",
+      "do": [{"damage": {"data": "BonusDamageToMinions"}, "damageType": "physical", "onHit": true}],
+      "basis": "tooltip: attacks deal bonus physical damage to minions"
     }
   ],
   "values": [

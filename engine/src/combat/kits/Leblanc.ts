@@ -67,8 +67,10 @@ function sigil(s: Sim, mimic: boolean) {
     s.startCooldown(slot, release);
     s.castDone(slot, label + ' cast');
     const target = s.target;
+    // The sigil itself (not its mark) deals bonus damage to minions. 📖 wiki V13.5: the mimicked one too.
+    const bonus = target.minion ? s.calc('Q', 'BonusMinionDamage') : 0;
     s.at(release + s.distance / s.spell('Q').missile.speed, () =>
-      strike(s, mimic ? 'R:sigil' : 'Q', label, mimic ? s.calc('R', 'RQ1Damage') : s.calc('Q', 'Damage'), target, undefined, mimic ? 'R' : 'Q'));
+      strike(s, mimic ? 'R:sigil' : 'Q', label, (mimic ? s.calc('R', 'RQ1Damage') : s.calc('Q', 'Damage')) + bonus, target, undefined, mimic ? 'R' : 'Q'));
   });
 }
 
@@ -143,7 +145,7 @@ export const Leblanc: Kit = {
       R: 'Repeats the most recent basic ability with its own damage. Costs no mana.',
     },
   },
-  notModeled: ['Mirror Image, the mana and cooldown refund of Sigil of Malice on a kill and its bonus damage to minions are not modeled.'],
+  notModeled: ['Mirror Image and the mana and cooldown refund of Sigil of Malice on a kill are not modeled.'],
   actions: {
     Q(s) { if (s.learned('Q')) sigil(s, false); },
     W(s, a) { if (s.learned('W')) distortion(s, a, false); },

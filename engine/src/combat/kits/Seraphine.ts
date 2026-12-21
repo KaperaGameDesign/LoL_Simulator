@@ -140,7 +140,9 @@ export const Seraphine: Kit = {
           for (const target of s.targetsHit(a.targets)) {
             const key = s.hasCC(target, 'immobilize') ? 'E:stun' : s.hasCC(target, 'slow') ? 'E:root' : 'E';
             const what = key === 'E:stun' ? ' · stun' : key === 'E:root' ? ' · root' : '';
-            s.hit(key, (echo ? 'Beat Drop · echo' : 'Beat Drop') + what, s.calc('E', 'FinalDamage'), { target, cc: s.dv('E', 'SlowDuration'), launchDistance: d });
+            // Minions take 70% of the damage (MinionDamageMod).
+            const raw = s.calc('E', 'FinalDamage') * (target.minion ? s.dv('E', 'MinionDamageMod') : 1);
+            s.hit(key, (echo ? 'Beat Drop · echo' : 'Beat Drop') + what, raw, { target, cc: s.dv('E', 'SlowDuration'), launchDistance: d });
           }
         });
       });

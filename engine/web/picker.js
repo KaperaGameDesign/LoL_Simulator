@@ -37,10 +37,10 @@ const active = new Set();
 
 export function openPicker(o) {
   opts = o;
-  $('pickerClear').hidden = !!o.pool;
+  $('pickerClear').hidden = !!o.pool || !!o.noClear;
   $('pickerClose').textContent = o.pool ? 'Done' : 'Close';
   $('pickerSearch').value = '';
-  $('pickerTitle').textContent = `${o.colName}: ${o.bootsOnly ? 'boots slot (Bot quest)' : `item slot ${o.slot + 1}`}`;
+  $('pickerTitle').textContent = o.title ?? `${o.colName}: ${o.bootsOnly ? 'boots slot (Bot quest)' : `item slot ${o.slot + 1}`}`;
   render();
   if (o.pool) $('pickerTitle').textContent = 'Optimizer · select items';
   $('picker').hidden = false;

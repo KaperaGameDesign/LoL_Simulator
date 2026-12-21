@@ -16,6 +16,7 @@
   "procs": [
     {
       "name": "Energize (fight start)",
+      "targets": "all",
       "on": "start",
       "when": [
         {
@@ -36,6 +37,7 @@
     },
     {
       "name": "Energize",
+      "targets": "all",
       "on": "attack",
       "do": [
         {
@@ -46,6 +48,7 @@
     },
     {
       "name": "Energize (hit)",
+      "targets": "all",
       "on": "hit",
       "do": [
         {
@@ -56,6 +59,7 @@
     },
     {
       "name": "Fleet Footwork",
+      "targets": "all",
       "on": "energized",
       "do": [
         {

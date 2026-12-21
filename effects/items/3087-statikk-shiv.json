@@ -55,7 +55,27 @@
       "basis": "engine"
     },
     {
+      "name": "Electrospark (minions)",
+      "targets": "minions",
+      "on": "energized",
+      "do": [
+        {
+          "damage": {
+            "data": "NonChampChainDamage"
+          },
+          "damageType": "magic",
+          "tags": [
+            "AOE"
+          ],
+          "label": "Electrospark"
+        }
+      ],
+      "note": "the higher damage against lane minions; monsters are not told apart from champions here",
+      "basis": "tooltip"
+    },
+    {
       "name": "Electrospark",
+      "targets": "champions",
       "on": "energized",
       "do": [
         {

@@ -3,6 +3,7 @@
   "procs": [
     {
       "name": "Death",
+      "targets": "champions",
       "on": "damage",
       "when": [
         {"atLeast": [{"data": "ExecuteThreshold"}, {"var": "targetHpAfterPercent"}]},

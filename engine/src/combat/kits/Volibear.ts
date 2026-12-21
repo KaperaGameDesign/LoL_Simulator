@@ -145,7 +145,9 @@ export const Volibear: Kit = {
       s.castDone('E');
       s.at(t + SPLITTER_DELAY, () => {
         for (const target of s.targetsHit(a.targets)) {
-          s.hit('E', 'Sky Splitter', s.calc('E', 'CalculatedDamage') + s.dv('E', 'PercentDamage') * target.maxHp, { target, cc: s.dv('E', 'SlowDuration') });
+          // 📖 wiki: the bolt's damage is capped against non-champions. Applied to minions only: monsters are not capped here yet.
+          const raw = s.calc('E', 'CalculatedDamage') + s.dv('E', 'PercentDamage') * target.maxHp;
+          s.hit('E', 'Sky Splitter', target.minion ? Math.min(raw, s.calc('E', 'MonsterDamageCap')) : raw, { target, cc: s.dv('E', 'SlowDuration') });
         }
         stack(s);
         if (a.shield !== false) s.shield(card, 'Sky Splitter', s.calc('E', 'ShieldValue'), { duration: s.dv('E', 'ShieldDuration') });

@@ -135,7 +135,9 @@ function weaponEffect(s: Sim, weapon: Weapon, target: Target, dealt: { raw: numb
     s.applyCC('slow', ECLIPSE.slow, target);
   } else if (weapon === 'Infernum') {
     const share = s.sheet.level >= 9 ? 1 : 0.75;
-    for (const other of s.targets.filter(x => x !== target)) s.hit('P:flame', 'Infernum (splash)', dealt.raw * share, { target: other });
+    // 📖 wiki: minions behind the target take 23% of the damage, 30% from level 9.
+    const minionShare = s.sheet.level >= 9 ? 0.3 : 0.23;
+    for (const other of s.targets.filter(x => x !== target)) s.hit('P:flame', 'Infernum (splash)', dealt.raw * (other.minion ? minionShare : share), { target: other });
   } else if (weapon === 'Calibrum' && ability) {
     mark(s, target);
   } else if (weapon === 'Crescendum' && ability) {

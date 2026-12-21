@@ -6,6 +6,7 @@
   "procs": [
     {
       "name": "Wraithcaller",
+      "targets": "champions",
       "on": "active",
       "cooldown": {"data": "Cooldown"},
       "do": [

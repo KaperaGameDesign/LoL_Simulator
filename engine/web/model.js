@@ -5,6 +5,7 @@ import { computeBuild } from '/src/build.ts';
 import { KITS } from '/src/combat/kits/index.ts';
 import { Sim, emptyKit } from '/src/combat/sim.ts';
 import { effectValues } from '/src/combat/display.ts';
+import { maxRank as kitMaxRank } from '/src/lane.ts';
 
 // The published site loads this module as model.js?v=<build>. Data requests carry the same version, so they
 // never come from a cache older than the code.
@@ -98,13 +99,7 @@ const freeRanks = (alias) => KITS[alias]?.freeRanks ?? {};
 const freePoints = (col) => Object.values(freeRanks(col.champion)).reduce((a, b) => a + b, 0);
 export const skillPoints = (col) => Math.min(18, col.level + (col.level >= 9 && runeIds(col).includes(TRIPLE_TONIC) ? 1 : 0)) + freePoints(col);
 /** `alias` adds the ranks a champion starts with (Karma's Mantra). */
-export function maxRank(slot, level, alias) {
-  const free = freeRanks(alias)[slot] ?? 0;
-  const cap = KITS[alias]?.rankCap?.(slot, level);
-  if (cap !== undefined) return cap + free;
-  if (slot === 'R') return (level >= 16 ? 3 : level >= 11 ? 2 : level >= 6 ? 1 : 0) + free;
-  return Math.min(5, Math.floor((level + 1) / 2)) + free;
-}
+export const maxRank = (slot, level, alias) => kitMaxRank(KITS[alias], slot, level);
 /** A usual order: R when possible, Q, W, E one point each, then max Q, then W, then E. */
 export function autoRanks(col) {
   const level = col.level;

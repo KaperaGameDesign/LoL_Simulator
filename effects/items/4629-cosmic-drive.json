@@ -24,6 +24,7 @@
   "procs": [
     {
       "name": "Spelldance",
+      "targets": "champions",
       "on": "damage",
       "when": [
         {

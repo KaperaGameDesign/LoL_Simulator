@@ -39,6 +39,7 @@
   "amps": [
     {
       "name": "Suffering",
+      "targets": "champions",
       "value": {
         "min": [
           {

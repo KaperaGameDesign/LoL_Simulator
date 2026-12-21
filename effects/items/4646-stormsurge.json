@@ -3,6 +3,7 @@
   "procs": [
     {
       "name": "Stormraider",
+      "targets": "champions",
       "on": "damage",
       "do": [
         {

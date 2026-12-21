@@ -28,6 +28,8 @@ export interface Target {
   /** Champion (true) or not (minion, monster). The Practice Tool dummy counts as a champion. */
   champion: boolean;
   epic?: boolean;
+  /** A lane minion of this type (never a champion): minion rules of abilities, items and runes apply. */
+  minion?: MinionType;
   /** See TargetSpec.secondary. */
   secondary: boolean;
   /** What is left of its shield (TargetSpec.shield). */
@@ -42,6 +44,8 @@ export interface Target {
   stacks: StackStore;
 }
 
+export type MinionType = 'melee' | 'caster' | 'siege';
+
 export interface TargetSpec {
   name?: string;
   hp?: number;
@@ -54,6 +58,8 @@ export interface TargetSpec {
   champion?: boolean;
   /** Epic monsters are eligible for marks and take full damage from Ezreal R. */
   epic?: boolean;
+  /** A lane minion (it is not a champion): the lane view's targets. */
+  minion?: MinionType;
   /** An item-only dummy excluded from ability targeting and included in targetDamage.all. */
   secondary?: boolean;
   /** A shield the target has from the start, against all damage, to the end of the fight (it takes damage after resistances). */
@@ -70,8 +76,9 @@ export function makeTarget(s: TargetSpec = {}, id = 0): Target {
     damageTaken: 0,
     armor: { base: s.armor ?? 0, bonus: s.bonusArmor ?? 0 },
     mr: { base: s.mr ?? 0, bonus: s.bonusMr ?? 0 },
-    champion: s.champion ?? !s.epic,
+    champion: s.minion ? false : s.champion ?? !s.epic,
     epic: !!s.epic,
+    minion: s.minion,
     secondary: !!s.secondary,
     shield: Math.max(0, s.shield ?? 0),
     reduction: { armorFlat: 0, armorPercent: 0, mrFlat: 0, mrPercent: 0 },

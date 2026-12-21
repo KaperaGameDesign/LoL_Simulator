@@ -3,6 +3,7 @@
   "amps": [
     {
       "name": "Axiom Arcanist",
+      "targets": "all",
       "value": {
         "data": "DamageAmp"
       },
@@ -19,6 +20,7 @@
     },
     {
       "name": "Axiom Arcanist (area)",
+      "targets": "all",
       "value": {
         "data": "AOEAmp"
       },
@@ -35,6 +37,7 @@
     },
     {
       "name": "Axiom Arcanist (healing and shielding)",
+      "targets": "all",
       "value": {
         "data": "DamageAmp"
       },
@@ -54,6 +57,7 @@
   "procs": [
     {
       "name": "Axiom Arcanist: refund",
+      "targets": "all",
       "on": "takedown",
       "do": [
         {

@@ -21,3 +21,7 @@
 - Pomiar XA1 (2026-12-14, 525 jednostek): sztylety Q trafiają 0,35 s i 0,6 s po końcu castu, pióra E wszystkie naraz 0,368 s po użyciu E. Model: sztylety wylatują 0,2 s i 0,45 s po caście i lecą 3500 (podział na opóźnienie i lot dopasowany do jednego dystansu); pióra wracają po 0,25 s z prędkością 4000 z około 1000 jednostek od Xayah.
 - Progi przebicia Clean Cuts (poziomy 1 / 7 / 13) przyjęte z wiki.
 - Wszystkie pióra leżą za celem, więc każde wraca przez niego.
+
+## Miniony
+
+- E: każde pióro zadaje minionom 50% obrażeń (`MinionMultiplier` 0,5 w PBE, wiki tak samo). Redukcja za kolejne pióra w ten sam cel działa bez zmian.

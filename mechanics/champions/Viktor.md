@@ -21,3 +21,7 @@
 - Laser E (pomiar VT3): start lasera można postawić do 550 jednostek od Viktora, także na wrogu, i wtedy obrażenia wchodzą od razu (około 0,02 s). Dalej laser biegnie około 500 jednostek w 0,4 s (1250). Model stawia start jak najbliżej wroga.
 - Burza R cały czas trzyma cel. Discharge nie resetuje ataku.
 - Hex Fragments nie są zdobywane w walce.
+
+## Miniony
+
+- E: wybuch po ulepszeniu (Aftershock) zadaje minionom 50% obrażeń (`AftershockMinionMulti` 0,5 w PBE). Wiki i opisy patchy 26.21 i 26.22 nie mają takiej reguły, a formuła z tym mnożnikiem nie jest pokazana w tooltipie. Przyjęto PBE, niesprawdzone w grze. Sam laser zadaje minionom pełne obrażenia.

@@ -4,6 +4,7 @@
   "procs": [
     {
       "name": "Lightning Bolt",
+      "targets": "champions",
       "on": "active",
       "cooldown": {
         "data": "Cooldown"

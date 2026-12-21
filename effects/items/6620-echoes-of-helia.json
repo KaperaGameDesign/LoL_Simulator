@@ -34,6 +34,7 @@
     },
     {
       "name": "Soul Siphon (charges)",
+      "targets": "champions",
       "on": "damage",
       "do": [
         {

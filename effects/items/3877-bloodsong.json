@@ -11,6 +11,7 @@
     },
     {
       "name": "Expose Weakness",
+      "targets": "champions",
       "on": "attack",
       "when": [{"armed": "spellblade"}, {"cooldownReady": "spellblade"}],
       "do": [{"stacks": "mark", "add": 1, "max": 1, "duration": {"data": "DebuffDuration"}, "onTarget": true}],
@@ -33,6 +34,7 @@
   "amps": [
     {
       "name": "Bloodsong mark",
+      "targets": "champions",
       "value": {"ranged": [{"data": "MeleeDamageAmp"}, {"data": "RangedDamageAmp"}]},
       "when": [{"stacksAtLeast": ["mark", 1]}],
       "bucket": "multiplicative",

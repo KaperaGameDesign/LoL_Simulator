@@ -54,6 +54,21 @@ Pod pulą przedmiotów w **Item settings** ustawisz początkowe stacki nawet dla
 
 **Why incompatible?** przypisuje każdej odrzuconej kombinacji pierwszy konflikt. Kontrole obejmują duplikaty, grupy przedmiotów z limitem jednego egzemplarza w danych PBE i dedykowany slot butów bota. Sprawdź ostrzeżenia, szczególnie gdy Custom zawiera aktywkę wymienianego przedmiotu. Wyszukiwanie zachowuje rotację i korzysta z tych samych założeń co symulator. Pule są tymczasowe i nie trafiają do linku.
 
+## Linia: fale, gold i miniony
+
+Przycisk **Lane** prowadzi pod optymalizator. Widok odpowiada na pytania typu „od której fali Q i W zabijają castery” albo „ile golda mam na 6. poziomie”. Działa dla championów z kitem walki.
+
+Założenie: jesteś sam na linii i dobijasz każdego miniona, więc dostajesz cały gold i cały XP z każdej fali. Tabela ma jeden wiersz na falę, z czasem dojścia fali na środek linii. Poziom, rangi i przedmioty w wierszu to stan z chwili, gdy fala dochodzi. Jej własny gold i XP liczą się od następnego wiersza.
+
+1. Wybierz championa, linię (mid albo boczna) i koniec tabeli (10–30 min). **Runes** bierze stronę run z kolumny A albo B.
+2. **Skill order** to siatka 18 poziomów. Kliknięcie komórki przenosi punkt z danego poziomu na tę umiejętność. Punkt niezgodny z limitami rang jest czerwony i nie zostaje wydany.
+3. **Buy** w wierszu fali kupuje przedmiot przed tą falą, a w wierszu **Start** przedmioty startowe. Cena uwzględnia posiadane składniki. Gold poniżej zera jest czerwony, z informacją, ile brakuje. Kliknięcie kupionego przedmiotu cofa zakup.
+4. **Rotation on a minion** to własna kolejność akcji, np. Q, W. Kolumny **Caster**, **Melee** i **Cannon** pokazują HP, które zostaje jednemu minionowi danego typu po tej rotacji rzuconej od pełnego HP. Nad tabelą jest numer pierwszej fali, od której dany typ ginie.
+
+Statystyki minionów rosną z czasem jak w grze (HP, od 6. ulepszenia pancerz melee). Efekty run wymagające championa (keystony, Scorch, Cheap Shot) i efekty przedmiotów działające tylko na championów nie odpalają się na minionach. Działają za to bonusy przeciw minionom: 5 obrażeń z Doran's Ring, Doran's Shield i Tear oraz 90 obrażeń Statikk Shiv. Kity stosują własne reguły dla minionów tam, gdzie są w danych (lista w `mechanics/lane_view.md`).
+
+Czego widok nie liczy: obrażeń od minionów, wieży i przeciwnika, dzielenia XP w duecie, rozkładu obrażeń obszarowych na całą falę, sprzedaży przedmiotów, zabić i asyst. Pełna lista założeń jest w rozwijanej notce pod tabelą i w `mechanics/lane_view.md`.
+
 ## Domyślne rotacje
 
 | Champion | Sustained | Burst |
@@ -166,7 +181,7 @@ LoL tool/
 │  ├─ src/                       ← arkusz statów, wzory, tooltipy
 │  │  └─ combat/                 ← silnik walki: zdarzenia, obrażenia, procki, ruch, przeżywalność
 │  │     └─ kits/                ← kity championów (49) i rejestr KITS
-│  ├─ web/                       ← strona: kolumny A/B, rotacje, wyniki walki, optymalizator
+│  ├─ web/                       ← strona: kolumny A/B, rotacje, wyniki walki, optymalizator, linia
 │  ├─ tests/                     ← testy silnika, kitów i zgodności z grą
 │  ├─ tools/                     ← serwer strony, build site, podgląd kitów, raporty, skrypty porównań buildów
 │  └─ draft/                     ← Draft desk: osobna strona do champion selecta (lokalne, poza gitem)

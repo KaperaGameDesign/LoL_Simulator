@@ -7,6 +7,7 @@
   "procs": [
     {
       "name": "Bonus true damage",
+      "targets": "champions",
       "on": "damage",
       "cooldown": {"data": "Effect5Amount"},
       "cooldownPerTarget": true,

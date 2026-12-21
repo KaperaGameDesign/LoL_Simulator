@@ -3,6 +3,7 @@
   "amps": [
     {
       "name": "Madness",
+      "targets": "champions",
       "value": {
         "min": [
           {"data": "DamageIncreaseMax"},

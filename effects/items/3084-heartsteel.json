@@ -25,6 +25,7 @@
   "procs": [
     {
       "name": "Colossal Consumption",
+      "targets": "champions",
       "on": "hit",
       "when": [{
         "nearbyFor": {"mul": [{"data": "NumTicksToTrigger"}, {"data": "TrackerTickRate"}, {"add": [1, {"mul": [-1, {"var": "charged"}]}]}]},

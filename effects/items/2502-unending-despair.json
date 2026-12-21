@@ -3,6 +3,7 @@
   "procs": [
     {
       "name": "Anguish",
+      "targets": "champions",
       "on": "damage",
       "cooldown": {
         "data": "Cooldown"
