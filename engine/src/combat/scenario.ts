@@ -44,6 +44,8 @@ export interface Scenario {
   /** Set false for a genuinely isolated enemy with Runaan or cleave items. */
   assumeNearby?: boolean;
   crit?: 'expected' | 'never' | 'always';
+  /** Use the build's item actives without listing them in the rotation: each when ready and in range. */
+  autoActives?: boolean;
   /**
    * The fight, one of (docs/UI_PLAN.md §4):
    *  timeline  custom input: actions in order: { "do": "Q" } (kit abilities and their params, e.g. "charge",
@@ -276,7 +278,7 @@ function simulate(sc: Scenario, deps: Deps): Sim {
     count = Math.max(count, step.targets ?? 1, step.targetIndex ?? 1);
   }
   const targets = sc.targets ?? Array.from({ length: count }, () => sc.target ?? {});
-  const sim = new Sim(deps.data, deps.cards, { champion, level: sc.level, ranks: sc.ranks, items: sc.items, runes: sc.runes, state: sc.state, minute: sc.minute, misc: sc.misc, quest: sc.quest, summoners: sc.summoners }, kit, targets, { assumeNearby: sc.assumeNearby, distance: sc.distance, movement: sc.movement ?? 'approach', reactionMs: sc.reactionMs, crit: sc.crit, incoming: sc.incoming, grievous: sc.grievous, allyGrievous: sc.allyGrievous, abilitiesHealAlly: sc.abilitiesHealAlly });
+  const sim = new Sim(deps.data, deps.cards, { champion, level: sc.level, ranks: sc.ranks, items: sc.items, runes: sc.runes, state: sc.state, minute: sc.minute, misc: sc.misc, quest: sc.quest, summoners: sc.summoners }, kit, targets, { assumeNearby: sc.assumeNearby, distance: sc.distance, movement: sc.movement ?? 'approach', reactionMs: sc.reactionMs, crit: sc.crit, autoActives: sc.autoActives, incoming: sc.incoming, grievous: sc.grievous, allyGrievous: sc.allyGrievous, abilitiesHealAlly: sc.abilitiesHealAlly });
   installProcs(sim);
   if (sc.priority) runSustained(sim, sc.priority, sc.seconds, sc.attackMode);
   else if (sc.burst !== undefined) {

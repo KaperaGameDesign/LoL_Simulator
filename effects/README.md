@@ -118,7 +118,7 @@ A proc reacts to a **trigger point** the engine announces, checks its **conditio
 | `damage` | any damage instance was dealt (tags say what it was) |
 | `cc` | crowd control was applied to a target (condition `cc` says which type or group); variable `ccDuration` |
 | `takedown` | a champion target's HP reached 0 from the champion's damage (Jinx's Get Excited!); the target stays in the fight |
-| `active` | the item's active was used (timeline `{"do": "active", "item": 3146}`); only that item reacts, and the active waits for the proc's `cooldown` |
+| `active` | the item's active was used (timeline `{"do": "active", "item": 3146}`); only that item reacts, and the active waits for the proc's `cooldown`. With the scenario's `autoActives` every active of the build is used when ready and in range, without a timeline entry ([rules](../mechanics/auto_actives.md)) |
 | `summoner` | a summoner spell was cast (after its own `active`); every card hears it; variable `summonerCooldown` (its cooldown after summoner haste; Teleport: Infinity): Nimbus Cloak, Crimson Lucidity |
 | `beforeMitigation` | incoming champion damage before damage reduction, including the first hit (Celestial Opposition) |
 | `beforeHurt` | projected HP after current blocks and shields, before HP loss. Lifeline shields and bonus HP protect this hit |

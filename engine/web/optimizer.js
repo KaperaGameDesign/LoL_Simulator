@@ -20,7 +20,7 @@ function statLabel(i) {
   return label.replace('…', 'Haste') + (PCT.has(key) && !label.includes('%') ? ' %' : '');
 }
 
-export function optimizer(root, apply) {
+export function optimizer(root, apply, setOption) {
   let state, index = 0, signature, plan, job, top = [];
   let saved = [], filtered = [], bounds = [], page = 0, valid = 0;
   const reasons = new Map();
@@ -93,7 +93,8 @@ export function optimizer(root, apply) {
       <div class="row"><h2>Build optimizer</h2>
       <select aria-label="Build to optimize" id="opt-col">${state.cols.map((v,i)=>`<option value="${i}" ${i===index?'selected':''}>${i?'B':'A'} · ${esc(v.champion || 'Empty')}</option>`).join('')}</select>
       <b>${esc(state.mode)}${state.mode === 'sustained' ? ' · ' + state.seconds + ' s' : ''}</b>
-      <span class="muted">Current rotation · ${state.target.hp} HP / ${state.target.armor} armor / ${state.target.mr} MR</span></div>
+      <span class="muted">Current rotation · ${state.target.hp} HP / ${state.target.armor} armor / ${state.target.mr} MR</span>
+      <label class="small" title="Every item active in the build is used as soon as it is ready and in range, without being in the rotation. An active you add to a Custom rotation yourself is used only there."><input type="checkbox" id="opt-actives" ${state.autoActives !== false ? 'checked' : ''} ${job ? 'disabled' : ''}> Use item actives</label></div>
       <fieldset id="opt-options"><div class="opt-grid">
         <div><b>Slots to replace · ${slots.size}</b>
           <div class="row">${itemIds(c).map((id,i)=>`<button data-slot="${i}" aria-label="Replace slot ${i+1}" aria-pressed="${slots.has(i)}">${id ? icon('item:'+id) : i===6?'Boots':i+1}</button>`).join('')}</div>
@@ -288,6 +289,7 @@ export function optimizer(root, apply) {
     }
     if (el === get('col')) { index = Number(el.value); signature = null; sync(state); }
     if (el === get('goal')) { goal = el.value; render(); }
+    if (el === get('actives')) setOption({ autoActives: el.checked });
   };
   root.onclick = e => {
     const b = e.target.closest('button');

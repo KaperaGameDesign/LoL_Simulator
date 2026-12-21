@@ -31,6 +31,9 @@ const syncOptimizer = optimizer($('optimizer'), (i, patch) => {
   Object.assign(S.cols[i], patch);
   update({ setup: [i] });
   flash('Applied to build ' + NAMES[i] + ' · Undo available');
+}, (patch) => {
+  Object.assign(S, patch);
+  update();
 });
 const syncLane = lane($('lane'), () => saveState(S));
 

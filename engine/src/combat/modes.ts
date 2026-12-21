@@ -8,6 +8,7 @@ const EPS = 1e-9;
 export const SUSTAINED_SECONDS = 30;
 /** Safety limit: actions in one sustained fight. */
 const MAX_ACTIONS = 2000;
+const NO_ACTIVES: ReadonlySet<string> = new Set();
 
 /**
  * Mode 1, naive sustained: after each action, the first available entry of the list (literal priority, D6).
@@ -16,6 +17,7 @@ const MAX_ACTIONS = 2000;
  * An ability is available when it is learned, off cooldown and affordable. With nothing available it waits for the
  * first ability to become available. Ends after `seconds` (no action starts later and damage after it is not
  * counted) or when the primary target dies.
+ * With `autoActives` a ready item active in range goes before the list.
  */
 export function runSustained(sim: Sim, priority: string[], seconds = SUSTAINED_SECONDS, attackMode?: string) {
   sim.deadline = seconds;
@@ -46,6 +48,11 @@ export function runSustained(sim: Sim, priority: string[], seconds = SUSTAINED_S
       const t = Math.max(sim.now, sim.busyUntil);
       if (t >= seconds - EPS) break;
       sim.runUntil(t);
+      // automatic item actives count as actions of their own
+      if (sim.useReadyActives(NO_ACTIVES, () => actions++)) {
+        blocked.clear();
+        continue;
+      }
       // literal priority: the first entry ready now; AA counts as ready (it waits for its timer)
       const pick = list.find((p) => !blocked.has(p) && (p === 'AA' || readyAt(p, t) <= t + EPS));
       if (!pick) {

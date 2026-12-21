@@ -30,6 +30,8 @@ export function emptyState() {
     mode: 'burst',
     seconds: 30,
     crit: 'expected',
+    /** Item actives are used on their own, as soon as they are ready and in range (also in the optimizer). */
+    autoActives: true,
     /** Fight results: damage, or survivability, healing and shields. */
     view: 'damage',
     survType: 'physical',

@@ -456,6 +456,8 @@ export interface SimOptions {
   allyGrievous?: boolean;
   /** Each ability cast heals or shields an ally (the kit does not say; an enchanter's): "allyHealed" with no amount. */
   abilitiesHealAlly?: boolean;
+  /** Item actives are used without being in the rotation: each one as soon as it is ready and in range (useReadyActives). */
+  autoActives?: boolean;
 }
 
 /** Thrown by the action helpers once the fight is over (primary target dead); runTimeline stops there. */
@@ -477,6 +479,7 @@ export class Sim {
   deadline = Infinity;
   nextEvent() { return this.queue.peekTime(); }
   readonly crit: 'expected' | 'never' | 'always';
+  readonly autoActives: boolean;
   readonly endOnKill: boolean;
   /** Time the fight ended (primary target dead), null while it goes on. */
   endedAt: number | null = null;
@@ -609,6 +612,7 @@ export class Sim {
     if (this.targets.some(t => !Number.isFinite(t.maxHp) || t.maxHp <= 0)) throw new Error('Target HP must be greater than zero.');
     this.motion = new Movement(opts.movement ?? 'legacy', opts.distance ?? this.stat('attackRange'), opts.reactionMs ?? 0);
     this.crit = opts.crit ?? 'expected';
+    this.autoActives = !!opts.autoActives;
     this.endOnKill = opts.endOnKill ?? true;
     // the end on the queue's 1 µs grid: a tick aimed between two microseconds would land on the same one again and again
     this.incoming = opts.incoming && opts.incoming.dps > 0 && opts.incoming.until > 0 ? { ...opts.incoming, until: toUs(opts.incoming.until) / 1e6 } : null;
@@ -1074,6 +1078,52 @@ export class Sim {
     });
   }
 
+  /** How far the active of an item or summoner spell reaches (Infinity: no range, undefined: the data lacks it). */
+  private activeReach(source: string): number | undefined {
+    const [kind, id] = source.split(':');
+    const spec = this.cards.get(source)?.activeRange;
+    return spec === 'summoner' ? this.data.summoners?.[id]?.castRange?.[0]
+      : typeof spec === 'object' ? this.data.items[id]?.dataValues?.[spec.data] : spec ?? Infinity;
+  }
+
+  /**
+   * With `autoActives`: once the champion is free, uses every item active of the build that is ready and reaches the
+   * target, in slot order, and returns how many it used. Nothing waits or walks for an active. An active that only
+   * empowers the next attack and resets its timer (Titanic Hydra) is held until an attack has just gone out.
+   * `skip`: items whose active the rotation uses itself. `activation` numbers each use like a timeline action.
+   */
+  useReadyActives(skip: ReadonlySet<string>, activation: () => number): number {
+    if (!this.autoActives || this.over) return 0;
+    let used = 0;
+    for (const id of new Set(this.input.items ?? [])) {
+      const source = `item:${id}`;
+      const procs = (this.cards.get(source)?.procs ?? []).filter(p => p.on === 'active');
+      if (!id || !procs.length || skip.has(source)) continue;
+      this.runUntil(Math.min(Math.max(this.now, this.busyUntil), this.deadline));
+      if (this.over || this.now >= this.deadline - EPS) break;
+      const ready = Math.max(this.hooks?.activeReadyAt(this, source, 0) ?? 0, this.cooldownUntil[source] ?? 0);
+      const reach = this.activeReach(source);
+      if (!(ready <= this.now + EPS) || !(reach !== undefined && this.distance <= reach + 1e-6)) continue;
+      const steps = procs.flatMap(p => p.do as any[]);
+      const arms = steps.filter(d => d.arm !== undefined).map(d => String(d.arm));
+      if (arms.some(a => this.stacks.count(`arm:${a}`) > 0)) continue;
+      if (arms.length && !steps.some(d => d.damage !== undefined) && !(this.nextAttackAt > this.now + EPS)) continue;
+      const before = this.activation, action = this.currentAction;
+      this.activation = activation();
+      this.currentAction = 'active';
+      try {
+        this.useActive(source);
+        used++;
+      } catch (e) {
+        if (!(e instanceof ActionSkipped)) throw e;
+      } finally {
+        this.activation = before;
+        this.currentAction = action;
+      }
+    }
+    return used;
+  }
+
   /**
    * Item active or summoner spell (timeline { "do": "active", "item": 3074 } or { "do": "active", "summoner": 14 }):
    * waits for its cooldown, then announces "active" to that source's procs. Its procs set any cast time (action busy)
@@ -1091,8 +1141,7 @@ export class Sim {
     const card = this.cards.get(source);
     const unmodeled = kind === 'summoner' && !card?.procs?.some(p => p.on === 'active');
     const spec = card?.activeRange;
-    const reach = spec === 'summoner' ? this.data.summoners?.[id]?.castRange?.[0]
-      : typeof spec === 'object' ? this.data.items[id]?.dataValues?.[spec.data] : spec ?? Infinity;
+    const reach = this.activeReach(source);
     if (spec !== undefined && !Number.isFinite(reach)) throw new Error(`Missing active range for ${name}`);
     const ready = () => Math.max(this.hooks?.activeReadyAt(this, source, 0) ?? 0, this.cooldownUntil[source] ?? 0);
     if (!Number.isFinite(ready())) this.skip(`${name}: cooldown unknown`);
@@ -1632,6 +1681,9 @@ const GENERIC_ACTIONS: Record<string, (sim: Sim, a: Action) => void> = {
 export function runTimeline(sim: Sim, timeline: Action[]) {
   sim.fire({ point: 'start', tags: [], effectiveness: 1, instance: 0 });
   sim.kit.start?.(sim);
+  // automatic item actives: not those the rotation uses itself; numbered below the timeline's own actions (-1 = none)
+  const own = new Set(timeline.filter((a) => a.do === 'active' && a.item !== undefined).map((a) => `item:${a.item}`));
+  let auto = -1;
   for (const [i, a] of timeline.entries()) {
     if (sim.over) {
       sim.note(`target dead: ${timeline.length - i} action(s) not used`);
@@ -1649,6 +1701,7 @@ export function runTimeline(sim: Sim, timeline: Action[]) {
         sim.warn(`Unknown action "${name}" for ${sim.kit.alias}`);
         continue;
       }
+      sim.useReadyActives(own, () => --auto);
       sim.concurrent = !!a.concurrent && (name === 'active' || !!sim.kit.ui?.instant?.includes(name));
       if (a.concurrent && !sim.concurrent) sim.warn(`${name} cannot overlap another action. Waiting for the previous action.`);
       sim.currentAction = name;

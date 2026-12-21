@@ -242,7 +242,7 @@ export function scenarioFor(col, S, computed) {
   const sc = {
     name: col.champion, champion: col.champion, level: col.level, ranks: col.ranks, items: itemIds(col), runes: runeIds(col),
     state, minute: col.misc.minute, misc: miscSources(col), quest: computed.input.quest, summoners: computed.input.summoners,
-    target: { hp: t.hp, bonusHp: Math.min(t.bonusHp, t.hp), armor: t.armor, mr: t.mr, shield: t.shield ?? 0 }, distance: S.autoDistance ? undefined : t.distance, crit: S.crit,
+    target: { hp: t.hp, bonusHp: Math.min(t.bonusHp, t.hp), armor: t.armor, mr: t.mr, shield: t.shield ?? 0 }, distance: S.autoDistance ? undefined : t.distance, crit: S.crit, autoActives: S.autoActives !== false,
     movement: S.movement, reactionMs: S.reactionMs, primaryOnly: true, assumeNearby: S.assumeNearby,
     marginal: true, grievous: !!S.grievous?.self, allyGrievous: !!S.grievous?.ally,
     abilitiesHealAlly: !!col.abilitiesHealAlly && reactsToAllyHeals(col),

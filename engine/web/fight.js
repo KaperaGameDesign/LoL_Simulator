@@ -89,7 +89,8 @@ export function renderFightBar(S, comps) {
       <h2>${glyph('mode')}Rotation</h2>
       ${tabs('mode', S.mode, MODES)}
       <div class="row"><label>Crit <select data-act="crit" data-key="t:crit">${['expected', 'never', 'always'].map(c => `<option ${S.crit === c ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
-      ${S.mode === 'sustained' ? `<span class="field">Seconds ${stepper('aria-label="Seconds" data-act="seconds" data-key="t:seconds"', S.seconds, { min: 1, max: 300, step: 5 })}</span>` : ''}</div>
+      ${S.mode === 'sustained' ? `<span class="field">Seconds ${stepper('aria-label="Seconds" data-act="seconds" data-key="t:seconds"', S.seconds, { min: 1, max: 300, step: 5 })}</span>` : ''}
+      <label class="small" title="Every item active in the build is used as soon as it is ready and in range, without being in the rotation. An active you add to a Custom rotation yourself is used only there."><input type="checkbox" data-act="autoActives" data-key="t:autoActives" ${S.autoActives !== false ? 'checked' : ''}> Use item actives</label></div>
       <p class="muted small">${MODE_HELP[S.mode]}</p>
     </section>
     <section class="card view-panel">
@@ -360,6 +361,7 @@ export function handleFightBar(e, S) {
   if (act === 'movement') { S.movement = el.value; return true; }
   if (act === 'reaction') { S.reactionMs = Math.max(0, Math.min(2000, Number(el.value) || 0)); return true; }
   if (act === 'crit') { S.crit = el.value; return true; }
+  if (act === 'autoActives') { S.autoActives = el.checked; return true; }
   if (act === 'seconds') { S.seconds = Math.max(1, Math.min(300, Number(el.value) || 30)); return true; }
   if (act === 'grievous') { S.grievous = { ...S.grievous, [el.dataset.who]: el.checked }; return true; }
   if (act === 'enemy') {
