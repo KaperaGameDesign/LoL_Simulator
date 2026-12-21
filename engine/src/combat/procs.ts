@@ -173,6 +173,12 @@ export class ProcSystem implements CombatHooks {
 
   // ---------------------------------------------------------------- CombatHooks
 
+  private burns?: Set<string>;
+  /** Sources with a burn that any damage of the champion starts and refreshes. */
+  private get sustained(): Set<string> {
+    return this.burns ??= new Set(this.sources.filter((s) => s.card?.procs?.some(isSustainedBurn)).map((s) => s.key));
+  }
+
   trigger(sim: Sim, trig: Trigger) {
     if (trig.point === 'start') this.seed(sim);
     for (const src of this.sources) {
@@ -184,6 +190,9 @@ export class ProcSystem implements CombatHooks {
         if (trig.skipSpellblade && proc.do.some(a => 'arm' in a && a.arm === 'spellblade')) continue;
         const target = trig.target ?? sim.target;
         if (!reaches(src, proc, target)) continue;
+        // An aura that any damage keeps burning (Immolate) ignores the ticks of another burn that any damage keeps
+        // burning (the Elder Dragon's). Otherwise the two would feed each other until the target dies.
+        if (trig.point === 'damage' && isAura(proc) && trig.cause?.some((key) => this.sustained.has(key))) continue;
         // Patch 14.16: Relic Cannon can apply Carve alongside the triggering AA or Q.
         // Absolution shares its damage key but is not the on-hit.
         const relicCarve = src.key === 'item:3071' && proc.name === 'Carve'
@@ -626,6 +635,11 @@ export function itemTag(src: Source): string[] {
 export function stackKey(src: Source, id: string, onTarget: boolean): string {
   return `${onTarget ? 'target:' : ''}${src.key}:${id}`;
 }
+
+/** A damage-over-time effect that any damage starts and refreshes: no condition, no cooldown. */
+const isSustainedBurn = (proc: Proc) => proc.on === 'damage' && !proc.when?.length && proc.cooldown === undefined && proc.do.some((a) => 'dot' in a);
+/** Such a burn that only works near the target (Immolate). */
+const isAura = (proc: Proc) => isSustainedBurn(proc) && proc.do.some((a) => 'dot' in a && a.within !== undefined);
 
 /** Armed states are shared by id across sources: items with one Unique passive (Spellblade) share one. */
 function armKey(_src: Source, id: string): string {

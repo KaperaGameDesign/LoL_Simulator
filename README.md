@@ -38,7 +38,7 @@ Riot numeruje patche „rok.numer” (27.1), a pliki gry mają numer o 10 niższ
 
 ## Optymalizator
 
-Przycisk **Optimizer** prowadzi pod wyniki walki. Wybierz A lub B. Ustaw wcześniej cel, poziom, drzewka run i rotację w kalkulatorze. Sustained domyślnie maksymalizuje DPS do końca okna lub śmierci celu, Burst i Custom sumę obrażeń w główny cel. W **Rank by** można też wybrać sumę leczenia i tarcz dla sojusznika albo **Duel score**.
+Przycisk **Optimizer** prowadzi pod wyniki walki. Wybierz A lub B. Ustaw wcześniej cel, poziom, drzewka run i rotację w kalkulatorze. Sustained domyślnie maksymalizuje DPS do końca okna lub śmierci celu, Burst i Custom sumę obrażeń w główny cel. Gdy cel ginie w trakcie rotacji, suma obrażeń rośnie z czasem zabicia, więc buildy, które zabijają, są w rankingu obrażeń na górze i porządkuje je DPS do chwili zabicia (kolumna Time ma dopisek „kill”). W **Rank by** można też wybrać sumę leczenia i tarcz dla sojusznika albo **Duel score**.
 
 **Duel score** łączy obrażenia z przeżywalnością w walce 1 na 1. Dla każdego buildu optymalizator powtarza tę samą rotację pod coraz większymi obrażeniami, w połowie fizycznymi i w połowie magicznymi przed odpornościami, i szuka największego przychodzącego DPS, przy którym postać kończy rotację z co najmniej 1 HP. Wynik to ten limit pomnożony przez ułamek HP i tarczy celu, który build zdążył zabrać. W Sustained walka trwa do zabicia celu lub końca okna, w Burst i Custom przez całą rotację razem z przygotowaniem. Tabela pokazuje osobno wynik, zadawany DPS, maksymalny przychodzący DPS, odzyskane HP i pochłonięte obrażenia. Gdy dwa buildy zabijają cel z tym samym wynikiem, wyżej jest szybszy.
 

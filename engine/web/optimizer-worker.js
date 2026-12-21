@@ -1,6 +1,6 @@
 import { runDuel, runScenario } from '/src/combat/scenario.ts';
 import { autoRanks, computeColumn, data, deps, itemIds, preload, questBoots, rankProblems, scenarioFor } from './model.js';
-import { equip } from './search.js';
+import { equip, timeToKill } from './search.js';
 
 let setup;
 function evaluate(candidate, reject) {
@@ -25,7 +25,9 @@ function evaluate(candidate, reject) {
   const damage = r.totalDamage, dps = r.dps, protection = r.ally.heal + r.ally.shield;
   const score = { damage, dps, protection }[metric];
   if (!Number.isFinite(score)) throw Error('No finite result.');
-  return { ...common, score, damage, dps, protection, duration: r.duration, warning: r.warnings?.[0] };
+  // Damage goal: kills rank first, by DPS up to the kill (search.js compare). DPS as a goal already orders them so.
+  const ttk = metric === 'damage' ? timeToKill(r) : undefined;
+  return { ...common, score, damage, dps, protection, ttk, duration: r.duration, warning: r.warnings?.[0] };
 }
 
 self.onmessage = async ({ data: message }) => {

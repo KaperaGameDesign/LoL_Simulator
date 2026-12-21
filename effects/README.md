@@ -171,6 +171,8 @@ A proc reacts to a **trigger point** the engine announces, checks its **conditio
 | `{"or": [[…], […]]}` | holds if every condition of any one group holds (Horizon Focus: stacked, or this ability hit from 600+) |
 | `{"marked": id}` | the trigger's attack or cast was marked (action `mark`); `energized`: an Energized attack |
 
+A burn that any damage starts and refreshes (a `dot` proc on `damage` with no `when` and no `cooldown`: Immolate, the Elder Dragon's burn) never reacts to its own ticks. An aura among them (`within`: Immolate) also ignores the ticks of another such burn, so two of them cannot keep each other burning after the fight.
+
 `cooldown` is an internal cooldown that starts when the proc fires. Item cooldowns (passives and actives) are shortened by item haste and summoner spells by summoner haste (stats `itemHaste`, `summonerHaste`; 📖 wiki Haste, A71); `"static": true` keeps a hit limit as it is (Black Cleaver). `cooldownKey` shares it between sources (Unique passives: `spellblade`). `"cooldownPerTarget": true`: a separate cooldown on each target (Heartsteel). `"takesProcScale": true`: the proc's damage is scaled by the triggering hit's `procScale` (Katarina R bug: the effects the wiki lists, ✔ K7; runes are not, ✔ K10).
 
 **Actions** (`do`, in order):

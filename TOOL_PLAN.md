@@ -155,7 +155,7 @@ Poza pierwotnym planem powstały:
 1. **Arkusz statów** (`engine/src/build.ts`): każdy stat jest sumą wkładów ze źródłem (champion, level, item, runa, shard, efekt), więc breakdown wynika wprost z obliczeń. Fazy liczenia i wartości pochodne (MS, regeneracja, tenacity) opisuje `effects/README.md`.
 2. **Karty efektów** (`effects/`): dziś 265 kart, w tym 147 itemów, 68 run i shardów, 39 championów, 7 Misc i 4 summonery. Format opisuje `effects/README.md`.
 3. **Strona** (`npm run app`, http://localhost:4173): dwa setupy A i B, staty, wartości efektów, umiejętności, sekcja obrażeń z trybami sustained, burst i custom input. Symulacja walki liczy się w przeglądarce tym samym silnikiem. Stan jest w `localStorage`, „Copy link” zapisuje go w linku.
-4. **Testy:** karty sprawdzane względem danych po każdym patchu; testy zgodności z grą liczone przez arkusz. Cały zestaw to 44 pliki w `engine/tests/` (1387 testów, 21.12.2026).
+4. **Testy:** karty sprawdzane względem danych po każdym patchu; testy zgodności z grą liczone przez arkusz. Cały zestaw to 44 pliki w `engine/tests/` (1390 testów, 21.12.2026).
 5. **Zasady potwierdzone w grze (S1–S4):** wzmocnienia (Rabadon) liczą się po konwersjach; adaptive przy remisie bierze typ championa; tenacity z itemów, shardu i eliksiru mnoży się; Celerity wzmacnia też płaskie MS z butów; soft cap MS powyżej 415 działa jak w danych.
 
 ### 7.2 Etap 3: plan, decyzje i stan

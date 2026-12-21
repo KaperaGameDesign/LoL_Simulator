@@ -115,6 +115,7 @@ export function optimizer(root, apply, setOption) {
         <label>Workers <input type="number" id="opt-workers" min="1" max="${capacity}" value="${threads}"> / ${capacity}</label>
         <button id="opt-start" ${reason?'disabled':''}>Optimize · ${count(plan.total)} combinations</button>
         <span class="muted">${reason}</span></div>
+        ${metric()==='damage' ? `<div class="small muted">Builds that kill the target rank first, by DPS up to the kill: damage counted up to a kill grows with the time it takes. Builds without a kill rank by damage.</div>` : ''}
         ${goal==='duel' ? `<div class="small muted">1v1 · 50% physical / 50% magic before resistances · ${state.mode==='sustained' ? 'Until kill or '+state.seconds+' s' : 'Full rotation including preparation'}</div>
         <div class="small muted">Duel score = max incoming DPS survived × fraction of enemy HP and shield removed. Each build is tested at increasing damage levels.</div>` : ''}
       </fieldset>
@@ -187,8 +188,8 @@ export function optimizer(root, apply, setOption) {
         <td>${count(r.gold)}</td>${bounds.map(b=>'<td>'+r.stats[b.key].toLocaleString('en-US',{maximumFractionDigits:3})+'</td>').join('')}
         ${duel ? `<td class="pos">${count(r.score)}</td><td>${count(r.dps)}</td><td>${count(r.maxIncoming)}</td>
           <td>${count(r.healing)}</td><td>${count(r.absorbed)}</td><td>${count(r.damage)}${r.killed?' · Kill':''}</td>` :
-          ['damage','dps','protection'].map(k=>`<td class="${metric()===k?'pos':''}">${count(r[k])}</td>`).join('')}
-        <td>${(Math.round(r.duration*100)/100).toFixed(2)}s</td><td><button data-apply="${i}">Apply to ${index?'B':'A'}</button></td></tr>`;
+          ['damage','dps','protection'].map(k=>`<td class="${(r.ttk!==undefined ? 'dps' : metric())===k?'pos':''}">${count(r[k])}</td>`).join('')}
+        <td>${(Math.round(r.duration*100)/100).toFixed(2)}s${r.ttk!==undefined?' · kill':''}</td><td><button data-apply="${i}">Apply to ${index?'B':'A'}</button></td></tr>`;
     }).join('')}</tbody></table>`;
   }
 

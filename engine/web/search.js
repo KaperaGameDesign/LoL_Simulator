@@ -65,7 +65,17 @@ export function equip(col, slots, ids, items, reject = () => null) {
   return next;
 }
 
-export const compare = (a, b) => b.score - a.score ||
+/** Time to kill of a fight result, to the hundredth shown in the table (undefined: the target survived). */
+export const timeToKill = (r) => r.killedAt == null ? undefined : Math.round((r.killedAt - r.measurementStart) * 100) / 100;
+
+/**
+ * Ranking. Damage goal: a build that kills the target (`ttk`, its time to kill) is above every build that does not, and
+ * kills are ordered by their DPS up to the kill. Damage up to the kill grows with the time the kill takes, so it cannot
+ * order kills; DPS rewards both the earlier kill and the damage to spare. Then the score, the duel's kill time, the
+ * price and the search order.
+ */
+export const compare = (a, b) => (b.ttk !== undefined) - (a.ttk !== undefined) ||
+  (a.ttk !== undefined && b.ttk !== undefined ? b.dps - a.dps : 0) || b.score - a.score ||
   (a.killed && b.killed ? a.duration - b.duration : 0) || a.gold - b.gold || a.order - b.order;
 
 export function poolInputs(col, ids, overrides, runes = []) {

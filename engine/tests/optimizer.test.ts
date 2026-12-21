@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { compare, equip, matchesBuild, poolInputs, searchPlan } from '../web/search.js';
+import { compare, equip, matchesBuild, poolInputs, searchPlan, timeToKill } from '../web/search.js';
 import { loadChampion, loadEffectCards, loadGameData } from '../src/load-node.ts';
-import { runDuel } from '../src/combat/scenario.ts';
+import { runDuel, runScenario } from '../src/combat/scenario.ts';
 import { KITS } from '../src/combat/kits/index.ts';
 
 const data = loadGameData();
@@ -135,4 +135,49 @@ test('result filters intersect stat ranges, gold cap and required or excluded it
   assert.ok(!matchesBuild({...r,gold:9001},bounds,[],[]));
   assert.ok(!matchesBuild({...r,stats:[99,50]},bounds,[],[]));
   assert.ok(!matchesBuild({...r,stats:[100,61]},bounds,[],[]));
+});
+
+test('damage goal: a build that kills ranks above one that does not, and kills are ordered by DPS up to the kill', () => {
+  const kill = (order: number, score: number, ttk: number) => ({ order, score, ttk, dps: score / ttk, gold: 6000 });
+  const rows = [
+    kill(1, 1915, 3.56), // slower kill: more damage counted up to it
+    kill(2, 1888, 2.37),
+    { order: 3, score: 2400, dps: 900, gold: 6000 }, // more damage and DPS, no kill
+    kill(4, 1536, 2.06), // a little sooner than 5, with far less to spare
+    kill(5, 1710, 2.16),
+  ];
+  assert.deepEqual(rows.sort(compare).map((r) => r.order), [2, 5, 4, 1, 3]);
+  // without kills nothing changes: score, then price, then order
+  assert.deepEqual([{ order: 1, score: 3, gold: 9 }, { order: 2, score: 4, gold: 9 }].sort(compare).map((r) => r.order), [2, 1]);
+});
+
+test('Sylas on a target that dies mid-rotation: the faster AP kill outranks the slower AD kill with more damage counted', () => {
+  // Doran's Ring + two items; the long rotation keeps attacking after the abilities.
+  const sc = (items: number[]) => ({ name: 'kill', champion: 'Sylas', level: 11, ranks: { Q: 5, W: 3, E: 1, R: 2 }, items: [1056, ...items],
+    target: { hp: 1700, armor: 50, mr: 50 }, crit: 'expected' as const, autoActives: true, primaryOnly: true,
+    timeline: ['E', 'E', 'AA', 'W', 'AA', 'Q', 'AA', 'AA', 'AA', 'AA', 'AA'].map((x) => ({ do: x })) });
+  const row = (items: number[], order: number) => {
+    const r = runScenario(sc(items), deps);
+    return { order, score: r.totalDamage, dps: r.dps, ttk: timeToKill(r), gold: 0 };
+  };
+  const ap = row([3089, 4645], 1), ad = row([3031, 3508], 2); // Rabadon + Shadowflame, Infinity Edge + Essence Reaver
+  assert.ok(ap.ttk !== undefined && ad.ttk !== undefined, 'both kill');
+  assert.ok(ap.ttk! < ad.ttk! - 0.5, `AP kills clearly sooner: ${ap.ttk} vs ${ad.ttk}`);
+  assert.ok(ad.score > ap.score, 'the slower kill has more damage counted up to it');
+  assert.deepEqual([ad, ap].sort(compare).map((r) => r.order), [1, 2]);
+  // a target that survives has no time to kill
+  assert.equal(timeToKill(runScenario({ ...sc([3089, 4645]), target: { hp: 9000, armor: 50, mr: 50 } }, deps)), undefined);
+});
+
+test('Immolate and the Elder burn do not keep each other burning after a burst', () => {
+  const run = (items: number[], misc: string[]) => runScenario({ name: 'burn', champion: 'Sylas', level: 11, ranks: { Q: 5, W: 3, E: 1, R: 2 }, items, misc, minute: 30,
+    target: { hp: 20000, armor: 50, mr: 50 }, crit: 'never' as const, timeline: ['E', 'E', 'AA', 'W', 'AA', 'Q', 'AA'].map((x) => ({ do: x })) }, deps);
+  const sunfire = run([3068], []), elder = run([], ['misc:elder']), both = run([3068], ['misc:elder']);
+  const ticks = (r: ReturnType<typeof run>, key: string) => r.countedDamages.filter((d) => d.key === key && d.tags.includes('Periodic'));
+  assert.equal(both.killedAt, null);
+  // Immolate burns as long as alone: 3 s after the last hit of the rotation
+  assert.equal(ticks(both, 'item:3068').length, ticks(sunfire, 'item:3068').length);
+  // its ticks still refresh the Elder burn, which ends 2.25 s after the last of them
+  assert.ok(ticks(both, 'misc:elder').length > ticks(elder, 'misc:elder').length);
+  assert.ok(both.duration < sunfire.duration + 2.25 + 1e-6, 'the fight ends: ' + both.duration);
 });
