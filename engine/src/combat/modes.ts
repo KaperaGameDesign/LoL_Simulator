@@ -31,7 +31,7 @@ export function runSustained(sim: Sim, priority: string[], seconds = SUSTAINED_S
   /** When an entry can start (Infinity: never in this fight). */
   const readyAt = (name: string, t: number): number => {
     if (name === 'AA') return Math.max(t, sim.nextAttackAt);
-    const cd = Math.max(t, sim.cooldownUntil[name] ?? 0, sim.kit.sustainedReady?.(sim, name) ?? 0);
+    const cd = Math.max(t, sim.cooldownUntil[name] ?? 0, sim.kit.sustainedReady?.(sim, name, list) ?? 0);
     const cost = sim.castManaCost(name);
     const missing = cost - sim.resourceLeft;
     if (missing <= EPS) return cd;

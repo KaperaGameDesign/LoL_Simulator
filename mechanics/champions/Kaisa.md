@@ -25,7 +25,7 @@
 ## Założenia
 
 - Wszystkie pociski Q trafiają główny cel.
-- Do ewolucji liczą się bazowe staty itemów z danych. Mnożniki (Rabadon) i staty ze stacków itemów nie są wliczane.
+- Do ewolucji liczą się bazowe staty itemów i wzrost z poziomu. Q uwzględnia też AD z Awe (Manamune i Muramana), w tym manę z ładunków Manamune i Manaflow Band. KS4 potwierdza Muramanę, dla Manamune stosujemy tę samą zasadę. Mnożniki (Rabadon) i inne stacki itemów nie są wliczane.
 - Brakujące zdrowie przy wybuchu liczone jest po obrażeniach ataku. Wiki podaje, że przed.
 - R nie sprawdza, czy cel ma Plasmę. Krótszy windup i szybszy pocisk ataków w czasie E, MS, niewidzialność i Plasma z CC sojuszników nie są modelowane.
 

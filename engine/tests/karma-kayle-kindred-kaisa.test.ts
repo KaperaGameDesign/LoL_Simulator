@@ -261,6 +261,25 @@ test("Kai'Sa: evolutions count items and level growth only", () => {
   assert.deepEqual(evolutions(make('Kaisa', 400, { level: 18, items: [3046, 2510] })), { Q: false, W: false, E: true });
 });
 
+test("Kai'Sa: Living Weapon includes Awe once and ignores adaptive AD", () => {
+  const muramana = (level: number, items: number[] = []) => make('Kaisa', 400, { level, items: [3042, ...items], runes: [5008, 5008] });
+  near(evolutionStats(muramana(1)).ad, 35 + 0.02 * 1345);
+  near(evolutionStats(make('Kaisa', 400, { level: 1, items: [3004] })).ad, 35 + 0.02 * 845);
+  assert.equal(evolutions(muramana(13)).Q, false);
+  assert.equal(evolutions(muramana(14)).Q, true);
+  assert.equal(evolutions(muramana(11, [1055])).Q, true);
+  assert.equal(evolutions(muramana(11, [1056])).Q, false);
+  assert.deepEqual(evolutions(muramana(10, [6655])), { Q: true, W: true, E: false });
+  // KS4: full Manaflow Band contributes indirectly through Awe.
+  const extraMana = (level: number) => new Sim(deps.data, deps.cards, {
+    champion: loadChampion('Kaisa'), level, ranks: { Q: 1 }, items: [3042],
+    runes: [8226], state: { 'rune:8226': { mana: 250 } },
+  }, KITS.Kaisa, [{ hp: 30000 }], { distance: 400 });
+  near(evolutionStats(extraMana(1)).ad, 66.9);
+  assert.equal(evolutions(extraMana(11)).Q, false);
+  assert.equal(labelled(play(extraMana(12), 'Q'), 'Icathian Rain').length, 12);
+});
+
 test("Kai'Sa: Icathian Rain lands on the measured times, later missiles deal a quarter (🎮 KS1)", () => {
   const s = play(make('Kaisa', 400), 'Q');
   assert.deepEqual(times(s, 'Icathian Rain'), [0.4, 0.56, 0.69, 0.86, 0.99, 1.16]);

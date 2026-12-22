@@ -115,6 +115,7 @@ Czego widok nie liczy: obrażeń od minionów, wieży i przeciwnika, dzielenia X
 | [Syndra](mechanics/champions/Syndra.md) | Q → E → W → R → AA | Q → E → W → R → AA |
 | [Taliyah](mechanics/champions/Taliyah.md) | E → W → Q → AA | E → W → Q → AA → Q |
 | [Udyr](mechanics/champions/Udyr.md) | Q → R → AA | Q → Q → AA → AA → R → AA → AA |
+| [Varus](mechanics/champions/Varus.md) | W → Q → E → AA (detonacja przy 3 stackach) | AA → AA → AA → W → Q (1,25 s) |
 | [Veigar](mechanics/champions/Veigar.md) | Q → W → R → AA | E → W → Q → R → AA |
 | [Vel'Koz](mechanics/champions/Velkoz.md) | E → W → Q → R → AA | E → W → Q → R → AA |
 | [Viego](mechanics/champions/Viego.md) | E → W → Q → R → AA | E → W → AA → Q → AA → R → AA |

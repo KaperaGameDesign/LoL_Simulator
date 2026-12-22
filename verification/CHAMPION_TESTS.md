@@ -4,6 +4,13 @@
 
 [Procedura dodawania kitu i testy wspólne](../docs/CHAMPION_KITS.md). Poniżej są pytania i odczyty specyficzne dla championów.
 
+## Varus · wyniki PBE
+
+[Odczyty VA1 i VA2](cases/combat/2026-12-22_varus.json) · [Testy regresji](../engine/tests/varus.test.ts)
+
+- **VA1** — po trzech AA cel miał 4566/5000 HP. Pełne WQ dało jednocześnie 425 fizycznych, 1147 magicznych i 341 magicznych. Aktyw W uwzględnia obie pozostałe składowe, bo 17% × (434 + 425 + 1147) ≈ 341. Model liczy na wartościach przed zaokrągleniem.
+- **VA2** — kolejne cele otrzymały 259 → 220 → 187 przy krótkim Q i 425 → 361 → 307 przy pełnym. Każdy zachowuje 85% obrażeń poprzedniego. Czas przytrzymania krótkiego Q nie był mierzony. Dla dokładnie 0 s symulator nadal przyjmuje bazę 250.
+
 ## Bard, Azir i Gangplank · wyniki PBE
 
 [Pomiary](cases/combat/2026-12-13_bard_azir_gp.json) i [testy regresji](../engine/tests/bard-azir-gangplank.test.ts).
@@ -337,6 +344,7 @@ SL1–SL3 są rozstrzygnięte, wyniki w tabeli niżej.
 | KI1 | 2026-12-13 | Wilk, poziom 3 bez itemów: 5 ugryzień, pierwsze po około 0,63 s, kolejne co około 1,78 s. Z Phantom Dancer (AS 1,064): co 1,50–1,54 s, pierwsze po 0,76 s (inna animacja), 6 ugryzień | Czas ataku Wilka 1,8 s / (1 + 25% bonusowego AS), pierwsze ugryzienie stałe 0,63 s |
 | KS1 | 2026-12-13 | Q Kai'Sy od startu animacji: 0,396 / 0,563 / 0,688 / 0,861 / 0,993 / 1,160 s. Po ewolucji 12 trafień od 0,396 do 1,229 s | Kit używa zmierzonych czasów każdego pocisku |
 | KS2 | 2026-12-13 | Kai'Sa poziom 18 z dwoma shardami AD: Q 44,2/100 AD · W 0/100 AP · E 30,6/100% AS | Do ewolucji liczą się itemy i wzrost z poziomu, bez run i shardów |
+| KS4 | — | Kai'Sa z Muramaną i Manaflow Band. Poziom 1 pokazuje 66,9/100 AD, poziom 12 odblokowuje Q przy ok. 40 AD z Awe | 250 many z runy daje pośrednio 5 AD przez Awe. Na poziomie 1 mamy 35 + 0,02 × 1595 = 66,9 AD. |
 | GR2 | 2026-12-13 | Panel: lvl 1 + 105% → 0,643 · lvl 1 + 150% → 0,651 · lvl 18 + 150% (201% łącznie) → 0,891, Ratio 0,490 | Panel pokazuje tempo przeładowania, nie AS (zgodne z wiki). Arkusz AS bez zmian. Wzór przeładowania interpoluje odczyty z panelu, czas = 1 / tempo + 0,04 s |
 | GR1 | 2026-12-13 | Od drugiego strzału do kolejnego ataku: lvl 1 2,16 s · lvl 15 1,52 s · lvl 1 + 105% AS 1,60 s. Dobranie jednego naboju: start po 2,24 / 1,51 / 1,60 s od strzału, trwa 1,23–1,29 s | Wzór przeładowania dopasowany do pomiarów. Dobranie naboju: czeka czas pełnego przeładowania, trwa 1,26 s, blokuje atak. Odstęp strzałów 1,52 / 1,10 / 0,76 s: drugi strzał po 0,07 + 0,69 / AS (GR2 otwarte) |
 | GW1 | 2026-12-13 | Q od startu: 0 ładunków 0,10 i 0,50 s · 1 ładunek 0,10 / 0,43 / 0,50 s · 4 ładunki 0,11 / 0,20 / 0,30 / 0,36 / 0,44 / 0,51 s | Czasy cięć z nagrania. Cięcie za pierwszy ładunek pada ostatnie |

@@ -27,7 +27,10 @@ export function evolutionStats(s: Sim) {
   const item = (stat: string) => (s.input.items ?? []).reduce((sum, id) => sum + (s.data.items[String(id)]?.stats?.[stat] ?? 0), 0);
   const g = growth(Math.min(18, s.sheet.level));
   const stats = s.champion.stats;
-  return { ad: item('ad') + stats.ad.perLevel * g, ap: item('ap'), attackSpeed: item('attackSpeed') * 100 + stats.attackSpeed.perLevelPercent * g };
+  // Awe counts towards Q. Reuse the sheet conversion, including charged mana, without counting adaptive AD.
+  const awe = s.build.parts.reduce((sum, p) => p.stat === 'ad' && p.mode === 'convert'
+    && (p.source === 'item:3004' || p.source === 'item:3042') ? sum + p.value : sum, 0);
+  return { ad: item('ad') + awe + stats.ad.perLevel * g, ap: item('ap'), attackSpeed: item('attackSpeed') * 100 + stats.attackSpeed.perLevelPercent * g };
 }
 export function evolutions(s: Sim) {
   const have = evolutionStats(s);

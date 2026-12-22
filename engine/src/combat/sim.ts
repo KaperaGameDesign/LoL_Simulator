@@ -338,7 +338,7 @@ export interface Kit {
   onEvent?: (sim: Sim, event: Trigger) => void;
   freeRecast?: (sim: Sim, slot: string) => boolean;
   /** Delay an optional recast in priority mode without blocking other actions. */
-  sustainedReady?: (sim: Sim, slot: string) => number;
+  sustainedReady?: (sim: Sim, slot: string, priority?: readonly string[]) => number;
   /** A base cooldown changed by another ability, before haste (Irelia R lowers Bladesurge's). */
   cooldownBase?: (sim: Sim, slot: string, base: number) => number;
   /** The attack windup as a share of the attack time, when it is not the champion data's (Senna: falls with level). */

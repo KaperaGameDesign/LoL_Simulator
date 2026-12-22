@@ -1,0 +1,16 @@
+{
+  "source": "champion:Varus",
+  "spell": "P",
+  "controls": [
+    {"id":"vengeance","type":"number","label":"Living Vengeance at start (0 off, 1 unit, 2 champion)","default":0,"max":2,"step":1,"combat":true,"spell":"P"}
+  ],
+  "effects": [
+    {"name":"Living Vengeance: unit AS","mode":"flat","stat":"attackSpeed","value":{"calc":"MinionAS"},"when":{"atLeast":[{"curve":{"input":{"var":"vengeance"},"start":0,"step":1,"values":[0,1,0]}},1]},"basis":"PBE"},
+    {"name":"Living Vengeance: unit AD","mode":"convert","stat":"ad","value":{"calc":"MinionAD"},"when":{"atLeast":[{"curve":{"input":{"var":"vengeance"},"start":0,"step":1,"values":[0,1,0]}},1]},"basis":"PBE"},
+    {"name":"Living Vengeance: unit AP","mode":"convert","stat":"ap","value":{"calc":"MinionAP"},"when":{"atLeast":[{"curve":{"input":{"var":"vengeance"},"start":0,"step":1,"values":[0,1,0]}},1]},"basis":"PBE"},
+    {"name":"Living Vengeance: champion AS","mode":"flat","stat":"attackSpeed","value":{"calc":"ChampionAS"},"when":{"atLeast":[{"var":"vengeance"},2]},"basis":"PBE"},
+    {"name":"Living Vengeance: champion AD","mode":"convert","stat":"ad","value":{"calc":"ChampionAD"},"when":{"atLeast":[{"var":"vengeance"},2]},"basis":"PBE"},
+    {"name":"Living Vengeance: champion AP","mode":"convert","stat":"ap","value":{"calc":"ChampionAP"},"when":{"atLeast":[{"var":"vengeance"},2]},"basis":"PBE"},
+    {"name":"Living Vengeance: AS cap","mode":"asCap","value":{"data":"NewASCap"},"when":{"atLeast":[{"var":"vengeance"},2]},"basis":"PBE"}
+  ]
+}

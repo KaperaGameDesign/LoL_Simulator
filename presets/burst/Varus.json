@@ -1,0 +1,6 @@
+[
+  {"name":"Three stacks into WQ","description":"Attack three times, empower Q and fully charge it on an isolated target.","timeline":[{"do":"AA"},{"do":"AA"},{"do":"AA"},{"do":"W"},{"do":"Q","charge":1.25}]},
+  {"name":"Root into WQ","description":"Allow the root to apply all three stacks at up to 1370 range.","timeline":[{"do":"R"},{"wait":0.7},{"do":"W"},{"do":"Q","charge":1.25}]},
+  {"name":"Poke","description":"Fully charge an empowered arrow.","timeline":[{"do":"W"},{"do":"Q","charge":1.25}]},
+  {"name":"Two detonations","description":"Use E after three attacks, then rebuild Blight and release a quick WQ.","timeline":[{"do":"AA"},{"do":"AA"},{"do":"AA"},{"do":"E"},{"do":"AA"},{"do":"AA"},{"do":"AA"},{"do":"W"},{"do":"Q","charge":0.25}]}
+]

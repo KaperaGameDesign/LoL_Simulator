@@ -1,0 +1,11 @@
+{
+  "champion": "Varus",
+  "observations": {
+    "VA1": {"hp": 5000, "attacks": 3, "physicalPerAttack": 117, "magicPerAttack": 28, "beforeQ": 4566, "arrow": 425, "blight": 1147, "active": 341},
+    "VA2": {"tap": [259, 220, 187], "full": [425, 361, 307]}
+  },
+  "reconstruction": {
+    "VA1": "Level 18, no bonus stats, zero resists, three attacks then W and fully charged Q. Combat text appeared simultaneously.",
+    "VA2": "Three aligned targets. Compare ratios to the first hit because the tap duration was not measured."
+  }
+}
