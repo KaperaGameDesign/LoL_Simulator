@@ -2,7 +2,8 @@
 // (priority list, burst combo, custom rotation) and results (summary, by source direct and marginal), A vs B comparison.
 
 import { runScenario } from '/src/combat/scenario.ts';
-import { bursts, defaultPriority, deps, itemIds, kitOf, prestackValue, reactsToAllyHeals, scenarioFor, sourceIcon, sourceName } from './model.js';
+import { presets, stageFor } from '/src/target-presets.ts';
+import { data, targetFor, bursts, defaultPriority, deps, itemIds, kitOf, prestackValue, reactsToAllyHeals, scenarioFor, sourceIcon, sourceName } from './model.js';
 import { timelineLegend, actionLabel, handleRotation, renderHitLog, renderRotation, renderStepTable, renderTimeline, spanText, stepTimes } from './rotation.js';
 import { controlInput } from './setup.js';
 import { esc } from './tooltip.js';
@@ -54,6 +55,14 @@ function glyph(key) {
 }
 
 export function renderFightBar(S, comps) {
+  const preset = Object.hasOwn(presets, S.target.preset) ? S.target.preset : '';
+  const summary = (col, i) => {
+    if (!comps[i]) return '';
+    const t = targetFor(col, S.target);
+    return `<p class="small"><b class="${CLS[i]}-text">${i?'B':'A'} · Lv ${col.level} · ${stageFor(itemIds(col),data.items)} items</b>
+      · ${num(t.hp,0)} HP (+${num(t.bonusHp,0)} bonus included) · ${num(t.armor+t.bonusArmor)} armor · ${num(t.mr+t.bonusMr)} MR
+      · ${num(t.shield,0)} shield/heal${t.magicShield?' + '+num(t.magicShield,0)+' magic shield':''}</p>`;
+  };
   const stat = (k, label, step = 1) => `<span class="dummy-field"><span>${glyph(k)}${label}</span>${stepper(`aria-label="${label}" data-act="target" data-id="${k}" data-key="t:${k}"`, S.target[k], { min: k === 'hp' ? 1 : 0, step, wide: true })}</span>`;
   const tabs = (key, active, choices) => `<div class="tabs">${choices.map(([id, label]) => `<button class="${id === active ? 'on' : ''}" aria-pressed="${id === active}" data-act="${key}" data-${key}="${id}">${label}</button>`).join('')}</div>`;
   const movement = {
@@ -65,8 +74,12 @@ export function renderFightBar(S, comps) {
   return `<div class="fightbar">
     <section class="card dummy-panel">
       <h2>${glyph('dummy')}Target dummy</h2>
+      <select aria-label="Target dummy" data-act="target" data-id="preset" data-key="t:preset">
+        <option value="">Custom</option>${Object.keys(presets).map(k=>`<option ${k===preset?'selected':''}>${k}</option>`).join('')}
+      </select>
+      ${preset ? `<p class="muted small">${presets[preset].join(' · ')} · Average stats at each build’s level and completed item count. Includes estimated stacks and one defensive cast.</p>${S.cols.map(summary).join('')}` : `
       <div class="dummy-fields">${stat('hp', 'HP', 50)}${stat('bonusHp', 'Bonus HP', 50)}${stat('armor', 'Armor')}${stat('mr', 'MR')}${stat('shield', 'Shield', 50)}</div>
-      <p class="muted small">Bonus HP is part of total HP. Both builds face the same dummy.</p>
+      <p class="muted small">Bonus HP is part of total HP. Both builds face the same dummy.</p>`}
       ${S.cols.some(col => itemIds(col).some(id => deps.cards.get('item:' + id)?.secondTarget))
         ? `<label class="small"><input type="checkbox" data-act="assumeNearby" ${S.assumeNearby !== false ? 'checked' : ''}> Add a nearby dummy for item effects in single-target combos</label>` : ''}
     </section>
@@ -352,6 +365,7 @@ export function handleFightBar(e, S) {
   if (e.type === 'click' && act === 'view') { S.view = el.dataset.view; return true; }
   if (e.type !== 'input') return false;
   if (act === 'target') {
+    if (el.dataset.id === 'preset') { S.target.preset = el.value; return true; }
     const min = el.dataset.id === 'hp' ? 1 : 0;
     S.target[el.dataset.id] = Math.max(min, Number(el.value) || min);
     return true;

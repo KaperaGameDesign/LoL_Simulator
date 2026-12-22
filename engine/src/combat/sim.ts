@@ -481,6 +481,8 @@ export class Sim {
   readonly crit: 'expected' | 'never' | 'always';
   readonly autoActives: boolean;
   readonly endOnKill: boolean;
+  /** Ability slots evolved at fight start, including those absent from the rotation. */
+  evolvedSlots?: string[];
   /** Time the fight ended (primary target dead), null while it goes on. */
   endedAt: number | null = null;
 
@@ -1233,11 +1235,14 @@ export class Sim {
     // shieldDamage: Serpent's Fang) on the part it takes, as parts of its sources
     let shielded = 0;
     let shieldExtra = 0;
-    if (tgt.shield > 0 && final > 0) {
+    const magicBarrier = type === 'magic' ? tgt.magicShield : 0;
+    if (tgt.shield + magicBarrier > 0 && final > 0) {
       const more = 1 + this.stat('shieldDamage');
-      shielded = Math.min(tgt.shield, final * more);
+      shielded = Math.min(tgt.shield + magicBarrier, final * more);
       shieldExtra = shielded - shielded / more;
-      tgt.shield -= shielded;
+      const magicBlocked = Math.min(magicBarrier, shielded);
+      tgt.magicShield -= magicBlocked;
+      tgt.shield -= shielded - magicBlocked;
       if (shieldExtra > 0) parts = [...parts, ...this.statShares('shieldDamage', shieldExtra, 'more damage to shields')];
       final += shieldExtra;
     }

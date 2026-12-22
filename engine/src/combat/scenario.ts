@@ -187,6 +187,7 @@ function summarizeTargets(sim: Sim, from: number) {
 }
 
 export interface ScenarioResult {
+  evolvedSlots?: string[];
   targetDamage: { all: number; champions: number; breakdown: TargetDamage[] };
   dataVersion: string;
   name: string;
@@ -204,6 +205,7 @@ export interface ScenarioResult {
   byType: Record<DamageType, number>;
   /** HP of the primary target. */
   targetHp: { max: number; left: number };
+  magicBlocked?: number;
   /** Every target: HP, damage taken. */
   targets: { name: string; max: number; left: number; damage: number; secondary: boolean }[];
   /** Time when the primary target's HP reached 0 (null = survived). */
@@ -300,7 +302,8 @@ export function runDuel(sc: Scenario, deps: Deps) {
   const killed = base.target.damageTaken >= base.target.maxHp;
   const rotationEnd = Math.max(base.timelineEnd ?? 0, base.damages.at(-1)?.t ?? 0);
   const duration = Math.max(0.1, base.endedAt ?? (sc.priority ? sc.seconds ?? SUSTAINED_SECONDS : rotationEnd));
-  const shield = Math.max(0, target.shield ?? 0);
+  // Unspent magic protection cannot prevent a physical kill.
+  const shield = Math.max(0, target.shield ?? 0) + Math.max(0, (target.magicShield ?? 0) - base.target.magicShield);
   const pool = base.target.maxHp + shield;
   const damage = Math.min(base.target.maxHp, base.target.damageTaken) + (shield - base.target.shield);
   // Replay the same window, including preparation. Each trial has its own heal and shield history.
@@ -326,6 +329,7 @@ export function runDuel(sc: Scenario, deps: Deps) {
     } else hi = mid;
   }
   return {
+    evolvedSlots: base.evolvedSlots,
     score: lo * (damage / pool), duration, killed, maxIncoming: lo, damage, dps: damage / duration,
     healing: best.heals.reduce((sum,h) => sum + (!h.ally && h.t <= duration ? h.effective : 0), 0),
     absorbed: best.absorbed,
@@ -472,6 +476,7 @@ export function runScenario(sc: Scenario, deps: Deps): ScenarioResult {
   }
   return {
     name: sc.name,
+    evolvedSlots: sim.evolvedSlots,
     dataVersion: deps.data.meta.version,
     targetDamage: summarizeTargets(sim, m.pending ? Infinity : m.first),
     totalDamage,
@@ -483,6 +488,7 @@ export function runScenario(sc: Scenario, deps: Deps): ScenarioResult {
     combatStartAt: start,
     dps: duration > 0 ? totalDamage / duration : 0,
     byType: damages.reduce((s, d) => ((s[d.type] += d.final), s), { physical: 0, magic: 0, true: 0 } as Record<DamageType, number>),
+    ...(sc.target?.magicShield ? { magicBlocked: sc.target.magicShield - sim.target.magicShield } : {}),
     targetHp: { max: sim.target.maxHp, left: Math.max(0, sim.target.maxHp - sim.target.damageTaken) },
     targets: sim.targets.map((t) => ({ name: t.name, secondary: t.secondary, max: t.maxHp, left: Math.max(0, t.maxHp - t.damageTaken), damage: t.damageTaken })),
     killedAt,

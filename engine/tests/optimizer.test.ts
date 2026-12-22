@@ -11,6 +11,15 @@ const deps = { data, cards: loadEffectCards(), kits: KITS, loadChampion };
 const graves = { name:'duel', champion:'Graves', level:13, ranks:{Q:5,E:5,W:1,R:2},
   distance:250, target:{hp:3000,armor:75,mr:50}, crit:'expected' as const };
 
+test("Kai'Sa optimizer reports each build's evolutions even for uncast abilities", () => {
+  const sc = {...graves, champion:'Kaisa', level:18, ranks:{Q:5,W:5,E:5,R:3}, timeline:[{do:'AA'}]};
+  for (const [items, slots] of [[[],[]], [[3031,3046,2510],['Q','E']], [[3089],['W']], [[3031,3089,3046,2510],['Q','W','E']]] as [number[],string[]][]) {
+    assert.deepEqual(runScenario({...sc,items,marginal:false},deps).evolvedSlots, slots);
+    assert.deepEqual(runDuel({...sc,items},deps).evolvedSlots, slots);
+  }
+  assert.equal(runScenario({...graves,timeline:sc.timeline},deps).evolvedSlots, undefined);
+});
+
 test('duel breaks equal damage ties using survivability and time, without manual DPS', () => {
   const sc={...graves, target:{hp:10,shield:5},assumeNearby:true};
   const fast=runDuel({...sc,timeline:[{do:'Q',targets:3}]},deps);
@@ -180,4 +189,56 @@ test('Immolate and the Elder burn do not keep each other burning after a burst',
   // its ticks still refresh the Elder burn, which ends 2.25 s after the last of them
   assert.ok(ticks(both, 'misc:elder').length > ticks(elder, 'misc:elder').length);
   assert.ok(both.duration < sunfire.duration + 2.25 + 1e-6, 'the fight ends: ' + both.duration);
+});
+
+import { paths, presets, profile, presetResolver, stageFor } from '../src/target-presets.ts';
+import { overallScore, presetScore } from '../web/search.js';
+import roster from '../../data/normalized/pbe/champions.json' with {type:'json'};
+
+test('nine presets average three profiles each, preserving bonus stats and scaling per candidate', () => {
+  const resolve = presetResolver(roster,data);
+  assert.equal(Object.keys(presets).length,9);
+  assert.equal(stageFor([1055,1001,1038,2138,3006,0],items),1);
+  assert.equal(stageFor([...paths.Kaisa,3031],items),6);
+  for (const [key,names] of Object.entries(presets)) {
+    assert.equal(names.length,3);
+    for (const name of names) assert.equal(stageFor(paths[name],items),6);
+    for (const level of [1,6,11,16,18]) for (let stage=0; stage<=6; stage++) {
+      const t=resolve(key,level,paths.Kaisa.slice(0,stage));
+      assert.ok(Object.values(t).every(v=>Number.isFinite(v)&&v>=0));
+      assert.ok(t.bonusHp<t.hp);
+      assert.equal(t.hp,names.reduce((sum,n)=>sum+profile(n,level,stage,roster,data).hp,0)/3);
+    }
+    const candidate=equip({items:[6672,0,0,0,0,0],level:18,champion:'Kaisa'},[0,1,2,3,4,5],paths.Kaisa,items);
+    assert.ok(resolve(key,18,candidate).hp>=resolve(key,18,[6672]).hp);
+    assert.equal(resolve(key,18,candidate),resolve(key,18,paths.Darius));
+  }
+});
+
+test('defensive casts and magic-only shields', () => {
+  const p=(n:string,l=18,s=6)=>profile(n,l,s,roster,data);
+  assert.ok(p('Nasus',6,0).bonusMr>=40);
+  assert.ok(p('Renekton',16,0).bonusHp>=700);
+  for(const [level,ratio] of [[6,.10],[7,.15],[13,.20]]) {
+    const camille=p('Camille',level,0);
+    assert.equal(camille.shield,camille.hp*ratio);
+  }
+  assert.equal(p('Swain',18,0).bonusHp,90+180+51*15);
+  assert.ok(p('Sion').bonusHp>3000);
+  for(const name of ['Sion','Malphite','Skarner','Mordekaiser','Viktor','Camille','Ryze','Nautilus','Lulu','Nami','Karma','Kaisa'])
+    assert.ok(p(name).shield>0,name);
+  const sc={...graves, timeline:[{do:'AA'}], marginal:false,target:{...graves.target,magicShield:1000}};
+  const aa=runScenario(sc,deps);
+  assert.ok(aa.targetHp.left<3000);
+  const w=runScenario({...sc,timeline:[{do:'W'}]},deps);
+  assert.ok(w.totalDamage>0);
+  assert.equal(w.targetHp.left,3000);
+});
+
+test('overall ranking is independent of each preset scale and rewards kills',()=>{
+  const best=overallScore([100,1000]);
+  assert.ok(Math.abs(overallScore([90,900])/best-.9)<1e-8);
+  assert.ok(overallScore([90,900])>overallScore([100,700]));
+  const t={hp:1000,shield:100};
+  assert.ok(presetScore({ttk:1,dps:1100},'damage',t)>presetScore({damage:1099},'damage',t));
 });

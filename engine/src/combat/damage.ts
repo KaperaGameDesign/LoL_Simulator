@@ -34,6 +34,7 @@ export interface Target {
   secondary: boolean;
   /** What is left of its shield (TargetSpec.shield). */
   shield: number;
+  magicShield: number;
   /** Debuffs that lower resistances (e.g. Black Cleaver): flat and percent, per resistance. */
   reduction: { armorFlat: number; armorPercent: number; mrFlat: number; mrPercent: number };
   /** Multiplier of damage received (damage reduction on the target), 1 = none. */
@@ -64,6 +65,8 @@ export interface TargetSpec {
   secondary?: boolean;
   /** A shield the target has from the start, against all damage, to the end of the fight (it takes damage after resistances). */
   shield?: number;
+  /** Absorbs magic damage before general shields. */
+  magicShield?: number;
 }
 
 /** Practice Tool dummy by default: 1000 HP, 0 armor, 0 MR. */
@@ -80,6 +83,7 @@ export function makeTarget(s: TargetSpec = {}, id = 0): Target {
     epic: !!s.epic,
     minion: s.minion,
     secondary: !!s.secondary,
+    magicShield: Math.max(0, s.magicShield ?? 0),
     shield: Math.max(0, s.shield ?? 0),
     reduction: { armorFlat: 0, armorPercent: 0, mrFlat: 0, mrPercent: 0 },
     receivedMult: 1,

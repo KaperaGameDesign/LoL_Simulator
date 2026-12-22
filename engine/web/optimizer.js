@@ -1,8 +1,9 @@
+import { presets } from '/src/target-presets.ts';
 import { data, itemIds, poolControls, regularRows, runeIds, shardRows, sourceIcon, sourceName, styleOf } from './model.js';
 import { openPicker } from './picker.js';
 import { esc } from './tooltip.js';
 import { ROWS, PCT } from './sheet.js';
-import { compare, matchesBuild, poolInputs, searchPlan } from './search.js';
+import { overallScore, compare, matchesBuild, poolInputs, searchPlan } from './search.js';
 
 const count = n => Math.round(n).toLocaleString('en-US');
 const toggle = (set, id) => set.has(id) ? set.delete(id) : set.add(id);
@@ -25,7 +26,9 @@ export function optimizer(root, apply, setOption) {
   let saved = [], filtered = [], bounds = [], page = 0, valid = 0;
   const reasons = new Map();
   let threads = Math.max(1, capacity - 2), goal = 'auto';
-  const configs = [{}, {}];
+  const configs = [{targets:new Set()}, {targets:new Set()}];
+  let maxima = [];
+  const selected = () => [...configs[index].targets];
   const get = id => root.querySelector('#opt-' + id);
   const metric = () => goal === 'auto' ? (state.mode === 'sustained' ? 'dps' : 'damage') : goal;
   const labels = { dps: 'Primary DPS', damage: 'Primary damage', duel: 'Duel score', protection: 'Ally heals + shields' };
@@ -93,9 +96,14 @@ export function optimizer(root, apply, setOption) {
       <div class="row"><h2>Build optimizer</h2>
       <select aria-label="Build to optimize" id="opt-col">${state.cols.map((v,i)=>`<option value="${i}" ${i===index?'selected':''}>${i?'B':'A'} · ${esc(v.champion || 'Empty')}</option>`).join('')}</select>
       <b>${esc(state.mode)}${state.mode === 'sustained' ? ' · ' + state.seconds + ' s' : ''}</b>
-      <span class="muted">Current rotation · ${state.target.hp} HP / ${state.target.armor} armor / ${state.target.mr} MR</span>
+      <span class="muted">Target · ${selected().join(' + ') || (Object.hasOwn(presets,state.target.preset) ? state.target.preset : `${state.target.hp} HP / ${state.target.armor} armor / ${state.target.mr} MR`)}</span>
       <label class="small" title="Every item active in the build is used as soon as it is ready and in range, without being in the rotation. An active you add to a Custom rotation yourself is used only there."><input type="checkbox" id="opt-actives" ${state.autoActives !== false ? 'checked' : ''} ${job ? 'disabled' : ''}> Use item actives</label></div>
-      <fieldset id="opt-options"><div class="opt-grid">
+      <fieldset id="opt-options">
+        <details ${selected().length?'open':''}><summary>Override target · ${selected().length || 'Use main dummy'}</summary>
+          <div class="row">${Object.entries(presets).map(([name,names])=>`<label class="small" title="${names.join(', ')}"><input type="checkbox" data-preset="${name}" ${configs[index].targets.has(name)?'checked':''}> ${name}</label>`).join('')}</div>
+          <p class="small muted">Matches each candidate’s level and finished items, including boots. Clear all to use the main dummy.
+          Overall is the geometric mean of scores relative to the best build per target before filters. Damage uses fraction dealt, then DPS for kills.</p>
+        </details><div class="opt-grid">
         <div><b>Slots to replace · ${slots.size}</b>
           <div class="row">${itemIds(c).map((id,i)=>`<button data-slot="${i}" aria-label="Replace slot ${i+1}" aria-pressed="${slots.has(i)}">${id ? icon('item:'+id) : i===6?'Boots':i+1}</button>`).join('')}</div>
           <div class="small muted">Unselected slots stay fixed. Deselect all for runes only.</div>
@@ -179,17 +187,23 @@ export function optimizer(root, apply, setOption) {
     const { rows } = configs[index];
     const label = (type,id) => id ? icon(type+':'+id) : '';
     const duel = metric()==='duel';
-    const headers = duel ? '<th>Duel score</th><th>Outgoing DPS</th><th>Max incoming DPS</th><th>HP restored</th><th>Absorbed</th><th>Damage</th>' : '<th>Damage</th><th>DPS</th><th>Ally HP + shield</th>';
-    get('results').innerHTML = !top.length ? '' : `<table><thead><tr><th>Rank</th><th>Items</th><th>Runes tested</th><th>Gold</th>${bounds.map(b=>'<th>'+esc(statLabel(b.key))+'</th>').join('')}${headers}<th>Time</th><th></th></tr></thead><tbody>${top.map((r,i)=>{
+    const multi = selected().length>1;
+    const percent = (v,max) => (max ? (100*v/max).toFixed(2)+'%' : '—');
+    const best = multi ? overallScore(maxima) : 0;
+    const headers = multi ? '<th>Overall</th>'+selected().map(k=>'<th>'+k+'</th>').join('') : duel ? '<th>Duel score</th><th>Outgoing DPS</th><th>Max incoming DPS</th><th>HP restored</th><th>Absorbed</th><th>Damage</th>' : '<th>Damage</th><th>DPS</th><th>Ally HP + shield</th>';
+    const showEvolved = top[0]?.evolvedSlots != null;
+    get('results').innerHTML = !top.length ? '' : `<table><thead><tr><th>Rank</th><th>Items</th>${showEvolved?'<th>Evolved</th>':''}<th>Runes tested</th><th>Gold</th>${bounds.map(b=>'<th>'+esc(statLabel(b.key))+'</th>').join('')}${headers}${multi?'':'<th>Time</th>'}<th></th></tr></thead><tbody>${top.map((r,i)=>{
       const p=r.patch;
       const runes = [...p.perks.filter((_,k)=>rows['p'+k]?.size), ...(Object.keys(rows).some(k=>k.startsWith('s') && rows[k].size) ? p.secondaryPerks.map(x=>x.id) : []), ...p.shards.filter((_,k)=>rows['h'+k]?.size)];
       return `<tr><td>#${start+i+1} ${r.warning?`<span class="warn" title="${esc(r.warning)}">⚠</span>`:''}</td>
-        <td>${p.items.map(id=>label('item',id)).join('')}</td><td>${runes.map(id=>label('rune',id)).join('') || '—'}</td>
+        <td>${p.items.map(id=>label('item',id)).join('')}</td>
+        ${showEvolved?`<td class="pos">${esc(r.evolvedSlots.join(' · ')) || '—'}</td>`:''}
+        <td>${runes.map(id=>label('rune',id)).join('') || '—'}</td>
         <td>${count(r.gold)}</td>${bounds.map(b=>'<td>'+r.stats[b.key].toLocaleString('en-US',{maximumFractionDigits:3})+'</td>').join('')}
-        ${duel ? `<td class="pos">${count(r.score)}</td><td>${count(r.dps)}</td><td>${count(r.maxIncoming)}</td>
+        ${multi ? `<td class="pos">${maxima.some(Boolean)?percent(r.score,best):'—'}</td>${r.values.map((v,j)=>`<td title="Score ${v.toFixed(3)} / ${maxima[j].toFixed(3)}">${percent(v,maxima[j])}</td>`).join('')}` : (duel ? `<td class="pos">${count(r.score)}</td><td>${count(r.dps)}</td><td>${count(r.maxIncoming)}</td>
           <td>${count(r.healing)}</td><td>${count(r.absorbed)}</td><td>${count(r.damage)}${r.killed?' · Kill':''}</td>` :
-          ['damage','dps','protection'].map(k=>`<td class="${(r.ttk!==undefined ? 'dps' : metric())===k?'pos':''}">${count(r[k])}</td>`).join('')}
-        <td>${(Math.round(r.duration*100)/100).toFixed(2)}s${r.ttk!==undefined?' · kill':''}</td><td><button data-apply="${i}">Apply to ${index?'B':'A'}</button></td></tr>`;
+          ['damage','dps','protection'].map(k=>`<td class="${(r.ttk!==undefined ? 'dps' : metric())===k?'pos':''}">${count(r[k])}</td>`).join('')) + `
+        <td>${(Math.round(r.duration*100)/100).toFixed(2)}s${r.ttk!==undefined?' · kill':''}</td>`}<td><button data-apply="${i}">Apply to ${index?'B':'A'}</button></td></tr>`;
     }).join('')}</tbody></table>`;
   }
 
@@ -197,7 +211,8 @@ export function optimizer(root, apply, setOption) {
     const {slots} = configs[index];
     const col = state.cols[index];
     const inputs = poolInputs(col, configs[index].pool, configs[index].overrides, runePool(configs[index]));
-    const setup = { col: { ...col, inputs }, slots: [...slots], state, columns, metric: metric() };
+    maxima = selected().map(()=>0);
+    const setup = { targets:selected(), col: { ...col, inputs }, slots: [...slots], state, columns, metric: metric() };
     const iterator = plan.candidates();
     const workers = [], current = job = {workers};
     const n = Math.min(threads, Math.ceil(plan.total / 4));
@@ -232,6 +247,7 @@ export function optimizer(root, apply, setOption) {
       for (const [reason,n] of Object.entries(result.reasons)) reasons.set(reason,(reasons.get(reason) ?? 0)+n);
       errors += result.errors;
       error ??= result.error;
+      for (const row of result.results) row.values?.forEach((v,j)=>{ maxima[j]=Math.max(maxima[j],v); });
       saved.push(...result.results);
       if (saved.length >= limit * 2) { saved.sort(compare); saved.length = limit; }
       const done = checked === plan.total;
@@ -283,6 +299,11 @@ export function optimizer(root, apply, setOption) {
   }
   root.onchange = e => {
     const el = e.target;
+    if (el.dataset.preset && !job) {
+      toggle(configs[index].targets, el.dataset.preset);
+      render();
+      return;
+    }
     if (el.dataset.source && el.type === 'number' && !el.value) el.value = '0';
     if (el === get('workers')) {
       threads = Math.max(1, Math.min(capacity, Math.floor(Number(el.value) || 1)));

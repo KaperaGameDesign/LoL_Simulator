@@ -92,7 +92,8 @@ export const Kaisa: Kit = {
     const b = state(s);
     const have = evolutionStats(s);
     const names: Record<string, string> = { Q: 'Icathian Rain', W: 'Void Seeker', E: 'Supercharge' };
-    for (const slot of ['Q', 'W', 'E']) if (b.evolved[slot]) s.buff(card, names[slot] + ' evolved', true);
+    s.evolvedSlots = Object.keys(names).filter(slot => b.evolved[slot]);
+    for (const slot of s.evolvedSlots) s.buff(card, names[slot] + ' evolved', true);
     s.note(`Living Weapon: ${have.ad.toFixed(1)} AD, ${have.ap.toFixed(0)} AP, ${have.attackSpeed.toFixed(1)}% attack speed from items and levels`);
   },
   onEvent(s, ev) {

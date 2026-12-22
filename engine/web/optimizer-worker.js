@@ -1,6 +1,6 @@
 import { runDuel, runScenario } from '/src/combat/scenario.ts';
-import { autoRanks, computeColumn, data, deps, itemIds, preload, questBoots, rankProblems, scenarioFor } from './model.js';
-import { equip, timeToKill } from './search.js';
+import { autoRanks, computeColumn, data, deps, itemIds, preload, questBoots, rankProblems, scenarioFor, targetFor } from './model.js';
+import { equip, timeToKill, overallScore, presetScore } from './search.js';
 
 let setup;
 function evaluate(candidate, reject) {
@@ -19,7 +19,21 @@ function evaluate(candidate, reject) {
   const gold = itemIds(build).reduce((sum, id) => sum + (data.items[id]?.price.total ?? 0), 0);
   const stats = setup.columns.map(([key, factor]) => (comp.res.stats[key]?.total ?? 0) * factor);
   const common = { order, gold, stats, patch: { items: build.items, perks, secondaryPerks, shards } };
-  if (metric === 'duel') return { ...common, ...runDuel(sc, deps) };
+  const targets = setup.targets ?? [];
+  if (!targets.length) return { ...common, ...measure(sc,metric) };
+  const runs = targets.map(preset=>{
+    const target = targetFor(build,{preset});
+    const result = measure({...sc,target},metric);
+    return {result, value:presetScore(result,metric,target)};
+  });
+  if (runs.length===1) return {...common,...runs[0].result};
+  const values = runs.map(r=>r.value);
+  return {...common, evolvedSlots:runs[0].result.evolvedSlots, warning:runs.find(r=>r.result.warning)?.result.warning,
+    values, score:overallScore(values)};
+}
+
+function measure(sc,metric) {
+  if (metric === 'duel') return runDuel(sc, deps);
   const r = runScenario({ ...sc, marginal: false }, deps);
   if (r.pendingStart) throw Error('Add actions after Combat Start.');
   const damage = r.totalDamage, dps = r.dps, protection = r.ally.heal + r.ally.shield;
@@ -27,7 +41,8 @@ function evaluate(candidate, reject) {
   if (!Number.isFinite(score)) throw Error('No finite result.');
   // Damage goal: kills rank first, by DPS up to the kill (search.js compare). DPS as a goal already orders them so.
   const ttk = metric === 'damage' ? timeToKill(r) : undefined;
-  return { ...common, score, damage, dps, protection, ttk, duration: r.duration, warning: r.warnings?.[0] };
+  const magicBlocked = r.magicBlocked;
+  return { evolvedSlots: r.evolvedSlots, magicBlocked, score, damage, dps, protection, ttk, duration: r.duration, warning: r.warnings?.[0] };
 }
 
 self.onmessage = async ({ data: message }) => {

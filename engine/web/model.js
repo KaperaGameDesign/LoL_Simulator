@@ -1,6 +1,7 @@
 // Glue between the page state and the engine (engine/src): game data, a column's build input and its fight scenario.
 // All the math stays in the engine; this file only decides which values the page passes in.
 
+import { presets, presetResolver } from '/src/target-presets.ts';
 import { computeBuild } from '/src/build.ts';
 import { KITS } from '/src/combat/kits/index.ts';
 import { Sim, emptyKit } from '/src/combat/sim.ts';
@@ -19,6 +20,11 @@ const [meta, items, runes, champions, cardList, summoners, strings] = await Prom
 export const data = { meta, items, runes, strings, summoners };
 export const cards = new Map(cardList.map((c) => [c.source, c]));
 export { champions, KITS };
+const resolvePreset = presetResolver(champions, data);
+export function targetFor(col, t) {
+  if (Object.hasOwn(presets, t.preset)) return resolvePreset(t.preset, col.level, itemIds(col));
+  return { hp: t.hp, bonusHp: Math.min(t.bonusHp ?? 0, t.hp ?? 0), armor: t.armor, mr: t.mr, shield: t.shield ?? 0 };
+}
 
 const champCache = new Map();
 const burstCache = new Map();
@@ -210,7 +216,7 @@ export function computeColumn(col, target = {}, { preview = true } = {}) {
   const res = computeBuild(data, cards, full);
   let values = new Map();
   if (preview) try {
-    values = effectValues(new Sim(data, cards, full, emptyKit(col.champion), { hp: target.hp, bonusHp: Math.min(target.bonusHp ?? 0, target.hp ?? 0), armor: target.armor, mr: target.mr }));
+    values = effectValues(new Sim(data, cards, full, emptyKit(col.champion), targetFor(col, target)));
   } catch (e) {
     console.error(e);
   }
@@ -242,7 +248,7 @@ export function scenarioFor(col, S, computed) {
   const sc = {
     name: col.champion, champion: col.champion, level: col.level, ranks: col.ranks, items: itemIds(col), runes: runeIds(col),
     state, minute: col.misc.minute, misc: miscSources(col), quest: computed.input.quest, summoners: computed.input.summoners,
-    target: { hp: t.hp, bonusHp: Math.min(t.bonusHp, t.hp), armor: t.armor, mr: t.mr, shield: t.shield ?? 0 }, distance: S.autoDistance ? undefined : t.distance, crit: S.crit, autoActives: S.autoActives !== false,
+    target: targetFor(col, t), distance: S.autoDistance ? undefined : t.distance, crit: S.crit, autoActives: S.autoActives !== false,
     movement: S.movement, reactionMs: S.reactionMs, primaryOnly: true, assumeNearby: S.assumeNearby,
     marginal: true, grievous: !!S.grievous?.self, allyGrievous: !!S.grievous?.ally,
     abilitiesHealAlly: !!col.abilitiesHealAlly && reactsToAllyHeals(col),

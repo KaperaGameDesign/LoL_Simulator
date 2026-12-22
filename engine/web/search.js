@@ -97,3 +97,14 @@ export function matchesBuild(result, bounds, include, exclude) {
       return v >= min - 1e-8 && v <= max + 1e-8;
     });
 }
+
+// Per-target normalization divides every geometric mean by the same
+// constant, so we can truncate the ranking before finding the final maxima.
+export function overallScore(values) {
+  return Math.exp(values.reduce((sum,v)=>sum+Math.log(Math.max(v,1e-12)),0)/values.length);
+}
+export function presetScore(result, metric, target) {
+  if (metric !== 'damage') return result.score;
+  const pool = target.hp + target.shield + Math.min(target.magicShield??0,result.magicBlocked??0);
+  return result.ttk === undefined ? Math.min(1,result.damage/pool) : 1 + result.dps/pool;
+}
