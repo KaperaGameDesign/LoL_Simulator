@@ -6,6 +6,7 @@ import { runScenario } from '../src/combat/scenario.ts';
 import { Sim, runTimeline, type Action } from '../src/combat/sim.ts';
 import { installProcs } from '../src/combat/procs.ts';
 import measurements from '../../verification/cases/combat/2026-12-22_varus.json' with { type: 'json' };
+import passive from '../../verification/cases/combat/2026-12-23_varus.json' with { type: 'json' };
 
 const deps = { data: loadGameData(), cards: loadEffectCards(), kits: KITS, loadChampion };
 const ranks = { Q: 5, W: 5, E: 5, R: 3 };
@@ -108,15 +109,34 @@ test('Varus: R spreads once, applies delayed marks per target and detonates exis
   }
 });
 
+test('Varus VA3: external AS updates Living Vengeance before Bloodmail amplifies AD', () => {
+  const { level, items, runes, observations: { VA3 } } = passive;
+  const s = new Sim(deps.data, deps.cards, { champion: loadChampion('Varus'), level, ranks, items, runes },
+    KITS.Varus, [target], { distance: 400, movement: 'approach' });
+  installProcs(s);
+  const check = (expected: number[]) =>
+    assert.deepEqual([Math.round(s.stat('ad')), Number(s.stat('attackSpeed').toFixed(2))], expected);
+  check(VA3.baseline);
+  s.setState('champion:Varus', 'vengeance', 1);
+  check(VA3.unit);
+  s.fire({point:'attack', tags:[], effectiveness:1, instance:1, target:s.target});
+  check(VA3.flurry);
+  s.setState('item:2501', 'missing', 70);
+  check(VA3.lowHealth);
+  s.runUntil(6.1);
+  near(s.stat('ad'), 241.08 * 1.1);
+});
+
 test('Varus: Living Vengeance converts bonus AS, expires and upgrades on a takedown', () => {
-  const s = make([], [target], 1, 1);
-  near(s.stat('ap'), 1.4);
+  const s = make([1042], [target], 1, 1);
+  const external = make([1042], [target], 1).sheet.bonus.attackSpeed;
+  near(s.stat('ap'), external * 14);
   s.kit.start!(s);
   s.runUntil(2);
   s.fire({point:'takedown', tags:[], effectiveness:1, instance:1, target:s.target});
-  near(s.stat('ap'), 12.6);
+  near(s.stat('ap'), external * 42);
   s.runUntil(6);
-  near(s.stat('ap'), 12.6);
+  near(s.stat('ap'), external * 42);
   s.runUntil(7.1);
   near(s.stat('ap'), 0);
 });

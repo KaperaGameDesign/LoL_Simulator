@@ -1,0 +1,15 @@
+{
+  "champion": "Varus",
+  "level": 18,
+  "items": [3032, 2501],
+  "runes": [5005, 5001],
+  "observations": {
+    "VA3": {
+      "baseline": [225, 1.41],
+      "unit": [241, 1.54],
+      "flurry": [245, 1.74],
+      "lowHealth": [270, 1.74]
+    }
+  },
+  "reconstruction": "HUD AD and AS. Attack speed and scaling health shards confirmed. Assume maximum Retribution at low HP. AP and champion takedowns were not measured."
+}

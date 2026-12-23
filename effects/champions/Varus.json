@@ -6,11 +6,11 @@
   ],
   "effects": [
     {"name":"Living Vengeance: unit AS","mode":"flat","stat":"attackSpeed","value":{"calc":"MinionAS"},"when":{"atLeast":[{"curve":{"input":{"var":"vengeance"},"start":0,"step":1,"values":[0,1,0]}},1]},"basis":"PBE"},
-    {"name":"Living Vengeance: unit AD","mode":"convert","stat":"ad","value":{"calc":"MinionAD"},"when":{"atLeast":[{"curve":{"input":{"var":"vengeance"},"start":0,"step":1,"values":[0,1,0]}},1]},"basis":"PBE"},
-    {"name":"Living Vengeance: unit AP","mode":"convert","stat":"ap","value":{"calc":"MinionAP"},"when":{"atLeast":[{"curve":{"input":{"var":"vengeance"},"start":0,"step":1,"values":[0,1,0]}},1]},"basis":"PBE"},
+    {"name":"Living Vengeance: unit AD","mode":"convert","stat":"ad","value":{"add":[{"calc":"MinionAD"},{"mul":[-1,{"calc":"MinionAS"},{"data":"AStoADMinion"}]}]},"when":{"atLeast":[{"curve":{"input":{"var":"vengeance"},"start":0,"step":1,"values":[0,1,0]}},1]},"basis":"PBE"},
+    {"name":"Living Vengeance: unit AP","mode":"convert","stat":"ap","value":{"add":[{"calc":"MinionAP"},{"mul":[-1,{"calc":"MinionAS"},{"data":"AStoAPMinion"}]}]},"when":{"atLeast":[{"curve":{"input":{"var":"vengeance"},"start":0,"step":1,"values":[0,1,0]}},1]},"basis":"PBE"},
     {"name":"Living Vengeance: champion AS","mode":"flat","stat":"attackSpeed","value":{"calc":"ChampionAS"},"when":{"atLeast":[{"var":"vengeance"},2]},"basis":"PBE"},
-    {"name":"Living Vengeance: champion AD","mode":"convert","stat":"ad","value":{"calc":"ChampionAD"},"when":{"atLeast":[{"var":"vengeance"},2]},"basis":"PBE"},
-    {"name":"Living Vengeance: champion AP","mode":"convert","stat":"ap","value":{"calc":"ChampionAP"},"when":{"atLeast":[{"var":"vengeance"},2]},"basis":"PBE"},
+    {"name":"Living Vengeance: champion AD","mode":"convert","stat":"ad","value":{"add":[{"calc":"ChampionAD"},{"mul":[-1,{"calc":"ChampionAS"},{"data":"AStoADChampion"}]}]},"when":{"atLeast":[{"var":"vengeance"},2]},"basis":"PBE"},
+    {"name":"Living Vengeance: champion AP","mode":"convert","stat":"ap","value":{"add":[{"calc":"ChampionAP"},{"mul":[-1,{"calc":"ChampionAS"},{"data":"AStoAPChampion"}]}]},"when":{"atLeast":[{"var":"vengeance"},2]},"basis":"PBE"},
     {"name":"Living Vengeance: AS cap","mode":"asCap","value":{"data":"NewASCap"},"when":{"atLeast":[{"var":"vengeance"},2]},"basis":"PBE"}
   ]
 }

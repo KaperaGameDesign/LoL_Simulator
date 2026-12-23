@@ -10,6 +10,7 @@
 
 - **VA1** — po trzech AA cel miał 4566/5000 HP. Pełne WQ dało jednocześnie 425 fizycznych, 1147 magicznych i 341 magicznych. Aktyw W uwzględnia obie pozostałe składowe, bo 17% × (434 + 425 + 1147) ≈ 341. Model liczy na wartościach przed zaokrągleniem.
 - **VA2** — kolejne cele otrzymały 259 → 220 → 187 przy krótkim Q i 425 → 361 → 307 przy pełnym. Każdy zachowuje 85% obrażeń poprzedniego. Czas przytrzymania krótkiego Q nie był mierzony. Dla dokładnie 0 s symulator nadal przyjmuje bazę 250.
+- **[VA3](cases/combat/2026-12-23_varus.json)** — Yun Tal i Bloodmail, poziom 18, shardy AS i skalujące HP. AD rośnie 225 → 241 → 245 → 270. Pasywka pomija własne 20% AS przy przeliczaniu na AD, uwzględnia Flurry. Dodatkowe 180 HP ze sharda daje 4,5 AD z Bloodmail.
 
 ## Bard, Azir i Gangplank · wyniki PBE
 
