@@ -71,7 +71,7 @@ export const timeToKill = (r) => r.killedAt == null ? undefined : Math.round((r.
 /**
  * Ranking. Damage goal: a build that kills the target (`ttk`, its time to kill) is above every build that does not, and
  * kills are ordered by their DPS up to the kill. Damage up to the kill grows with the time the kill takes, so it cannot
- * order kills; DPS rewards both the earlier kill and the damage to spare. Then the score, the duel's kill time, the
+ * order kills; Ranking DPS excludes overkill. Then the score, the duel's kill time, the
  * price and the search order.
  */
 export const compare = (a, b) => (b.ttk !== undefined) - (a.ttk !== undefined) ||
@@ -107,4 +107,65 @@ export function presetScore(result, metric, target) {
   if (metric !== 'damage') return result.score;
   const pool = target.hp + target.shield + Math.min(target.magicShield??0,result.magicBlocked??0);
   return result.ttk === undefined ? Math.min(1,result.damage/pool) : 1 + result.dps/pool;
+}
+
+// Only the primary target is counted by scenarioFor. Subtract excess HP damage
+// rather than capping at max HP, so shields and pre-marker hits are respected.
+export function rankingStats(r) {
+  const t = r.targets[0];
+  const damage = Math.max(0, r.totalDamage - Math.max(0, t.damage - t.max));
+  return { damage, dps: r.duration > 0 ? damage / r.duration : 0 };
+}
+
+// 7 resistance profiles x 3 HP rolls. These weights describe a sensitivity
+// test, not observed item frequencies. The centre is always first.
+const defenses = [
+  [0,0,6], [-.55,-.15,3], [-.25,.1,2], [1,0,2],
+  [0,1,2], [.75,.9,1], [.25,-.2,2]
+];
+export function targetVariants(t, level, stage) {
+  const progress = Math.min(1, (level-1)/17);
+  const gear = stage/6;
+  const hpSpread = t.hp * (.05 + .025*progress + .035*gear);
+  const armorSpread = 4 + 8*progress + gear*(27 + .10*(t.armor+t.bonusArmor));
+  const mrSpread = 3 + 5*progress + gear*(25 + .12*(t.mr+t.bonusMr));
+  const variants = [];
+  for (const [a,m,w] of defenses) {
+    for (const h of [0,-1,1]) {
+      const target = {...t};
+      for (const [key,bonus,delta] of [['hp','bonusHp',h*hpSpread],['armor','bonusArmor',a*armorSpread],['mr','bonusMr',m*mrSpread]]) {
+        // HP includes bonus HP. Resistances store base and bonus separately.
+        const bonusDelta = Math.max(-t[bonus], delta*gear);
+        target[bonus] += bonusDelta;
+        target[key] += key === 'hp' ? delta : delta - bonusDelta;
+      }
+      variants.push({target, weight:w*(h===0 ? 2 : 1)});
+    }
+  }
+  return variants;
+}
+
+export function variedScore(variants, evaluate) {
+  let sum = 0, weight = 0;
+  for (const v of variants) {
+    const score = evaluate(v.target);
+    sum += v.weight * Math.log(Math.max(score,1e-12));
+    weight += v.weight;
+  }
+  return Math.exp(sum/weight);
+}
+
+// Union by identity keeps a specialist even when it misses the overall cut.
+// Can be applied incrementally to bound memory during a large search.
+export function finalists(rows, overall = 3000, perTarget = 100) {
+  if (rows.length <= overall) return rows;
+  const sorted = rows.slice().sort(compare);
+  const keep = new Set(sorted.slice(0,overall));
+  if (sorted[0].values?.length > 1) {
+    for (let j=0; j<sorted[0].values.length; j++) {
+      sorted.sort((a,b)=>b.values[j]-a.values[j] || compare(a,b));
+      for (const row of sorted.slice(0,perTarget)) keep.add(row);
+    }
+  }
+  return [...keep];
 }

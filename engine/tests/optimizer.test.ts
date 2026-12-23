@@ -192,7 +192,7 @@ test('Immolate and the Elder burn do not keep each other burning after a burst',
 });
 
 import { paths, presets, profile, presetResolver, stageFor } from '../src/target-presets.ts';
-import { overallScore, presetScore } from '../web/search.js';
+import { overallScore, presetScore, rankingStats, finalists, targetVariants, variedScore } from '../web/search.js';
 import roster from '../../data/normalized/pbe/champions.json' with {type:'json'};
 
 test('nine presets average three profiles each, preserving bonus stats and scaling per candidate', () => {
@@ -241,4 +241,40 @@ test('overall ranking is independent of each preset scale and rewards kills',()=
   assert.ok(overallScore([90,900])>overallScore([100,700]));
   const t={hp:1000,shield:100};
   assert.ok(presetScore({ttk:1,dps:1100},'damage',t)>presetScore({damage:1099},'damage',t));
+});
+
+
+test('ranking subtracts only primary HP overkill and preserves damage to shields',()=>{
+  const r=runScenario({...graves, target:{hp:10,armor:0,mr:0,shield:20},timeline:[{do:'AA'}],marginal:false},deps);
+  assert.ok(r.totalDamage>30);
+  const stats=rankingStats(r);
+  assert.ok(Math.abs(stats.damage-30)<1e-8);
+  assert.ok(Math.abs(stats.dps-30/r.duration)<1e-8);
+  assert.deepEqual(rankingStats({totalDamage:80,duration:2,targets:[{damage:120,max:100}]}),{damage:60,dps:30});
+});
+
+test('each preset has a stable central target and 20 weighted variations at every stage',()=>{
+  const resolve=presetResolver(roster,data);
+  for(const key of Object.keys(presets)) for(const stage of [0,2,6]){
+    const level=stage===0?1:18;
+    const t=resolve(key,level,paths.Kaisa.slice(0,stage));
+    const rolls=targetVariants(t,level,stage);
+    assert.deepEqual(rolls[0].target,t);
+    assert.equal(new Set(rolls.map(v=>JSON.stringify(v.target))).size,21);
+    for(const {target:v,weight} of rolls){
+      assert.ok(v.hp>v.bonusHp && v.armor>0 && v.mr>0);
+      assert.ok(v.bonusArmor>=0 && v.bonusHp>=0 && v.bonusMr>=0);
+      assert.ok(weight>0 && weight<=rolls[0].weight);
+    }
+    const score=variedScore(rolls,v=>v.hp===t.hp?100:64);
+    assert.ok(Math.abs(score-80)<1e-8);
+  }
+});
+
+test('screening keeps specialists across batches and deduplicates finalists',()=>{
+  const rows=[[100,100],[120,1],[1,110],[90,90],[1,120]].map((values,order)=>({order,values,score:overallScore(values),gold:0}));
+  const cut=finalists(rows,1,1);
+  assert.deepEqual(cut.map(r=>r.order),[0,1,4]);
+  assert.deepEqual(finalists([...finalists(rows.slice(0,4),1,1),rows[4]],1,1),cut);
+  assert.equal(finalists(rows.slice(0,2),1,1).length,2);
 });
